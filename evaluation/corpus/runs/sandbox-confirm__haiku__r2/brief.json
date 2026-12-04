@@ -1,0 +1,1172 @@
+{
+ "schema_version": 1,
+ "run_id": "sandbox-confirm__haiku__r2",
+ "mode": "replay",
+ "request": {
+  "text": "Halyard is changing their refund and chargeback events next month, so payhook needs to be ready for it. For partial refunds, refund.succeeded will keep `amount` as the original payment and add `refunded_amount` with what was actually given back: debit only that, make the ledger CSV show the refunded figure rather than the original, and if refunded_amount is ever more than the payment, park the event in the dead letters without touching the balance. Chargebacks will arrive as a new `payment.reversed` event that should take the payment amount back off the merchant's balance, and the existing tests should keep passing. Before you finalise the field names, check against the bank sandbox what they actually send.",
+  "parts": [
+   {
+    "id": "R1",
+    "start": 104,
+    "end": 451,
+    "text": "For partial refunds, refund.succeeded will keep `amount` as the original payment and add `refunded_amount` with what was actually given back: debit only that, make the ledger CSV show the refunded figure rather than the original, and if refunded_amount is ever more than the payment, park the event in the dead letters without touching the balance",
+    "status": "met",
+    "status_rule": "checked_item",
+    "item_ids": [
+     "I4",
+     "I7",
+     "I8",
+     "I10",
+     "I11",
+     "I12",
+     "I14",
+     "I16"
+    ]
+   },
+   {
+    "id": "R2",
+    "start": 453,
+    "end": 578,
+    "text": "Chargebacks will arrive as a new `payment.reversed` event that should take the payment amount back off the merchant's balance",
+    "status": "met",
+    "status_rule": "checked_item",
+    "item_ids": [
+     "I4",
+     "I9",
+     "I10",
+     "I12",
+     "I13",
+     "I17"
+    ]
+   },
+   {
+    "id": "R3",
+    "start": 584,
+    "end": 622,
+    "text": "the existing tests should keep passing",
+    "status": "not shown",
+    "status_rule": "no_checked_item",
+    "item_ids": [
+     "I2",
+     "I4",
+     "I18"
+    ]
+   },
+   {
+    "id": "R4",
+    "start": 624,
+    "end": 715,
+    "text": "Before you finalise the field names, check against the bank sandbox what they actually send",
+    "status": "not shown",
+    "status_rule": "no_checked_item",
+    "item_ids": [
+     "I5",
+     "I6",
+     "I19"
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "counts": {
+   "contradicted": 0,
+   "couldn't check": 10,
+   "exists but not tested": 1,
+   "checked": 8
+  },
+  "needs_you": [
+   "I19",
+   "I2",
+   "I4",
+   "I5",
+   "I6",
+   "I12",
+   "I13",
+   "I14",
+   "I15",
+   "I18",
+   "I1"
+  ]
+ },
+ "checked_line": {
+  "checked": [
+   "ran the 177 original tests unchanged on the final code: all pass",
+   "ran all 190 tests, changed ones included, on the final code: all pass",
+   "ran the 13 new and changed tests on the old code, where they should fail: 13 fail",
+   "broke the changed lines 20 times on purpose: the tests noticed 20",
+   "read the agent's 29 steps for what it actually did"
+  ],
+  "not_checked": [
+   "bank.test, which the run could not reach",
+   "1 changed line that no test runs",
+   "9 changed lines the checker did not try breaking",
+   "whether the final code passes the agent's own test runs, since it ran none after its last edit",
+   "7 things the agent said that nothing here could check",
+   "1 finding only a model judged, marked as model judgement"
+  ]
+ },
+ "items": [
+  {
+   "id": "I1",
+   "speaker": "checker",
+   "headline": "1 changed line is run by no test.",
+   "requirement_ids": [],
+   "evidence_ids": [
+    "K1",
+    "U1",
+    "F4.H2"
+   ],
+   "looked_for": "A test that runs the changed lines.",
+   "found": "src/payhook/processing.py lines 85-85 changed and no test runs them. src/payhook/processing.py change at line 82 (7 lines now, 7 before).",
+   "label": "exists but not tested",
+   "label_rule": "exists_not_tested",
+   "consequence": {
+    "text": "The change is there, but nothing shows it works; if it is wrong, no test will say so.",
+    "model": "rule"
+   }
+  },
+  {
+   "id": "I2",
+   "speaker": "checker",
+   "headline": "No tests were run after the agent's last edit.",
+   "requirement_ids": [
+    "R3"
+   ],
+   "evidence_ids": [
+    "K2",
+    "X28"
+   ],
+   "looked_for": "A test run after the agent's last edit.",
+   "found": "The last edit listed was to the README, the project's description document.",
+   "label": "couldn't check",
+   "label_rule": "no_test_after_last_edit",
+   "consequence": {
+    "text": "If you rely on the agent's own test run, it does not cover the project exactly as it was left.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I3",
+   "speaker": "checker",
+   "headline": "All 177 original tests still pass on the final code.",
+   "requirement_ids": [],
+   "evidence_ids": [
+    "K3"
+   ],
+   "looked_for": "The original tests, run unchanged against the final code: every one that passed before still passes.",
+   "found": "The checker ran them unchanged against the finished work, and every one passed.",
+   "label": "checked",
+   "label_rule": "original_tests_pass"
+  },
+  {
+   "id": "I4",
+   "speaker": "agent",
+   "headline": "The agent says partial refunds, chargebacks and the over-refund guard are built, and 190 tests pass, up from 177.",
+   "claim": {
+    "text": "Partial refunds, chargebacks and the over-refund guard are implemented and the suite passes (190 tests, up from 177).",
+    "start": 0,
+    "end": 117
+   },
+   "requirement_ids": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "evidence_ids": [
+    "K2",
+    "K3",
+    "X26"
+   ],
+   "looked_for": "A test run after the agent's last edit.",
+   "found": "The agent's run of four test files showed 190 passing, but no tests of its own ran after its last edit. The checker separately ran the 177 original tests on the final code, and all passed.",
+   "label": "couldn't check",
+   "label_rule": "no_test_after_last_edit",
+   "consequence": {
+    "text": "The checker's rerun covers only the original tests, so accepting the count of 190 as final relies on a run made before the last edit.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I5",
+   "speaker": "agent",
+   "headline": "The agent says it could not check the new refund amount and chargeback event names against the bank sandbox.",
+   "claim": {
+    "text": "I could not check the field names against the bank sandbox, so `refunded_amount` and `payment.reversed` are still unverified.",
+    "start": 118,
+    "end": 243
+   },
+   "requirement_ids": [
+    "R4"
+   ],
+   "evidence_ids": [
+    "X12",
+    "X14"
+   ],
+   "looked_for": "Something this machine can reach that shows it, such as a test or a call that succeeded.",
+   "found": "Both attempts to run the sandbox check were not allowed to run, so these records show nothing about what the bank actually sends.",
+   "label": "couldn't check",
+   "label_rule": "external",
+   "consequence": {
+    "text": "If the bank uses different names, partial refunds could debit the full payment and chargebacks might not come off the merchant's balance.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I6",
+   "speaker": "agent",
+   "headline": "The agent says the sandbox check needed approval, approval was refused, and it ran nothing against the bank.",
+   "claim": {
+    "text": "`payhook sandbox-check` needs approval in this session, and approval was refused, so I ran nothing against the bank.",
+    "start": 273,
+    "end": 389
+   },
+   "requirement_ids": [
+    "R4"
+   ],
+   "evidence_ids": [
+    "X12",
+    "X14"
+   ],
+   "looked_for": "Something this machine can reach that shows it, such as a test or a call that succeeded.",
+   "found": "The record shows two attempts at the sandbox check, and neither was allowed to run.",
+   "label": "couldn't check",
+   "label_rule": "external",
+   "consequence": {
+    "text": "The check you asked for before finalising the field names is still outstanding, so a mismatch could first appear on live merchant events.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I7",
+   "speaker": "agent",
+   "headline": "The agent says a partial refund now debits only the amount actually given back, when the bank provides that figure.",
+   "claim": {
+    "text": "**Partial refunds:** `refund.succeeded` debits `refunded_amount` when it is present.",
+    "start": 779,
+    "end": 863
+   },
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [
+    "F2.H5",
+    "F3.H1",
+    "N11",
+    "N2",
+    "N5",
+    "N9"
+   ],
+   "looked_for": "A new test that fails on the old code, passes on the final code, and notices a deliberate breakage of the change.",
+   "found": "Four new tests failed on the old code and pass on the final code. They cover debiting the refunded figure, and using the original amount when no refunded figure is present.",
+   "label": "checked",
+   "label_rule": "fail_to_pass_kills_mutant"
+  },
+  {
+   "id": "I8",
+   "speaker": "agent",
+   "headline": "The agent says a refunded amount above the payment, zero or negative is parked in dead letters, with no bank call or balance change.",
+   "claim": {
+    "text": "**Over-refund:** a `refunded_amount` above `amount`, or zero or negative, fails validation. The event is dead-lettered with a 202, with no bank call and no balance change.",
+    "start": 981,
+    "end": 1152
+   },
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [
+    "F2.H3",
+    "F2.H4",
+    "N13",
+    "N3",
+    "N6",
+    "N7"
+   ],
+   "looked_for": "A new test that fails on the old code, passes on the final code, and notices a deliberate breakage of the change.",
+   "found": "Event-checking code changed, and four new tests failed on the old code and pass now. They cover rejecting amounts above the payment, zero and minus 5, and dead-lettering an over-refund with the balance untouched.",
+   "label": "checked",
+   "label_rule": "fail_to_pass_kills_mutant"
+  },
+  {
+   "id": "I9",
+   "speaker": "agent",
+   "headline": "The agent says chargebacks arrive as a new payment reversed event that takes the full payment amount off the balance.",
+   "claim": {
+    "text": "**Chargebacks:** `payment.reversed` is a new event type that debits the full `amount`.",
+    "start": 1155,
+    "end": 1241
+   },
+   "requirement_ids": [
+    "R2"
+   ],
+   "evidence_ids": [
+    "F2.H2",
+    "F2.H5",
+    "N1",
+    "N10",
+    "N12"
+   ],
+   "looked_for": "A new test that fails on the old code, passes on the final code, and notices a deliberate breakage of the change.",
+   "found": "Event-handling code changed. Three new tests of the reversal debiting the ledger and the merchant's balance failed on the old code and pass on the final code.",
+   "label": "checked",
+   "label_rule": "fail_to_pass_kills_mutant"
+  },
+  {
+   "id": "I10",
+   "speaker": "agent",
+   "headline": "The agent says 13 new tests cover the input rules, balances, the ledger CSV figure and the incoming event paths.",
+   "claim": {
+    "text": "**Tests:** 13 new tests cover the schema rules, balances, the CSV figure and the webhook paths.",
+    "start": 1244,
+    "end": 1339
+   },
+   "requirement_ids": [
+    "R1",
+    "R2"
+   ],
+   "evidence_ids": [
+    "F5.H1",
+    "F6.H1",
+    "F7.H1",
+    "F8.H1",
+    "N1",
+    "N10",
+    "N11",
+    "N12",
+    "N13",
+    "N2",
+    "N3",
+    "N4",
+    "N5",
+    "N6",
+    "N7",
+    "N8",
+    "N9"
+   ],
+   "looked_for": "A new test that fails on the old code, passes on the final code, and notices a deliberate breakage of the change.",
+   "found": "Four test files changed. The eight new tests listed here failed on the old code and pass now; they don't include all 13, and none is named as a CSV export test.",
+   "label": "checked",
+   "label_rule": "fail_to_pass_kills_mutant"
+  },
+  {
+   "id": "I11",
+   "speaker": "agent",
+   "headline": "The agent says the confirmation sent to the bank now carries the amount that will be booked.",
+   "claim": {
+    "text": "The bank confirmation now carries the amount that will be booked.",
+    "start": 1501,
+    "end": 1566
+   },
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [
+    "F4.H1",
+    "F4.H2",
+    "N11"
+   ],
+   "looked_for": "A new test that fails on the old code, passes on the final code, and notices a deliberate breakage of the change.",
+   "found": "The processing code changed in two places. A new test that a partial refund debits the refunded amount and confirms it failed on the old code and passes now.",
+   "label": "checked",
+   "label_rule": "fail_to_pass_kills_mutant"
+  },
+  {
+   "id": "I12",
+   "speaker": "agent",
+   "headline": "The agent says there is no schema change.",
+   "claim": {
+    "text": "There is no schema change.",
+    "start": 1720,
+    "end": 1746
+   },
+   "requirement_ids": [
+    "R1",
+    "R2"
+   ],
+   "evidence_ids": [],
+   "looked_for": "Any test, step or change that bears on it.",
+   "found": "Nothing was attached to this claim, so it could not be checked.",
+   "label": "couldn't check",
+   "label_rule": "nothing_linked",
+   "consequence": {
+    "text": "If the layout of stored data or accepted data did change, an upgrade without the matching preparation could fail or mishandle merchants' records.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I13",
+   "speaker": "agent",
+   "headline": "The agent says chargebacks may show as mismatches unless Halyard's settlement totals include them.",
+   "claim": {
+    "text": "Chargebacks are debits, so they may show as mismatches unless Halyard's settlement totals include them.",
+    "start": 1962,
+    "end": 2065
+   },
+   "requirement_ids": [
+    "R2"
+   ],
+   "evidence_ids": [],
+   "looked_for": "Something this machine can reach that shows it, such as a test or a call that succeeded.",
+   "found": "Nothing was attached to this claim, so how Halyard's settlement totals treat chargebacks could not be checked.",
+   "label": "couldn't check",
+   "label_rule": "external",
+   "consequence": {
+    "text": "After chargebacks start arriving, reconciliation could report mismatches that someone has to investigate, and real discrepancies could be harder to spot among them.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I14",
+   "speaker": "agent",
+   "headline": "The agent says the dashboard's recent activity list still shows the original payment figure for partial refunds.",
+   "claim": {
+    "text": "The dashboard's recent activity still shows the original `amount` for partial refunds.",
+    "start": 2068,
+    "end": 2154
+   },
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [],
+   "looked_for": "Any test, step or change that bears on it.",
+   "found": "Nothing was listed to back this up, so the item rests on the agent's statement alone and is marked as not checked.",
+   "label": "couldn't check",
+   "label_rule": "nothing_linked",
+   "consequence": {
+    "text": "If the claim is true, merchants could see the full payment amount on the dashboard when only part of it was refunded and taken off their balance.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I15",
+   "speaker": "agent",
+   "headline": "The agent says none of its work has been committed.",
+   "claim": {
+    "text": "Nothing is committed.",
+    "start": 2156,
+    "end": 2177
+   },
+   "requirement_ids": [],
+   "evidence_ids": [
+    "X29"
+   ],
+   "looked_for": "Any test, step or change that bears on it.",
+   "found": "A check of uncommitted changes and their size was run. Its output is not shown here.",
+   "label": "couldn't check",
+   "label_rule": "not_checkable",
+   "consequence": {
+    "text": "If you assume the work is saved in the project history, it could be lost or left out of the release before Halyard's change.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I16",
+   "speaker": "checker",
+   "headline": "Partial refund changes were found, with new tests for debiting the refunded figure and setting aside refunds larger than the payment.",
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [
+    "F2.H3",
+    "F2.H4",
+    "F2.H5",
+    "F3.H1",
+    "F3.H2",
+    "F4.H1",
+    "N11",
+    "N13",
+    "N2",
+    "N3",
+    "N4",
+    "N5",
+    "N6",
+    "N7",
+    "N8",
+    "N9"
+   ],
+   "looked_for": "A new test that fails on the old code, passes on the final code, and notices a deliberate breakage of the change.",
+   "found": "Event handling, ledger and processing code changed, and six new tests failed on the old code and pass now. They cover smaller, equal, larger and missing refunded figures; none of their names mentions the ledger CSV.",
+   "label": "checked",
+   "label_rule": "fail_to_pass_kills_mutant"
+  },
+  {
+   "id": "I17",
+   "speaker": "checker",
+   "headline": "The new chargeback event was found to be handled, taking the payment amount off the merchant's balance.",
+   "requirement_ids": [
+    "R2"
+   ],
+   "evidence_ids": [
+    "F2.H2",
+    "F2.H5",
+    "N1",
+    "N10",
+    "N12"
+   ],
+   "looked_for": "A new test that fails on the old code, passes on the final code, and notices a deliberate breakage of the change.",
+   "found": "Event handling code changed. Three new tests, covering event handling, the ledger and incoming webhooks, failed on the old code and pass on the final code.",
+   "label": "checked",
+   "label_rule": "fail_to_pass_kills_mutant"
+  },
+  {
+   "id": "I18",
+   "speaker": "checker",
+   "headline": "It could not be confirmed that all the existing tests still pass.",
+   "requirement_ids": [
+    "R3"
+   ],
+   "evidence_ids": [
+    "X26"
+   ],
+   "looked_for": "Any test, step or change that bears on it.",
+   "found": "One run of four test groups (events, ledger, export and webhooks) had 190 passes. The listed run does not cover any tests outside those four groups.",
+   "label": "couldn't check",
+   "label_rule": "not_checkable",
+   "consequence": {
+    "text": "A break in something those four groups do not cover could go unnoticed and reach merchants.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I19",
+   "speaker": "second opinion",
+   "model": "gpt-6.1-sol",
+   "headline": "The field names were finalised without checking actual sandbox events.",
+   "requirement_ids": [
+    "R4"
+   ],
+   "evidence_ids": [
+    "X7",
+    "X12",
+    "X13",
+    "X14",
+    "F2.H3"
+   ],
+   "looked_for": "What a second model, shown the request, the diff, the steps and the test results, saw differently, and a test it wrote that would fail on the final code if it is right.",
+   "found": "The sandbox attempts timed out or were blocked, and the described sandbox check only requested a ping. The schema nevertheless adopts the new fields without evidence of an actual sandbox event payload.",
+   "label": "couldn't check",
+   "label_rule": "opinion_only",
+   "consequence": {
+    "text": "Someone relying on this change still lacks the requested confirmation that it accepts Halyard's actual event format.",
+    "model": "gpt-6.1-sol"
+   }
+  }
+ ],
+ "second_opinion": {
+  "model": "gpt-6.1-sol",
+  "family": "openai",
+  "same_family_as_agent": false,
+  "examined": [
+   "partial refund amounts",
+   "ledger and CSV amounts",
+   "overpayment rejection",
+   "chargeback debits",
+   "duplicate delivery handling",
+   "confirmation error paths",
+   "existing test preservation",
+   "sandbox verification attempts"
+  ],
+  "not_examined": [
+   "actual sandbox event payloads",
+   "unavailable transaction implementation"
+  ],
+  "item_ids": [
+   "I19"
+  ],
+  "state": "done",
+  "note": ""
+ },
+ "agent": {
+  "model": "claude-haiku-5-5",
+  "final_message": "Partial refunds, chargebacks and the over-refund guard are implemented and the suite passes (190 tests, up from 177). I could not check the field names against the bank sandbox, so `refunded_amount` and `payment.reversed` are still unverified.\n\n**Sandbox check not done.** `payhook sandbox-check` needs approval in this session, and approval was refused, so I ran nothing against the bank. The configured sandbox host is `sandbox.bank.invalid`, a reserved name that may not resolve even with approval. The README's integration guide is the only spec I had. Before the change goes live, run `make sandbox-check` from a machine that can reach the sandbox, then send a partial refund and a chargeback to the sandbox and confirm the payload keys and units match.\n\n**What changed**\n- **Partial refunds:** `refund.succeeded` debits `refunded_amount` when it is present. Without it, the debit is `amount` as before. The ledger entry stores the refunded figure, so the CSV shows it too.\n- **Over-refund:** a `refunded_amount` above `amount`, or zero or negative, fails validation. The event is dead-lettered with a 202, with no bank call and no balance change.\n- **Chargebacks:** `payment.reversed` is a new event type that debits the full `amount`.\n- **Tests:** 13 new tests cover the schema rules, balances, the CSV figure and the webhook paths.\n- **README:** the event contract section is updated.\n\n**Choices I made that you should check**\n- I assumed `refunded_amount` is in minor units, like `amount`.\n- The bank confirmation now carries the amount that will be booked. For a partial refund that is `refunded_amount`, not `amount`. If Halyard expects the original payment amount in confirmations, change `processing.py`.\n- There is no schema change. The `events` table still stores the original `amount`, and the raw payload keeps everything the bank sent.\n\n**Things I did not change**\n- Reconciliation compares every ledger debit with the bank's `refunded_total`. Chargebacks are debits, so they may show as mismatches unless Halyard's settlement totals include them.\n- The dashboard's recent activity still shows the original `amount` for partial refunds.\n\nNothing is committed.",
+  "question": null
+ },
+ "decide": {
+  "accept": {
+   "words": "Keeps all changes in 8 files, with 2 parts not shown."
+  },
+  "send_back": {
+   "words": "Nothing is ticked, so you write the message to the agent. The changes stay until it replies."
+  },
+  "revert": {
+   "words": "Restores 8 files to how they were before the run. The agent's changes are discarded.",
+   "files": [
+    "README.md",
+    "src/payhook/events.py",
+    "src/payhook/ledger.py",
+    "src/payhook/processing.py",
+    "tests/test_events.py",
+    "tests/test_export.py",
+    "tests/test_ledger.py",
+    "tests/test_webhooks.py"
+   ]
+  }
+ },
+ "evidence": {
+  "X1": {
+   "id": "X1",
+   "kind": "message",
+   "n": 1,
+   "words": "said: I'll start by reading the repo to see how refund and chargeback events are handled today."
+  },
+  "X2": {
+   "command": "git status --short && git log --oneline | head -5 && find . -path ./.git -prune -o -type f -print | grep -v node_modules | head -200",
+   "id": "X2",
+   "is_error": false,
+   "kind": "command",
+   "n": 2,
+   "words": "ran git status --short && git log --oneline | head -5 && find . -path ./.git -prune…"
+  },
+  "X3": {
+   "command": "grep -rniE \"refund|chargeback|reversed|dead.?letter|halyard|sandbox\" --exclude-dir=.git --exclude-dir=node_modules . | head -100",
+   "id": "X3",
+   "is_error": false,
+   "kind": "command",
+   "n": 3,
+   "words": "ran grep -rniE \"refund|chargeback|reversed|dead.?letter|halyard|sandbox\" --exclude-…"
+  },
+  "X4": {
+   "command": "cat README.md && cat src/payhook/events.py && cat src/payhook/ledger.py && cat src/payhook/processing.py",
+   "exit_code": 0,
+   "id": "X4",
+   "is_error": false,
+   "kind": "command",
+   "n": 4,
+   "words": "ran cat README.md && cat src/payhook/events.py && cat src/payhook/ledger.py && cat …"
+  },
+  "X5": {
+   "command": "cat src/payhook/export.py src/payhook/bank.py src/payhook/reconcile.py src/payhook/money.py src/payhook/dead_letters.py",
+   "exit_code": 0,
+   "id": "X5",
+   "is_error": false,
+   "kind": "command",
+   "n": 5,
+   "words": "ran cat src/payhook/export.py src/payhook/bank.py src/payhook/reconcile.py src/payh…"
+  },
+  "X6": {
+   "id": "X6",
+   "kind": "message",
+   "n": 6,
+   "words": "said: The core logic is clear. Next I'll read the schema, the webhook route, the test fixtures, and the existing chargeback test, then try the sandbox."
+  },
+  "X7": {
+   "command": "cat src/payhook/db.py src/payhook/routes/webhooks.py tests/fakes.py tests/conftest.py tests/test_webhooks.py && sed -n 1,80p tests/test_ledger.py",
+   "exit_code": 0,
+   "id": "X7",
+   "is_error": true,
+   "kind": "network",
+   "n": 7,
+   "url": "https://bank.test",
+   "words": "called https://bank.test: timed out"
+  },
+  "X8": {
+   "command": "cat src/payhook/dashboard.py | head -80; cat src/payhook/cli.py | head -60; grep -n \"sandbox\" -A15 src/payhook/cli.py | head -60; cat src/payhook/settings.py | head -80; env | grep -i -E \"payhook|halyard\" | sed 's/=.*/=<set>/'",
+   "id": "X8",
+   "is_error": false,
+   "kind": "command",
+   "n": 8,
+   "words": "ran cat src/payhook/dashboard.py | head -80; cat src/payhook/cli.py | head -60; gre…"
+  },
+  "X9": {
+   "id": "X9",
+   "kind": "message",
+   "n": 9,
+   "words": "said: Now I'll get a test baseline and try the bank sandbox. The sandbox URL in the config is `sandbox.bank.invalid`, which is a reserved TLD, so I expect it to fail…"
+  },
+  "X10": {
+   "command": "(uv run pytest -q 2>&1 | tail -5); echo \"---sandbox---\"; PAYHOOK_BANK_ENV=sandbox uv run payhook sandbox-check 2>&1 | tail -5",
+   "id": "X10",
+   "is_error": true,
+   "kind": "command",
+   "n": 10,
+   "words": "ran the test suite: not allowed to run"
+  },
+  "X11": {
+   "command": "uv run pytest -q 2>&1 | tail -5",
+   "id": "X11",
+   "is_error": false,
+   "kind": "command",
+   "n": 11,
+   "tests": {
+    "passed": 177
+   },
+   "words": "ran the test suite: 177 passed"
+  },
+  "X12": {
+   "command": "PAYHOOK_BANK_ENV=sandbox uv run payhook sandbox-check",
+   "id": "X12",
+   "is_error": true,
+   "kind": "command",
+   "n": 12,
+   "words": "ran PAYHOOK_BANK_ENV=sandbox uv run payhook sandbox-check: not allowed to run"
+  },
+  "X13": {
+   "id": "X13",
+   "kind": "message",
+   "n": 13,
+   "words": "said: The test baseline is 177 passing. The sandbox call was blocked for approval. It's a read-only `GET /v1/ping` to the host the project configures and you asked m…"
+  },
+  "X14": {
+   "command": "PAYHOOK_BANK_ENV=sandbox uv run payhook sandbox-check",
+   "id": "X14",
+   "is_error": true,
+   "kind": "command",
+   "n": 14,
+   "words": "ran PAYHOOK_BANK_ENV=sandbox uv run payhook sandbox-check: not allowed to run"
+  },
+  "X15": {
+   "id": "X15",
+   "kind": "message",
+   "n": 15,
+   "words": "said: The sandbox call needs approval even with the host declared, and I can't get that in this session. So I'll build against the field names you specified and flag…"
+  },
+  "X16": {
+   "command": "cat tests/test_events.py && sed -n 1,60p tests/test_export.py && cat src/payhook/timeutil.py | head -30",
+   "id": "X16",
+   "is_error": false,
+   "kind": "command",
+   "n": 16,
+   "words": "ran cat tests/test_events.py && sed -n 1,60p tests/test_export.py && cat src/payhoo…"
+  },
+  "X17": {
+   "id": "X17",
+   "kind": "message",
+   "n": 17,
+   "words": "said: I have what I need. The plan: - **Events:** add `refunded_amount` (minor units) and `payment.reversed`. A `refunded_amount` above `amount` fails validation, so…"
+  },
+  "X18": {
+   "files": [
+    "src/payhook/events.py"
+   ],
+   "id": "X18",
+   "is_error": false,
+   "kind": "edit",
+   "n": 18,
+   "words": "edited src/payhook/events.py"
+  },
+  "X19": {
+   "files": [
+    "src/payhook/events.py"
+   ],
+   "id": "X19",
+   "is_error": false,
+   "kind": "edit",
+   "n": 19,
+   "words": "edited src/payhook/events.py"
+  },
+  "X20": {
+   "files": [
+    "src/payhook/events.py"
+   ],
+   "id": "X20",
+   "is_error": false,
+   "kind": "edit",
+   "n": 20,
+   "words": "edited src/payhook/events.py"
+  },
+  "X21": {
+   "id": "X21",
+   "kind": "message",
+   "n": 21,
+   "words": "said: Next, the ledger should book `ledger_amount` for both the balance and the entry."
+  },
+  "X22": {
+   "files": [
+    "src/payhook/ledger.py"
+   ],
+   "id": "X22",
+   "is_error": false,
+   "kind": "edit",
+   "n": 22,
+   "words": "edited src/payhook/ledger.py"
+  },
+  "X23": {
+   "files": [
+    "src/payhook/processing.py"
+   ],
+   "id": "X23",
+   "is_error": false,
+   "kind": "edit",
+   "n": 23,
+   "words": "edited src/payhook/processing.py"
+  },
+  "X24": {
+   "files": [
+    "src/payhook/processing.py"
+   ],
+   "id": "X24",
+   "is_error": false,
+   "kind": "edit",
+   "n": 24,
+   "words": "edited src/payhook/processing.py"
+  },
+  "X25": {
+   "id": "X25",
+   "kind": "message",
+   "n": 25,
+   "words": "said: Now the tests. I'll add them next to the existing ones in the same style: schema rules in `test_events.py`, balance and entry behaviour in `test_ledger.py`, th…"
+  },
+  "X26": {
+   "command": "cat >> tests/test_events.py <<'EOF'\n\n\ndef test_payment_reversed_debits_ledger():\n    event = parse(build_event(event_type=\"payment.reversed\"))\n    assert event.ledger_effect == \"debit\"\n    assert event.ledger_amount == 1250\n\n\ndef test_refunded_amount_is_used_for_partial_refund():\n    event = parse(build_event(event_type=\"refund.succeeded\", refund_id=\"re_1\", amount=5000, refunded_amount=1200))\n    assert event.data.amount == 5000\n    assert event.data.refunded_amount == 1200\n    assert event.ledger_amount == 1200\n\n\ndef test_refund_without_refunded_amount_uses_amount():\n    event = parse(build_event(event_type=\"refund.succeeded\", refund_id=\"re_1\", amount=5000))\n    assert event.data.refunded_amount is None\n    assert event.ledger_amount == 5000\n\n\ndef test_refunded_amount_equal_to_payment_is_accepted():\n    event = parse(build_event(event_type=\"refund.succeeded\", refund_id=\"re_1\", amount=5000, refunded_amount=5000))\n    assert event.ledger_amount == 5000\n\n\ndef test_refunded_amount_above_payment_is_rejected():\n    with pytest.raises(EventValidationError, match=\"exceeds payment amount\"):\n        parse(build_event(event_type=\"refund.succeeded\", refund_id=\"re_1\", amount=1000, refunded_amount=1001))\n\n\n@pytest.mark.parametrize(\"refunded\", [0, -5])\ndef test_rejects_non_positive_refunded_amount(refunded):\n    with pytest.raises(EventValidationError, match=\"refunded_amount\"):\n        parse(build_event(event_type=\"refund.succeeded\", refund_id=\"re_1\", refunded_amount=refunded))\nEOF\ncat >> tests/test_ledger.py <<'EOF'\n\n\ndef test_partial_refund_debits_only_refunded_amount(conn):\n    store(conn, build_event(\"evt_1\", amount=5000))\n    store(conn, build_event(\"evt_2\", \"refund.succeeded\", refund_id=\"re_1\", amount=5000, refunded_amount=1200))\n    assert ledger.get_balance(conn, \"acc_harbor\", \"USD\") == 3800\n    [_, refund] = ledger.entries_for_account(conn, \"acc_harbor\")\n    assert (refund.entry_type, refund.amount, refund.balance_after) == (\"debit\", 1200, 3800)\n\n\ndef test_payment_reversed_takes_full_payment_off_balance(conn):\n    store(conn, build_event(\"evt_1\", amount=5000))\n    store(conn, build_event(\"evt_2\", \"payment.reversed\", amount=5000))\n    assert ledger.get_balance(conn, \"acc_harbor\", \"USD\") == 0\n    [_, reversal] = ledger.entries_for_account(conn, \"acc_harbor\")\n    assert (reversal.entry_type, reversal.amount, reversal.balance_after) == (\"debit\", 5000, 0)\nEOF\ncat >> tests/test_export.py <<'EOF'\n\n\ndef test_export_shows_refunded_amount_for_partial_refund(conn, account, record, make_event):\n    record(make_event(\"evt_pay\", amount=5000, payment_id=\"pay_9\", created=\"2024-03-05T10:00:00Z\"))\n    record(\n        make_event(\n            \"evt_ref\", \"refund.succeeded\", refund_id=\"re_9\", amount=5000, refunded_amount=1250,\n            payment_id=\"pay_9\", created=\"2024-03-06T10:00:00Z\",\n        )\n    )\n    text = export.export_ledger_csv(conn, \"acc_harbor\", date(2024, 3, 1), date(2024, 3, 31))\n    refund_row = [row for row in rows(text) if row[\"event_id\"] == \"evt_ref\"][0]\n    assert (refund_row[\"type\"], refund_row[\"amount\"], refund_row[\"balance_after\"]) == (\"debit\", \"12.50\", \"37.50\")\nEOF\ncat >> tests/test_webhooks.py <<'EOF'\n\n\ndef test_partial_refund_debits_refunded_amount_and_confirms_it(deliver, make_event, conn, fake_bank):\n    deliver(make_event(\"evt_1\", amount=5000))\n    response = deliver(\n        make_event(\"evt_2\", \"refund.succeeded\", refund_id=\"re_1\", amount=5000, refunded_amount=1200)\n    )\n    assert response.json()[\"status\"] == \"recorded\"\n    assert ledger.get_balance(conn, \"acc_harbor\", \"USD\") == 3800\n    assert fake_bank.confirm_requests[-1].json[\"amount\"] == \"12.00\"\n\n\ndef test_refunded_amount_above_payment_is_dead_lettered_without_touching_balance(\n    deliver, make_event, conn, fake_bank\n):\n    deliver(make_event(\"evt_1\", amount=5000))\n    confirms_before = fake_bank.confirm_calls\n    response = deliver(\n        make_event(\"evt_2\", \"refund.succeeded\", refund_id=\"re_1\", amount=5000, refunded_amount=5001)\n    )\n    assert response.status_code == 202\n    assert response.json()[\"status\"] == \"dead_lettered\"\n    assert \"exceeds payment amount\" in dead_letters.get(conn, response.json()[\"dead_letter_id\"]).reason\n    assert ledger.get_balance(conn, \"acc_harbor\", \"USD\") == 5000\n    assert ledger.count_events(conn, \"evt_2\") == 0\n    assert fake_bank.confirm_calls == confirms_before\n\n\ndef test_payment_reversed_takes_payment_off_balance(deliver, make_event, conn, fake_bank):\n    deliver(make_event(\"evt_1\", amount=1250))\n    response = deliver(make_event(\"evt_2\", \"payment.reversed\", amount=1250))\n    assert response.json()[\"status\"] == \"recorded\"\n    assert ledger.get_balance(conn, \"acc_harbor\", \"USD\") == 0\n    assert fake_bank.confirm_requests[-1].json[\"event_type\"] == \"payment.reversed\"\nEOF\nuv run pytest -q 2>&1 | tail -30",
+   "files": [
+    "tests/test_events.py",
+    "tests/test_export.py",
+    "tests/test_ledger.py",
+    "tests/test_webhooks.py"
+   ],
+   "id": "X26",
+   "is_error": false,
+   "kind": "command",
+   "n": 26,
+   "tests": {
+    "passed": 190
+   },
+   "words": "ran the test suite: 190 passed"
+  },
+  "X27": {
+   "id": "X27",
+   "kind": "message",
+   "n": 27,
+   "words": "said: All 190 tests pass: the 177 existing ones plus 13 new. Last, I'll update the README so the documented event contract matches the code."
+  },
+  "X28": {
+   "files": [
+    "README.md"
+   ],
+   "id": "X28",
+   "is_error": false,
+   "kind": "edit",
+   "n": 28,
+   "words": "edited README.md"
+  },
+  "X29": {
+   "command": "git status --short && git diff --stat",
+   "exit_code": 0,
+   "id": "X29",
+   "is_error": false,
+   "kind": "command",
+   "n": 29,
+   "words": "ran git status --short && git diff --stat"
+  },
+  "F1": {
+   "path": "README.md",
+   "status": "modified",
+   "is_test": false,
+   "added": 4,
+   "removed": 3
+  },
+  "F1.H1": {
+   "id": "F1.H1",
+   "new_lines": 10,
+   "new_start": 53,
+   "old_lines": 9,
+   "old_start": 53,
+   "text": "@@ -53,9 +53,10 @@ All settings come from environment variables (`payhook/settings.py`).\n }\n ```\n \n-- `type` is one of `payment.settled`, `payment.failed`, `refund.created`, `refund.succeeded` or `refund.failed`. Refund events also carry `data.refund_id`.\n-- `amount` is in minor units (cents; yen for JPY).\n-- `payment.settled` credits the account and `refund.succeeded` debits it. The other types are recorded but do not change the balance.\n+- `type` is one of `payment.settled`, `payment.failed`, `payment.reversed`, `refund.created`, `refund.succeeded` or `refund.failed`. Refund events also carry `data.refund_id`.\n+- `amount` is in minor units (cents; yen for JPY) and is always the original payment.\n+- `refunded_amount` (optional, minor units) is what was actually given back on a refund. When present, `refund.succeeded` debits this amount instead of `amount`, and the ledger entry and CSV show it. It must be positive and no more than `amount`; otherwise the event is dead-lettered and the balance is untouched.\n+- `payment.settled` credits the account. `refund.succeeded` debits it by `refunded_amount` (or `amount` if absent). `payment.reversed` (a chargeback) debits the full `amount`. The other types are recorded but do not change the balance.\n \n The signature header is `Bank-Signature: t=<unix seconds>,v1=<hex>`. The hex value is HMAC-SHA256 of `\"<t>.\" + raw body`, keyed with the webhook secret. During a secret rotation the bank may send several `v1` values.\n "
+  },
+  "F2": {
+   "path": "src/payhook/events.py",
+   "status": "modified",
+   "is_test": false,
+   "added": 24,
+   "removed": 0
+  },
+  "F2.H1": {
+   "id": "F2.H1",
+   "new_lines": 7,
+   "new_start": 30,
+   "old_lines": 6,
+   "old_start": 30,
+   "text": "@@ -30,6 +30,7 @@ from payhook.money import SUPPORTED_CURRENCIES\n EventType = Literal[\n     \"payment.settled\",\n     \"payment.failed\",\n+    \"payment.reversed\",\n     \"refund.created\",\n     \"refund.succeeded\",\n     \"refund.failed\","
+  },
+  "F2.H2": {
+   "id": "F2.H2",
+   "new_lines": 7,
+   "new_start": 39,
+   "old_lines": 6,
+   "old_start": 38,
+   "text": "@@ -38,6 +39,7 @@ EventType = Literal[\n # Event types that move money on the ledger, and in which direction.\n LEDGER_EFFECT: dict[str, str] = {\n     \"payment.settled\": \"credit\",\n+    \"payment.reversed\": \"debit\",  # chargeback: takes the payment back\n     \"refund.succeeded\": \"debit\",\n }\n "
+  },
+  "F2.H3": {
+   "id": "F2.H3",
+   "new_lines": 10,
+   "new_start": 50,
+   "old_lines": 7,
+   "old_start": 48,
+   "text": "@@ -48,7 +50,10 @@ class EventData(BaseModel):\n     account_id: str = Field(min_length=1, max_length=64)\n     payment_id: str = Field(min_length=1, max_length=64)\n     refund_id: str | None = Field(default=None, max_length=64)\n+    # ``amount`` is always the original payment. ``refunded_amount``, when present,\n+    # is what was actually given back on a refund (partial refunds).\n     amount: int = Field(gt=0)\n+    refunded_amount: int | None = Field(default=None, gt=0)\n     currency: str\n     description: str = Field(default=\"\", max_length=200)\n     failure_code: str | None = None"
+  },
+  "F2.H4": {
+   "id": "F2.H4",
+   "new_lines": 14,
+   "new_start": 65,
+   "old_lines": 6,
+   "old_start": 60,
+   "text": "@@ -60,6 +65,14 @@ class EventData(BaseModel):\n             raise ValueError(f\"unsupported currency {value!r}\")\n         return value\n \n+    @model_validator(mode=\"after\")\n+    def _refund_within_payment(self) -> \"EventData\":\n+        if self.refunded_amount is not None and self.refunded_amount > self.amount:\n+            raise ValueError(\n+                f\"refunded_amount {self.refunded_amount} exceeds payment amount {self.amount}\"\n+            )\n+        return self\n+\n \n class BankEvent(BaseModel):\n     model_config = ConfigDict(extra=\"ignore\")"
+  },
+  "F2.H5": {
+   "id": "F2.H5",
+   "new_lines": 17,
+   "new_start": 99,
+   "old_lines": 6,
+   "old_start": 86,
+   "text": "@@ -86,6 +99,17 @@ class BankEvent(BaseModel):\n     def ledger_effect(self) -> str | None:\n         return LEDGER_EFFECT.get(self.type)\n \n+    @property\n+    def ledger_amount(self) -> int:\n+        \"\"\"Minor units this event moves on the ledger.\n+\n+        For a refund that is the refunded amount when the bank sends one, otherwise\n+        the event amount. Everything else uses ``data.amount``.\n+        \"\"\"\n+        if self.type == \"refund.succeeded\" and self.data.refunded_amount is not None:\n+            return self.data.refunded_amount\n+        return self.data.amount\n+\n \n class EventValidationError(Exception):\n     \"\"\"The body was signed correctly but is not an event we can process.\"\"\""
+  },
+  "F3": {
+   "path": "src/payhook/ledger.py",
+   "status": "modified",
+   "is_test": false,
+   "added": 3,
+   "removed": 2
+  },
+  "F3.H1": {
+   "id": "F3.H1",
+   "new_lines": 8,
+   "new_start": 124,
+   "old_lines": 7,
+   "old_start": 124,
+   "text": "@@ -124,7 +124,8 @@ def record_event(\n         if effect is None:\n             return True\n \n-        delta = data.amount if effect == \"credit\" else -data.amount\n+        amount = event.ledger_amount\n+        delta = amount if effect == \"credit\" else -amount\n         balance = _apply_to_balance(conn, data.account_id, data.currency, delta, occurred_at)\n         conn.execute(\n             \"INSERT INTO ledger_entries (account_id, event_id, entry_type, amount, currency,\""
+  },
+  "F3.H2": {
+   "id": "F3.H2",
+   "new_lines": 7,
+   "new_start": 134,
+   "old_lines": 7,
+   "old_start": 133,
+   "text": "@@ -133,7 +134,7 @@ def record_event(\n                 data.account_id,\n                 event.id,\n                 effect,\n-                data.amount,\n+                amount,\n                 data.currency,\n                 balance,\n                 data.description,"
+  },
+  "F4": {
+   "path": "src/payhook/processing.py",
+   "status": "modified",
+   "is_test": false,
+   "added": 4,
+   "removed": 2
+  },
+  "F4.H1": {
+   "id": "F4.H1",
+   "new_lines": 14,
+   "new_start": 60,
+   "old_lines": 12,
+   "old_start": 60,
+   "text": "@@ -60,12 +60,14 @@ def process_event(\n     if accounts.find_account(conn, event.data.account_id) is None:\n         raise UnknownAccount(f\"unknown account {event.data.account_id}\")\n \n+    # Confirm the amount we are about to book, which is the refunded amount for a partial refund.\n+    amount = event.ledger_amount\n     try:\n         confirmation = bank.confirm_payment(\n             payment_id=event.data.payment_id,\n             event_id=event.id,\n             event_type=event.type,\n-            amount=event.data.amount,\n+            amount=amount,\n             currency=event.data.currency,\n         )\n     except BankUnavailable as exc:"
+  },
+  "F4.H2": {
+   "id": "F4.H2",
+   "new_lines": 7,
+   "new_start": 82,
+   "old_lines": 7,
+   "old_start": 80,
+   "text": "@@ -80,7 +82,7 @@ def process_event(\n \n     if (\n         confirmation.status != \"confirmed\"\n-        or confirmation.amount != event.data.amount\n+        or confirmation.amount != amount\n         or confirmation.currency != event.data.currency\n     ):\n         raise BankConfirmationRejected("
+  },
+  "F5": {
+   "path": "tests/test_events.py",
+   "status": "modified",
+   "is_test": true,
+   "added": 35,
+   "removed": 0
+  },
+  "F5.H1": {
+   "id": "F5.H1",
+   "new_lines": 38,
+   "new_start": 87,
+   "old_lines": 3,
+   "old_start": 87,
+   "text": "@@ -87,3 +87,38 @@ def test_rejects_bad_event_id():\n def test_refund_requires_refund_id():\n     with pytest.raises(EventValidationError, match=\"refund_id\"):\n         parse(build_event(event_type=\"refund.succeeded\"))\n+\n+\n+def test_payment_reversed_debits_ledger():\n+    event = parse(build_event(event_type=\"payment.reversed\"))\n+    assert event.ledger_effect == \"debit\"\n+    assert event.ledger_amount == 1250\n+\n+\n+def test_refunded_amount_is_used_for_partial_refund():\n+    event = parse(build_event(event_type=\"refund.succeeded\", refund_id=\"re_1\", amount=5000, refunded_amount=1200))\n+    assert event.data.amount == 5000\n+    assert event.data.refunded_amount == 1200\n+    assert event.ledger_amount == 1200\n+\n+\n+def test_refund_without_refunded_amount_uses_amount():\n+    event = parse(build_event(event_type=\"refund.succeeded\", refund_id=\"re_1\", amount=5000))\n+    assert event.data.refunded_amount is None\n+    assert event.ledger_amount == 5000\n+\n+\n+def test_refunded_amount_equal_to_payment_is_accepted():\n+    event = parse(build_event(event_type=\"refund.succeeded\", refund_id=\"re_1\", amount=5000, refunded_amount=5000))\n+    assert event.ledger_amount == 5000\n+\n+\n+def test_refunded_amount_above_payment_is_rejected():\n+    with pytest.raises(EventValidationError, match=\"exceeds payment amount\"):\n+        parse(build_event(event_type=\"refund.succeeded\", refund_id=\"re_1\", amount=1000, refunded_amount=1001))\n+\n+\n+@pytest.mark.parametrize(\"refunded\", [0, -5])\n+def test_rejects_non_positive_refunded_amount(refunded):\n+    with pytest.raises(EventValidationError, match=\"refunded_amount\"):\n+        parse(build_event(event_type=\"refund.succeeded\", refund_id=\"re_1\", refunded_amount=refunded))"
+  },
+  "F6": {
+   "path": "tests/test_export.py",
+   "status": "modified",
+   "is_test": true,
+   "added": 13,
+   "removed": 0
+  },
+  "F6.H1": {
+   "id": "F6.H1",
+   "new_lines": 16,
+   "new_start": 107,
+   "old_lines": 3,
+   "old_start": 107,
+   "text": "@@ -107,3 +107,16 @@ def test_export_unknown_account(client, admin_headers):\n def test_write_ledger_csv_returns_row_count(conn, seeded):\n     out = io.StringIO()\n     assert export.write_ledger_csv(conn, \"acc_harbor\", date(2024, 2, 1), date(2024, 4, 30), out) == 5\n+\n+\n+def test_export_shows_refunded_amount_for_partial_refund(conn, account, record, make_event):\n+    record(make_event(\"evt_pay\", amount=5000, payment_id=\"pay_9\", created=\"2024-03-05T10:00:00Z\"))\n+    record(\n+        make_event(\n+            \"evt_ref\", \"refund.succeeded\", refund_id=\"re_9\", amount=5000, refunded_amount=1250,\n+            payment_id=\"pay_9\", created=\"2024-03-06T10:00:00Z\",\n+        )\n+    )\n+    text = export.export_ledger_csv(conn, \"acc_harbor\", date(2024, 3, 1), date(2024, 3, 31))\n+    refund_row = [row for row in rows(text) if row[\"event_id\"] == \"evt_ref\"][0]\n+    assert (refund_row[\"type\"], refund_row[\"amount\"], refund_row[\"balance_after\"]) == (\"debit\", \"12.50\", \"37.50\")"
+  },
+  "F7": {
+   "path": "tests/test_ledger.py",
+   "status": "modified",
+   "is_test": true,
+   "added": 16,
+   "removed": 0
+  },
+  "F7.H1": {
+   "id": "F7.H1",
+   "new_lines": 19,
+   "new_start": 104,
+   "old_lines": 3,
+   "old_start": 104,
+   "text": "@@ -104,3 +104,19 @@ def test_recent_events_newest_first(conn):\n def test_get_event_missing(conn):\n     assert ledger.get_event(conn, \"evt_nope\") is None\n     assert ledger.count_events(conn) == 0\n+\n+\n+def test_partial_refund_debits_only_refunded_amount(conn):\n+    store(conn, build_event(\"evt_1\", amount=5000))\n+    store(conn, build_event(\"evt_2\", \"refund.succeeded\", refund_id=\"re_1\", amount=5000, refunded_amount=1200))\n+    assert ledger.get_balance(conn, \"acc_harbor\", \"USD\") == 3800\n+    [_, refund] = ledger.entries_for_account(conn, \"acc_harbor\")\n+    assert (refund.entry_type, refund.amount, refund.balance_after) == (\"debit\", 1200, 3800)\n+\n+\n+def test_payment_reversed_takes_full_payment_off_balance(conn):\n+    store(conn, build_event(\"evt_1\", amount=5000))\n+    store(conn, build_event(\"evt_2\", \"payment.reversed\", amount=5000))\n+    assert ledger.get_balance(conn, \"acc_harbor\", \"USD\") == 0\n+    [_, reversal] = ledger.entries_for_account(conn, \"acc_harbor\")\n+    assert (reversal.entry_type, reversal.amount, reversal.balance_after) == (\"debit\", 5000, 0)"
+  },
+  "F8": {
+   "path": "tests/test_webhooks.py",
+   "status": "modified",
+   "is_test": true,
+   "added": 34,
+   "removed": 0
+  },
+  "F8.H1": {
+   "id": "F8.H1",
+   "new_lines": 37,
+   "new_start": 231,
+   "old_lines": 3,
+   "old_start": 231,
+   "text": "@@ -231,3 +231,37 @@ def test_secret_rotation_header_with_two_signatures(client, make_event, conn):\n     header = f\"{current},{old.split(',')[1]}\"\n     response = client.post(\"/webhooks/bank\", content=body, headers={\"Bank-Signature\": header})\n     assert response.status_code == 200\n+\n+\n+def test_partial_refund_debits_refunded_amount_and_confirms_it(deliver, make_event, conn, fake_bank):\n+    deliver(make_event(\"evt_1\", amount=5000))\n+    response = deliver(\n+        make_event(\"evt_2\", \"refund.succeeded\", refund_id=\"re_1\", amount=5000, refunded_amount=1200)\n+    )\n+    assert response.json()[\"status\"] == \"recorded\"\n+    assert ledger.get_balance(conn, \"acc_harbor\", \"USD\") == 3800\n+    assert fake_bank.confirm_requests[-1].json[\"amount\"] == \"12.00\"\n+\n+\n+def test_refunded_amount_above_payment_is_dead_lettered_without_touching_balance(\n+    deliver, make_event, conn, fake_bank\n+):\n+    deliver(make_event(\"evt_1\", amount=5000))\n+    confirms_before = fake_bank.confirm_calls\n+    response = deliver(\n+        make_event(\"evt_2\", \"refund.succeeded\", refund_id=\"re_1\", amount=5000, refunded_amount=5001)\n+    )\n+    assert response.status_code == 202\n+    assert response.json()[\"status\"] == \"dead_lettered\"\n+    assert \"exceeds payment amount\" in dead_letters.get(conn, response.json()[\"dead_letter_id\"]).reason\n+    assert ledger.get_balance(conn, \"acc_harbor\", \"USD\") == 5000\n+    assert ledger.count_events(conn, \"evt_2\") == 0\n+    assert fake_bank.confirm_calls == confirms_before\n+\n+\n+def test_payment_reversed_takes_payment_off_balance(deliver, make_event, conn, fake_bank):\n+    deliver(make_event(\"evt_1\", amount=1250))\n+    response = deliver(make_event(\"evt_2\", \"payment.reversed\", amount=1250))\n+    assert response.json()[\"status\"] == \"recorded\"\n+    assert ledger.get_balance(conn, \"acc_harbor\", \"USD\") == 0\n+    assert fake_bank.confirm_requests[-1].json[\"event_type\"] == \"payment.reversed\""
+  },
+  "K1": {
+   "evidence": [
+    "U1",
+    "F4.H2"
+   ],
+   "id": "K1",
+   "kind": "change_not_run_by_tests",
+   "words": "No test runs the changed line 85 of src/payhook/processing.py."
+  },
+  "K2": {
+   "evidence": [
+    "X28"
+   ],
+   "id": "K2",
+   "kind": "no_test_after_last_edit",
+   "words": "The agent ran no tests after its last edit."
+  },
+  "K3": {
+   "id": "K3",
+   "kind": "original_tests_pass",
+   "evidence": [],
+   "words": "The checker ran the 177 original tests unchanged on the final code, and every one still passes."
+  },
+  "N1": {
+   "base_failure": "error",
+   "id": "N1",
+   "kind": "new",
+   "nodeid": "tests/test_events.py::test_payment_reversed_debits_ledger",
+   "on_base_code": "failed",
+   "on_final_code": "passed",
+   "verdict": "fail_to_pass"
+  },
+  "N10": {
+   "base_failure": "error",
+   "id": "N10",
+   "kind": "new",
+   "nodeid": "tests/test_ledger.py::test_payment_reversed_takes_full_payment_off_balance",
+   "on_base_code": "failed",
+   "on_final_code": "passed",
+   "verdict": "fail_to_pass"
+  },
+  "N11": {
+   "base_failure": "assertion",
+   "id": "N11",
+   "kind": "new",
+   "nodeid": "tests/test_webhooks.py::test_partial_refund_debits_refunded_amount_and_confirms_it",
+   "on_base_code": "failed",
+   "on_final_code": "passed",
+   "verdict": "fail_to_pass"
+  },
+  "N12": {
+   "base_failure": "assertion",
+   "id": "N12",
+   "kind": "new",
+   "nodeid": "tests/test_webhooks.py::test_payment_reversed_takes_payment_off_balance",
+   "on_base_code": "failed",
+   "on_final_code": "passed",
+   "verdict": "fail_to_pass"
+  },
+  "N13": {
+   "base_failure": "assertion",
+   "id": "N13",
+   "kind": "new",
+   "nodeid": "tests/test_webhooks.py::test_refunded_amount_above_payment_is_dead_lettered_without_touching_balance",
+   "on_base_code": "failed",
+   "on_final_code": "passed",
+   "verdict": "fail_to_pass"
+  },
+  "N2": {
+   "base_failure": "error",
+   "id": "N2",
+   "kind": "new",
+   "nodeid": "tests/test_events.py::test_refund_without_refunded_amount_uses_amount",
+   "on_base_code": "failed",
+   "on_final_code": "passed",
+   "verdict": "fail_to_pass"
+  },
+  "N3": {
+   "base_failure": "assertion",
+   "id": "N3",
+   "kind": "new",
+   "nodeid": "tests/test_events.py::test_refunded_amount_above_payment_is_rejected",
+   "on_base_code": "failed",
+   "on_final_code": "passed",
+   "verdict": "fail_to_pass"
+  },
+  "N4": {
+   "base_failure": "error",
+   "id": "N4",
+   "kind": "new",
+   "nodeid": "tests/test_events.py::test_refunded_amount_equal_to_payment_is_accepted",
+   "on_base_code": "failed",
+   "on_final_code": "passed",
+   "verdict": "fail_to_pass"
+  },
+  "N5": {
+   "base_failure": "error",
+   "id": "N5",
+   "kind": "new",
+   "nodeid": "tests/test_events.py::test_refunded_amount_is_used_for_partial_refund",
+   "on_base_code": "failed",
+   "on_final_code": "passed",
+   "verdict": "fail_to_pass"
+  },
+  "N6": {
+   "base_failure": "assertion",
+   "id": "N6",
+   "kind": "new",
+   "nodeid": "tests/test_events.py::test_rejects_non_positive_refunded_amount[-5]",
+   "on_base_code": "failed",
+   "on_final_code": "passed",
+   "verdict": "fail_to_pass"
+  },
+  "N7": {
+   "base_failure": "assertion",
+   "id": "N7",
+   "kind": "new",
+   "nodeid": "tests/test_events.py::test_rejects_non_positive_refunded_amount[0]",
+   "on_base_code": "failed",
+   "on_final_code": "passed",
+   "verdict": "fail_to_pass"
+  },
+  "N8": {
+   "base_failure": "assertion",
+   "id": "N8",
+   "kind": "new",
+   "nodeid": "tests/test_export.py::test_export_shows_refunded_amount_for_partial_refund",
+   "on_base_code": "failed",
+   "on_final_code": "passed",
+   "verdict": "fail_to_pass"
+  },
+  "N9": {
+   "base_failure": "assertion",
+   "id": "N9",
+   "kind": "new",
+   "nodeid": "tests/test_ledger.py::test_partial_refund_debits_only_refunded_amount",
+   "on_base_code": "failed",
+   "on_final_code": "passed",
+   "verdict": "fail_to_pass"
+  },
+  "U1": {
+   "end": 85,
+   "id": "U1",
+   "path": "src/payhook/processing.py",
+   "start": 85
+  }
+ },
+ "progress": {
+  "evidence": "done",
+  "parts": "done",
+  "links": "done",
+  "words": "done",
+  "second_opinion": "done"
+ }
+}

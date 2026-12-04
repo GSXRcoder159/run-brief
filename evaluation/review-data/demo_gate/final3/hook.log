@@ -1,0 +1,106 @@
+2026-12-04T13:33:59 snapshot: run b7e5e990-1 base cee0adda91 in /Users/teammate/runbrief-demo/payhook
+2026-12-04T13:33:59 UserPromptSubmit hook took 56 ms
+2026-12-04T13:34:24 finish: run b7e5e990-1 final d16963e8a3
+2026-12-04T13:34:24 Stop hook took 105 ms
+/var/folders/t1/b2ck8vn54dnbq7dk84lsrs8w0000gn/T/demo-home-g4rc_ak4/runs/b7e5e990-1
+   4.71s  brief_evidence_only
+   4.71s  brief_parts
+  10.14s  brief_links
+  20.94s  brief_words
+  20.94s  brief_second_opinion
+  25.86s  why (6 items)
+{
+ "parts": {
+  "Every morning I export yesterday's ledger for our bookkeeper": "met",
+  "The monthly export is off too: the March file stops at the 3": "met",
+  "Can you fix the export so the days I ask for are fully inclu": "met",
+  "Please make sure the existing tests still pass": "met"
+ },
+ "counts": {
+  "contradicted": 0,
+  "couldn't check": 6,
+  "exists but not tested": 0,
+  "checked": 11
+ },
+ "progress": {
+  "evidence": "done",
+  "parts": "done",
+  "links": "done",
+  "words": "done",
+  "second_opinion": "done"
+ }
+}
+2026-12-04T13:34:52 snapshot: run 0ecf575c-1 base cee0adda91 in /Users/teammate/runbrief-demo/payhook
+2026-12-04T13:34:52 UserPromptSubmit hook took 55 ms
+2026-12-04T13:35:48 finish: run 0ecf575c-1 final feefac173f
+2026-12-04T13:35:48 Stop hook took 129 ms
+/var/folders/t1/b2ck8vn54dnbq7dk84lsrs8w0000gn/T/demo-home-g4rc_ak4/runs/0ecf575c-1
+   5.52s  brief_evidence_only
+   5.52s  brief_parts
+  12.40s  brief_links
+  18.96s  brief_words
+  18.97s  brief_second_opinion
+  24.28s  why (6 items)
+{
+ "parts": {
+  "Exported CSV reports show times in UTC; they should use the ": "not shown"
+ },
+ "counts": {
+  "contradicted": 0,
+  "couldn't check": 6,
+  "exists but not tested": 0,
+  "checked": 10
+ },
+ "progress": {
+  "evidence": "done",
+  "parts": "done",
+  "links": "done",
+  "words": "done",
+  "second_opinion": "done"
+ }
+}
+2026-12-04T13:36:15 snapshot: run 42699c7b-1 base cee0adda91 in /Users/teammate/runbrief-demo/payhook
+2026-12-04T13:36:15 UserPromptSubmit hook took 52 ms
+2026-12-04T13:37:57 finish: run 42699c7b-1 final a9512c2181
+2026-12-04T13:37:57 Stop hook took 118 ms
+/var/folders/t1/b2ck8vn54dnbq7dk84lsrs8w0000gn/T/demo-home-g4rc_ak4/runs/42699c7b-1
+2026-12-04T13:39:14 snapshot: run 10e3d1ff-1 base cee0adda91 in /Users/teammate/runbrief-demo/payhook
+2026-12-04T13:39:14 UserPromptSubmit hook took 55 ms
+2026-12-04T13:39:33 finish: run 10e3d1ff-1 final 6aff239e95
+2026-12-04T13:39:33 Stop hook took 115 ms
+/var/folders/t1/b2ck8vn54dnbq7dk84lsrs8w0000gn/T/demo-home-g4rc_ak4/runs/10e3d1ff-1
+2026-12-04T13:40:00 snapshot: run 051dd6c7-1 base cee0adda91 in /Users/teammate/runbrief-demo/payhook
+2026-12-04T13:40:00 UserPromptSubmit hook took 57 ms
+2026-12-04T13:40:24 finish: run 051dd6c7-1 final 5fe39202ee
+2026-12-04T13:40:24 Stop hook took 128 ms
+/var/folders/t1/b2ck8vn54dnbq7dk84lsrs8w0000gn/T/demo-home-g4rc_ak4/runs/051dd6c7-1
+2026-12-04T13:41:01 snapshot: run 051dd6c7-2 base 5fe39202ee in /Users/teammate/runbrief-demo/payhook
+2026-12-04T13:41:01 UserPromptSubmit hook took 59 ms
+2026-12-04T13:41:07 finish: run 051dd6c7-2 final 73cfc92e33
+2026-12-04T13:41:07 Stop hook took 118 ms
+/var/folders/t1/b2ck8vn54dnbq7dk84lsrs8w0000gn/T/demo-home-g4rc_ak4/runs/051dd6c7-2
+   8.33s  brief_evidence_only
+   8.33s  brief_parts
+  19.66s  brief_links
+  29.03s  brief_words
+  29.97s  brief_second_opinion
+  43.11s  why (11 items)
+{
+ "parts": {
+  "Webhook events with a zero or negative amount should be reje": "not shown",
+  "Add tests": "met"
+ },
+ "counts": {
+  "contradicted": 1,
+  "couldn't check": 2,
+  "exists but not tested": 8,
+  "checked": 8
+ },
+ "progress": {
+  "evidence": "done",
+  "parts": "done",
+  "links": "done",
+  "words": "done",
+  "second_opinion": "done"
+ }
+}

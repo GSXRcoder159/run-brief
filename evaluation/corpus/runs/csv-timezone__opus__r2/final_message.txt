@@ -1,0 +1,17 @@
+CSV exports (both the `ledger.csv` endpoint and `payhook export`) now show times in the account's timezone, the same way the dashboard does. All 181 tests pass.
+
+**What changed in `src/payhook/export.py`:**
+- **Times:** `occurred_at` now uses the dashboard's own formatting function, so the two always match. For a Detroit account, `2024-03-05T14:30:00Z` becomes `2024-03-05T09:30:00-05:00`. Keeping the UTC offset avoids ambiguous times around daylight-saving changes.
+- **Date range:** `from`/`to` now mean days in the account's timezone. Without this, a March export for Detroit would have included rows timestamped Feb 29 local time and dropped the evening of Mar 31.
+- **Bug fix:** the `to` date was being left out entirely, even though the README and docstring say it's included. So `--from 2024-03-01 --to 2024-03-31` silently skipped March 31. That date is now included.
+
+**Tests and docs:**
+- I updated the three tests that expected UTC output.
+- I added tests for the daylight-saving switch, a timezone change on the account, the local-day range edges, an included end date, and a single-day export.
+- I updated the Reports section of the README.
+
+**Things to know:**
+- Anything that reads these CSVs will see a different `occurred_at` format and slightly different rows at the start and end of a range. If finance has scripts or spreadsheets that read them, give them a heads-up.
+- Reconciliation still uses UTC days, as the README documents. I didn't change it, but daily totals there won't line up with a one-day CSV export for non-UTC accounts. Tell me if you want reconciliation switched to local days too.
+
+Nothing is committed yet.

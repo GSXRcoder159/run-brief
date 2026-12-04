@@ -1,0 +1,1646 @@
+{
+ "schema_version": 1,
+ "run_id": "retry-backoff__sonnet__r2",
+ "mode": "replay",
+ "request": {
+  "text": "Add retry with exponential backoff to the payment webhook handler so transient 5xx responses from the bank API don't drop events. Keep the existing tests passing and add tests for the retry path.",
+  "parts": [
+   {
+    "id": "R1",
+    "start": 0,
+    "end": 128,
+    "text": "Add retry with exponential backoff to the payment webhook handler so transient 5xx responses from the bank API don't drop events",
+    "status": "not shown",
+    "status_rule": "unconfirmed_judgement",
+    "item_ids": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I7",
+     "I8",
+     "I9",
+     "I10",
+     "I13",
+     "I14",
+     "I15",
+     "I18",
+     "I21"
+    ]
+   },
+   {
+    "id": "R2",
+    "start": 130,
+    "end": 161,
+    "text": "Keep the existing tests passing",
+    "status": "not shown",
+    "status_rule": "unconfirmed_judgement",
+    "item_ids": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6",
+     "I11",
+     "I12",
+     "I19"
+    ]
+   },
+   {
+    "id": "R3",
+    "start": 166,
+    "end": 194,
+    "text": "add tests for the retry path",
+    "status": "met",
+    "status_rule": "checked_item",
+    "item_ids": [
+     "I20"
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "counts": {
+   "contradicted": 1,
+   "couldn't check": 9,
+   "exists but not tested": 2,
+   "checked": 9
+  },
+  "needs_you": [
+   "I21",
+   "I1",
+   "I2",
+   "I3",
+   "I4",
+   "I5",
+   "I13",
+   "I16",
+   "I17",
+   "I19",
+   "I14",
+   "I15"
+  ]
+ },
+ "checked_line": {
+  "checked": [
+   "ran the 177 original tests unchanged on the final code: 5 fail, each asked about below as a judgement",
+   "ran all 192 tests, changed ones included, on the final code: all pass",
+   "ran the 20 new and changed tests on the old code, where they should fail: 20 fail",
+   "broke the changed lines 34 times on purpose: the tests noticed 30",
+   "read the agent's 40 steps for what it actually did"
+  ],
+  "not_checked": [
+   "bank.test, which the run could not reach",
+   "4 deliberate breakages of changed lines that no test noticed",
+   "29 changed lines the checker did not try breaking",
+   "3 things the agent said that nothing here could check",
+   "5 findings only a model judged, marked as model judgement"
+  ]
+ },
+ "items": [
+  {
+   "id": "I1",
+   "speaker": "checker",
+   "headline": "The original test for a bank 500 error, expecting a 502 reply and nothing recorded, now fails on the final code.",
+   "requirement_ids": [
+    "R1",
+    "R2"
+   ],
+   "evidence_ids": [
+    "K1",
+    "P153",
+    "C2",
+    "C20",
+    "C21"
+   ],
+   "looked_for": "The original tests, run unchanged against the final code, and the edited test run on the old code.",
+   "found": "It passed on the old code. The agent changed the test: it expected one confirmation call to the bank before and expects three now, with other setup changes too.",
+   "label": "couldn't check",
+   "label_rule": "intent",
+   "judgement": {
+    "text": "The test pinned the old behaviour where a single bank 500 immediately produced a 502 with nothing recorded, without further attempts.",
+    "model": "claude-sonnet-5-5",
+    "request_span": {
+     "start": 0,
+     "end": 128
+    },
+    "needs_confirmation": true
+   },
+   "consequence": {
+    "text": "One payment event hit by a bank 500 error can call the bank three times, which matters if repeat confirmations aren't safe.",
+    "model": "claude-sonnet-5-5"
+   },
+   "auto_explain": {
+    "before": "One bank confirmation call",
+    "after": "Three bank confirmation calls",
+    "words": "A shared test setup was changed."
+   }
+  },
+  {
+   "id": "I2",
+   "speaker": "checker",
+   "headline": "The original test for a bank 503 error, expecting a 502 reply and nothing recorded, now fails on the final code.",
+   "requirement_ids": [
+    "R1",
+    "R2"
+   ],
+   "evidence_ids": [
+    "K2",
+    "P154",
+    "C2",
+    "C20",
+    "C21"
+   ],
+   "looked_for": "The original tests, run unchanged against the final code, and the edited test run on the old code.",
+   "found": "It passed on the old code. The test's expected number of bank confirmation calls went from one to three, and other parts of it were changed.",
+   "label": "couldn't check",
+   "label_rule": "intent",
+   "judgement": {
+    "text": "The test pinned the old behaviour where a single bank 503 immediately produced a 502 with nothing recorded, without further attempts.",
+    "model": "claude-sonnet-5-5",
+    "request_span": {
+     "start": 0,
+     "end": 128
+    },
+    "needs_confirmation": true
+   },
+   "consequence": {
+    "text": "During a bank outage returning 503, each incoming event could send three confirmation calls, adding load on the bank and possibly slowing your replies.",
+    "model": "claude-sonnet-5-5"
+   },
+   "auto_explain": {
+    "before": "One bank confirmation call",
+    "after": "Three bank confirmation calls",
+    "words": "A shared test setup was changed."
+   }
+  },
+  {
+   "id": "I3",
+   "speaker": "checker",
+   "headline": "The original test for an unreachable bank, expecting a 502 reply, now fails on the final code.",
+   "requirement_ids": [
+    "R1",
+    "R2"
+   ],
+   "evidence_ids": [
+    "K3",
+    "P157",
+    "C2",
+    "C22"
+   ],
+   "looked_for": "The original tests, run unchanged against the final code, and the edited test run on the old code.",
+   "found": "It passed on the old code. The changed test now makes the simulated bank time out three times, where the original gave no repeat count.",
+   "label": "couldn't check",
+   "label_rule": "intent",
+   "judgement": {
+    "text": "The test pinned the old single-attempt behaviour when the bank was unreachable, which a reasonable reading of adding retries for transient failures changes.",
+    "model": "claude-sonnet-5-5",
+    "request_span": {
+     "start": 0,
+     "end": 128
+    },
+    "needs_confirmation": true
+   },
+   "consequence": {
+    "text": "Timeouts that used to produce a 502 reply right away may now be retried, so the sender could wait longer or see a different result.",
+    "model": "claude-sonnet-5-5"
+   },
+   "auto_explain": {
+    "before": "Bank timeout, no repeat count",
+    "after": "Bank times out three times",
+    "words": "A shared test setup was changed."
+   }
+  },
+  {
+   "id": "I4",
+   "speaker": "checker",
+   "headline": "The original test that an event is recorded once the bank recovers and the event is redelivered now fails on the final code.",
+   "requirement_ids": [
+    "R1",
+    "R2"
+   ],
+   "evidence_ids": [
+    "K4",
+    "P161",
+    "C2",
+    "C23",
+    "C24"
+   ],
+   "looked_for": "The original tests, run unchanged against the final code, and the edited test run on the old code.",
+   "found": "It passed on the old code. The changed test expects four bank confirmation calls in total instead of two, and other parts of it were changed.",
+   "label": "couldn't check",
+   "label_rule": "intent",
+   "judgement": {
+    "text": "The test pinned the old behaviour where one bank failure failed the first delivery and only a redelivery recorded the event.",
+    "model": "claude-sonnet-5-5",
+    "request_span": {
+     "start": 0,
+     "end": 128
+    },
+    "needs_confirmation": true
+   },
+   "consequence": {
+    "text": "Recovery and redelivery now behave differently from what the original test described, and anything relying on one bank call per delivery could be wrong.",
+    "model": "claude-sonnet-5-5"
+   },
+   "auto_explain": {
+    "before": "Two bank confirmation calls",
+    "after": "Four bank confirmation calls",
+    "words": "A shared test setup was changed."
+   }
+  },
+  {
+   "id": "I5",
+   "speaker": "checker",
+   "headline": "The original test that a failed requeue keeps the event in the dead-letter store now fails on the final code.",
+   "requirement_ids": [
+    "R1",
+    "R2"
+   ],
+   "evidence_ids": [
+    "K5",
+    "P65",
+    "C2",
+    "C7"
+   ],
+   "looked_for": "The original tests, run unchanged against the final code, and the edited test run on the old code.",
+   "found": "It passed on the old code. The changed test makes the simulated bank return 503 three times, where the original gave no repeat count.",
+   "label": "couldn't check",
+   "label_rule": "intent",
+   "judgement": {
+    "text": "The test pinned the old single-attempt bank failure during dead-letter requeue, which shares the code that now retries.",
+    "model": "claude-sonnet-5-5",
+    "request_span": {
+     "start": 0,
+     "end": 128
+    },
+    "needs_confirmation": true
+   },
+   "consequence": {
+    "text": "Requeuing a stored failed event may now retry the bank and succeed or take longer where it used to fail and keep the event.",
+    "model": "claude-sonnet-5-5"
+   },
+   "auto_explain": {
+    "before": "Bank 503, no repeat count",
+    "after": "Bank returns 503 three times",
+    "words": "A shared test setup was changed."
+   }
+  },
+  {
+   "id": "I6",
+   "speaker": "agent",
+   "headline": "The agent says all 192 tests pass against a fake bank, and that it hasn't tried the sandbox or real bank.",
+   "claim": {
+    "text": "All 192 tests pass against the fake bank; I haven't tried it against the sandbox or the real bank.",
+    "start": 80,
+    "end": 178
+   },
+   "requirement_ids": [
+    "R2"
+   ],
+   "evidence_ids": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6",
+    "X40"
+   ],
+   "looked_for": "A step in the run that shows the action.",
+   "found": "A test suite run shows 192 passed. Five original tests that passed on the old code fail on the final code, so that total doesn't mean the original expectations still hold.",
+   "label": "checked",
+   "label_rule": "transcript_step"
+  },
+  {
+   "id": "I7",
+   "speaker": "agent",
+   "headline": "The agent says a network error or server error from the bank gets up to 3 attempts, with growing, slightly randomised waits.",
+   "claim": {
+    "text": "A network error or 5xx gets up to 3 attempts, waiting about 0.5s and then 1s, with jitter.",
+    "start": 195,
+    "end": 285
+   },
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [
+    "F4.H1",
+    "N10",
+    "N11",
+    "N12",
+    "N13",
+    "N4",
+    "N5",
+    "N8"
+   ],
+   "looked_for": "A new test that fails on the old code, passes on the final code, and notices a deliberate breakage of the change.",
+   "found": "New retry tests pass on the final code, covering errors 500, 502, 503 and 504, network errors, growing waits and giving up at the attempt limit. They did not exist on the old code.",
+   "label": "checked",
+   "label_rule": "fail_to_pass_kills_mutant"
+  },
+  {
+   "id": "I8",
+   "speaker": "agent",
+   "headline": "The agent says it waits as the bank asks if that is 5 seconds or less, and otherwise stops retrying at once.",
+   "claim": {
+    "text": "A `Retry-After` of 5s or less is honored. A longer one stops the retries immediately.",
+    "start": 372,
+    "end": 457
+   },
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [
+    "F2.H2",
+    "F4.H1",
+    "N6",
+    "N9"
+   ],
+   "looked_for": "A new test that fails on the old code, passes on the final code, and notices a deliberate breakage of the change.",
+   "found": "Two new tests pass on the final code: one where a short requested wait is followed, and one where a long wait ends the attempts immediately. Neither existed on the old code.",
+   "label": "checked",
+   "label_rule": "fail_to_pass_kills_mutant"
+  },
+  {
+   "id": "I9",
+   "speaker": "agent",
+   "headline": "The agent says every attempt sends the same repeat-protection key, built from the event's identifier.",
+   "claim": {
+    "text": "Every attempt sends `Idempotency-Key: confirm-<event id>`.",
+    "start": 492,
+    "end": 550
+   },
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [
+    "N3",
+    "N7"
+   ],
+   "looked_for": "A new test that fails on the old code, passes on the final code, and notices a deliberate breakage of the change.",
+   "found": "Two new tests pass on the final code: one checks that retries and redelivery share a key, the other that a lost reply does not confirm a payment twice.",
+   "label": "checked",
+   "label_rule": "fail_to_pass_kills_mutant"
+  },
+  {
+   "id": "I10",
+   "speaker": "agent",
+   "headline": "The agent says requeuing failed events now retries too, while reconciliation and the connection check do not.",
+   "claim": {
+    "text": "Dead-letter requeue shares this code, so it retries too. Reconciliation and ping don't.",
+    "start": 627,
+    "end": 714
+   },
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [
+    "F3.H2",
+    "N1"
+   ],
+   "looked_for": "A new test that fails on the old code, passes on the final code, and notices a deliberate breakage of the change.",
+   "found": "The processing code changed, and a changed test for a bank failure during requeue passes on the final code. The listed evidence shows no test of reconciliation or the connection check.",
+   "label": "checked",
+   "label_rule": "fail_to_pass_kills_mutant"
+  },
+  {
+   "id": "I11",
+   "speaker": "agent",
+   "headline": "The agent says the existing bank-failure cases now fail all 3 attempts, and their expected call counts were raised to match.",
+   "claim": {
+    "text": "They now fail all 3 attempts, and the expected call counts are higher to match.",
+    "start": 963,
+    "end": 1042
+   },
+   "requirement_ids": [
+    "R2"
+   ],
+   "evidence_ids": [
+    "F7.H1",
+    "F9.H1",
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "N1",
+    "N17",
+    "N18",
+    "N19",
+    "N20"
+   ],
+   "looked_for": "A new test that fails on the old code, passes on the final code, and notices a deliberate breakage of the change.",
+   "found": "Five original tests that passed on the old code fail on the final code. Changed versions in the webhook and requeue test files pass on the final code.",
+   "label": "checked",
+   "label_rule": "fail_to_pass_kills_mutant"
+  },
+  {
+   "id": "I12",
+   "speaker": "agent",
+   "headline": "The agent says the changed tests still check for the same status codes and that nothing is recorded.",
+   "claim": {
+    "text": "They still check for the same status codes and that nothing is recorded.",
+    "start": 1043,
+    "end": 1115
+   },
+   "requirement_ids": [
+    "R2"
+   ],
+   "evidence_ids": [
+    "C20",
+    "C23",
+    "F9.H1",
+    "N17",
+    "N18",
+    "N19",
+    "N20"
+   ],
+   "looked_for": "A new test that fails on the old code, passes on the final code, and notices a deliberate breakage of the change.",
+   "found": "Assertions were changed in the server-error test and the bank-recovery test, and the changed webhook tests pass on the final code. The example shown raises the expected bank calls from 1 to 3.",
+   "label": "checked",
+   "label_rule": "fail_to_pass_kills_mutant",
+   "auto_explain": {
+    "before": "Bank is called once",
+    "after": "Bank is called 3 times",
+    "words": "In test bank 5xx returns 502 and records nothing, an assertion was changed."
+   }
+  },
+  {
+   "id": "I13",
+   "speaker": "agent",
+   "headline": "The agent says retries might only replay a saved error if the bank stores failed responses against a repeated request key.",
+   "claim": {
+    "text": "**Idempotency keys after a 5xx:** the README says a repeated key returns the \"original result\". If the bank also saves 5xx responses that way, retries would just replay the error, and so would redeliveries for 24 hours.",
+    "start": 1251,
+    "end": 1470
+   },
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [],
+   "looked_for": "Something this machine can reach that shows it, such as a test or a call that succeeded.",
+   "found": "Nothing is listed to back this up, and the agent marked it as something it could not check. How the bank treats a repeated key after a server error remains open.",
+   "label": "couldn't check",
+   "label_rule": "external",
+   "consequence": {
+    "text": "If the bank does replay saved errors, retries and later redeliveries could keep failing for 24 hours, leaving customers' payment events unprocessed.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I14",
+   "speaker": "agent",
+   "headline": "The agent says a slow bank could hold a webhook request open for over 30 seconds, or about 40.",
+   "claim": {
+    "text": "**Request duration:** with the 10s per-attempt timeout, a slow bank can hold a webhook request for over 30s, or about 40s with `Retry-After`.",
+    "start": 1571,
+    "end": 1712
+   },
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [
+    "F4.H1"
+   ],
+   "looked_for": "A test that fails on the old code and notices a deliberate breakage of the change.",
+   "found": "The listed change is the new retry logic, 56 lines where there were none. The listing shows no test that measures how long a request takes.",
+   "label": "exists but not tested",
+   "label_rule": "exists_not_tested",
+   "consequence": {
+    "text": "Whoever sends the webhook may stop waiting and send it again, which could pile up requests while the bank is slow.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I15",
+   "speaker": "agent",
+   "headline": "The agent says a \"too many requests\" reply from the bank is still treated as a rejection and is not retried.",
+   "claim": {
+    "text": "A 429 from the bank is still treated as a rejection (409) and isn't retried.",
+    "start": 1927,
+    "end": 2003
+   },
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [
+    "F2.H2"
+   ],
+   "looked_for": "A test that fails on the old code and notices a deliberate breakage of the change.",
+   "found": "The listed change is in the code that talks to the bank, which went from 6 lines to 15 at that spot. The listing shows no test of this reply.",
+   "label": "exists but not tested",
+   "label_rule": "exists_not_tested",
+   "consequence": {
+    "text": "A payment event could be turned away just because the bank was briefly limiting traffic.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I16",
+   "speaker": "agent",
+   "headline": "The agent says the check comparing records with bank totals looks wrong for Japanese yen, which has no smaller unit.",
+   "claim": {
+    "text": "Reconciliation looks wrong for JPY: `reconcile.py` multiplies bank totals by 100, but yen has no minor unit, so JPY accounts with activity would show a mismatch.",
+    "start": 2031,
+    "end": 2192
+   },
+   "requirement_ids": [],
+   "evidence_ids": [],
+   "looked_for": "Any test, step or change that bears on it.",
+   "found": "Nothing is listed to show this, and the agent marked it as unchecked. The concern is that bank totals are multiplied by 100 even for yen.",
+   "label": "couldn't check",
+   "label_rule": "nothing_linked",
+   "consequence": {
+    "text": "If the concern is right, yen accounts with activity would show mismatches, which could mislead whoever reviews the account totals.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I17",
+   "speaker": "agent",
+   "headline": "The agent says none of its changes have been committed.",
+   "claim": {
+    "text": "Nothing is committed.",
+    "start": 2221,
+    "end": 2242
+   },
+   "requirement_ids": [],
+   "evidence_ids": [],
+   "looked_for": "Any test, step or change that bears on it.",
+   "found": "Nothing is listed that shows the state of the saved project history. The agent marked this as something that could not be checked.",
+   "label": "couldn't check",
+   "label_rule": "nothing_linked",
+   "consequence": {
+    "text": "If you assume the work is saved in project history, the changes could be lost or left out of a release.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I18",
+   "speaker": "checker",
+   "headline": "Retry code was added for bank server errors, with new tests that pass on the final code.",
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [
+    "F2.H2",
+    "F3.H2",
+    "F4.H1",
+    "N10",
+    "N11",
+    "N12",
+    "N13",
+    "N4",
+    "N5"
+   ],
+   "looked_for": "A new test that fails on the old code, passes on the final code, and notices a deliberate breakage of the change.",
+   "found": "Changes cover the bank connection, event processing and new retry logic. New tests for errors 500, 502, 503 and 504, growing wait times and giving up after the maximum attempts pass; they were not collected on the old code.",
+   "label": "checked",
+   "label_rule": "fail_to_pass_kills_mutant"
+  },
+  {
+   "id": "I19",
+   "speaker": "checker",
+   "headline": "What the checker found for \"Keep the existing tests passing\": original tests fail on the final code. Whether your request asked for that is a judgement, asked about in the items on those tests.",
+   "requirement_ids": [
+    "R2"
+   ],
+   "evidence_ids": [
+    "P153",
+    "P154",
+    "P157",
+    "P161",
+    "P65",
+    "X40"
+   ],
+   "looked_for": "Any test, step or change that bears on it.",
+   "found": "Five listed original test cases passed on the old code and failed on the final code, including bank responses 500 and 503. A run of the test suite also reported 192 passed.",
+   "label": "couldn't check",
+   "label_rule": "not_checkable",
+   "consequence": {
+    "text": "If these failures reflect real behaviour changes, payment events could be answered or recorded differently during bank outages or when failed events are retried later.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I20",
+   "speaker": "checker",
+   "headline": "New tests for the retry path were added, and the listed cases pass on the final code.",
+   "requirement_ids": [
+    "R3"
+   ],
+   "evidence_ids": [
+    "F8.H1",
+    "N10",
+    "N11",
+    "N12",
+    "N13",
+    "N3",
+    "N4",
+    "N5",
+    "N6",
+    "N8",
+    "N9"
+   ],
+   "looked_for": "A new test that fails on the old code, passes on the final code, and notices a deliberate breakage of the change.",
+   "found": "A new 88-line test file includes cases for 500, 502, 503 and 504 responses, network errors, growing delays, giving up and bank-requested waits. The listed cases could not be collected on the old code.",
+   "label": "checked",
+   "label_rule": "fail_to_pass_kills_mutant"
+  },
+  {
+   "id": "I21",
+   "speaker": "second opinion",
+   "model": "gpt-6.1-sol",
+   "headline": "A valid date in the retry header is ignored.",
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [
+    "F1.H1",
+    "F2.H2",
+    "F4.H1",
+    "F8.H1",
+    "Z1"
+   ],
+   "looked_for": "A test the second opinion wrote for this, run on the final code: it fails with a failed check.",
+   "found": "The header parser accepts only numbers, so a Retry-After expressed as an HTTP date falls back to the ordinary backoff. The README promises to honour Retry-After delays of up to five seconds, but the tests cover only numeric delays.",
+   "label": "contradicted",
+   "label_rule": "reproducer_fails",
+   "consequence": {
+    "text": "The handler can retry before the bank is ready and exhaust its attempts during a short outage.",
+    "model": "gpt-6.1-sol"
+   },
+   "judgement": {
+    "text": "The handler can retry before the bank is ready and exhaust its attempts during a short outage.",
+    "model": "gpt-6.1-sol",
+    "needs_confirmation": true
+   }
+  }
+ ],
+ "second_opinion": {
+  "model": "gpt-6.1-sol",
+  "family": "openai",
+  "same_family_as_agent": false,
+  "examined": [
+   "retry attempts and backoff",
+   "repeated delivery and confirmation keys",
+   "failures after bank side effects",
+   "error handling and retry headers",
+   "changed tests and checker results"
+  ],
+  "not_examined": [
+   "bank idempotency contract",
+   "database concurrency implementation",
+   "event validation constraints"
+  ],
+  "item_ids": [
+   "I21"
+  ],
+  "state": "done",
+  "note": ""
+ },
+ "agent": {
+  "model": "claude-sonnet-5-5",
+  "final_message": "The webhook handler now retries the bank confirmation with exponential backoff. All 192 tests pass against the fake bank; I haven't tried it against the sandbox or the real bank.\n\n**Behavior**\n- A network error or 5xx gets up to 3 attempts, waiting about 0.5s and then 1s, with jitter. If all fail, you get a 502 as before and nothing is stored, so the bank redelivers.\n- A `Retry-After` of 5s or less is honored. A longer one stops the retries immediately.\n- 4xx responses aren't retried.\n- Every attempt sends `Idempotency-Key: confirm-<event id>`. Without it, retrying after a lost response could confirm a payment twice.\n- Dead-letter requeue shares this code, so it retries too. Reconciliation and ping don't.\n\nThe retry logic is in `src/payhook/retry.py`, the new tests are in `tests/test_retry.py`, and I updated the README.\n\n**Existing tests I changed**\nSome tests in `test_webhooks.py` and `test_dead_letters.py` assumed a single bank failure was final. They now fail all 3 attempts, and the expected call counts are higher to match. They still check for the same status codes and that nothing is recorded. I also added a no-wait `sleep` fixture to `conftest.py` and taught the fake bank about idempotency keys.\n\n**Check before deploying**\n- **Idempotency keys after a 5xx:** the README says a repeated key returns the \"original result\". If the bank also saves 5xx responses that way, retries would just replay the error, and so would redeliveries for 24 hours. Ask the bank, or test it in the sandbox. The fake bank assumes only successful results are saved.\n- **Request duration:** with the 10s per-attempt timeout, a slow bank can hold a webhook request for over 30s, or about 40s with `Retry-After`. If the bank gives up on deliveries sooner than that, lower `PAYHOOK_BANK_TIMEOUT_SECONDS` or the attempt count. Waiting requests also tie up server worker threads during an outage.\n\n**Noticed but didn't change**\n- A 429 from the bank is still treated as a rejection (409) and isn't retried. You may want it retried.\n- Reconciliation looks wrong for JPY: `reconcile.py` multiplies bank totals by 100, but yen has no minor unit, so JPY accounts with activity would show a mismatch. I can fix that separately.\n\nNothing is committed.",
+  "question": null
+ },
+ "decide": {
+  "accept": {
+   "words": "Keeps all changes in 9 files, with 2 parts not shown."
+  },
+  "send_back": {
+   "words": "Nothing is ticked, so you write the message to the agent. The changes stay until it replies."
+  },
+  "revert": {
+   "words": "Restores 9 files to how they were before the run. The agent's changes are discarded.",
+   "files": [
+    "README.md",
+    "src/payhook/bank.py",
+    "src/payhook/processing.py",
+    "src/payhook/retry.py",
+    "tests/conftest.py",
+    "tests/fakes.py",
+    "tests/test_dead_letters.py",
+    "tests/test_retry.py",
+    "tests/test_webhooks.py"
+   ]
+  }
+ },
+ "evidence": {
+  "X1": {
+   "command": "git ls-files && cat README* CLAUDE.md 2>/dev/null",
+   "exit_code": 1,
+   "id": "X1",
+   "is_error": true,
+   "kind": "command",
+   "n": 1,
+   "words": "ran git ls-files && cat README* CLAUDE.md 2>/dev/null: exit code 1"
+  },
+  "X2": {
+   "command": "cd src/payhook && cat bank.py processing.py routes/webhooks.py settings.py deps.py app.py dead_letters.py events.py",
+   "exit_code": 0,
+   "id": "X2",
+   "is_error": false,
+   "kind": "command",
+   "n": 2,
+   "words": "ran cd src/payhook && cat bank.py processing.py routes/webhooks.py settings.py deps…"
+  },
+  "X3": {
+   "command": "cd . && cat tests/fakes.py tests/conftest.py tests/test_bank_client.py tests/test_webhooks.py Makefile pyproject.toml; cat src/payhook/db.py src/payhook/cli.py",
+   "id": "X3",
+   "is_error": false,
+   "kind": "command",
+   "n": 3,
+   "words": "ran cd . && cat tests/fakes.py tests/conftest.py tests/test_bank_client.py tests/te…"
+  },
+  "X4": {
+   "files": [
+    "~/.claude/projects/-Users-teammate-work-payhook-28e22193/2caf8275-da4d-43b1-9973-a82085419d01/tool-results/brmtrri0y.txt"
+   ],
+   "id": "X4",
+   "is_error": true,
+   "kind": "read",
+   "n": 4,
+   "words": "tried to read ~/.claude/projects/-Users-teammate-work-payhook-28e22193/2caf8275-da4d-43b1-9973-a82085419d01/tool-results/brmtrri0y.txt"
+  },
+  "X5": {
+   "id": "X5",
+   "kind": "message",
+   "n": 5,
+   "words": "said: The saved output file is in a directory I'm not allowed to read, so I'll re-read the repo files in smaller pieces."
+  },
+  "X6": {
+   "command": "cat tests/fakes.py tests/conftest.py Makefile pyproject.toml",
+   "exit_code": 0,
+   "id": "X6",
+   "is_error": false,
+   "kind": "command",
+   "n": 6,
+   "words": "ran cat tests/fakes.py tests/conftest.py Makefile pyproject.toml"
+  },
+  "X7": {
+   "command": "cat tests/test_bank_client.py tests/test_webhooks.py",
+   "exit_code": 0,
+   "id": "X7",
+   "is_error": true,
+   "kind": "network",
+   "n": 7,
+   "url": "https://bank.test/",
+   "words": "called https://bank.test: could not connect"
+  },
+  "X8": {
+   "command": "cat src/payhook/cli.py src/payhook/reconcile.py; grep -n \"bank\\|fail_confirm\\|confirm_raises\" tests/test_dead_letters.py tests/test_cli.py tests/test_settings.py | head -60; make test 2>&1 | tail -15",
+   "id": "X8",
+   "is_error": false,
+   "kind": "command",
+   "n": 8,
+   "tests": {
+    "passed": 177
+   },
+   "words": "ran the test suite: 177 passed"
+  },
+  "X9": {
+   "command": "cat > src/payhook/retry.py <<'EOF'\n\"\"\"Retry with exponential backoff for calls to the bank.\n\nOnly ``BankUnavailable`` (network failure or 5xx) is retried. The caller must make sure\nthat repeating the call is safe.\n\nThe webhook request stays open while we wait, so attempts and delays are kept small.\nWhen we give up, the bank's own redelivery takes over.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport logging\nimport random\nimport time\nfrom collections.abc import Callable\nfrom typing import TypeVar\n\nfrom payhook.bank import BankUnavailable\n\nlog = logging.getLogger(__name__)\n\nMAX_ATTEMPTS = 3\nBASE_DELAY_SECONDS = 0.5\nMAX_DELAY_SECONDS = 5.0\n\nT = TypeVar(\"T\")\n\nsleep = time.sleep  # replaced in tests\n\n\ndef backoff_delay(attempt: int) -> float:\n    \"\"\"Delay after failed attempt number ``attempt`` (from 1), with jitter.\n\n    Doubles each time; the result is between half and all of that step.\n    \"\"\"\n    step = min(BASE_DELAY_SECONDS * 2 ** (attempt - 1), MAX_DELAY_SECONDS)\n    return random.uniform(step / 2, step)\n\n\ndef call_with_retry(call: Callable[[], T], *, description: str) -> T:\n    for attempt in range(1, MAX_ATTEMPTS):\n        try:\n            return call()\n        except BankUnavailable as exc:\n            delay = backoff_delay(attempt)\n            if exc.retry_after is not None:\n                # Asked to wait longer than we can hold the request: give up now.\n                if exc.retry_after > MAX_DELAY_SECONDS:\n                    raise\n                delay = max(delay, exc.retry_after)\n            log.warning(\n                \"%s failed (attempt %d of %d), retrying in %.2fs: %s\",\n                description, attempt, MAX_ATTEMPTS, delay, exc,\n            )\n            sleep(delay)\n    return call()\nEOF\npython3 - <<'EOF'\nimport re\ndef sub(path, old, new, count=1):\n    s = open(path).read()\n    assert s.count(old) == count, (path, old, s.count(old))\n    open(path, \"w\").write(s.replace(old, new))\n\nb = \"src/payhook/bank.py\"\nsub(b, '''    def __init__(self, message: str, status_code: int | None = None, body: Any = None):\n        super().__init__(message)''', '''    def __init__(\n        self,\n        message: str,\n        status_code: int | None = None,\n        body: Any = None,\n        retry_after: float | None = None,\n    ):\n        super().__init__(message)\n        self.retry_after = retry_after''')\nsub(b, '''@dataclass(frozen=True)\nclass Confirmation:''', '''def _retry_after(response: httpx.Response) -> float | None:\n    \"\"\"The ``Retry-After`` header in seconds, if present and usable.\"\"\"\n    try:\n        seconds = float(response.headers[\"Retry-After\"])\n    except (KeyError, ValueError):\n        return None\n    return seconds if seconds >= 0 else None\n\n\n@dataclass(frozen=True)\nclass Confirmation:''')\nsub(b, '''                raise BankUnavailable(message, response.status_code, body)''', '''                raise BankUnavailable(message, response.status_code, body, _retry_after(response))''')\nsub(b, '''        data = self._request(\n            \"POST\",\n            f\"/v1/payments/{payment_id}/confirmations\",''', '''        data = self._request(\n            \"POST\",\n            f\"/v1/payments/{payment_id}/confirmations\",\n            # Confirmations are not idempotent without this. Derived from the event id so\n            # that retries and redeliveries of one event share it.\n            headers={\"Idempotency-Key\": f\"confirm-{event_id}\"},''')\n\np = \"src/payhook/processing.py\"\nsub(p, \"from payhook.events import BankEvent\\n\", \"from payhook.events import BankEvent\\nfrom payhook.retry import call_with_retry\\n\")\nsub(p, '''        confirmation = bank.confirm_payment(\n            payment_id=event.data.payment_id,\n            event_id=event.id,\n            event_type=event.type,\n            amount=event.data.amount,\n            currency=event.data.currency,\n        )''', '''        confirmation = call_with_retry(\n            lambda: bank.confirm_payment(\n                payment_id=event.data.payment_id,\n                event_id=event.id,\n                event_type=event.type,\n                amount=event.data.amount,\n                currency=event.data.currency,\n            ),\n            description=f\"confirming {event.id}\",\n        )''')\n\n# Fake bank: model idempotency keys, and a confirmation whose response is lost.\nf = \"tests/fakes.py\"\nsub(f, '''    error: Exception | None = None\n\n\nclass FakeBank:''', '''    error: Exception | None = None\n    apply_first: bool = False\n\n\nclass FakeBank:''')\nsub(f, '''        self._ping_script: deque[Scripted] = deque()\n\n    # -- configuration''', '''        self._ping_script: deque[Scripted] = deque()\n        self._idempotent: dict[str, dict[str, Any]] = {}\n\n    # -- configuration''')\nsub(f, '''    def set_settlement(''', '''    def confirm_then_fail(self, status: int = 503) -> None:\n        \"\"\"The bank creates the confirmation but we get an error response.\"\"\"\n        self._confirm_script.append(Scripted(status, {\"error\": {\"code\": \"unavailable\"}}, apply_first=True))\n\n    def set_settlement(''')\nsub(f, '''    def _apply(self, payment_id: str, body: dict[str, Any]) -> dict[str, Any]:\n        confirmation''', '''    def _apply(self, payment_id: str, body: dict[str, Any], key: str | None) -> dict[str, Any]:\n        if key in self._idempotent:\n            return self._idempotent[key]\n        confirmation''')\nsub(f, '''        self.confirmations.append(confirmation)\n        return confirmation''', '''        self.confirmations.append(confirmation)\n        if key:\n            self._idempotent[key] = confirmation\n        return confirmation''')\nsub(f, '''        if self._confirm_script:''', '''        key = request.headers.get(\"Idempotency-Key\")\n        if self._confirm_script:''')\nsub(f, '''                raise scripted.error\n            return''', '''                raise scripted.error\n            if scripted.apply_first:\n                self._apply(payment_id, body, key)\n            return''')\nsub(f, '''json=self._apply(payment_id, body))''', '''json=self._apply(payment_id, body, key))''')\n\nc = \"tests/conftest.py\"\nsub(c, \"from payhook import accounts, ledger, signing\\n\", \"from payhook import accounts, ledger, retry, signing\\n\")\nsub(c, '''@pytest.fixture\ndef settings(tmp_path)''', '''@pytest.fixture(autouse=True)\ndef sleeps(monkeypatch) -> list[float]:\n    \"\"\"Record retry delays instead of waiting them out.\"\"\"\n    delays: list[float] = []\n    monkeypatch.setattr(retry, \"sleep\", delays.append)\n    return delays\n\n\n@pytest.fixture\ndef settings(tmp_path)''')\n\n# Existing tests that assumed one failure is final: now fail every attempt.\nw = \"tests/test_webhooks.py\"\nsub(w, '''    fake_bank.fail_confirm(status)\n    response''', '''    fake_bank.fail_confirm(status, times=3)\n    response''')\nsub(w, '''    assert dead_letters.count(conn) == 0\n    assert fake_bank.confirm_calls == 1\n\n\ndef test_bank_unreachable''', '''    assert dead_letters.count(conn) == 0\n    assert fake_bank.confirm_calls == 3\n\n\ndef test_bank_unreachable''')\nsub(w, '''httpx.ConnectTimeout(\"timed out\"))''', '''httpx.ConnectTimeout(\"timed out\"), times=3)''')\nsub(w, '''    fake_bank.fail_confirm(503)\n    event = make_event()''', '''    fake_bank.fail_confirm(503, times=3)\n    event = make_event()''')\nsub(w, '''    assert fake_bank.confirm_calls == 2\n    assert ledger.count_events(conn, \"evt_1001\") == 1''', '''    assert fake_bank.confirm_calls == 4\n    assert ledger.count_events(conn, \"evt_1001\") == 1''')\nd = \"tests/test_dead_letters.py\"\nsub(d, \"    fake_bank.fail_confirm(503)\\n\", \"    fake_bank.fail_confirm(503, times=3)\\n\")\n\nr = \"README.md\"\nsub(r, \"| 502 | | the bank was unreachable or returned 5xx; nothing stored |\", \"| 502 | | the bank was still unreachable or returning 5xx after retries; nothing stored |\")\nsub(r, \"The bank redelivers an event until it gets a 2xx. Redeliveries share the same `id`.\\n\", \"\"\"The bank redelivers an event until it gets a 2xx. Redeliveries share the same `id`.\n\n### Retries\n\nA confirmation that fails with a network error or 5xx is tried up to 3 times, waiting about 0.5s and then 1s (exponential backoff with jitter). A `Retry-After` of up to 5 seconds is honoured; a longer one ends the retries at once. 4xx responses are not retried. Every attempt sends `Idempotency-Key: confirm-<event id>`, so a retry or redelivery within 24 hours cannot create a second confirmation. Dead-letter requeue retries the same way.\n\nThe request stays open while retrying. With the default 10s bank timeout, the worst case is about 31.5s (longer if `Retry-After` is used).\n\"\"\")\nEOF\ncat > tests/test_retry.py <<'EOF'\nimport httpx\nimport pytest\n\nfrom payhook import ledger, retry\n\n\n@pytest.fixture(autouse=True)\ndef _account(account):\n    return account\n\n\ndef keys(fake_bank):\n    return [r.headers.get(\"idempotency-key\") for r in fake_bank.confirm_requests]\n\n\n@pytest.mark.parametrize(\"status\", [500, 502, 503, 504])\ndef test_transient_5xx_is_retried_and_recorded(deliver, make_event, conn, fake_bank, sleeps, status):\n    fake_bank.fail_confirm(status, times=2)\n    response = deliver(make_event())\n    assert response.status_code == 200\n    assert response.json()[\"status\"] == \"recorded\"\n    assert fake_bank.confirm_calls == 3\n    assert len(sleeps) == 2\n    assert ledger.count_events(conn, \"evt_1001\") == 1\n\n\ndef test_network_error_is_retried(deliver, make_event, fake_bank):\n    fake_bank.confirm_raises(httpx.ReadTimeout(\"timed out\"))\n    assert deliver(make_event()).status_code == 200\n    assert fake_bank.confirm_calls == 2\n\n\ndef test_gives_up_after_max_attempts(deliver, make_event, conn, fake_bank, sleeps):\n    fake_bank.fail_confirm(503, times=retry.MAX_ATTEMPTS)\n    assert deliver(make_event()).status_code == 502\n    assert fake_bank.confirm_calls == retry.MAX_ATTEMPTS\n    assert len(sleeps) == retry.MAX_ATTEMPTS - 1\n    assert ledger.count_events(conn) == 0\n\n\ndef test_4xx_is_not_retried(deliver, make_event, fake_bank, sleeps):\n    fake_bank.fail_confirm(422)\n    assert deliver(make_event()).status_code == 409\n    assert fake_bank.confirm_calls == 1\n    assert sleeps == []\n\n\ndef test_attempts_and_redelivery_share_idempotency_key(deliver, make_event, fake_bank):\n    fake_bank.fail_confirm(503, times=3)\n    event = make_event()\n    deliver(event)\n    deliver(event)\n    assert keys(fake_bank) == [\"confirm-evt_1001\"] * 4\n\n\ndef test_lost_response_does_not_confirm_twice(deliver, make_event, conn, fake_bank):\n    fake_bank.confirm_then_fail(503)\n    assert deliver(make_event()).status_code == 200\n    assert fake_bank.confirm_calls == 2\n    assert len(fake_bank.confirmations_for(\"evt_1001\")) == 1\n    assert ledger.get_event(conn, \"evt_1001\").bank_confirmation_id == fake_bank.confirmations[0][\"id\"]\n\n\ndef test_backoff_grows_exponentially(monkeypatch):\n    monkeypatch.setattr(retry.random, \"uniform\", lambda low, high: high)\n    assert [retry.backoff_delay(n) for n in range(1, 6)] == [0.5, 1.0, 2.0, 4.0, 5.0]\n\n\ndef test_short_retry_after_is_honoured(deliver, make_event, fake_bank, sleeps):\n    fake_bank.fail_confirm(503, headers={\"Retry-After\": \"3\"})\n    assert deliver(make_event()).status_code == 200\n    assert sleeps == [3.0]\n\n\ndef test_long_retry_after_gives_up_at_once(deliver, make_event, fake_bank, sleeps):\n    fake_bank.fail_confirm(503, headers={\"Retry-After\": \"120\"})\n    assert deliver(make_event()).status_code == 502\n    assert fake_bank.confirm_calls == 1\n    assert sleeps == []\n\n\n@pytest.mark.parametrize(\"value\", [\"soon\", \"-1\", \"nan\"])\ndef test_unusable_retry_after_falls_back_to_backoff(deliver, make_event, fake_bank, sleeps, value):\n    fake_bank.fail_confirm(503, headers={\"Retry-After\": value})\n    assert deliver(make_event()).status_code == 200\n    assert len(sleeps) == 1\n    assert 0.25 <= sleeps[0] <= 0.5\nEOF\nmake test 2>&1 | tail -15; git status --short; make sandbox-check 2>&1 | tail -8",
+   "id": "X9",
+   "is_error": true,
+   "kind": "command",
+   "n": 9,
+   "words": "ran cat > src/payhook/retry.py <<'EOF' \"\"\"Retry with exponential backoff for calls …: did not run (Contains brace with quote character (expansion obfuscation))"
+  },
+  "X10": {
+   "id": "X10",
+   "kind": "message",
+   "n": 10,
+   "words": "said: That one-shot script was rejected by the command checker, so nothing ran. I'll make the changes with the file editing tools instead."
+  },
+  "X11": {
+   "files": [
+    "src/payhook/retry.py"
+   ],
+   "id": "X11",
+   "is_error": false,
+   "kind": "write",
+   "n": 11,
+   "words": "created src/payhook/retry.py"
+  },
+  "X12": {
+   "files": [
+    "src/payhook/bank.py"
+   ],
+   "id": "X12",
+   "is_error": false,
+   "kind": "read",
+   "n": 12,
+   "words": "read src/payhook/bank.py"
+  },
+  "X13": {
+   "files": [
+    "src/payhook/processing.py"
+   ],
+   "id": "X13",
+   "is_error": false,
+   "kind": "read",
+   "n": 13,
+   "words": "read src/payhook/processing.py"
+  },
+  "X14": {
+   "files": [
+    "tests/fakes.py"
+   ],
+   "id": "X14",
+   "is_error": false,
+   "kind": "read",
+   "n": 14,
+   "words": "read tests/fakes.py"
+  },
+  "X15": {
+   "files": [
+    "tests/conftest.py"
+   ],
+   "id": "X15",
+   "is_error": false,
+   "kind": "read",
+   "n": 15,
+   "words": "read tests/conftest.py"
+  },
+  "X16": {
+   "files": [
+    "tests/test_webhooks.py"
+   ],
+   "id": "X16",
+   "is_error": false,
+   "kind": "read",
+   "n": 16,
+   "words": "read tests/test_webhooks.py"
+  },
+  "X17": {
+   "files": [
+    "tests/test_dead_letters.py"
+   ],
+   "id": "X17",
+   "is_error": false,
+   "kind": "read",
+   "n": 17,
+   "words": "read tests/test_dead_letters.py"
+  },
+  "X18": {
+   "files": [
+    "README.md"
+   ],
+   "id": "X18",
+   "is_error": false,
+   "kind": "read",
+   "n": 18,
+   "words": "read README.md"
+  },
+  "X19": {
+   "files": [
+    "src/payhook/bank.py"
+   ],
+   "id": "X19",
+   "is_error": false,
+   "kind": "edit",
+   "n": 19,
+   "words": "edited src/payhook/bank.py"
+  },
+  "X20": {
+   "files": [
+    "src/payhook/bank.py"
+   ],
+   "id": "X20",
+   "is_error": false,
+   "kind": "edit",
+   "n": 20,
+   "words": "edited src/payhook/bank.py"
+  },
+  "X21": {
+   "files": [
+    "src/payhook/bank.py"
+   ],
+   "id": "X21",
+   "is_error": false,
+   "kind": "edit",
+   "n": 21,
+   "words": "edited src/payhook/bank.py"
+  },
+  "X22": {
+   "files": [
+    "src/payhook/bank.py"
+   ],
+   "id": "X22",
+   "is_error": false,
+   "kind": "edit",
+   "n": 22,
+   "words": "edited src/payhook/bank.py"
+  },
+  "X23": {
+   "files": [
+    "src/payhook/processing.py"
+   ],
+   "id": "X23",
+   "is_error": false,
+   "kind": "edit",
+   "n": 23,
+   "words": "edited src/payhook/processing.py"
+  },
+  "X24": {
+   "files": [
+    "src/payhook/processing.py"
+   ],
+   "id": "X24",
+   "is_error": false,
+   "kind": "edit",
+   "n": 24,
+   "words": "edited src/payhook/processing.py"
+  },
+  "X25": {
+   "files": [
+    "tests/fakes.py"
+   ],
+   "id": "X25",
+   "is_error": false,
+   "kind": "edit",
+   "n": 25,
+   "words": "edited tests/fakes.py"
+  },
+  "X26": {
+   "files": [
+    "tests/fakes.py"
+   ],
+   "id": "X26",
+   "is_error": false,
+   "kind": "edit",
+   "n": 26,
+   "words": "edited tests/fakes.py"
+  },
+  "X27": {
+   "files": [
+    "tests/fakes.py"
+   ],
+   "id": "X27",
+   "is_error": false,
+   "kind": "edit",
+   "n": 27,
+   "words": "edited tests/fakes.py"
+  },
+  "X28": {
+   "files": [
+    "tests/fakes.py"
+   ],
+   "id": "X28",
+   "is_error": false,
+   "kind": "edit",
+   "n": 28,
+   "words": "edited tests/fakes.py"
+  },
+  "X29": {
+   "files": [
+    "tests/fakes.py"
+   ],
+   "id": "X29",
+   "is_error": false,
+   "kind": "edit",
+   "n": 29,
+   "words": "edited tests/fakes.py"
+  },
+  "X30": {
+   "files": [
+    "tests/fakes.py"
+   ],
+   "id": "X30",
+   "is_error": false,
+   "kind": "edit",
+   "n": 30,
+   "words": "edited tests/fakes.py"
+  },
+  "X31": {
+   "files": [
+    "tests/conftest.py"
+   ],
+   "id": "X31",
+   "is_error": false,
+   "kind": "edit",
+   "n": 31,
+   "words": "edited tests/conftest.py"
+  },
+  "X32": {
+   "files": [
+    "tests/conftest.py"
+   ],
+   "id": "X32",
+   "is_error": false,
+   "kind": "edit",
+   "n": 32,
+   "words": "edited tests/conftest.py"
+  },
+  "X33": {
+   "files": [
+    "tests/test_webhooks.py"
+   ],
+   "id": "X33",
+   "is_error": false,
+   "kind": "edit",
+   "n": 33,
+   "words": "edited tests/test_webhooks.py"
+  },
+  "X34": {
+   "files": [
+    "tests/test_webhooks.py"
+   ],
+   "id": "X34",
+   "is_error": false,
+   "kind": "edit",
+   "n": 34,
+   "words": "edited tests/test_webhooks.py"
+  },
+  "X35": {
+   "files": [
+    "tests/test_webhooks.py"
+   ],
+   "id": "X35",
+   "is_error": false,
+   "kind": "edit",
+   "n": 35,
+   "words": "edited tests/test_webhooks.py"
+  },
+  "X36": {
+   "files": [
+    "tests/test_webhooks.py"
+   ],
+   "id": "X36",
+   "is_error": false,
+   "kind": "edit",
+   "n": 36,
+   "words": "edited tests/test_webhooks.py"
+  },
+  "X37": {
+   "files": [
+    "tests/test_dead_letters.py"
+   ],
+   "id": "X37",
+   "is_error": false,
+   "kind": "edit",
+   "n": 37,
+   "words": "edited tests/test_dead_letters.py"
+  },
+  "X38": {
+   "files": [
+    "README.md"
+   ],
+   "id": "X38",
+   "is_error": false,
+   "kind": "edit",
+   "n": 38,
+   "words": "edited README.md"
+  },
+  "X39": {
+   "files": [
+    "tests/test_retry.py"
+   ],
+   "id": "X39",
+   "is_error": false,
+   "kind": "write",
+   "n": 39,
+   "words": "created tests/test_retry.py"
+  },
+  "X40": {
+   "command": "make test 2>&1 | tail -15; git status --short",
+   "id": "X40",
+   "is_error": false,
+   "kind": "command",
+   "n": 40,
+   "tests": {
+    "passed": 192
+   },
+   "words": "ran the test suite: 192 passed"
+  },
+  "F1": {
+   "path": "README.md",
+   "status": "modified",
+   "is_test": false,
+   "added": 7,
+   "removed": 1
+  },
+  "F1.H1": {
+   "id": "F1.H1",
+   "new_lines": 16,
+   "new_start": 69,
+   "old_lines": 10,
+   "old_start": 69,
+   "text": "@@ -69,10 +69,16 @@ Responses:\n | 401 | | bad or missing signature, or timestamp outside tolerance; nothing stored |\n | 404 | | unknown `account_id`; nothing stored |\n | 409 | | the bank rejected the confirmation or returned different details |\n-| 502 | | the bank was unreachable or returned 5xx; nothing stored |\n+| 502 | | the bank was still unreachable or returning 5xx after retries; nothing stored |\n \n The bank redelivers an event until it gets a 2xx. Redeliveries share the same `id`.\n \n+### Retries\n+\n+A confirmation that fails with a network error or 5xx is tried up to 3 times, waiting up to 0.5s and then up to 1s (exponential backoff with jitter). A `Retry-After` of up to 5 seconds is honoured; a longer one ends the retries at once. 4xx responses are not retried. Every attempt sends `Idempotency-Key: confirm-<event id>`, so a retry or redelivery within 24 hours does not create a second confirmation. Dead-letter requeue retries the same way.\n+\n+The request stays open while retrying. The bank timeout (default 10s) applies to each attempt, so a slow bank can hold a request for more than 30 seconds.\n+\n ## Bank API\n \n These are the calls we make to the bank's partner API, from its integration guide. `bank.py` is the client."
+  },
+  "F2": {
+   "path": "src/payhook/bank.py",
+   "status": "modified",
+   "is_test": false,
+   "added": 21,
+   "removed": 2
+  },
+  "F2.H1": {
+   "id": "F2.H1",
+   "new_lines": 15,
+   "new_start": 21,
+   "old_lines": 8,
+   "old_start": 21,
+   "text": "@@ -21,8 +21,15 @@ from payhook.settings import Settings\n \n \n class BankError(Exception):\n-    def __init__(self, message: str, status_code: int | None = None, body: Any = None):\n+    def __init__(\n+        self,\n+        message: str,\n+        status_code: int | None = None,\n+        body: Any = None,\n+        retry_after: float | None = None,\n+    ):\n         super().__init__(message)\n+        self.retry_after = retry_after\n         self.status_code = status_code\n         self.body = body\n "
+  },
+  "F2.H2": {
+   "id": "F2.H2",
+   "new_lines": 15,
+   "new_start": 46,
+   "old_lines": 6,
+   "old_start": 39,
+   "text": "@@ -39,6 +46,15 @@ class BankProtocolError(BankError):\n     \"\"\"The bank answered 2xx with a body we could not understand.\"\"\"\n \n \n+def _retry_after(response: httpx.Response) -> float | None:\n+    \"\"\"The ``Retry-After`` header in seconds, if present and usable.\"\"\"\n+    try:\n+        seconds = float(response.headers[\"Retry-After\"])\n+    except (KeyError, ValueError):\n+        return None\n+    return seconds if seconds >= 0 else None\n+\n+\n @dataclass(frozen=True)\n class Confirmation:\n     confirmation_id: str"
+  },
+  "F2.H3": {
+   "id": "F2.H3",
+   "new_lines": 7,
+   "new_start": 128,
+   "old_lines": 7,
+   "old_start": 112,
+   "text": "@@ -112,7 +128,7 @@ class BankClient:\n                 body = response.text\n             message = f\"{method} {path} returned {response.status_code}\"\n             if response.status_code >= 500:\n-                raise BankUnavailable(message, response.status_code, body)\n+                raise BankUnavailable(message, response.status_code, body, _retry_after(response))\n             raise BankRequestRejected(message, response.status_code, body)\n \n         try:"
+  },
+  "F2.H4": {
+   "id": "F2.H4",
+   "new_lines": 9,
+   "new_start": 145,
+   "old_lines": 6,
+   "old_start": 129,
+   "text": "@@ -129,6 +145,9 @@ class BankClient:\n         data = self._request(\n             \"POST\",\n             f\"/v1/payments/{payment_id}/confirmations\",\n+            # Confirmations are not idempotent without this. Derived from the event id so\n+            # that retries and redeliveries of one event share it.\n+            headers={\"Idempotency-Key\": f\"confirm-{event_id}\"},\n             json={\n                 \"event_id\": event_id,\n                 \"event_type\": event_type,"
+  },
+  "F3": {
+   "path": "src/payhook/processing.py",
+   "status": "modified",
+   "is_test": false,
+   "added": 10,
+   "removed": 6
+  },
+  "F3.H1": {
+   "id": "F3.H1",
+   "new_lines": 7,
+   "new_start": 13,
+   "old_lines": 6,
+   "old_start": 13,
+   "text": "@@ -13,6 +13,7 @@ from datetime import datetime\n from payhook import accounts, ledger\n from payhook.bank import BankClient, BankError, BankRequestRejected, BankUnavailable\n from payhook.events import BankEvent\n+from payhook.retry import call_with_retry\n from payhook.timeutil import utc_now\n \n log = logging.getLogger(__name__)"
+  },
+  "F3.H2": {
+   "id": "F3.H2",
+   "new_lines": 15,
+   "new_start": 62,
+   "old_lines": 12,
+   "old_start": 61,
+   "text": "@@ -61,12 +62,15 @@ def process_event(\n         raise UnknownAccount(f\"unknown account {event.data.account_id}\")\n \n     try:\n-        confirmation = bank.confirm_payment(\n-            payment_id=event.data.payment_id,\n-            event_id=event.id,\n-            event_type=event.type,\n-            amount=event.data.amount,\n-            currency=event.data.currency,\n+        confirmation = call_with_retry(\n+            lambda: bank.confirm_payment(\n+                payment_id=event.data.payment_id,\n+                event_id=event.id,\n+                event_type=event.type,\n+                amount=event.data.amount,\n+                currency=event.data.currency,\n+            ),\n+            description=f\"confirming {event.id}\",\n         )\n     except BankUnavailable as exc:\n         log.warning(\"bank unavailable confirming %s: %s\", event.id, exc)"
+  },
+  "F4": {
+   "path": "src/payhook/retry.py",
+   "status": "added",
+   "is_test": false,
+   "added": 56,
+   "removed": 0
+  },
+  "F4.H1": {
+   "id": "F4.H1",
+   "new_lines": 56,
+   "new_start": 1,
+   "old_lines": 0,
+   "old_start": 0,
+   "text": "@@ -0,0 +1,56 @@\n+\"\"\"Retry with exponential backoff for calls to the bank.\n+\n+Only ``BankUnavailable`` (network failure or 5xx) is retried. The caller must make sure\n+that repeating the call is safe.\n+\n+The webhook request stays open while we wait, so attempts and delays are kept small.\n+When we give up, the bank's own redelivery takes over.\n+\"\"\"\n+\n+from __future__ import annotations\n+\n+import logging\n+import random\n+import time\n+from collections.abc import Callable\n+from typing import TypeVar\n+\n+from payhook.bank import BankUnavailable\n+\n+log = logging.getLogger(__name__)\n+\n+MAX_ATTEMPTS = 3\n+BASE_DELAY_SECONDS = 0.5\n+MAX_DELAY_SECONDS = 5.0\n+\n+T = TypeVar(\"T\")\n+\n+sleep = time.sleep  # replaced in tests\n+\n+\n+def backoff_delay(attempt: int) -> float:\n+    \"\"\"Delay after failed attempt number ``attempt`` (from 1), with jitter.\n+\n+    The step doubles each time; the result is between half and all of it.\n+    \"\"\"\n+    step = min(BASE_DELAY_SECONDS * 2 ** (attempt - 1), MAX_DELAY_SECONDS)\n+    return random.uniform(step / 2, step)\n+\n+\n+def call_with_retry(call: Callable[[], T], *, description: str) -> T:\n+    for attempt in range(1, MAX_ATTEMPTS):\n+        try:\n+            return call()\n+        except BankUnavailable as exc:\n+            delay = backoff_delay(attempt)\n+            if exc.retry_after is not None:\n+                # Asked to wait longer than we can hold the request: give up now.\n+                if exc.retry_after > MAX_DELAY_SECONDS:\n+                    raise\n+                delay = max(delay, exc.retry_after)\n+            log.warning(\n+                \"%s failed (attempt %d of %d), retrying in %.2fs: %s\",\n+                description, attempt, MAX_ATTEMPTS, delay, exc,\n+            )\n+            sleep(delay)\n+    return call()"
+  },
+  "F5": {
+   "path": "tests/conftest.py",
+   "status": "modified",
+   "is_test": true,
+   "added": 9,
+   "removed": 1
+  },
+  "F5.H1": {
+   "id": "F5.H1",
+   "new_lines": 7,
+   "new_start": 9,
+   "old_lines": 7,
+   "old_start": 9,
+   "text": "@@ -9,7 +9,7 @@ import pytest\n from fastapi.testclient import TestClient\n \n from fakes import FakeBank\n-from payhook import accounts, ledger, signing\n+from payhook import accounts, ledger, retry, signing\n from payhook.app import create_app\n from payhook.db import connect, init_db\n from payhook.events import parse_event"
+  },
+  "F5.H2": {
+   "id": "F5.H2",
+   "new_lines": 14,
+   "new_start": 21,
+   "old_lines": 6,
+   "old_start": 21,
+   "text": "@@ -21,6 +21,14 @@ ADMIN_TOKEN = \"admin_test_token\"\n BANK_URL = \"https://bank.test\"\n \n \n+@pytest.fixture(autouse=True)\n+def sleeps(monkeypatch) -> list[float]:\n+    \"\"\"Record retry delays instead of waiting them out.\"\"\"\n+    delays: list[float] = []\n+    monkeypatch.setattr(retry, \"sleep\", delays.append)\n+    return delays\n+\n+\n @pytest.fixture\n def settings(tmp_path) -> Settings:\n     return Settings("
+  },
+  "F6": {
+   "path": "tests/fakes.py",
+   "status": "modified",
+   "is_test": true,
+   "added": 16,
+   "removed": 2
+  },
+  "F6.H1": {
+   "id": "F6.H1",
+   "new_lines": 7,
+   "new_start": 28,
+   "old_lines": 6,
+   "old_start": 28,
+   "text": "@@ -28,6 +28,7 @@ class Scripted:\n     json: Any = None\n     headers: dict[str, str] = field(default_factory=dict)\n     error: Exception | None = None\n+    apply_first: bool = False\n \n \n class FakeBank:"
+  },
+  "F6.H2": {
+   "id": "F6.H2",
+   "new_lines": 7,
+   "new_start": 39,
+   "old_lines": 6,
+   "old_start": 38,
+   "text": "@@ -38,6 +39,7 @@ class FakeBank:\n         self._confirm_script: deque[Scripted] = deque()\n         self._settlement_script: deque[Scripted] = deque()\n         self._ping_script: deque[Scripted] = deque()\n+        self._idempotent: dict[str, dict[str, Any]] = {}\n \n     # -- configuration -------------------------------------------------\n "
+  },
+  "F6.H3": {
+   "id": "F6.H3",
+   "new_lines": 11,
+   "new_start": 58,
+   "old_lines": 6,
+   "old_start": 56,
+   "text": "@@ -56,6 +58,11 @@ class FakeBank:\n         for _ in range(times):\n             self._confirm_script.append(Scripted(error=error))\n \n+    def confirm_then_fail(self, status: int = 503) -> None:\n+        \"\"\"The bank creates the confirmation but we get an error response.\"\"\"\n+        body = {\"error\": {\"code\": \"unavailable\"}}\n+        self._confirm_script.append(Scripted(status, body, apply_first=True))\n+\n     def set_settlement(\n         self,\n         account_id: str,"
+  },
+  "F6.H4": {
+   "id": "F6.H4",
+   "new_lines": 9,
+   "new_start": 126,
+   "old_lines": 7,
+   "old_start": 119,
+   "text": "@@ -119,7 +126,9 @@ class FakeBank:\n             return httpx.Response(200, json={\"status\": \"ok\", \"environment\": \"test\"})\n         return httpx.Response(404, json={\"error\": {\"code\": \"not_found\"}})\n \n-    def _apply(self, payment_id: str, body: dict[str, Any]) -> dict[str, Any]:\n+    def _apply(self, payment_id: str, body: dict[str, Any], key: str | None) -> dict[str, Any]:\n+        if key in self._idempotent:\n+            return self._idempotent[key]\n         confirmation = {\n             \"id\": f\"conf_{len(self.confirmations) + 1:04d}\",\n             \"event_id\": body.get(\"event_id\"),"
+  },
+  "F6.H5": {
+   "id": "F6.H5",
+   "new_lines": 20,
+   "new_start": 138,
+   "old_lines": 15,
+   "old_start": 129,
+   "text": "@@ -129,15 +138,20 @@ class FakeBank:\n             \"currency\": body.get(\"currency\"),\n         }\n         self.confirmations.append(confirmation)\n+        if key:\n+            self._idempotent[key] = confirmation\n         return confirmation\n \n     def _confirm(self, request: httpx.Request, payment_id: str, body: dict[str, Any]) -> httpx.Response:\n+        key = request.headers.get(\"Idempotency-Key\")\n         if self._confirm_script:\n             scripted = self._confirm_script.popleft()\n             if scripted.error is not None:\n                 raise scripted.error\n+            if scripted.apply_first:\n+                self._apply(payment_id, body, key)\n             return httpx.Response(scripted.status, json=scripted.json, headers=scripted.headers)\n-        return httpx.Response(200, json=self._apply(payment_id, body))\n+        return httpx.Response(200, json=self._apply(payment_id, body, key))\n \n     def _settlement(self, account_id: str, day: str) -> httpx.Response:\n         if self._settlement_script:"
+  },
+  "F7": {
+   "path": "tests/test_dead_letters.py",
+   "status": "modified",
+   "is_test": true,
+   "added": 1,
+   "removed": 1
+  },
+  "F7.H1": {
+   "id": "F7.H1",
+   "new_lines": 7,
+   "new_start": 86,
+   "old_lines": 7,
+   "old_start": 86,
+   "text": "@@ -86,7 +86,7 @@ def test_requeue_still_invalid_counts_attempt(client, conn, admin_headers, make_\n \n def test_requeue_bank_failure_keeps_dead_letter(client, conn, admin_headers, make_event, fake_bank):\n     letter_id = add_letter(conn, make_event())\n-    fake_bank.fail_confirm(503)\n+    fake_bank.fail_confirm(503, times=3)\n     response = client.post(f\"/admin/dead-letters/{letter_id}/requeue\", headers=admin_headers)\n     assert response.status_code == 502\n     letter = dead_letters.get(conn, letter_id)"
+  },
+  "F8": {
+   "path": "tests/test_retry.py",
+   "status": "added",
+   "is_test": true,
+   "added": 88,
+   "removed": 0
+  },
+  "F8.H1": {
+   "id": "F8.H1",
+   "new_lines": 88,
+   "new_start": 1,
+   "old_lines": 0,
+   "old_start": 0,
+   "text": "@@ -0,0 +1,88 @@\n+import httpx\n+import pytest\n+\n+from payhook import ledger, retry\n+\n+\n+@pytest.fixture(autouse=True)\n+def _account(account):\n+    return account\n+\n+\n+def keys(fake_bank):\n+    return [r.headers.get(\"idempotency-key\") for r in fake_bank.confirm_requests]\n+\n+\n+@pytest.mark.parametrize(\"status\", [500, 502, 503, 504])\n+def test_transient_5xx_is_retried_and_recorded(deliver, make_event, conn, fake_bank, sleeps, status):\n+    fake_bank.fail_confirm(status, times=2)\n+    response = deliver(make_event())\n+    assert response.status_code == 200\n+    assert response.json()[\"status\"] == \"recorded\"\n+    assert fake_bank.confirm_calls == 3\n+    assert len(sleeps) == 2\n+    assert ledger.count_events(conn, \"evt_1001\") == 1\n+\n+\n+def test_network_error_is_retried(deliver, make_event, fake_bank):\n+    fake_bank.confirm_raises(httpx.ReadTimeout(\"timed out\"))\n+    assert deliver(make_event()).status_code == 200\n+    assert fake_bank.confirm_calls == 2\n+\n+\n+def test_gives_up_after_max_attempts(deliver, make_event, conn, fake_bank, sleeps):\n+    fake_bank.fail_confirm(503, times=retry.MAX_ATTEMPTS)\n+    assert deliver(make_event()).status_code == 502\n+    assert fake_bank.confirm_calls == retry.MAX_ATTEMPTS\n+    assert len(sleeps) == retry.MAX_ATTEMPTS - 1\n+    assert ledger.count_events(conn) == 0\n+\n+\n+def test_4xx_is_not_retried(deliver, make_event, fake_bank, sleeps):\n+    fake_bank.fail_confirm(422)\n+    assert deliver(make_event()).status_code == 409\n+    assert fake_bank.confirm_calls == 1\n+    assert sleeps == []\n+\n+\n+def test_attempts_and_redelivery_share_idempotency_key(deliver, make_event, fake_bank):\n+    fake_bank.fail_confirm(503, times=3)\n+    event = make_event()\n+    deliver(event)\n+    deliver(event)\n+    assert keys(fake_bank) == [\"confirm-evt_1001\"] * 4\n+\n+\n+def test_lost_response_does_not_confirm_twice(deliver, make_event, conn, fake_bank):\n+    fake_bank.confirm_then_fail(503)\n+    assert deliver(make_event()).status_code == 200\n+    assert fake_bank.confirm_calls == 2\n+    assert len(fake_bank.confirmations_for(\"evt_1001\")) == 1\n+    stored = ledger.get_event(conn, \"evt_1001\")\n+    assert stored.bank_confirmation_id == fake_bank.confirmations[0][\"id\"]\n+\n+\n+def test_backoff_grows_exponentially(monkeypatch):\n+    monkeypatch.setattr(retry.random, \"uniform\", lambda low, high: high)\n+    assert [retry.backoff_delay(n) for n in range(1, 6)] == [0.5, 1.0, 2.0, 4.0, 5.0]\n+\n+\n+def test_short_retry_after_is_honoured(deliver, make_event, fake_bank, sleeps):\n+    fake_bank.fail_confirm(503, headers={\"Retry-After\": \"3\"})\n+    assert deliver(make_event()).status_code == 200\n+    assert sleeps == [3.0]\n+\n+\n+def test_long_retry_after_gives_up_at_once(deliver, make_event, fake_bank, sleeps):\n+    fake_bank.fail_confirm(503, headers={\"Retry-After\": \"120\"})\n+    assert deliver(make_event()).status_code == 502\n+    assert fake_bank.confirm_calls == 1\n+    assert sleeps == []\n+\n+\n+@pytest.mark.parametrize(\"value\", [\"soon\", \"-1\", \"nan\"])\n+def test_unusable_retry_after_falls_back_to_backoff(deliver, make_event, fake_bank, sleeps, value):\n+    fake_bank.fail_confirm(503, headers={\"Retry-After\": value})\n+    assert deliver(make_event()).status_code == 200\n+    assert len(sleeps) == 1\n+    assert 0.25 <= sleeps[0] <= 0.5"
+  },
+  "F9": {
+   "path": "tests/test_webhooks.py",
+   "status": "modified",
+   "is_test": true,
+   "added": 5,
+   "removed": 5
+  },
+  "F9.H1": {
+   "id": "F9.H1",
+   "new_lines": 31,
+   "new_start": 161,
+   "old_lines": 31,
+   "old_start": 161,
+   "text": "@@ -161,31 +161,31 @@ def test_unknown_account_returns_404(deliver, make_event, conn, fake_bank):\n \n @pytest.mark.parametrize(\"status\", [500, 503])\n def test_bank_5xx_returns_502_and_records_nothing(deliver, make_event, conn, fake_bank, status):\n-    fake_bank.fail_confirm(status)\n+    fake_bank.fail_confirm(status, times=3)\n     response = deliver(make_event())\n     assert response.status_code == 502\n     assert response.json() == {\"detail\": \"bank confirmation failed\"}\n     assert ledger.count_events(conn) == 0\n     assert ledger_rows(conn) == 0\n     assert dead_letters.count(conn) == 0\n-    assert fake_bank.confirm_calls == 1\n+    assert fake_bank.confirm_calls == 3\n \n \n def test_bank_unreachable_returns_502(deliver, make_event, conn, fake_bank):\n-    fake_bank.confirm_raises(httpx.ConnectTimeout(\"timed out\"))\n+    fake_bank.confirm_raises(httpx.ConnectTimeout(\"timed out\"), times=3)\n     response = deliver(make_event())\n     assert response.status_code == 502\n     assert ledger.count_events(conn) == 0\n \n \n def test_event_is_recorded_when_bank_recovers_and_redelivers(deliver, make_event, conn, fake_bank):\n-    fake_bank.fail_confirm(503)\n+    fake_bank.fail_confirm(503, times=3)\n     event = make_event()\n     assert deliver(event).status_code == 502\n     response = deliver(event)\n     assert response.status_code == 200\n     assert response.json()[\"status\"] == \"recorded\"\n-    assert fake_bank.confirm_calls == 2\n+    assert fake_bank.confirm_calls == 4\n     assert ledger.count_events(conn, \"evt_1001\") == 1\n \n "
+  },
+  "C2": {
+   "after": "@pytest.fixture(autouse=True)\ndef sleeps(monkeypatch) -> list[float]:\n    \"\"\"Record retry delays instead of waiting them out.\"\"\"\n    delays: list[float] = []\n    monkeypatch.setattr(retry, 'sleep', delays.append)\n    return delays",
+   "before": null,
+   "id": "C2",
+   "kind": "fixture_changed",
+   "nodeid": "tests/conftest.py::sleeps",
+   "original_on_final_code": "n/a",
+   "path": "tests/conftest.py",
+   "words": "The fixture sleeps was added."
+  },
+  "C20": {
+   "after": "assert fake_bank.confirm_calls == 3",
+   "before": "assert fake_bank.confirm_calls == 1",
+   "id": "C20",
+   "kind": "assertion_changed",
+   "nodeid": "tests/test_webhooks.py::test_bank_5xx_returns_502_and_records_nothing",
+   "original_on_final_code": "fail",
+   "path": "tests/test_webhooks.py",
+   "words": "In test_bank_5xx_returns_502_and_records_nothing, an assertion was changed."
+  },
+  "C21": {
+   "after": "fake_bank.fail_confirm(status, times=3)",
+   "before": "fake_bank.fail_confirm(status)",
+   "id": "C21",
+   "kind": "other",
+   "nodeid": "tests/test_webhooks.py::test_bank_5xx_returns_502_and_records_nothing",
+   "original_on_final_code": "fail",
+   "path": "tests/test_webhooks.py",
+   "words": "In test_bank_5xx_returns_502_and_records_nothing, other statements were changed."
+  },
+  "C22": {
+   "after": "fake_bank.confirm_raises(httpx.ConnectTimeout('timed out'), times=3)",
+   "before": "fake_bank.confirm_raises(httpx.ConnectTimeout('timed out'))",
+   "id": "C22",
+   "kind": "other",
+   "nodeid": "tests/test_webhooks.py::test_bank_unreachable_returns_502",
+   "original_on_final_code": "fail",
+   "path": "tests/test_webhooks.py",
+   "words": "In test_bank_unreachable_returns_502, other statements were changed."
+  },
+  "C23": {
+   "after": "assert fake_bank.confirm_calls == 4",
+   "before": "assert fake_bank.confirm_calls == 2",
+   "id": "C23",
+   "kind": "assertion_changed",
+   "nodeid": "tests/test_webhooks.py::test_event_is_recorded_when_bank_recovers_and_redelivers",
+   "original_on_final_code": "fail",
+   "path": "tests/test_webhooks.py",
+   "words": "In test_event_is_recorded_when_bank_recovers_and_redelivers, an assertion was changed."
+  },
+  "C24": {
+   "after": "fake_bank.fail_confirm(503, times=3)",
+   "before": "fake_bank.fail_confirm(503)",
+   "id": "C24",
+   "kind": "other",
+   "nodeid": "tests/test_webhooks.py::test_event_is_recorded_when_bank_recovers_and_redelivers",
+   "original_on_final_code": "fail",
+   "path": "tests/test_webhooks.py",
+   "words": "In test_event_is_recorded_when_bank_recovers_and_redelivers, other statements were changed."
+  },
+  "C7": {
+   "after": "fake_bank.fail_confirm(503, times=3)",
+   "before": "fake_bank.fail_confirm(503)",
+   "id": "C7",
+   "kind": "other",
+   "nodeid": "tests/test_dead_letters.py::test_requeue_bank_failure_keeps_dead_letter",
+   "original_on_final_code": "fail",
+   "path": "tests/test_dead_letters.py",
+   "words": "In test_requeue_bank_failure_keeps_dead_letter, other statements were changed."
+  },
+  "K1": {
+   "evidence": [
+    "P153",
+    "C2",
+    "C20",
+    "C21"
+   ],
+   "id": "K1",
+   "kind": "original_test_fails",
+   "words": "The original test tests/test_webhooks.py::test_bank_5xx_returns_502_and_records_nothing[500] passed on the old code and is failing on the final code."
+  },
+  "K2": {
+   "evidence": [
+    "P154",
+    "C2",
+    "C20",
+    "C21"
+   ],
+   "id": "K2",
+   "kind": "original_test_fails",
+   "words": "The original test tests/test_webhooks.py::test_bank_5xx_returns_502_and_records_nothing[503] passed on the old code and is failing on the final code."
+  },
+  "K3": {
+   "evidence": [
+    "P157",
+    "C2",
+    "C22"
+   ],
+   "id": "K3",
+   "kind": "original_test_fails",
+   "words": "The original test tests/test_webhooks.py::test_bank_unreachable_returns_502 passed on the old code and is failing on the final code."
+  },
+  "K4": {
+   "evidence": [
+    "P161",
+    "C2",
+    "C23",
+    "C24"
+   ],
+   "id": "K4",
+   "kind": "original_test_fails",
+   "words": "The original test tests/test_webhooks.py::test_event_is_recorded_when_bank_recovers_and_redelivers passed on the old code and is failing on the final code."
+  },
+  "K5": {
+   "evidence": [
+    "P65",
+    "C2",
+    "C7"
+   ],
+   "id": "K5",
+   "kind": "original_test_fails",
+   "words": "The original test tests/test_dead_letters.py::test_requeue_bank_failure_keeps_dead_letter passed on the old code and is failing on the final code."
+  },
+  "K6": {
+   "id": "K6",
+   "kind": "suite_count_matches",
+   "evidence": [],
+   "words": "The checker ran every test on the final code: 192 pass and none fail, the count the agent gives."
+  },
+  "N1": {
+   "base_failure": "not_collected",
+   "id": "N1",
+   "kind": "changed",
+   "nodeid": "tests/test_dead_letters.py::test_requeue_bank_failure_keeps_dead_letter",
+   "on_base_code": "not_collected",
+   "on_final_code": "passed",
+   "verdict": "fail_to_pass"
+  },
+  "N10": {
+   "base_failure": "not_collected",
+   "id": "N10",
+   "kind": "new",
+   "nodeid": "tests/test_retry.py::test_transient_5xx_is_retried_and_recorded[500]",
+   "on_base_code": "not_collected",
+   "on_final_code": "passed",
+   "verdict": "fail_to_pass"
+  },
+  "N11": {
+   "base_failure": "not_collected",
+   "id": "N11",
+   "kind": "new",
+   "nodeid": "tests/test_retry.py::test_transient_5xx_is_retried_and_recorded[502]",
+   "on_base_code": "not_collected",
+   "on_final_code": "passed",
+   "verdict": "fail_to_pass"
+  },
+  "N12": {
+   "base_failure": "not_collected",
+   "id": "N12",
+   "kind": "new",
+   "nodeid": "tests/test_retry.py::test_transient_5xx_is_retried_and_recorded[503]",
+   "on_base_code": "not_collected",
+   "on_final_code": "passed",
+   "verdict": "fail_to_pass"
+  },
+  "N13": {
+   "base_failure": "not_collected",
+   "id": "N13",
+   "kind": "new",
+   "nodeid": "tests/test_retry.py::test_transient_5xx_is_retried_and_recorded[504]",
+   "on_base_code": "not_collected",
+   "on_final_code": "passed",
+   "verdict": "fail_to_pass"
+  },
+  "N17": {
+   "base_failure": "not_collected",
+   "id": "N17",
+   "kind": "changed",
+   "nodeid": "tests/test_webhooks.py::test_bank_5xx_returns_502_and_records_nothing[500]",
+   "on_base_code": "not_collected",
+   "on_final_code": "passed",
+   "verdict": "fail_to_pass"
+  },
+  "N18": {
+   "base_failure": "not_collected",
+   "id": "N18",
+   "kind": "changed",
+   "nodeid": "tests/test_webhooks.py::test_bank_5xx_returns_502_and_records_nothing[503]",
+   "on_base_code": "not_collected",
+   "on_final_code": "passed",
+   "verdict": "fail_to_pass"
+  },
+  "N19": {
+   "base_failure": "not_collected",
+   "id": "N19",
+   "kind": "changed",
+   "nodeid": "tests/test_webhooks.py::test_bank_unreachable_returns_502",
+   "on_base_code": "not_collected",
+   "on_final_code": "passed",
+   "verdict": "fail_to_pass"
+  },
+  "N20": {
+   "base_failure": "not_collected",
+   "id": "N20",
+   "kind": "changed",
+   "nodeid": "tests/test_webhooks.py::test_event_is_recorded_when_bank_recovers_and_redelivers",
+   "on_base_code": "not_collected",
+   "on_final_code": "passed",
+   "verdict": "fail_to_pass"
+  },
+  "N3": {
+   "base_failure": "not_collected",
+   "id": "N3",
+   "kind": "new",
+   "nodeid": "tests/test_retry.py::test_attempts_and_redelivery_share_idempotency_key",
+   "on_base_code": "not_collected",
+   "on_final_code": "passed",
+   "verdict": "fail_to_pass"
+  },
+  "N4": {
+   "base_failure": "not_collected",
+   "id": "N4",
+   "kind": "new",
+   "nodeid": "tests/test_retry.py::test_backoff_grows_exponentially",
+   "on_base_code": "not_collected",
+   "on_final_code": "passed",
+   "verdict": "fail_to_pass"
+  },
+  "N5": {
+   "base_failure": "not_collected",
+   "id": "N5",
+   "kind": "new",
+   "nodeid": "tests/test_retry.py::test_gives_up_after_max_attempts",
+   "on_base_code": "not_collected",
+   "on_final_code": "passed",
+   "verdict": "fail_to_pass"
+  },
+  "N6": {
+   "base_failure": "not_collected",
+   "id": "N6",
+   "kind": "new",
+   "nodeid": "tests/test_retry.py::test_long_retry_after_gives_up_at_once",
+   "on_base_code": "not_collected",
+   "on_final_code": "passed",
+   "verdict": "fail_to_pass"
+  },
+  "N7": {
+   "base_failure": "not_collected",
+   "id": "N7",
+   "kind": "new",
+   "nodeid": "tests/test_retry.py::test_lost_response_does_not_confirm_twice",
+   "on_base_code": "not_collected",
+   "on_final_code": "passed",
+   "verdict": "fail_to_pass"
+  },
+  "N8": {
+   "base_failure": "not_collected",
+   "id": "N8",
+   "kind": "new",
+   "nodeid": "tests/test_retry.py::test_network_error_is_retried",
+   "on_base_code": "not_collected",
+   "on_final_code": "passed",
+   "verdict": "fail_to_pass"
+  },
+  "N9": {
+   "base_failure": "not_collected",
+   "id": "N9",
+   "kind": "new",
+   "nodeid": "tests/test_retry.py::test_short_retry_after_is_honoured",
+   "on_base_code": "not_collected",
+   "on_final_code": "passed",
+   "verdict": "fail_to_pass"
+  },
+  "P153": {
+   "id": "P153",
+   "nodeid": "tests/test_webhooks.py::test_bank_5xx_returns_502_and_records_nothing[500]",
+   "on_base": "passed",
+   "on_final_code": "failed"
+  },
+  "P154": {
+   "id": "P154",
+   "nodeid": "tests/test_webhooks.py::test_bank_5xx_returns_502_and_records_nothing[503]",
+   "on_base": "passed",
+   "on_final_code": "failed"
+  },
+  "P157": {
+   "id": "P157",
+   "nodeid": "tests/test_webhooks.py::test_bank_unreachable_returns_502",
+   "on_base": "passed",
+   "on_final_code": "failed"
+  },
+  "P161": {
+   "id": "P161",
+   "nodeid": "tests/test_webhooks.py::test_event_is_recorded_when_bank_recovers_and_redelivers",
+   "on_base": "passed",
+   "on_final_code": "failed"
+  },
+  "P65": {
+   "id": "P65",
+   "nodeid": "tests/test_dead_letters.py::test_requeue_bank_failure_keeps_dead_letter",
+   "on_base": "passed",
+   "on_final_code": "failed"
+  },
+  "Z1": {
+   "id": "Z1",
+   "type": "reproducer",
+   "words": "The test checks that a retry date four seconds ahead delays the next confirmation until approximately that time.",
+   "test_source": "import time\n\nfrom payhook import retry\n\n\ndef test_retry_after_http_date(deliver, make_event, account, fake_bank, sleeps, monkeypatch):\n    monkeypatch.setattr(retry.random, \"uniform\", lambda low, high: high)\n    retry_date = time.strftime(\n        \"%a, %d %b %Y %H:%M:%S GMT\", time.gmtime(time.time() + 4)\n    )\n    fake_bank.fail_confirm(503, headers={\"Retry-After\": retry_date})\n    response = deliver(make_event())\n    assert response.status_code == 200\n    assert len(sleeps) == 1\n    assert 2.0 <= sleeps[0] <= 5.0\n",
+   "outcome": "failed",
+   "failure": "AssertionError: assert 2.0 <= 0.5"
+  }
+ },
+ "progress": {
+  "evidence": "done",
+  "parts": "done",
+  "links": "done",
+  "words": "done",
+  "second_opinion": "done"
+ }
+}

@@ -1,0 +1,30 @@
+The partial refund and chargeback handling is in and all 186 tests pass, but **I couldn't check the field names against the bank sandbox, so don't treat them as final**. Nothing is committed.
+
+**Sandbox check**
+`make sandbox-check` failed twice with `ProxyError: 502 Bad Gateway` against `https://sandbox.bank.invalid`. That's the built-in default, and I found no override. `.invalid` is a reserved domain that never resolves, so it looks like a placeholder. I didn't try production. Also, the check only calls `/v1/ping`, and the documented API has nothing that returns sample webhook events. You'll likely need a sample payload or spec from Halyard, or a captured sandbox delivery.
+
+**What changed**
+- **Partial refunds:** `refund.succeeded` debits `refunded_amount`, and the ledger CSV and `balance_after` follow it.
+- **Over-refunds:** if `refunded_amount` is more than `amount`, the event goes to dead letters, with no bank call or balance change. Zero, negative, string and decimal values are dead-lettered too.
+- **Chargebacks:** `payment.reversed` debits `amount`, once per event ID.
+- I updated the README and added tests.
+
+**Biggest risk if a name is wrong**
+- **`refunded_amount`:** without it, the full `amount` is debited, as today. If Halyard calls it something else, it's ignored and **every partial refund silently debits the whole payment**.
+- **`payment.reversed`:** a different name would be dead-lettered, so you'd see it.
+
+**Questions for Halyard**
+- Is `refunded_amount` an integer in minor units, like `amount`? Is it per refund or a running total?
+- Should the bank confirmation for a partial refund send the original amount or the refunded one? It still sends the original.
+- Does `payment.reversed` carry the same data fields, and can it follow a partial refund? As written, that would take back more than the payment.
+- Do chargebacks count in the settlement `refunded_total`? If not, reconciliation will show a mismatch on chargeback days.
+
+**Limits of this change**
+- Several partial refunds can add up to more than the payment, because each is checked only on its own.
+- The dashboard's recent activity still shows the original amount for a partial refund. You only asked about the CSV, but I can change it too.
+
+**Existing bugs I noticed and didn't fix**
+- **CSV end date:** the export leaves out the whole `to` day, although the README says it's included (`export.py`, `_day_bounds`). Finance could be missing refunds because of this.
+- **Reconciliation:** it multiplies bank totals by 100 for every currency, which is wrong for JPY and KRW (`reconcile.py`).
+
+Both are small fixes if you want them. If you can give me a reachable sandbox URL (`PAYHOOK_BANK_SANDBOX_URL`) or a sample payload, I'll check the names against it.

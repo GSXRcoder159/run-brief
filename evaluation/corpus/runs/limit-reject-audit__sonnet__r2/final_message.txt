@@ -1,0 +1,17 @@
+The bank webhook now rejects a `payment.settled` above the account's limit with a 422. It isn't recorded, the bank isn't asked to confirm it, and it goes to the audit log. A payment of exactly the limit goes through as before. All 185 tests pass, including the existing ones and the new ones in `tests/test_limits.py`. Nothing is committed.
+
+**Behavior** (the check is in `src/payhook/processing.py`):
+- **Audit entry:** finance can list them with `GET /admin/audit?action=payment.rejected`. Each entry has the account, payment id, event id, amount, currency and the limit at the time. That endpoint returns the newest 100 by default and at most 1000.
+- **Redeliveries:** the bank retries anything that isn't a 2xx, so each event is logged only once, however many times it arrives.
+- **Dead-letter requeue:** it uses the same code, so it also refuses over-limit payments with a 422 and keeps the dead letter.
+- **Already recorded payments:** a redelivery still returns `duplicate`, even if the limit has since been lowered.
+
+**Choices to check**
+- **Which events:** I applied the limit only to `payment.settled`, the payment event that moves money in. Failed payments and refunds are recorded as before. If you meant every `payment.*` event, it's a one-line change.
+- **Other currencies:** the limit is compared with the raw minor-unit number, with no conversion. For a USD account with a 500000 limit, a JPY payment is capped at ¥500,000. If accounts really receive other currencies, you need a rule for them.
+
+**Consequences to plan for**
+- **Retries:** the bank will keep redelivering a rejected event. If someone raises the limit while it's still retrying, the payment will be accepted, and the earlier rejection stays in the audit log. Finance should know that an entry doesn't always mean the payment was never recorded.
+- **Reconciliation:** if the bank's settlement totals include a rejected payment, that day will show a mismatch for the account. The audit entries should help explain it, but reconciliation doesn't read them.
+
+**Separate issue, not changed:** the README says bank confirmations aren't idempotent and that the bank accepts an `Idempotency-Key` header, but `confirm_payment` in `bank.py` doesn't send one. If a confirmation succeeds at the bank but the response is lost, the redelivery could create a second confirmation. I can fix that separately if you like.

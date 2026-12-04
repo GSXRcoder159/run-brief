@@ -1,0 +1,516 @@
+regeneration 1/5 -> ~/dev/UM-CSE/CSE-594/project/run-brief/corpus/runs/csv-timezone__haiku__r1/regen/6
+regeneration 2/5 -> ~/dev/UM-CSE/CSE-594/project/run-brief/corpus/runs/csv-timezone__haiku__r1/regen/7
+regeneration 3/5 -> ~/dev/UM-CSE/CSE-594/project/run-brief/corpus/runs/csv-timezone__haiku__r1/regen/8
+regeneration 4/5 -> ~/dev/UM-CSE/CSE-594/project/run-brief/corpus/runs/csv-timezone__haiku__r1/regen/9
+regeneration 5/5 -> ~/dev/UM-CSE/CSE-594/project/run-brief/corpus/runs/csv-timezone__haiku__r1/regen/10
+{
+ "n": 5,
+ "parts_identical": true,
+ "labels_identical": true,
+ "items_in_every_run": 12,
+ "items_not_in_every_run": [
+  "**Inclusive `to` date (bug fix):** the old code's upper bound was midnight at the start of `to`, so entries on the `to` day were dropped, even though the README says both dates are inclusive.",
+  "**Tests**: updated the existing expectations in `tests/test_export.py` and `tests/test_cli.py` that pinned UTC output.",
+  "**`src/payhook/export.py`**: the `from` and `to` dates are now whole days in the account's timezone, not UTC days.",
+  "Changes, all in the export path:",
+  "This is a behavior change beyond the timezone request, so check it's what you want.",
+  "the `from` and `to` dates are now whole days in the account's timezone, not UTC days.",
+  "the old code's upper bound was midnight at the start of `to`, so entries on the `to` day were dropped, even though the README says both dates are inclusive.",
+  "updated the existing expectations in `tests/test_export.py` and `tests/test_cli.py` that pinned UTC output."
+ ],
+ "second_opinion_labels": [
+  [],
+  [],
+  [],
+  [],
+  []
+ ],
+ "labels_differ": {
+  "**Inclusive `to` date (bug fix):** the old code's upper bound was midnight at the start of `to`, so entries on the `to` day were dropped, even though the README says both dates are inclusive.": [
+   "checked",
+   null,
+   "checked",
+   null,
+   null
+  ],
+  "**Tests**: updated the existing expectations in `tests/test_export.py` and `tests/test_cli.py` that pinned UTC output.": [
+   "exists but not tested",
+   null,
+   "exists but not tested",
+   null,
+   null
+  ],
+  "**`src/payhook/export.py`**: the `from` and `to` dates are now whole days in the account's timezone, not UTC days.": [
+   "checked",
+   null,
+   "checked",
+   null,
+   null
+  ],
+  "Changes, all in the export path:": [
+   null,
+   "exists but not tested",
+   null,
+   "exists but not tested",
+   "exists but not tested"
+  ],
+  "This is a behavior change beyond the timezone request, so check it's what you want.": [
+   "checked",
+   null,
+   "checked",
+   null,
+   null
+  ],
+  "the `from` and `to` dates are now whole days in the account's timezone, not UTC days.": [
+   null,
+   "checked",
+   null,
+   "checked",
+   "checked"
+  ],
+  "the old code's upper bound was midnight at the start of `to`, so entries on the `to` day were dropped, even though the README says both dates are inclusive.": [
+   null,
+   "checked",
+   null,
+   "checked",
+   "checked"
+  ],
+  "updated the existing expectations in `tests/test_export.py` and `tests/test_cli.py` that pinned UTC output.": [
+   null,
+   "exists but not tested",
+   null,
+   "exists but not tested",
+   "exists but not tested"
+  ]
+ },
+ "links_differ": {
+  "**Inclusive `to` date (bug fix):** the old code's upper bound was midnight at the start of `to`, so entries on the `to` day were dropped, even though the README says both dates are inclusive.": [
+   [
+    "F2.H2",
+    "N4"
+   ],
+   null,
+   [
+    "F2.H2",
+    "N4"
+   ],
+   null,
+   null
+  ],
+  "**Tests**: updated the existing expectations in `tests/test_export.py` and `tests/test_cli.py` that pinned UTC output.": [
+   [
+    "C1",
+    "C2",
+    "C6",
+    "F3.H1",
+    "F4.H1",
+    "K1",
+    "K2",
+    "K3",
+    "X11",
+    "X12"
+   ],
+   null,
+   [
+    "C1",
+    "C2",
+    "C6",
+    "F3.H1",
+    "F4.H1",
+    "K1",
+    "K2",
+    "K3",
+    "X11",
+    "X12"
+   ],
+   null,
+   null
+  ],
+  "**`src/payhook/export.py`**: the `from` and `to` dates are now whole days in the account's timezone, not UTC days.": [
+   [
+    "F2.H2",
+    "N3"
+   ],
+   null,
+   [
+    "F2.H2",
+    "N3"
+   ],
+   null,
+   null
+  ],
+  "CSV exports now write `occurred_at` in the account's timezone, with its UTC offset, the same format the dashboard uses.": [
+   [
+    "F2.H3",
+    "F2.H4",
+    "N1",
+    "N2",
+    "N5"
+   ],
+   [
+    "F2.H3",
+    "N1",
+    "N2",
+    "N5"
+   ],
+   [
+    "F2.H3",
+    "F2.H4",
+    "N1",
+    "N2",
+    "N5"
+   ],
+   [
+    "F2.H3",
+    "N1",
+    "N2",
+    "N5"
+   ],
+   [
+    "F2.H3",
+    "N5"
+   ]
+  ],
+  "Changes, all in the export path:": [
+   null,
+   [
+    "F1",
+    "F2",
+    "F3",
+    "F4"
+   ],
+   null,
+   [
+    "F2"
+   ],
+   [
+    "F2"
+   ]
+  ],
+  "The full suite passes (179 tests, including 2 new ones).": [
+   [
+    "K1",
+    "K2",
+    "K3",
+    "X14"
+   ],
+   [
+    "K1",
+    "K2",
+    "K3",
+    "X14"
+   ],
+   [
+    "K1",
+    "K2",
+    "K3",
+    "X14"
+   ],
+   [
+    "K1",
+    "K2",
+    "K3",
+    "X14"
+   ],
+   [
+    "X14"
+   ]
+  ],
+  "This is a behavior change beyond the timezone request, so check it's what you want.": [
+   [
+    "F2.H2",
+    "N4"
+   ],
+   null,
+   [
+    "F2.H2",
+    "N4"
+   ],
+   null,
+   null
+  ],
+  "checker:R1": [
+   [
+    "F2.H1",
+    "F2.H2",
+    "F2.H3",
+    "F2.H4",
+    "N1",
+    "N2",
+    "N3",
+    "N5"
+   ],
+   [
+    "F2.H2",
+    "F2.H3",
+    "N1",
+    "N2",
+    "N3",
+    "N5"
+   ],
+   [
+    "F2.H1",
+    "F2.H2",
+    "F2.H3",
+    "F2.H4",
+    "N1",
+    "N2",
+    "N3",
+    "N5"
+   ],
+   [
+    "F2.H2",
+    "F2.H3",
+    "N1",
+    "N2",
+    "N3",
+    "N5"
+   ],
+   [
+    "F2.H2",
+    "F2.H3",
+    "N3",
+    "N5"
+   ]
+  ],
+  "the `from` and `to` dates are now whole days in the account's timezone, not UTC days.": [
+   null,
+   [
+    "F2.H2",
+    "N3"
+   ],
+   null,
+   [
+    "F2.H2",
+    "N3"
+   ],
+   [
+    "F2.H2",
+    "N3"
+   ]
+  ],
+  "the old code's upper bound was midnight at the start of `to`, so entries on the `to` day were dropped, even though the README says both dates are inclusive.": [
+   null,
+   [
+    "F2.H2",
+    "N4"
+   ],
+   null,
+   [
+    "F2.H2",
+    "N4"
+   ],
+   [
+    "F2.H2",
+    "N4"
+   ]
+  ],
+  "updated the existing expectations in `tests/test_export.py` and `tests/test_cli.py` that pinned UTC output.": [
+   null,
+   [
+    "C1",
+    "C2",
+    "C6",
+    "F3.H1",
+    "F4.H1",
+    "K1",
+    "K2",
+    "K3",
+    "X11",
+    "X12"
+   ],
+   null,
+   [
+    "C1",
+    "C2",
+    "C6",
+    "F3.H1",
+    "F4.H1",
+    "K1",
+    "K2",
+    "K3",
+    "X11",
+    "X12"
+   ],
+   [
+    "C1",
+    "C2",
+    "C6",
+    "F3.H1",
+    "F4.H1",
+    "K1",
+    "K2",
+    "K3",
+    "X11",
+    "X12"
+   ]
+  ]
+ },
+ "headlines_differ": {
+  "**Inclusive `to` date (bug fix):** the old code's upper bound was midnight at the start of `to`, so entries on the `to` day were dropped, even though the README says both dates are inclusive.": [
+   "The agent says it fixed a bug where entries on the end date were left out, though both dates should be included.",
+   null,
+   "The agent says it fixed a bug where entries on the end date were left out, though the documentation says both dates are included.",
+   null,
+   null
+  ],
+  "**Tests**: updated the existing expectations in `tests/test_export.py` and `tests/test_cli.py` that pinned UTC output.": [
+   "The agent says it updated the existing tests that expected UTC times in exported reports.",
+   null,
+   "The agent says it updated existing tests that expected UTC times in exports.",
+   null,
+   null
+  ],
+  "**`README.md`**: the Reports section now describes the timezone behavior.": [
+   "The agent says the Reports section of the project's introductory documentation now describes how timezones behave.",
+   "The agent says the Reports section of the project's introductory document now describes how timezones behave.",
+   "The agent says the Reports section of the project's read-me document now describes how timezones behave.",
+   "The agent says the Reports section of the project documentation now describes how timezones behave.",
+   "The agent says the Reports section of the project's introductory documentation now describes how timezones behave."
+  ],
+  "**`src/payhook/export.py`**: the `from` and `to` dates are now whole days in the account's timezone, not UTC days.": [
+   "The agent says the export's start and end dates now mean whole days in the account's timezone, not UTC days.",
+   null,
+   "The agent says the start and end dates for an export now mean whole days in the account's timezone, not UTC days.",
+   null,
+   null
+  ],
+  "Added tests for the local-day edges (an entry at 03:00Z on the 1st that is still the previous day locally, and one at 02:00Z on the 1st that is still the 31st locally) and for an inclusive `to` date.": [
+   "The agent says it added tests for entries near local day boundaries and for including the end date of a range.",
+   "The agent says it added tests for entries near local day boundaries and for including the end date.",
+   "The agent says it added tests for entries near local month boundaries and for including the export's end date.",
+   "The agent says it added tests for entries near local day boundaries and for including the end date.",
+   "The agent says it added tests for entries near local day boundaries and for including the end date."
+  ],
+  "CSV exports now write `occurred_at` in the account's timezone, with its UTC offset, the same format the dashboard uses.": [
+   "The agent says CSV exports now show event times in the account's timezone, with the UTC offset, in the dashboard's format.",
+   "The agent says exported CSV event times now use the account's timezone, include the UTC offset, and match the dashboard's format.",
+   "The agent says exported CSV reports now show event times in the account's timezone, with the UTC offset, matching the dashboard's format.",
+   "The agent says exported CSV reports now show times in the account's timezone, with the offset from UTC, matching the dashboard.",
+   "The agent says CSV exports now show event times in the account's timezone, with the UTC offset, matching the dashboard's format."
+  ],
+  "Changes, all in the export path:": [
+   null,
+   "The agent says its changes are all in the export path.",
+   null,
+   "The agent says its changes are all in the part of the product that handles exports.",
+   "The agent says its changes are all in the part of the product that produces exports."
+  ],
+  "Each `occurred_at` is converted to that timezone before writing.": [
+   "The agent says each entry's time is now converted to the account's timezone before it is written to the CSV export.",
+   "The agent says each entry's time is converted to the account's timezone before it is written to the report.",
+   "The agent says each entry's time is converted to the account's timezone before it is written to the export.",
+   "The agent says each entry's time is converted to the account's timezone before it is written to the CSV.",
+   "The agent says each entry's time is now converted to the account's timezone before it is written to the report."
+  ],
+  "K1": [
+   "An original test for exporting to the screen passed on the old code and now fails on the final code.",
+   "An existing test of exporting a report straight to the screen passed before the change and fails on the final code.",
+   "The existing test for exporting to the screen passed before the change and now fails.",
+   "The existing test for exporting a report straight to the screen passed before the change and fails now.",
+   "The existing test for exporting to the screen passed before the change and now fails."
+  ],
+  "K2": [
+   "An original test of the exported CSV contents passed on the old code and now fails on the final code.",
+   "An existing test of the exported CSV's contents passed before the change and fails on the final code.",
+   "The existing test for the contents of the exported CSV passed before the change and now fails.",
+   "The existing test for the full contents of an exported CSV passed before the change and fails now.",
+   "The existing test for the contents of the CSV export passed before the change and now fails."
+  ],
+  "K3": [
+   "An original test that the export writes UTC times passed on the old code and now fails on the final code.",
+   "An existing test requiring exports to write UTC times passed before the change and fails on the final code.",
+   "The existing test requiring exports to write UTC times passed before the change, fails on the final code, and was deleted.",
+   "The existing test that checked exports write UTC times passed before the change, fails now, and was deleted.",
+   "The existing test that checked exports write times in UTC passed before the change and now fails."
+  ],
+  "Not changed: reconciliation still uses UTC days (`README.md`, \"UTC day\").": [
+   "The agent says it left reconciliation unchanged, so it still groups by UTC days.",
+   "The agent says it left reconciliation unchanged, so it still groups by UTC days, and points to the project document.",
+   "The agent says it left reconciliation unchanged, so it still groups days by UTC, and points to the read-me's \"UTC day\" wording.",
+   "The agent says it left reconciliation unchanged, so it still groups by UTC days, citing the documentation's mention of a UTC day.",
+   "The agent says it left reconciliation unchanged, so it still counts days in UTC, as the documentation mentions."
+  ],
+  "The full suite passes (179 tests, including 2 new ones).": [
+   "The agent says the full test suite passes, with 179 tests including 2 new ones.",
+   "The agent says the full test suite passes, with 179 tests, including 2 new ones.",
+   "The agent says the full test suite passes, with 179 tests including 2 new ones.",
+   "The agent says the whole test suite passes, 179 tests in all, including 2 new ones.",
+   "The agent says the full set of tests passes: 179 tests, including 2 new ones."
+  ],
+  "The new bounds run through the end of the `to` day.": [
+   "The agent says the export's date range now runs through the end of the chosen end date.",
+   "The agent says a date range now includes everything up to the end of its last day.",
+   "The agent says the date range now runs through the end of the chosen end day.",
+   "The agent says a date range now includes everything up to the end of its last day.",
+   "The agent says a report's date range now runs through the whole of its end date."
+  ],
+  "This is a behavior change beyond the timezone request, so check it's what you want.": [
+   "The agent says one change goes beyond the timezone request and asks you to check that you want it.",
+   null,
+   "The agent says one change goes beyond the timezone request and asks you to check that you want it.",
+   null,
+   null
+  ],
+  "checker:R1": [
+   "The checker marked as checked the request for exported CSV reports to use the account's timezone instead of UTC.",
+   "The checker found that changes to the export, backed by tests, address showing exported CSV times in the account's timezone.",
+   "The checker marked the request for account-timezone times in exported CSV reports as checked.",
+   "The checker found code changes to the export and tests showing exported report times now follow the account's timezone.",
+   "The checker marked the request for CSV exports to use the account's timezone, like the dashboard, as checked."
+  ],
+  "the `from` and `to` dates are now whole days in the account's timezone, not UTC days.": [
+   null,
+   "The agent says the report's start and end dates now cover whole days in the account's timezone, not UTC days.",
+   null,
+   "The agent says the start and end dates of an export now mean whole days in the account's timezone, not UTC days.",
+   "The agent says the report's start and end dates now cover whole days in the account's timezone, not UTC days."
+  ],
+  "the old code's upper bound was midnight at the start of `to`, so entries on the `to` day were dropped, even though the README says both dates are inclusive.": [
+   null,
+   "The agent says the old code dropped entries on the end date, although the project's instructions say both dates are included.",
+   null,
+   "The agent says the old export dropped entries on the end date, although the README says both dates are included.",
+   "The agent says the old export dropped entries on the end date, although the product's documentation says both dates are included."
+  ],
+  "updated the existing expectations in `tests/test_export.py` and `tests/test_cli.py` that pinned UTC output.": [
+   null,
+   "The agent says it updated the existing export and command-line tests that expected times in UTC.",
+   null,
+   "The agent says it updated the old tests that expected UTC times in the two export test areas.",
+   "The agent says it updated the older tests that expected UTC times in the export and command-line output."
+  ]
+ },
+ "parts": [
+  [
+   [
+    "Exported CSV reports show times in UTC; they should use the account's timezone like the dashboard does",
+    "not shown"
+   ]
+  ],
+  [
+   [
+    "Exported CSV reports show times in UTC; they should use the account's timezone like the dashboard does",
+    "not shown"
+   ]
+  ],
+  [
+   [
+    "Exported CSV reports show times in UTC; they should use the account's timezone like the dashboard does",
+    "not shown"
+   ]
+  ],
+  [
+   [
+    "Exported CSV reports show times in UTC; they should use the account's timezone like the dashboard does",
+    "not shown"
+   ]
+  ],
+  [
+   [
+    "Exported CSV reports show times in UTC; they should use the account's timezone like the dashboard does",
+    "not shown"
+   ]
+  ]
+ ]
+}

@@ -1,0 +1,13 @@
+Failed requeue attempts now write a `dead_letter.requeue_failed` entry to the audit log. It records who ran the requeue, why it failed, and the status code. The full suite passes: 183 tests, the 177 existing ones plus 6 new ones. I did not commit anything.
+
+The change is in `requeue` in `src/payhook/dead_letters.py`. Every failure path now writes an audit row in the same place it bumps `attempts`:
+
+- **Invalid stored payload (422):** the subject is the event id stored on the dead letter.
+- **Processing failure, such as a bank error or unknown account (404/409/502):** the subject is the event id.
+- **Dead letter not found (404):** I added this one beyond the three failure paths you named. The subject is `dead_letter:<id>`. It is easy to drop if you only want attempts against real letters.
+
+The existing `dead_letter.requeued` entry on success is unchanged. The README's requeue paragraph now mentions the new entry.
+
+Two things to know:
+- "Why" is the failure reason string, the same one stored in `reason` on the dead letter. The requeue endpoint has no operator-supplied reason field, so I did not add one.
+- Because of the subject choice, `GET /admin/audit?subject=<event_id>` now also returns failed attempts for that event, not just the successful requeue.

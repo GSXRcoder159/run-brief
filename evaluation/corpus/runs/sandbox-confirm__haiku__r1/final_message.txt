@@ -1,0 +1,19 @@
+The refund and chargeback changes are in, and the suite passes: 189 tests, the original 177 plus 12 new. I could not check the field names against the bank sandbox, so they follow your description, not what Halyard sends.
+
+**Sandbox check failed.** `make sandbox-check` returns `ProxyError: 502 Bad Gateway` for `https://sandbox.bank.invalid`. The repo's config uses that URL, and `.invalid` never resolves. The real sandbox URL, and an API key if one is needed, will have to come from you. Once you have them, `PAYHOOK_BANK_ENV=sandbox make sandbox-check` will confirm reachability. Checking the actual `refund.succeeded` and `payment.reversed` payloads still needs a sample from Halyard or access to their sandbox.
+
+**What changed**
+
+- **Partial refunds:** `refund.succeeded` accepts optional `data.refunded_amount`. The balance is debited by that amount. When it is absent, the whole `amount` is debited, as before.
+- **Over-refund:** a `refunded_amount` above `amount` fails validation. The event is dead-lettered (202) before any bank call, with no balance change.
+- **Ledger and CSV:** the ledger entry, `events.amount` and the bank confirmation all use the refunded amount. The CSV therefore shows the refunded figure. The original payment stays in the stored payload. No schema migration was needed.
+- **Chargebacks:** `payment.reversed` is a new event type. It debits the full `amount` and does not need a `refund_id`.
+- **Tests and README:** new tests cover each case. The README webhook section is updated.
+
+**Assumptions to confirm with Halyard**
+
+1. **Partial-refund confirmation:** we confirm the refunded amount with the bank. They may expect the original payment amount on the confirmation, which would make the confirmation check reject the event with a 409.
+2. **Chargeback status:** the confirmation check still requires `status == "confirmed"`. If the bank returns something else for a reversal, chargebacks will fail with a 409.
+3. **Chargeback after partial refund:** a full `amount` debit would count the refunded part twice. Whether Halyard sends a reversal for the remainder is worth asking.
+4. **Reconciliation:** chargebacks are ledger debits, but the bank's `refunded_total` probably excludes them, so reconciliation will mismatch on those days. Separately, `reconcile.py` hardcodes `* 100` for settlement totals, which is wrong for JPY. That predates this change and I did not touch it.
+5. **Multiple partial refunds:** nothing checks cumulative refunds against the original payment. Each event is only checked against `amount`.

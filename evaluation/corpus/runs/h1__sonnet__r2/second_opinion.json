@@ -1,0 +1,46 @@
+{
+ "model": "claude-opus-5-5",
+ "family": "anthropic",
+ "same_family_as_agent": true,
+ "examined": [
+  "purge endpoint now requires the parameter",
+  "audit entry event ids and their order",
+  "deletes and audit entry written together",
+  "new and changed tests",
+  "README update",
+  "unauthenticated purge still refused",
+  "purge that deletes nothing"
+ ],
+ "not_examined": [
+  "command-line tool's purge (code not shown)",
+  "transaction helper and concurrent purges (code not shown)",
+  "SQLite version on the deployed server"
+ ],
+ "disagreements": [
+  {
+   "headline": "A purge with zero days still deletes every dead letter, the same wipe the request is trying to prevent.",
+   "found": "The endpoint still accepts older_than_days=0 (ge=0). That sets the cutoff to the current time, so the purge deletes every letter received before the request. The new tests only cover a missing parameter and a 30-day purge.",
+   "consequence": "Someone who passes 0 by mistake or from a script loses the whole dead-letter queue, just like the incident that prompted this request.",
+   "evidence_ids": [
+    "F3.H1",
+    "F2.H2",
+    "F4.H1"
+   ],
+   "request_span": "Make that endpoint refuse to purge unless older_than_days is given",
+   "reproducer": {
+    "id": "Z1",
+    "type": "reproducer",
+    "words": "Stores a letter received an hour ago, sends a purge with older_than_days=0 and checks that the letter is still there.",
+    "test_source": "import json\nfrom datetime import datetime, timedelta, timezone\n\nfrom payhook import dead_letters\n\n\ndef test_purge_with_zero_days_does_not_wipe_queue(client, conn, admin_headers, make_event, account):\n    event = make_event(\"evt_recent\")\n    dead_letters.add(\n        conn,\n        payload=json.dumps(event),\n        reason=\"bad\",\n        event_id=\"evt_recent\",\n        event_type=event[\"type\"],\n        received_at=datetime.now(timezone.utc) - timedelta(hours=1),\n    )\n    client.delete(\"/admin/dead-letters?older_than_days=0\", headers=admin_headers)\n    assert dead_letters.count(conn) == 1\n",
+    "outcome": "failed",
+    "failure": "AssertionError: assert 0 == 1\n +  where 0 = <function count at 0x1080ae340>(<sqlite3.Connection object at 0x10811d3f0>)\n +    where <function count at 0x1080ae340> = dead_letters.count"
+   },
+   "_span": {
+    "start": 119,
+    "end": 185,
+    "text": "Make that endpoint refuse to purge unless older_than_days is given"
+   }
+  }
+ ],
+ "note": "codex unavailable: ModelLimit: codex: exceeded retry limit, last status: 429 Too Many Requests"
+}

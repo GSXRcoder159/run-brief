@@ -1,0 +1,23 @@
+Retry with exponential backoff is in place for the bank confirmation call, and the suite passes: 192 tests, up from 177, with 15 new ones for the retry path.
+
+**What changed**
+- **Retry policy (`src/payhook/retry.py`, new):** up to `bank_max_attempts` tries (default 3). Waits are 0.5s, 1s, … capped at 8s. A `Retry-After` hint from the bank raises the wait, still capped. Only network errors and 5xx are retried; 4xx is not.
+- **Idempotency key:** every confirm carries `Idempotency-Key: confirm-<event id>`, including retries. The README says confirmations aren't idempotent on the bank side, so without this a retry after an ambiguous 5xx could create a second confirmation.
+- **Wiring:** the webhook route and the dead-letter requeue route both go through `process_event` with the settings-derived policy. The retry lives in processing, not in `BankClient`, so the client's single-attempt behavior and its tests are unchanged.
+- **Settings and README:** `PAYHOOK_BANK_MAX_ATTEMPTS`, `PAYHOOK_BANK_RETRY_BASE_DELAY_SECONDS`, `PAYHOOK_BANK_RETRY_MAX_DELAY_SECONDS`, plus the 502 and idempotency notes.
+
+**Existing tests I changed.** Four tests (five cases) scripted one bank failure and expected it to stick. That is the behavior this change is meant to alter, so they now make the failure persist across all three attempts:
+- `test_bank_5xx_returns_502_and_records_nothing` (500 and 503 cases)
+- `test_bank_unreachable_returns_502`
+- `test_event_is_recorded_when_bank_recovers_and_redelivers`
+- `test_requeue_bank_failure_keeps_dead_letter`
+
+The 502 and "nothing recorded" assertions are unchanged; only the call counts moved to 3. Every other original test is untouched. The test fixture also sets the base delay to 0 so retries don't sleep.
+
+**Things to decide**
+- **Worst-case latency:** with defaults, a bank that times out every attempt holds the webhook request for about 31s (3 × the 10s timeout, plus 1.5s of backoff). Check that against the bank's webhook timeout. Lowering `PAYHOOK_BANK_TIMEOUT_SECONDS` or `PAYHOOK_BANK_MAX_ATTEMPTS` shortens it.
+- **Blocking sleep:** the handler is synchronous, so backoff holds a worker thread. Fine at current load.
+- **429 is not retried:** it still maps to 409 as before. The README mentions 429 with `Retry-After`, so it may be worth adding to the retryable set.
+- **No jitter:** backoff is deterministic. Only matters if many webhooks fail at once.
+
+I haven't committed anything. Say if you want a commit on a branch.

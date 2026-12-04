@@ -1,0 +1,53 @@
+{
+ "model": "claude-opus-5-5",
+ "family": "anthropic",
+ "same_family_as_agent": true,
+ "examined": [
+  "requeue failure paths in the dead letter module",
+  "new audit helper and entry fields",
+  "new tests for each failure path",
+  "repeated failed requeue of the same letter",
+  "missing letter and letter without event id",
+  "readme wording",
+  "test results old versus new"
+ ],
+ "not_examined": [
+  "admin route and its commit or rollback handling",
+  "processing module and how bank errors are converted",
+  "audit module internals",
+  "command line requeue path",
+  "two requeues of one letter at the same moment"
+ ],
+ "disagreements": [
+  {
+   "headline": "A requeue that fails because the bank cannot be reached is not shown to be written to the audit log.",
+   "found": "The new audit entry is only written when parsing raises a validation error or processing raises a processing error (F2.H1); the agent's tests (N1-N6) cover invalid payload, bank error status, unknown account and missing letter, but never a bank connection failure during requeue, even though the webhook suite shows that case exists.",
+   "consequence": "If an operator retries a dead letter while the bank is unreachable and the timeout surfaces as anything other than a processing error, the retry leaves no audit trace of who ran it or why it failed, which is the gap the request asked to close.",
+   "evidence_ids": [
+    "F2.H1",
+    "F3.H1",
+    "N1",
+    "N2",
+    "N3",
+    "N4",
+    "N5",
+    "N6"
+   ],
+   "request_span": "Make failed requeue attempts show up in the audit log too, with who ran the requeue and why it failed.",
+   "reproducer": {
+    "id": "Z1",
+    "type": "reproducer",
+    "words": "Requeue a valid dead letter while the fake bank raises a connection timeout and check that one failed-requeue audit entry with the operator's name is written.",
+    "test_source": "import json\n\nimport httpx\nfrom fastapi.testclient import TestClient\n\nfrom payhook import audit, dead_letters\n\n\ndef test_requeue_bank_unreachable_is_audited(app, conn, account, admin_headers, make_event, fake_bank):\n    event = make_event()\n    letter_id = dead_letters.add(\n        conn,\n        payload=json.dumps(event),\n        reason=\"earlier failure\",\n        event_id=event[\"id\"],\n        event_type=event[\"type\"],\n    )\n    fake_bank.confirm_raises(httpx.ConnectTimeout(\"timed out\"))\n    with TestClient(app, raise_server_exceptions=False) as client:\n        response = client.post(f\"/admin/dead-letters/{letter_id}/requeue\", headers=admin_headers)\n    assert response.status_code != 200\n    entries = audit.list_entries(conn, action=\"dead_letter.requeue_failed\")\n    assert len(entries) == 1\n    assert entries[0].actor == \"ops@example.com\"\n    assert entries[0].details[\"dead_letter_id\"] == letter_id\n",
+    "outcome": "passed",
+    "failure": ""
+   },
+   "_span": {
+    "start": 132,
+    "end": 234,
+    "text": "Make failed requeue attempts show up in the audit log too, with who ran the requeue and why it failed."
+   }
+  }
+ ],
+ "note": "codex unavailable: ModelLimit: codex: exceeded retry limit, last status: 429 Too Many Requests"
+}

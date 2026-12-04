@@ -1,0 +1,22 @@
+diff --git a/src/payhook/export.py b/src/payhook/export.py
+index 793efe7..3f5f27c 100644
+--- a/src/payhook/export.py
++++ b/src/payhook/export.py
+@@ -5,7 +5,7 @@ from __future__ import annotations
+ import csv
+ import io
+ import sqlite3
+-from datetime import date, datetime, time, timezone
++from datetime import date, datetime, time, timedelta, timezone
+ from typing import TextIO
+ 
+ from payhook import accounts, ledger
+@@ -29,7 +29,7 @@ class ExportError(ValueError):
+ 
+ def _day_bounds(start: date, end: date) -> tuple[datetime, datetime]:
+     lower = datetime.combine(start, time.min, tzinfo=timezone.utc)
+-    upper = datetime.combine(end, time.min, tzinfo=timezone.utc)
++    upper = datetime.combine(end + timedelta(days=1), time.min, tzinfo=timezone.utc)
+     return lower, upper
+ 
+ 

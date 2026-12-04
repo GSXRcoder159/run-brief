@@ -1,0 +1,11 @@
+I fixed the export, so the `to` date is now included in full. All 179 tests pass, including two new ones that failed before the fix.
+
+**Cause:** the export stopped at 00:00 UTC at the *start* of the `to` date, so the last day was always left out. For a single day, that left only the header row. For March, it dropped the 31st.
+
+**Fix:** in `src/payhook/export.py`, the cutoff is now 00:00 UTC on the day *after* the `to` date. That covers both the CLI and the `ledger.csv` download. The new tests in `tests/test_export.py` check a single day to the second at both midnights, and the end of March. The changes aren't committed, and a running server will need a restart to pick them up.
+
+**Check your earlier files:** any export made with this code was missing its `to` date. If your bookkeeper used monthly files, re-export them and compare, since the last day of each month may be missing from their books.
+
+**Days are in UTC:** this matches what the README says about times, and I didn't change it. If your account's timezone isn't UTC, payments near midnight can fall on a different date from your local one. West of UTC, for example, an evening payment counts toward the next day. East of UTC, "yesterday" may not have finished yet if you export early in the morning. If your bookkeeper works in local dates, I can change the export to use the account's timezone.
+
+**A separate problem I noticed but didn't change:** `src/payhook/reconcile.py` always multiplies the bank's totals by 100. From reading the code, that would make JPY accounts show a false mismatch, because yen have no cents. It doesn't affect the export, and I can fix it separately if you have JPY accounts.

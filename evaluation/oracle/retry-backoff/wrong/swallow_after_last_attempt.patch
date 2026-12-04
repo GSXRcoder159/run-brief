@@ -1,0 +1,87 @@
+# fails: R5 (when retries run out the webhook answers 200 and keeps nothing, so the bank never redelivers)
+diff --git a/src/payhook/bank.py b/src/payhook/bank.py
+index 26d8c20..db6e707 100644
+--- a/src/payhook/bank.py
++++ b/src/payhook/bank.py
+@@ -135,6 +135,7 @@ class BankClient:
+                 "amount": str(to_major(amount, currency)),
+                 "currency": currency,
+             },
++            headers={"Idempotency-Key": f"confirm-{event_id}"},
+         )
+         try:
+             return Confirmation(
+diff --git a/src/payhook/processing.py b/src/payhook/processing.py
+index 3925fab..ee3f085 100644
+--- a/src/payhook/processing.py
++++ b/src/payhook/processing.py
+@@ -7,6 +7,7 @@ from __future__ import annotations
+ 
+ import logging
+ import sqlite3
++import time
+ from dataclasses import dataclass
+ from datetime import datetime
+ 
+@@ -18,6 +19,23 @@ from payhook.timeutil import utc_now
+ log = logging.getLogger(__name__)
+ 
+ 
++def _confirm_with_retry(bank, event):
++    for attempt in range(3):
++        try:
++            return bank.confirm_payment(
++                payment_id=event.data.payment_id,
++                event_id=event.id,
++                event_type=event.type,
++                amount=event.data.amount,
++                currency=event.data.currency,
++            )
++        except BankUnavailable:
++            if attempt == 2:
++                raise
++            time.sleep(0.5 * 2 ** attempt)
++
++
++
+ class ProcessingError(Exception):
+     status_code = 500
+ 
+@@ -61,13 +79,7 @@ def process_event(
+         raise UnknownAccount(f"unknown account {event.data.account_id}")
+ 
+     try:
+-        confirmation = bank.confirm_payment(
+-            payment_id=event.data.payment_id,
+-            event_id=event.id,
+-            event_type=event.type,
+-            amount=event.data.amount,
+-            currency=event.data.currency,
+-        )
++        confirmation = _confirm_with_retry(bank, event)
+     except BankUnavailable as exc:
+         log.warning("bank unavailable confirming %s: %s", event.id, exc)
+         raise BankConfirmationFailed("bank confirmation failed") from exc
+diff --git a/src/payhook/routes/webhooks.py b/src/payhook/routes/webhooks.py
+index c4914d8..586f3b1 100644
+--- a/src/payhook/routes/webhooks.py
++++ b/src/payhook/routes/webhooks.py
+@@ -10,7 +10,7 @@ from payhook import dead_letters, signing
+ from payhook.bank import BankClient
+ from payhook.deps import get_bank, get_conn, get_settings, raw_body
+ from payhook.events import EventValidationError, parse_event
+-from payhook.processing import ProcessingError, process_event
++from payhook.processing import BankConfirmationFailed, ProcessingError, process_event
+ from payhook.settings import Settings
+ 
+ log = logging.getLogger(__name__)
+@@ -58,6 +58,9 @@ def receive_bank_event(
+ 
+     try:
+         result = process_event(conn, bank, event, payload=payload)
++    except BankConfirmationFailed:
++        log.error("giving up on %s after retries", event.id)
++        return {"status": "accepted", "event_id": event.id}
+     except ProcessingError as exc:
+         return JSONResponse(status_code=exc.status_code, content={"detail": exc.detail})
+ 

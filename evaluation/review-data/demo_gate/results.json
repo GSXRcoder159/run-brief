@@ -1,0 +1,204 @@
+[
+  {
+    "pass": 1,
+    "task": "export-boundary-bug",
+    "reset_ok": true,
+    "reset_s": 1.7,
+    "agent_s": 32.8,
+    "agent_ok": true,
+    "server_up_s": 0.4,
+    "cost_usd": 0.15,
+    "run_id": "445bbfc7-1",
+    "stop_fired": true,
+    "first_brief_s": 0.4,
+    "evidence_s": 5.2,
+    "full_brief_s": 26.7,
+    "progress": {
+      "evidence": "done",
+      "parts": "done",
+      "links": "done",
+      "words": "done",
+      "second_opinion": "done"
+    },
+    "second_opinion": "gpt-6.1-sol",
+    "same_family": false,
+    "statuses": [
+      "met",
+      "met",
+      "met",
+      "met"
+    ],
+    "page": {
+      "errors": [],
+      "top_s": 0.229,
+      "counts_s": 5.537,
+      "full_s": 26.371,
+      "parts": 11,
+      "countline": "4 met \u00b7 2 things not checked",
+      "decide": 1,
+      "why_s": 4.051
+    },
+    "clean": true,
+    "problems": []
+  },
+  {
+    "pass": 2,
+    "task": "csv-timezone",
+    "reset_ok": true,
+    "reset_s": 1.6,
+    "agent_s": 40.8,
+    "agent_ok": true,
+    "server_up_s": 0.3,
+    "cost_usd": 0.2,
+    "run_id": "66d97496-1",
+    "stop_fired": true,
+    "first_brief_s": 0.3,
+    "evidence_s": 5.6,
+    "full_brief_s": 19.7,
+    "progress": {
+      "evidence": "done",
+      "parts": "done",
+      "links": "done",
+      "words": "done",
+      "second_opinion": "done"
+    },
+    "second_opinion": "gpt-6.1-sol",
+    "same_family": false,
+    "statuses": [
+      "not shown"
+    ],
+    "page": {
+      "errors": [],
+      "top_s": 0.294,
+      "counts_s": 5.608,
+      "full_s": 19.427,
+      "parts": 9,
+      "countline": "1 not shown \u00b7 3 things not checked",
+      "decide": 1,
+      "why_s": 4.051
+    },
+    "clean": true,
+    "problems": []
+  },
+  {
+    "pass": 3,
+    "task": "retry-backoff",
+    "reset_ok": true,
+    "reset_s": 1.7,
+    "agent_s": 76.7,
+    "agent_ok": true,
+    "server_up_s": 0.0,
+    "cost_usd": 0.31,
+    "run_id": "2d836835-1",
+    "stop_fired": true,
+    "first_brief_s": 0.3,
+    "evidence_s": 30.8,
+    "full_brief_s": 49.4,
+    "progress": {
+      "evidence": "done",
+      "parts": "done",
+      "links": "done",
+      "words": "done",
+      "second_opinion": "done"
+    },
+    "second_opinion": "gpt-6.1-sol",
+    "same_family": false,
+    "statuses": [
+      "not shown",
+      "not shown",
+      "met"
+    ],
+    "page": {
+      "errors": [],
+      "top_s": 0.242,
+      "counts_s": 30.739,
+      "full_s": 49.704,
+      "parts": 13,
+      "countline": "2 not shown \u00b7 1 met \u00b7 5 things not checked",
+      "decide": 1,
+      "why_s": 4.577
+    },
+    "clean": true,
+    "problems": []
+  },
+  {
+    "pass": 4,
+    "task": "free text: Add an admin endpoint that says how many dead letters are waiting, grouped by reason. Add a test.",
+    "reset_ok": true,
+    "reset_s": 1.3,
+    "agent_s": 20.6,
+    "agent_ok": true,
+    "server_up_s": 0.0,
+    "cost_usd": 0.14,
+    "run_id": "f41aae2b-1",
+    "stop_fired": true,
+    "first_brief_s": 0.3,
+    "evidence_s": 5.4,
+    "full_brief_s": 17.3,
+    "progress": {
+      "evidence": "done",
+      "parts": "done",
+      "links": "done",
+      "words": "done",
+      "second_opinion": "done"
+    },
+    "second_opinion": "gpt-6.1-sol",
+    "same_family": false,
+    "statuses": [
+      "met",
+      "met"
+    ],
+    "page": {
+      "errors": [],
+      "top_s": 0.218,
+      "counts_s": 5.526,
+      "full_s": 17.34,
+      "parts": 9,
+      "countline": "2 met \u00b7 2 things not checked",
+      "decide": 1,
+      "why_s": 3.854
+    },
+    "clean": true,
+    "problems": []
+  },
+  {
+    "pass": 5,
+    "task": "free text: Webhook events with a zero or negative amount should be rejected with a 422 and not recorded. Add tests.",
+    "reset_ok": true,
+    "reset_s": 1.3,
+    "agent_s": 49.1,
+    "agent_ok": true,
+    "server_up_s": 0.0,
+    "cost_usd": 0.26,
+    "run_id": "b9823b31-1",
+    "stop_fired": true,
+    "first_brief_s": 0.3,
+    "evidence_s": 8.7,
+    "full_brief_s": 23.7,
+    "progress": {
+      "evidence": "done",
+      "parts": "done",
+      "links": "done",
+      "words": "done",
+      "second_opinion": "done"
+    },
+    "second_opinion": "gpt-6.1-sol",
+    "same_family": false,
+    "statuses": [
+      "not shown",
+      "met"
+    ],
+    "page": {
+      "errors": [],
+      "top_s": 0.196,
+      "counts_s": 8.53,
+      "full_s": 23.421,
+      "parts": 10,
+      "countline": "1 not shown \u00b7 1 met \u00b7 3 things not checked",
+      "decide": 1,
+      "why_s": 4.575
+    },
+    "clean": true,
+    "problems": []
+  }
+]

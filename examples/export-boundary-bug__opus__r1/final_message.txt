@@ -1,0 +1,13 @@
+I fixed the export. The date you put in "to" is now included in full, so yesterday's export will have yesterday's payments and the March file will include the 31st.
+
+**The cause:** in `src/payhook/export.py`, the export stopped at midnight at the *start* of the "to" date, not at the end of it. A one-day export (from and to on the same date) covered a window of zero length, which is why you only got the header row. A monthly export lost its whole last day. It now runs up to midnight at the end of the "to" date. The "from" date was already handled correctly. The website download and the `payhook export` command both use this code, so both are fixed.
+
+**Tests:** all 179 pass, which includes your existing tests and two new ones in `tests/test_export.py`:
+- A one-day export that checks payments at 00:00:00 and 23:59:59 are included, and payments from the days before and after are not.
+- A March export that checks a payment on the 31st is included.
+
+Both new tests fail without the fix and pass with it.
+
+**Decision for you:** export days are measured in UTC, not in each account's own time zone. For an account outside UTC, a payment taken late in the evening local time can fall on the next UTC day, so it would land in the next day's file. I didn't change that because it changes which day a payment counts towards for the bookkeeper. If you want exports to follow the account's local day, I can do that next.
+
+I haven't committed anything.

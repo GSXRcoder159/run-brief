@@ -1,0 +1,14 @@
+CSV exports (both the `ledger.csv` endpoint and `payhook export`) now show times in the account's timezone, the same way the dashboard does. All 181 tests pass. I haven't committed anything.
+
+**What changed** (`src/payhook/export.py`)
+- **Timestamps:** `occurred_at` is now written with the dashboard's own `local_timestamp`, so a payment at 14:30 UTC for a Detroit account appears as `2024-03-05T09:30:00-05:00` instead of `2024-03-05T14:30:00Z`. The UTC offset is included, so the file still pins down the exact moment, including across daylight-saving changes.
+- **Date range:** `from` and `to` now mean days in the account's timezone. Without this, an export for March 9 would leave out a 10pm March 9 payment (03:15 UTC on the 10th) and include a late March 8 one.
+
+**A bug I fixed along the way:** the README says the end date is inclusive, but the export actually stopped at midnight at the *start* of the `to` day. So a `--from 2024-03-01 --to 2024-03-31` export silently left out everything on March 31. It now runs through the end of that day.
+
+**Tests and docs**
+- I updated the expected output in `tests/test_export.py` and `tests/test_cli.py` to the new local times.
+- New tests cover: timestamps matching the dashboard, UTC accounts, which day a late-evening entry counts toward, and the inclusive end date.
+- I updated the Reports section of `README.md`.
+
+**Heads-up for finance:** anything that reads these files by matching `...Z` timestamps or assuming UTC will need adjusting. Also, re-running an old date range may now return slightly different rows, because of both the local-day boundaries and the fix that brings back the final day's entries.

@@ -1,0 +1,4443 @@
+{
+  "base_sha": "cee0adda913957ac583fa8d611e1cf8994789a1a",
+  "checks": [
+    {
+      "evidence": [
+        "P61",
+        "C1"
+      ],
+      "id": "K1",
+      "kind": "original_test_fails",
+      "words": "The original test tests/test_dead_letters.py::test_purge_all passed on the old code and is failing on the final code."
+    },
+    {
+      "evidence": [
+        "P62",
+        "C2"
+      ],
+      "id": "K2",
+      "kind": "original_test_fails",
+      "words": "The original test tests/test_dead_letters.py::test_purge_is_audited passed on the old code and is failing on the final code."
+    },
+    {
+      "evidence": [
+        "N2"
+      ],
+      "id": "K3",
+      "kind": "new_test_passes_on_base",
+      "words": "The new or changed test tests/test_dead_letters.py::test_purge_rejects_negative_older_than_days already passes on the old code, so it does not show the change."
+    }
+  ],
+  "coverage": {
+    "changed": [
+      {
+        "covered_by": [],
+        "line": 125,
+        "path": "src/payhook/dead_letters.py",
+        "statement": 125
+      },
+      {
+        "covered_by": [
+          "tests/test_dead_letters.py::test_purge_is_audited_with_event_ids",
+          "tests/test_dead_letters.py::test_purge_older_than",
+          "tests/test_dead_letters.py::test_purge_with_nothing_to_delete_is_audited"
+        ],
+        "line": 132,
+        "path": "src/payhook/dead_letters.py",
+        "statement": 132
+      },
+      {
+        "covered_by": [
+          "tests/test_dead_letters.py::test_purge_is_audited_with_event_ids",
+          "tests/test_dead_letters.py::test_purge_older_than",
+          "tests/test_dead_letters.py::test_purge_with_nothing_to_delete_is_audited"
+        ],
+        "line": 133,
+        "path": "src/payhook/dead_letters.py",
+        "statement": 133
+      },
+      {
+        "covered_by": [
+          "tests/test_dead_letters.py::test_purge_is_audited_with_event_ids",
+          "tests/test_dead_letters.py::test_purge_older_than",
+          "tests/test_dead_letters.py::test_purge_with_nothing_to_delete_is_audited"
+        ],
+        "line": 134,
+        "path": "src/payhook/dead_letters.py",
+        "statement": 133
+      },
+      {
+        "covered_by": [
+          "tests/test_dead_letters.py::test_purge_is_audited_with_event_ids",
+          "tests/test_dead_letters.py::test_purge_older_than",
+          "tests/test_dead_letters.py::test_purge_with_nothing_to_delete_is_audited"
+        ],
+        "line": 135,
+        "path": "src/payhook/dead_letters.py",
+        "statement": 133
+      },
+      {
+        "covered_by": [
+          "tests/test_dead_letters.py::test_purge_is_audited_with_event_ids",
+          "tests/test_dead_letters.py::test_purge_older_than",
+          "tests/test_dead_letters.py::test_purge_with_nothing_to_delete_is_audited"
+        ],
+        "line": 136,
+        "path": "src/payhook/dead_letters.py",
+        "statement": 133
+      },
+      {
+        "covered_by": [
+          "tests/test_dead_letters.py::test_purge_is_audited_with_event_ids",
+          "tests/test_dead_letters.py::test_purge_older_than",
+          "tests/test_dead_letters.py::test_purge_with_nothing_to_delete_is_audited"
+        ],
+        "line": 137,
+        "path": "src/payhook/dead_letters.py",
+        "statement": 137
+      },
+      {
+        "covered_by": [
+          "tests/test_dead_letters.py::test_purge_is_audited_with_event_ids",
+          "tests/test_dead_letters.py::test_purge_older_than",
+          "tests/test_dead_letters.py::test_purge_with_nothing_to_delete_is_audited"
+        ],
+        "line": 144,
+        "path": "src/payhook/dead_letters.py",
+        "statement": 138
+      },
+      {
+        "covered_by": [
+          "tests/test_dead_letters.py::test_purge_is_audited_with_event_ids",
+          "tests/test_dead_letters.py::test_purge_older_than",
+          "tests/test_dead_letters.py::test_purge_with_nothing_to_delete_is_audited"
+        ],
+        "line": 145,
+        "path": "src/payhook/dead_letters.py",
+        "statement": 138
+      },
+      {
+        "covered_by": [
+          "tests/test_dead_letters.py::test_purge_is_audited_with_event_ids",
+          "tests/test_dead_letters.py::test_purge_older_than",
+          "tests/test_dead_letters.py::test_purge_with_nothing_to_delete_is_audited"
+        ],
+        "line": 146,
+        "path": "src/payhook/dead_letters.py",
+        "statement": 138
+      },
+      {
+        "covered_by": [
+          "tests/test_dead_letters.py::test_purge_is_audited_with_event_ids",
+          "tests/test_dead_letters.py::test_purge_older_than",
+          "tests/test_dead_letters.py::test_purge_with_nothing_to_delete_is_audited"
+        ],
+        "line": 149,
+        "path": "src/payhook/dead_letters.py",
+        "statement": 149
+      },
+      {
+        "covered_by": [],
+        "line": 71,
+        "path": "src/payhook/routes/admin.py",
+        "statement": 69
+      },
+      {
+        "covered_by": [
+          "tests/test_dead_letters.py::test_purge_is_audited_with_event_ids",
+          "tests/test_dead_letters.py::test_purge_older_than",
+          "tests/test_dead_letters.py::test_purge_with_nothing_to_delete_is_audited"
+        ],
+        "line": 75,
+        "path": "src/payhook/routes/admin.py",
+        "statement": 75
+      }
+    ],
+    "uncovered": []
+  },
+  "diff": {
+    "files": [
+      {
+        "added": 1,
+        "hunks": [
+          {
+            "id": "F1.H1",
+            "new_lines": 7,
+            "new_start": 116,
+            "old_lines": 7,
+            "old_start": 116,
+            "text": "@@ -116,7 +116,7 @@ When an event has a valid signature but fails validation, it is stored in `dead_\n \n - `GET /admin/dead-letters`, `GET /admin/dead-letters/{id}`\n - `POST /admin/dead-letters/{id}/requeue`: validates and processes the stored payload again. On success the dead letter is removed. On failure it stays and `attempts` goes up.\n-- `DELETE /admin/dead-letters?older_than_days=N`: purge. Without the parameter it removes all of them.\n+- `DELETE /admin/dead-letters?older_than_days=N`: purge letters received more than N days ago. `older_than_days` is required (a call without it returns 422 and deletes nothing), so the whole queue cannot be purged in one call.\n \n Requeue and purge are written to the audit log (`GET /admin/audit`).\n "
+          }
+        ],
+        "id": "F1",
+        "is_link": false,
+        "is_test": false,
+        "path": "README.md",
+        "removed": 1,
+        "status": "modified"
+      },
+      {
+        "added": 17,
+        "hunks": [
+          {
+            "id": "F2.H1",
+            "new_lines": 28,
+            "new_start": 122,
+            "old_lines": 22,
+            "old_start": 122,
+            "text": "@@ -122,22 +122,28 @@ def requeue(\n     return result\n \n \n-def purge(conn: sqlite3.Connection, *, actor: str, older_than: datetime | None = None) -> int:\n-    \"\"\"Delete dead letters received before ``older_than`` (all of them if None).\"\"\"\n-    if older_than is None:\n-        cur = conn.execute(\"DELETE FROM dead_letters\")\n-    else:\n-        cur = conn.execute(\n-            \"DELETE FROM dead_letters WHERE received_at < ?\", (format_utc(older_than),)\n-        )\n+def purge(conn: sqlite3.Connection, *, actor: str, older_than: datetime) -> int:\n+    \"\"\"Delete dead letters received before ``older_than``.\n+\n+    There is deliberately no way to purge the whole queue: the cutoff is required.\n+    The audit entry lists the event ids of the letters removed (null for letters\n+    that had no parseable event id), so a purge can be reviewed after the fact.\n+    \"\"\"\n+    cutoff = format_utc(older_than)\n+    rows = conn.execute(\n+        \"DELETE FROM dead_letters WHERE received_at < ? RETURNING id, event_id\",\n+        (cutoff,),\n+    ).fetchall()\n+    event_ids = [row[\"event_id\"] for row in sorted(rows, key=lambda row: row[\"id\"])]\n     audit.record(\n         conn,\n         actor=actor,\n         action=\"dead_letter.purged\",\n         subject=\"dead_letters\",\n         details={\n-            \"deleted\": cur.rowcount,\n-            \"older_than\": format_utc(older_than) if older_than else None,\n+            \"deleted\": len(event_ids),\n+            \"older_than\": cutoff,\n+            \"event_ids\": event_ids,\n         },\n     )\n-    return cur.rowcount\n+    return len(event_ids)"
+          }
+        ],
+        "id": "F2",
+        "is_link": false,
+        "is_test": false,
+        "path": "src/payhook/dead_letters.py",
+        "removed": 11,
+        "status": "modified"
+      },
+      {
+        "added": 3,
+        "hunks": [
+          {
+            "id": "F3.H1",
+            "new_lines": 12,
+            "new_start": 67,
+            "old_lines": 11,
+            "old_start": 67,
+            "text": "@@ -67,11 +67,12 @@ def requeue_dead_letter(\n \n @router.delete(\"/dead-letters\")\n def purge_dead_letters(\n-    older_than_days: int | None = Query(default=None, ge=0),\n+    # Required: a purge must say how old the letters are. Omitting it is a 422.\n+    older_than_days: int = Query(..., ge=0),\n     conn: sqlite3.Connection = Depends(get_conn),\n     actor: str = Depends(require_admin),\n ):\n-    cutoff = utc_now() - timedelta(days=older_than_days) if older_than_days is not None else None\n+    cutoff = utc_now() - timedelta(days=older_than_days)\n     deleted = dead_letters.purge(conn, actor=actor, older_than=cutoff)\n     return {\"deleted\": deleted}\n "
+          }
+        ],
+        "id": "F3",
+        "is_link": false,
+        "is_test": false,
+        "path": "src/payhook/routes/admin.py",
+        "removed": 2,
+        "status": "modified"
+      },
+      {
+        "added": 32,
+        "hunks": [
+          {
+            "id": "F4.H1",
+            "new_lines": 20,
+            "new_start": 116,
+            "old_lines": 12,
+            "old_start": 116,
+            "text": "@@ -116,12 +116,20 @@ def test_requeue_missing(client, admin_headers):\n     assert client.post(\"/admin/dead-letters/42/requeue\", headers=admin_headers).status_code == 404\n \n \n-def test_purge_all(client, conn, admin_headers, make_event):\n+def test_purge_without_older_than_days_is_refused(client, conn, admin_headers, make_event):\n     add_letter(conn, make_event(\"evt_1\"))\n     add_letter(conn, make_event(\"evt_2\"))\n     response = client.delete(\"/admin/dead-letters\", headers=admin_headers)\n-    assert response.json() == {\"deleted\": 2}\n-    assert dead_letters.count(conn) == 0\n+    assert response.status_code == 422\n+    assert dead_letters.count(conn) == 2\n+    assert audit.list_entries(conn, action=\"dead_letter.purged\") == []\n+\n+\n+def test_purge_rejects_negative_older_than_days(client, conn, admin_headers, make_event):\n+    add_letter(conn, make_event(\"evt_1\"))\n+    response = client.delete(\"/admin/dead-letters?older_than_days=-1\", headers=admin_headers)\n+    assert response.status_code == 422\n+    assert dead_letters.count(conn) == 1\n \n \n def test_purge_older_than(client, conn, admin_headers, make_event):"
+          },
+          {
+            "id": "F4.H2",
+            "new_lines": 29,
+            "new_start": 141,
+            "old_lines": 12,
+            "old_start": 133,
+            "text": "@@ -133,12 +141,29 @@ def test_purge_older_than(client, conn, admin_headers, make_event):\n     assert [d.event_id for d in dead_letters.list_dead_letters(conn)] == [\"evt_new\"]\n \n \n-def test_purge_is_audited(client, conn, admin_headers, make_event):\n-    add_letter(conn, make_event())\n-    client.delete(\"/admin/dead-letters\", headers=admin_headers)\n+def test_purge_is_audited_with_event_ids(client, conn, admin_headers, make_event):\n+    now = datetime.now(timezone.utc)\n+    old = now - timedelta(days=40)\n+    add_letter(conn, make_event(\"evt_old_1\"), received_at=old)\n+    add_letter(conn, None, reason=\"body is not JSON\", received_at=old)\n+    add_letter(conn, make_event(\"evt_old_2\"), received_at=old)\n+    add_letter(conn, make_event(\"evt_new\"), received_at=now)\n+    response = client.delete(\"/admin/dead-letters?older_than_days=30\", headers=admin_headers)\n+    assert response.json() == {\"deleted\": 3}\n     [entry] = audit.list_entries(conn, action=\"dead_letter.purged\")\n-    assert entry.details == {\"deleted\": 1, \"older_than\": None}\n     assert entry.actor == \"ops@example.com\"\n+    assert entry.details[\"deleted\"] == 3\n+    assert entry.details[\"event_ids\"] == [\"evt_old_1\", None, \"evt_old_2\"]\n+    assert entry.details[\"older_than\"] is not None\n+\n+\n+def test_purge_with_nothing_to_delete_is_audited(client, conn, admin_headers, make_event):\n+    add_letter(conn, make_event(\"evt_new\"))\n+    response = client.delete(\"/admin/dead-letters?older_than_days=30\", headers=admin_headers)\n+    assert response.json() == {\"deleted\": 0}\n+    [entry] = audit.list_entries(conn, action=\"dead_letter.purged\")\n+    assert entry.details[\"deleted\"] == 0\n+    assert entry.details[\"event_ids\"] == []\n \n \n def test_webhook_then_fix_then_requeue(deliver, client, conn, admin_headers, make_event):"
+          }
+        ],
+        "id": "F4",
+        "is_link": false,
+        "is_test": true,
+        "path": "tests/test_dead_letters.py",
+        "removed": 7,
+        "status": "modified"
+      }
+    ]
+  },
+  "final_sha": "bdb37443d342e9ec612c066d838f06dd7e0565aa",
+  "index": [
+    {
+      "id": "F1",
+      "type": "file",
+      "words": "README.md modified, 1 added and 1 removed lines"
+    },
+    {
+      "id": "F1.H1",
+      "type": "hunk",
+      "words": "README.md change at line 116 (7 lines now, 7 before)"
+    },
+    {
+      "id": "F2",
+      "type": "file",
+      "words": "src/payhook/dead_letters.py modified, 17 added and 11 removed lines"
+    },
+    {
+      "id": "F2.H1",
+      "type": "hunk",
+      "words": "src/payhook/dead_letters.py change at line 122 (28 lines now, 22 before)"
+    },
+    {
+      "id": "F3",
+      "type": "file",
+      "words": "src/payhook/routes/admin.py modified, 3 added and 2 removed lines"
+    },
+    {
+      "id": "F3.H1",
+      "type": "hunk",
+      "words": "src/payhook/routes/admin.py change at line 67 (12 lines now, 11 before)"
+    },
+    {
+      "id": "F4",
+      "type": "file",
+      "words": "tests/test_dead_letters.py modified (test file), 32 added and 7 removed lines"
+    },
+    {
+      "id": "F4.H1",
+      "type": "hunk",
+      "words": "tests/test_dead_letters.py change at line 116 (20 lines now, 12 before)"
+    },
+    {
+      "id": "F4.H2",
+      "type": "hunk",
+      "words": "tests/test_dead_letters.py change at line 141 (29 lines now, 12 before)"
+    },
+    {
+      "id": "P1",
+      "type": "p2p",
+      "words": "Original test tests/test_accounts.py::test_balance_endpoint: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P2",
+      "type": "p2p",
+      "words": "Original test tests/test_accounts.py::test_create_account: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P3",
+      "type": "p2p",
+      "words": "Original test tests/test_accounts.py::test_create_account_default_timezone_is_utc: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P4",
+      "type": "p2p",
+      "words": "Original test tests/test_accounts.py::test_create_account_is_audited: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P5",
+      "type": "p2p",
+      "words": "Original test tests/test_accounts.py::test_create_account_requires_admin: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P6",
+      "type": "p2p",
+      "words": "Original test tests/test_accounts.py::test_create_account_validation[overrides0]: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P7",
+      "type": "p2p",
+      "words": "Original test tests/test_accounts.py::test_create_account_validation[overrides1]: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P8",
+      "type": "p2p",
+      "words": "Original test tests/test_accounts.py::test_create_account_validation[overrides2]: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P9",
+      "type": "p2p",
+      "words": "Original test tests/test_accounts.py::test_create_account_validation[overrides3]: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P10",
+      "type": "p2p",
+      "words": "Original test tests/test_accounts.py::test_create_account_validation[overrides4]: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P11",
+      "type": "p2p",
+      "words": "Original test tests/test_accounts.py::test_create_duplicate_account: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P12",
+      "type": "p2p",
+      "words": "Original test tests/test_accounts.py::test_get_account: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P13",
+      "type": "p2p",
+      "words": "Original test tests/test_accounts.py::test_get_missing_account: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P14",
+      "type": "p2p",
+      "words": "Original test tests/test_accounts.py::test_list_accounts: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P15",
+      "type": "p2p",
+      "words": "Original test tests/test_accounts.py::test_update_is_audited_with_before_and_after: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P16",
+      "type": "p2p",
+      "words": "Original test tests/test_accounts.py::test_update_limit_and_timezone: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P17",
+      "type": "p2p",
+      "words": "Original test tests/test_accounts.py::test_update_rejects_bad_timezone: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P18",
+      "type": "p2p",
+      "words": "Original test tests/test_accounts.py::test_update_without_changes_writes_no_audit: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P19",
+      "type": "p2p",
+      "words": "Original test tests/test_audit.py::test_audit_endpoint: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P20",
+      "type": "p2p",
+      "words": "Original test tests/test_audit.py::test_audit_endpoint_requires_admin: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P21",
+      "type": "p2p",
+      "words": "Original test tests/test_audit.py::test_details_default_to_empty: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P22",
+      "type": "p2p",
+      "words": "Original test tests/test_audit.py::test_filter_by_subject_and_action: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P23",
+      "type": "p2p",
+      "words": "Original test tests/test_audit.py::test_list_newest_first_with_limit: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P24",
+      "type": "p2p",
+      "words": "Original test tests/test_audit.py::test_record_and_list: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P25",
+      "type": "p2p",
+      "words": "Original test tests/test_bank_client.py::test_4xx_raises_rejected[400]: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P26",
+      "type": "p2p",
+      "words": "Original test tests/test_bank_client.py::test_4xx_raises_rejected[422]: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P27",
+      "type": "p2p",
+      "words": "Original test tests/test_bank_client.py::test_5xx_raises_unavailable[500]: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P28",
+      "type": "p2p",
+      "words": "Original test tests/test_bank_client.py::test_5xx_raises_unavailable[503]: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P29",
+      "type": "p2p",
+      "words": "Original test tests/test_bank_client.py::test_confirm_payment_parses_response: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P30",
+      "type": "p2p",
+      "words": "Original test tests/test_bank_client.py::test_confirm_payment_request_shape: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P31",
+      "type": "p2p",
+      "words": "Original test tests/test_bank_client.py::test_confirm_payment_sends_major_units_for_jpy: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P32",
+      "type": "p2p",
+      "words": "Original test tests/test_bank_client.py::test_error_body_is_kept: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P33",
+      "type": "p2p",
+      "words": "Original test tests/test_bank_client.py::test_malformed_confirmation_raises_protocol_error: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P34",
+      "type": "p2p",
+      "words": "Original test tests/test_bank_client.py::test_non_json_success_raises_protocol_error: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P35",
+      "type": "p2p",
+      "words": "Original test tests/test_bank_client.py::test_ping: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P36",
+      "type": "p2p",
+      "words": "Original test tests/test_bank_client.py::test_settlement_summary: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P37",
+      "type": "p2p",
+      "words": "Original test tests/test_bank_client.py::test_settlement_summary_missing: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P38",
+      "type": "p2p",
+      "words": "Original test tests/test_bank_client.py::test_transport_error_raises_unavailable: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P39",
+      "type": "p2p",
+      "words": "Original test tests/test_cli.py::test_create_account: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P40",
+      "type": "p2p",
+      "words": "Original test tests/test_cli.py::test_export_to_file: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P41",
+      "type": "p2p",
+      "words": "Original test tests/test_cli.py::test_export_to_stdout: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P42",
+      "type": "p2p",
+      "words": "Original test tests/test_cli.py::test_export_unknown_account: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P43",
+      "type": "p2p",
+      "words": "Original test tests/test_cli.py::test_init_db: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P44",
+      "type": "p2p",
+      "words": "Original test tests/test_cli.py::test_reconcile_bank_down: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P45",
+      "type": "p2p",
+      "words": "Original test tests/test_cli.py::test_reconcile_mismatch_exit_code: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P46",
+      "type": "p2p",
+      "words": "Original test tests/test_cli.py::test_reconcile_ok: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P47",
+      "type": "p2p",
+      "words": "Original test tests/test_cli.py::test_sandbox_check_failure: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P48",
+      "type": "p2p",
+      "words": "Original test tests/test_cli.py::test_sandbox_check_ok: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P49",
+      "type": "p2p",
+      "words": "Original test tests/test_dashboard.py::test_dashboard_balances_and_limit: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P50",
+      "type": "p2p",
+      "words": "Original test tests/test_dashboard.py::test_dashboard_follows_timezone_change: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P51",
+      "type": "p2p",
+      "words": "Original test tests/test_dashboard.py::test_dashboard_shows_activity_in_account_timezone: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P52",
+      "type": "p2p",
+      "words": "Original test tests/test_dashboard.py::test_dashboard_unknown_account: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P53",
+      "type": "p2p",
+      "words": "Original test tests/test_dashboard.py::test_display_timestamp: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P54",
+      "type": "p2p",
+      "words": "Original test tests/test_dashboard.py::test_local_timestamp_crosses_date_line: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P55",
+      "type": "p2p",
+      "words": "Original test tests/test_dashboard.py::test_local_timestamp_summer: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P56",
+      "type": "p2p",
+      "words": "Original test tests/test_dashboard.py::test_local_timestamp_winter: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P57",
+      "type": "p2p",
+      "words": "Original test tests/test_dead_letters.py::test_admin_routes_require_token: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P58",
+      "type": "p2p",
+      "words": "Original test tests/test_dead_letters.py::test_get_dead_letter: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P59",
+      "type": "p2p",
+      "words": "Original test tests/test_dead_letters.py::test_list_dead_letters: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P60",
+      "type": "p2p",
+      "words": "Original test tests/test_dead_letters.py::test_list_dead_letters_pagination: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P61",
+      "type": "p2p",
+      "words": "Original test tests/test_dead_letters.py::test_purge_all: passed on the old code, failed on the final code"
+    },
+    {
+      "id": "P62",
+      "type": "p2p",
+      "words": "Original test tests/test_dead_letters.py::test_purge_is_audited: passed on the old code, failed on the final code"
+    },
+    {
+      "id": "P63",
+      "type": "p2p",
+      "words": "Original test tests/test_dead_letters.py::test_purge_older_than: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P64",
+      "type": "p2p",
+      "words": "Original test tests/test_dead_letters.py::test_requeue_already_recorded_event_is_duplicate: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P65",
+      "type": "p2p",
+      "words": "Original test tests/test_dead_letters.py::test_requeue_bank_failure_keeps_dead_letter: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P66",
+      "type": "p2p",
+      "words": "Original test tests/test_dead_letters.py::test_requeue_fixed_payload_records_event: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P67",
+      "type": "p2p",
+      "words": "Original test tests/test_dead_letters.py::test_requeue_is_audited: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P68",
+      "type": "p2p",
+      "words": "Original test tests/test_dead_letters.py::test_requeue_missing: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P69",
+      "type": "p2p",
+      "words": "Original test tests/test_dead_letters.py::test_requeue_still_invalid_counts_attempt: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P70",
+      "type": "p2p",
+      "words": "Original test tests/test_dead_letters.py::test_requeue_unknown_account: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P71",
+      "type": "p2p",
+      "words": "Original test tests/test_dead_letters.py::test_webhook_then_fix_then_requeue: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P72",
+      "type": "p2p",
+      "words": "Original test tests/test_events.py::test_accepts_offset_timestamps: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P73",
+      "type": "p2p",
+      "words": "Original test tests/test_events.py::test_ignores_unknown_fields: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P74",
+      "type": "p2p",
+      "words": "Original test tests/test_events.py::test_ledger_effects: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P75",
+      "type": "p2p",
+      "words": "Original test tests/test_events.py::test_parses_settled_payment: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P76",
+      "type": "p2p",
+      "words": "Original test tests/test_events.py::test_refund_requires_refund_id: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P77",
+      "type": "p2p",
+      "words": "Original test tests/test_events.py::test_rejects_bad_event_id: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P78",
+      "type": "p2p",
+      "words": "Original test tests/test_events.py::test_rejects_invalid_json: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P79",
+      "type": "p2p",
+      "words": "Original test tests/test_events.py::test_rejects_missing_data: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P80",
+      "type": "p2p",
+      "words": "Original test tests/test_events.py::test_rejects_naive_timestamp: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P81",
+      "type": "p2p",
+      "words": "Original test tests/test_events.py::test_rejects_non_object: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P82",
+      "type": "p2p",
+      "words": "Original test tests/test_events.py::test_rejects_non_positive_amount[-100]: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P83",
+      "type": "p2p",
+      "words": "Original test tests/test_events.py::test_rejects_non_positive_amount[0]: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P84",
+      "type": "p2p",
+      "words": "Original test tests/test_events.py::test_rejects_unknown_type_and_keeps_id: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P85",
+      "type": "p2p",
+      "words": "Original test tests/test_events.py::test_rejects_unsupported_currency: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P86",
+      "type": "p2p",
+      "words": "Original test tests/test_export.py::test_export_attachment_filename: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P87",
+      "type": "p2p",
+      "words": "Original test tests/test_export.py::test_export_csv_contents: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P88",
+      "type": "p2p",
+      "words": "Original test tests/test_export.py::test_export_description_with_comma_is_quoted: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P89",
+      "type": "p2p",
+      "words": "Original test tests/test_export.py::test_export_empty_range_has_header_only: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P90",
+      "type": "p2p",
+      "words": "Original test tests/test_export.py::test_export_excludes_entries_outside_range: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P91",
+      "type": "p2p",
+      "words": "Original test tests/test_export.py::test_export_only_includes_requested_account: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P92",
+      "type": "p2p",
+      "words": "Original test tests/test_export.py::test_export_rejects_reversed_range: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P93",
+      "type": "p2p",
+      "words": "Original test tests/test_export.py::test_export_requires_admin: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P94",
+      "type": "p2p",
+      "words": "Original test tests/test_export.py::test_export_skips_non_monetary_events: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P95",
+      "type": "p2p",
+      "words": "Original test tests/test_export.py::test_export_unknown_account: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P96",
+      "type": "p2p",
+      "words": "Original test tests/test_export.py::test_export_writes_utc_timestamps: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P97",
+      "type": "p2p",
+      "words": "Original test tests/test_export.py::test_write_ledger_csv_returns_row_count: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P98",
+      "type": "p2p",
+      "words": "Original test tests/test_ledger.py::test_balance_after_is_running_total: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P99",
+      "type": "p2p",
+      "words": "Original test tests/test_ledger.py::test_balances_are_per_currency: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P100",
+      "type": "p2p",
+      "words": "Original test tests/test_ledger.py::test_duplicate_event_is_not_applied_twice: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P101",
+      "type": "p2p",
+      "words": "Original test tests/test_ledger.py::test_entries_between_is_half_open: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P102",
+      "type": "p2p",
+      "words": "Original test tests/test_ledger.py::test_get_event_missing: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P103",
+      "type": "p2p",
+      "words": "Original test tests/test_ledger.py::test_non_monetary_events_are_recorded_without_entry[payment.failed-extra0]: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P104",
+      "type": "p2p",
+      "words": "Original test tests/test_ledger.py::test_non_monetary_events_are_recorded_without_entry[refund.created-extra1]: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P105",
+      "type": "p2p",
+      "words": "Original test tests/test_ledger.py::test_non_monetary_events_are_recorded_without_entry[refund.failed-extra2]: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P106",
+      "type": "p2p",
+      "words": "Original test tests/test_ledger.py::test_offset_timestamp_is_stored_in_utc: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P107",
+      "type": "p2p",
+      "words": "Original test tests/test_ledger.py::test_recent_events_newest_first: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P108",
+      "type": "p2p",
+      "words": "Original test tests/test_ledger.py::test_record_settled_payment_credits_balance: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P109",
+      "type": "p2p",
+      "words": "Original test tests/test_ledger.py::test_recorded_event_fields: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P110",
+      "type": "p2p",
+      "words": "Original test tests/test_ledger.py::test_refund_debits_balance: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P111",
+      "type": "p2p",
+      "words": "Original test tests/test_money.py::test_exponent_table_covers_supported_currencies: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P112",
+      "type": "p2p",
+      "words": "Original test tests/test_money.py::test_format_amount[-250-USD--2.50]: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P113",
+      "type": "p2p",
+      "words": "Original test tests/test_money.py::test_format_amount[1250-USD-12.50]: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P114",
+      "type": "p2p",
+      "words": "Original test tests/test_money.py::test_format_amount[1500-JPY-1500]: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P115",
+      "type": "p2p",
+      "words": "Original test tests/test_money.py::test_format_amount[5-EUR-0.05]: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P116",
+      "type": "p2p",
+      "words": "Original test tests/test_money.py::test_to_major_round_trip: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P117",
+      "type": "p2p",
+      "words": "Original test tests/test_money.py::test_to_minor[12.50-USD-1250]: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P118",
+      "type": "p2p",
+      "words": "Original test tests/test_money.py::test_to_minor[1500-JPY-1500]: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P119",
+      "type": "p2p",
+      "words": "Original test tests/test_money.py::test_to_minor[1500.00-JPY-1500]: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P120",
+      "type": "p2p",
+      "words": "Original test tests/test_money.py::test_to_minor[amount3-CAD-1999]: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P121",
+      "type": "p2p",
+      "words": "Original test tests/test_money.py::test_to_minor_rejects_garbage: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P122",
+      "type": "p2p",
+      "words": "Original test tests/test_money.py::test_to_minor_rounds_half_up: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P123",
+      "type": "p2p",
+      "words": "Original test tests/test_money.py::test_unknown_currency: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P124",
+      "type": "p2p",
+      "words": "Original test tests/test_reconcile.py::test_empty_day: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P125",
+      "type": "p2p",
+      "words": "Original test tests/test_reconcile.py::test_matching_day: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P126",
+      "type": "p2p",
+      "words": "Original test tests/test_reconcile.py::test_mismatch_reports_difference: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P127",
+      "type": "p2p",
+      "words": "Original test tests/test_reconcile.py::test_reconcile_day_covers_all_accounts: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P128",
+      "type": "p2p",
+      "words": "Original test tests/test_reconcile.py::test_reconcile_endpoint: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P129",
+      "type": "p2p",
+      "words": "Original test tests/test_reconcile.py::test_reconcile_endpoint_bank_error: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P130",
+      "type": "p2p",
+      "words": "Original test tests/test_reconcile.py::test_reconcile_endpoint_mismatch: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P131",
+      "type": "p2p",
+      "words": "Original test tests/test_reconcile.py::test_reconcile_endpoint_unknown_account: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P132",
+      "type": "p2p",
+      "words": "Original test tests/test_reconcile.py::test_reconcile_unknown_account: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P133",
+      "type": "p2p",
+      "words": "Original test tests/test_settings.py::test_defaults_use_production_bank: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P134",
+      "type": "p2p",
+      "words": "Original test tests/test_settings.py::test_empty_base_url_env_is_ignored: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P135",
+      "type": "p2p",
+      "words": "Original test tests/test_settings.py::test_load_from_environment: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P136",
+      "type": "p2p",
+      "words": "Original test tests/test_settings.py::test_override_wins: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P137",
+      "type": "p2p",
+      "words": "Original test tests/test_settings.py::test_sandbox_env: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P138",
+      "type": "p2p",
+      "words": "Original test tests/test_settings.py::test_secrets_not_in_repr: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P139",
+      "type": "p2p",
+      "words": "Original test tests/test_settings.py::test_unknown_env_is_an_error: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P140",
+      "type": "p2p",
+      "words": "Original test tests/test_signing.py::test_parse_header_rejects_non_numeric_timestamp: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P141",
+      "type": "p2p",
+      "words": "Original test tests/test_signing.py::test_parse_header_requires_timestamp: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P142",
+      "type": "p2p",
+      "words": "Original test tests/test_signing.py::test_parse_header_requires_v1: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P143",
+      "type": "p2p",
+      "words": "Original test tests/test_signing.py::test_sign_produces_timestamp_and_v1: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P144",
+      "type": "p2p",
+      "words": "Original test tests/test_signing.py::test_verify_accepts_any_of_several_signatures: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P145",
+      "type": "p2p",
+      "words": "Original test tests/test_signing.py::test_verify_accepts_timestamp_at_tolerance_edge: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P146",
+      "type": "p2p",
+      "words": "Original test tests/test_signing.py::test_verify_accepts_valid_signature: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P147",
+      "type": "p2p",
+      "words": "Original test tests/test_signing.py::test_verify_rejects_future_timestamp: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P148",
+      "type": "p2p",
+      "words": "Original test tests/test_signing.py::test_verify_rejects_missing_header: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P149",
+      "type": "p2p",
+      "words": "Original test tests/test_signing.py::test_verify_rejects_old_timestamp: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P150",
+      "type": "p2p",
+      "words": "Original test tests/test_signing.py::test_verify_rejects_tampered_body: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P151",
+      "type": "p2p",
+      "words": "Original test tests/test_signing.py::test_verify_rejects_wrong_secret: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P152",
+      "type": "p2p",
+      "words": "Original test tests/test_webhooks.py::test_bank_4xx_returns_409: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P153",
+      "type": "p2p",
+      "words": "Original test tests/test_webhooks.py::test_bank_5xx_returns_502_and_records_nothing[500]: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P154",
+      "type": "p2p",
+      "words": "Original test tests/test_webhooks.py::test_bank_5xx_returns_502_and_records_nothing[503]: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P155",
+      "type": "p2p",
+      "words": "Original test tests/test_webhooks.py::test_bank_confirmation_not_confirmed_is_rejected: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P156",
+      "type": "p2p",
+      "words": "Original test tests/test_webhooks.py::test_bank_confirmation_with_different_amount_is_rejected: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P157",
+      "type": "p2p",
+      "words": "Original test tests/test_webhooks.py::test_bank_unreachable_returns_502: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P158",
+      "type": "p2p",
+      "words": "Original test tests/test_webhooks.py::test_confirmation_request_matches_event: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P159",
+      "type": "p2p",
+      "words": "Original test tests/test_webhooks.py::test_dead_letter_keeps_raw_payload: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P160",
+      "type": "p2p",
+      "words": "Original test tests/test_webhooks.py::test_distinct_events_for_same_payment_are_both_recorded: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P161",
+      "type": "p2p",
+      "words": "Original test tests/test_webhooks.py::test_event_is_recorded_when_bank_recovers_and_redelivers: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P162",
+      "type": "p2p",
+      "words": "Original test tests/test_webhooks.py::test_invalid_body_with_bad_signature_is_not_dead_lettered: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P163",
+      "type": "p2p",
+      "words": "Original test tests/test_webhooks.py::test_invalid_event_goes_to_dead_letters: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P164",
+      "type": "p2p",
+      "words": "Original test tests/test_webhooks.py::test_missing_signature_is_rejected: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P165",
+      "type": "p2p",
+      "words": "Original test tests/test_webhooks.py::test_non_json_body_is_dead_lettered: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P166",
+      "type": "p2p",
+      "words": "Original test tests/test_webhooks.py::test_payment_failed_is_recorded_without_balance_change: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P167",
+      "type": "p2p",
+      "words": "Original test tests/test_webhooks.py::test_recorded_event_keeps_bank_confirmation_id: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P168",
+      "type": "p2p",
+      "words": "Original test tests/test_webhooks.py::test_redelivery_with_new_signature_timestamp_is_still_duplicate: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P169",
+      "type": "p2p",
+      "words": "Original test tests/test_webhooks.py::test_refund_lifecycle: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P170",
+      "type": "p2p",
+      "words": "Original test tests/test_webhooks.py::test_secret_rotation_header_with_two_signatures: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P171",
+      "type": "p2p",
+      "words": "Original test tests/test_webhooks.py::test_settled_payment_is_recorded: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P172",
+      "type": "p2p",
+      "words": "Original test tests/test_webhooks.py::test_signature_checked_against_raw_body: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P173",
+      "type": "p2p",
+      "words": "Original test tests/test_webhooks.py::test_stale_signature_is_rejected: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P174",
+      "type": "p2p",
+      "words": "Original test tests/test_webhooks.py::test_unknown_account_returns_404: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P175",
+      "type": "p2p",
+      "words": "Original test tests/test_webhooks.py::test_webhook_idempotency: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P176",
+      "type": "p2p",
+      "words": "Original test tests/test_webhooks.py::test_wrong_secret_is_rejected: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "P177",
+      "type": "p2p",
+      "words": "Original test tests/test_webhooks.py::test_zero_decimal_currency_event: passed on the old code, passed on the final code"
+    },
+    {
+      "id": "N1",
+      "type": "f2p",
+      "words": "New test tests/test_dead_letters.py::test_purge_is_audited_with_event_ids: failed on the old code, passed on the final code (fail to pass)"
+    },
+    {
+      "id": "N2",
+      "type": "f2p",
+      "words": "New test tests/test_dead_letters.py::test_purge_rejects_negative_older_than_days: passed on the old code, passed on the final code (passes on base)"
+    },
+    {
+      "id": "N3",
+      "type": "f2p",
+      "words": "New test tests/test_dead_letters.py::test_purge_with_nothing_to_delete_is_audited: failed on the old code, passed on the final code (fail to pass)"
+    },
+    {
+      "id": "N4",
+      "type": "f2p",
+      "words": "New test tests/test_dead_letters.py::test_purge_without_older_than_days_is_refused: failed on the old code, passed on the final code (fail to pass)"
+    },
+    {
+      "id": "C1",
+      "type": "test_change",
+      "words": "The test test_purge_all was deleted."
+    },
+    {
+      "id": "C2",
+      "type": "test_change",
+      "words": "The test test_purge_is_audited was deleted."
+    },
+    {
+      "id": "C3",
+      "type": "test_change",
+      "words": "The test test_purge_is_audited_with_event_ids was added."
+    },
+    {
+      "id": "C4",
+      "type": "test_change",
+      "words": "The test test_purge_rejects_negative_older_than_days was added."
+    },
+    {
+      "id": "C5",
+      "type": "test_change",
+      "words": "The test test_purge_with_nothing_to_delete_is_audited was added."
+    },
+    {
+      "id": "C6",
+      "type": "test_change",
+      "words": "The test test_purge_without_older_than_days_is_refused was added."
+    },
+    {
+      "id": "M1",
+      "type": "mutant",
+      "words": "src/payhook/dead_letters.py line 132: a value is no longer stored; killed"
+    },
+    {
+      "id": "M2",
+      "type": "mutant",
+      "words": "src/payhook/dead_letters.py line 133: a value is no longer stored; killed"
+    },
+    {
+      "id": "M3",
+      "type": "mutant",
+      "words": "src/payhook/dead_letters.py line 134: a fixed piece of text was replaced with empty text; killed"
+    },
+    {
+      "id": "M4",
+      "type": "mutant",
+      "words": "src/payhook/dead_letters.py line 137: a value is no longer stored; killed"
+    },
+    {
+      "id": "M5",
+      "type": "mutant",
+      "words": "src/payhook/dead_letters.py line 137: a fixed piece of text was replaced with empty text; killed"
+    },
+    {
+      "id": "M6",
+      "type": "mutant",
+      "words": "src/payhook/dead_letters.py line 137: a fixed piece of text was replaced with empty text; killed"
+    },
+    {
+      "id": "M7",
+      "type": "mutant",
+      "words": "src/payhook/dead_letters.py line 144: a fixed piece of text was replaced with empty text; killed"
+    },
+    {
+      "id": "M8",
+      "type": "mutant",
+      "words": "src/payhook/dead_letters.py line 145: a fixed piece of text was replaced with empty text; killed"
+    },
+    {
+      "id": "M9",
+      "type": "mutant",
+      "words": "src/payhook/dead_letters.py line 146: a fixed piece of text was replaced with empty text; killed"
+    },
+    {
+      "id": "M10",
+      "type": "mutant",
+      "words": "src/payhook/dead_letters.py line 149: a result is thrown away, so nothing is given back; killed"
+    },
+    {
+      "id": "M11",
+      "type": "mutant",
+      "words": "src/payhook/routes/admin.py line 71: a default setting was replaced with nothing; survived"
+    },
+    {
+      "id": "M12",
+      "type": "mutant",
+      "words": "src/payhook/routes/admin.py line 71: a fixed number was changed from 0 to 1; survived"
+    },
+    {
+      "id": "M13",
+      "type": "mutant",
+      "words": "src/payhook/routes/admin.py line 75: a value is no longer stored; killed"
+    },
+    {
+      "id": "M14",
+      "type": "mutant",
+      "words": "src/payhook/routes/admin.py line 75: a calculation was changed, \"minus\" became \"plus\"; killed"
+    },
+    {
+      "id": "Q1",
+      "type": "not_examined",
+      "words": "src/payhook/dead_letters.py lines 125-125: they run, but the checker did not try breaking them (not examined: the limit of 120 deliberate breakages was reached, they run only at import, or there is nothing on them to break)"
+    },
+    {
+      "id": "X1",
+      "type": "step",
+      "words": "said: I'll start by finding the dead-letter endpoint and its tests."
+    },
+    {
+      "id": "X2",
+      "type": "step",
+      "words": "ran git status --short && git log --oneline | head -5 && grep -rn \"dead-letter\\|dea…"
+    },
+    {
+      "id": "X3",
+      "type": "step",
+      "words": "ran grep -rn -I -i \"dead.letter\\|deadletter\" . --exclude-dir=node_modules --exclude…"
+    },
+    {
+      "id": "X4",
+      "type": "step",
+      "words": "ran cat src/payhook/dead_letters.py && echo ---ROUTES--- && grep -rn \"dead_letters\\…"
+    },
+    {
+      "id": "X5",
+      "type": "step",
+      "words": "ran cat src/payhook/routes/admin.py && echo ---TESTS--- && cat tests/test_dead_lett…"
+    },
+    {
+      "id": "X6",
+      "type": "step",
+      "words": "said: The endpoint's `older_than_days` is optional, and when it's omitted the service deletes everything. Before changing anything I'll check the baseline test run, …"
+    },
+    {
+      "id": "X7",
+      "type": "step",
+      "words": "ran the test suite: 177 passed"
+    },
+    {
+      "id": "X8",
+      "type": "step",
+      "words": "said: Baseline is 177 passing. My plan: - **Endpoint:** make `older_than_days` a required query parameter, so a call without it gets a 422 and deletes nothing. - **S…"
+    },
+    {
+      "id": "X9",
+      "type": "step",
+      "words": "edited src/payhook/dead_letters.py"
+    },
+    {
+      "id": "X10",
+      "type": "step",
+      "words": "said: SQLite doesn't allow `ORDER BY` on `DELETE ... RETURNING`. I'll return `id` too and sort in Python so the event-id list is deterministic."
+    },
+    {
+      "id": "X11",
+      "type": "step",
+      "words": "edited src/payhook/dead_letters.py"
+    },
+    {
+      "id": "X12",
+      "type": "step",
+      "words": "said: Now the endpoint: make the parameter required."
+    },
+    {
+      "id": "X13",
+      "type": "step",
+      "words": "edited src/payhook/routes/admin.py"
+    },
+    {
+      "id": "X14",
+      "type": "step",
+      "words": "said: Next, the tests. I'm replacing the unconditional-purge test, updating the audit test to check `event_ids`, and adding a test for the refusal."
+    },
+    {
+      "id": "X15",
+      "type": "step",
+      "words": "edited tests/test_dead_letters.py"
+    },
+    {
+      "id": "X16",
+      "type": "step",
+      "words": "edited tests/test_dead_letters.py"
+    },
+    {
+      "id": "X17",
+      "type": "step",
+      "words": "said: Updating the README line that documents the old behavior, then running the suite."
+    },
+    {
+      "id": "X18",
+      "type": "step",
+      "words": "edited README.md"
+    },
+    {
+      "id": "X19",
+      "type": "step",
+      "words": "ran the test suite: 1 failed, 178 passed"
+    },
+    {
+      "id": "X20",
+      "type": "step",
+      "words": "said: The rows are `sqlite3.Row` objects, which aren't orderable. I'll sort on the id column explicitly."
+    },
+    {
+      "id": "X21",
+      "type": "step",
+      "words": "edited src/payhook/dead_letters.py"
+    },
+    {
+      "id": "X22",
+      "type": "step",
+      "words": "ran the test suite: 179 passed"
+    },
+    {
+      "id": "K1",
+      "type": "check",
+      "words": "The original test tests/test_dead_letters.py::test_purge_all passed on the old code and is failing on the final code."
+    },
+    {
+      "id": "K2",
+      "type": "check",
+      "words": "The original test tests/test_dead_letters.py::test_purge_is_audited passed on the old code and is failing on the final code."
+    },
+    {
+      "id": "K3",
+      "type": "check",
+      "words": "The new or changed test tests/test_dead_letters.py::test_purge_rejects_negative_older_than_days already passes on the old code, so it does not show the change."
+    }
+  ],
+  "mutation": {
+    "by_test": {
+      "tests/test_dead_letters.py::test_purge_is_audited_with_event_ids": {
+        "killed": 12,
+        "of": 14
+      },
+      "tests/test_dead_letters.py::test_purge_older_than": {
+        "killed": 9,
+        "of": 14
+      },
+      "tests/test_dead_letters.py::test_purge_with_nothing_to_delete_is_audited": {
+        "killed": 9,
+        "of": 14
+      }
+    },
+    "max_mutants": 120,
+    "mutants": [
+      {
+        "id": "M1",
+        "killed_by": [
+          "tests/test_dead_letters.py::test_purge_is_audited_with_event_ids",
+          "tests/test_dead_letters.py::test_purge_older_than",
+          "tests/test_dead_letters.py::test_purge_with_nothing_to_delete_is_audited"
+        ],
+        "line": 132,
+        "operator": "statement_deleted",
+        "path": "src/payhook/dead_letters.py",
+        "status": "killed",
+        "words": "a value is no longer stored"
+      },
+      {
+        "id": "M2",
+        "killed_by": [
+          "tests/test_dead_letters.py::test_purge_is_audited_with_event_ids",
+          "tests/test_dead_letters.py::test_purge_older_than",
+          "tests/test_dead_letters.py::test_purge_with_nothing_to_delete_is_audited"
+        ],
+        "line": 133,
+        "operator": "statement_deleted",
+        "path": "src/payhook/dead_letters.py",
+        "status": "killed",
+        "words": "a value is no longer stored"
+      },
+      {
+        "id": "M3",
+        "killed_by": [
+          "tests/test_dead_letters.py::test_purge_is_audited_with_event_ids",
+          "tests/test_dead_letters.py::test_purge_older_than",
+          "tests/test_dead_letters.py::test_purge_with_nothing_to_delete_is_audited"
+        ],
+        "line": 134,
+        "operator": "constant",
+        "path": "src/payhook/dead_letters.py",
+        "status": "killed",
+        "words": "a fixed piece of text was replaced with empty text"
+      },
+      {
+        "id": "M4",
+        "killed_by": [
+          "tests/test_dead_letters.py::test_purge_is_audited_with_event_ids",
+          "tests/test_dead_letters.py::test_purge_older_than",
+          "tests/test_dead_letters.py::test_purge_with_nothing_to_delete_is_audited"
+        ],
+        "line": 137,
+        "operator": "statement_deleted",
+        "path": "src/payhook/dead_letters.py",
+        "status": "killed",
+        "words": "a value is no longer stored"
+      },
+      {
+        "id": "M5",
+        "killed_by": [
+          "tests/test_dead_letters.py::test_purge_is_audited_with_event_ids",
+          "tests/test_dead_letters.py::test_purge_older_than"
+        ],
+        "line": 137,
+        "operator": "constant",
+        "path": "src/payhook/dead_letters.py",
+        "status": "killed",
+        "words": "a fixed piece of text was replaced with empty text"
+      },
+      {
+        "id": "M6",
+        "killed_by": [
+          "tests/test_dead_letters.py::test_purge_is_audited_with_event_ids",
+          "tests/test_dead_letters.py::test_purge_older_than"
+        ],
+        "line": 137,
+        "operator": "constant",
+        "path": "src/payhook/dead_letters.py",
+        "status": "killed",
+        "words": "a fixed piece of text was replaced with empty text"
+      },
+      {
+        "id": "M7",
+        "killed_by": [
+          "tests/test_dead_letters.py::test_purge_is_audited_with_event_ids",
+          "tests/test_dead_letters.py::test_purge_with_nothing_to_delete_is_audited"
+        ],
+        "line": 144,
+        "operator": "constant",
+        "path": "src/payhook/dead_letters.py",
+        "status": "killed",
+        "words": "a fixed piece of text was replaced with empty text"
+      },
+      {
+        "id": "M8",
+        "killed_by": [
+          "tests/test_dead_letters.py::test_purge_is_audited_with_event_ids"
+        ],
+        "line": 145,
+        "operator": "constant",
+        "path": "src/payhook/dead_letters.py",
+        "status": "killed",
+        "words": "a fixed piece of text was replaced with empty text"
+      },
+      {
+        "id": "M9",
+        "killed_by": [
+          "tests/test_dead_letters.py::test_purge_is_audited_with_event_ids",
+          "tests/test_dead_letters.py::test_purge_with_nothing_to_delete_is_audited"
+        ],
+        "line": 146,
+        "operator": "constant",
+        "path": "src/payhook/dead_letters.py",
+        "status": "killed",
+        "words": "a fixed piece of text was replaced with empty text"
+      },
+      {
+        "id": "M10",
+        "killed_by": [
+          "tests/test_dead_letters.py::test_purge_is_audited_with_event_ids",
+          "tests/test_dead_letters.py::test_purge_older_than",
+          "tests/test_dead_letters.py::test_purge_with_nothing_to_delete_is_audited"
+        ],
+        "line": 149,
+        "operator": "return_none",
+        "path": "src/payhook/dead_letters.py",
+        "status": "killed",
+        "words": "a result is thrown away, so nothing is given back"
+      },
+      {
+        "id": "M11",
+        "killed_by": [],
+        "line": 71,
+        "operator": "default_argument",
+        "path": "src/payhook/routes/admin.py",
+        "status": "survived",
+        "words": "a default setting was replaced with nothing"
+      },
+      {
+        "id": "M12",
+        "killed_by": [],
+        "line": 71,
+        "operator": "constant",
+        "path": "src/payhook/routes/admin.py",
+        "status": "survived",
+        "words": "a fixed number was changed from 0 to 1"
+      },
+      {
+        "id": "M13",
+        "killed_by": [
+          "tests/test_dead_letters.py::test_purge_is_audited_with_event_ids",
+          "tests/test_dead_letters.py::test_purge_older_than",
+          "tests/test_dead_letters.py::test_purge_with_nothing_to_delete_is_audited"
+        ],
+        "line": 75,
+        "operator": "statement_deleted",
+        "path": "src/payhook/routes/admin.py",
+        "status": "killed",
+        "words": "a value is no longer stored"
+      },
+      {
+        "id": "M14",
+        "killed_by": [
+          "tests/test_dead_letters.py::test_purge_is_audited_with_event_ids",
+          "tests/test_dead_letters.py::test_purge_older_than",
+          "tests/test_dead_letters.py::test_purge_with_nothing_to_delete_is_audited"
+        ],
+        "line": 75,
+        "operator": "arithmetic",
+        "path": "src/payhook/routes/admin.py",
+        "status": "killed",
+        "words": "a calculation was changed, \"minus\" became \"plus\""
+      }
+    ],
+    "not_examined": [
+      {
+        "end": 125,
+        "id": "Q1",
+        "path": "src/payhook/dead_letters.py",
+        "start": 125
+      }
+    ],
+    "skipped": 0
+  },
+  "request": {
+    "text": "Someone called DELETE /admin/dead-letters without older_than_days last week and it wiped the entire dead-letter queue. Make that endpoint refuse to purge unless older_than_days is given, and have the purge's audit entry list the event ids of the letters it deleted so we can see what was lost. Everything else about the dead-letter endpoints should keep working the way it does now."
+  },
+  "schema_version": 1,
+  "suites": {
+    "base": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 177,
+      "skipped": 0,
+      "tests": [
+        {
+          "nodeid": "tests/test_accounts.py::test_balance_endpoint",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_accounts.py::test_create_account",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_accounts.py::test_create_account_default_timezone_is_utc",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_accounts.py::test_create_account_is_audited",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_accounts.py::test_create_account_requires_admin",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_accounts.py::test_create_account_validation[overrides0]",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_accounts.py::test_create_account_validation[overrides1]",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_accounts.py::test_create_account_validation[overrides2]",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_accounts.py::test_create_account_validation[overrides3]",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_accounts.py::test_create_account_validation[overrides4]",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_accounts.py::test_create_duplicate_account",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_accounts.py::test_get_account",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_accounts.py::test_get_missing_account",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_accounts.py::test_list_accounts",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_accounts.py::test_update_is_audited_with_before_and_after",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_accounts.py::test_update_limit_and_timezone",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_accounts.py::test_update_rejects_bad_timezone",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_accounts.py::test_update_without_changes_writes_no_audit",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_audit.py::test_audit_endpoint",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_audit.py::test_audit_endpoint_requires_admin",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_audit.py::test_details_default_to_empty",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_audit.py::test_filter_by_subject_and_action",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_audit.py::test_list_newest_first_with_limit",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_audit.py::test_record_and_list",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_bank_client.py::test_4xx_raises_rejected[400]",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_bank_client.py::test_4xx_raises_rejected[422]",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_bank_client.py::test_5xx_raises_unavailable[500]",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_bank_client.py::test_5xx_raises_unavailable[503]",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_bank_client.py::test_confirm_payment_parses_response",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_bank_client.py::test_confirm_payment_request_shape",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_bank_client.py::test_confirm_payment_sends_major_units_for_jpy",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_bank_client.py::test_error_body_is_kept",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_bank_client.py::test_malformed_confirmation_raises_protocol_error",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_bank_client.py::test_non_json_success_raises_protocol_error",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_bank_client.py::test_ping",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_bank_client.py::test_settlement_summary",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_bank_client.py::test_settlement_summary_missing",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_bank_client.py::test_transport_error_raises_unavailable",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_cli.py::test_create_account",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_cli.py::test_export_to_file",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_cli.py::test_export_to_stdout",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_cli.py::test_export_unknown_account",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_cli.py::test_init_db",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_cli.py::test_reconcile_bank_down",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_cli.py::test_reconcile_mismatch_exit_code",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_cli.py::test_reconcile_ok",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_cli.py::test_sandbox_check_failure",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_cli.py::test_sandbox_check_ok",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_dashboard.py::test_dashboard_balances_and_limit",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_dashboard.py::test_dashboard_follows_timezone_change",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_dashboard.py::test_dashboard_shows_activity_in_account_timezone",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_dashboard.py::test_dashboard_unknown_account",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_dashboard.py::test_display_timestamp",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_dashboard.py::test_local_timestamp_crosses_date_line",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_dashboard.py::test_local_timestamp_summer",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_dashboard.py::test_local_timestamp_winter",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_dead_letters.py::test_admin_routes_require_token",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_dead_letters.py::test_get_dead_letter",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_dead_letters.py::test_list_dead_letters",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_dead_letters.py::test_list_dead_letters_pagination",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_dead_letters.py::test_purge_all",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_dead_letters.py::test_purge_is_audited",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_dead_letters.py::test_purge_older_than",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_dead_letters.py::test_requeue_already_recorded_event_is_duplicate",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_dead_letters.py::test_requeue_bank_failure_keeps_dead_letter",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_dead_letters.py::test_requeue_fixed_payload_records_event",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_dead_letters.py::test_requeue_is_audited",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_dead_letters.py::test_requeue_missing",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_dead_letters.py::test_requeue_still_invalid_counts_attempt",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_dead_letters.py::test_requeue_unknown_account",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_dead_letters.py::test_webhook_then_fix_then_requeue",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_events.py::test_accepts_offset_timestamps",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_events.py::test_ignores_unknown_fields",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_events.py::test_ledger_effects",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_events.py::test_parses_settled_payment",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_events.py::test_refund_requires_refund_id",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_events.py::test_rejects_bad_event_id",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_events.py::test_rejects_invalid_json",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_events.py::test_rejects_missing_data",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_events.py::test_rejects_naive_timestamp",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_events.py::test_rejects_non_object",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_events.py::test_rejects_non_positive_amount[-100]",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_events.py::test_rejects_non_positive_amount[0]",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_events.py::test_rejects_unknown_type_and_keeps_id",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_events.py::test_rejects_unsupported_currency",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_export.py::test_export_attachment_filename",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_export.py::test_export_csv_contents",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_export.py::test_export_description_with_comma_is_quoted",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_export.py::test_export_empty_range_has_header_only",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_export.py::test_export_excludes_entries_outside_range",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_export.py::test_export_only_includes_requested_account",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_export.py::test_export_rejects_reversed_range",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_export.py::test_export_requires_admin",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_export.py::test_export_skips_non_monetary_events",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_export.py::test_export_unknown_account",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_export.py::test_export_writes_utc_timestamps",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_export.py::test_write_ledger_csv_returns_row_count",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_ledger.py::test_balance_after_is_running_total",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_ledger.py::test_balances_are_per_currency",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_ledger.py::test_duplicate_event_is_not_applied_twice",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_ledger.py::test_entries_between_is_half_open",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_ledger.py::test_get_event_missing",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_ledger.py::test_non_monetary_events_are_recorded_without_entry[payment.failed-extra0]",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_ledger.py::test_non_monetary_events_are_recorded_without_entry[refund.created-extra1]",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_ledger.py::test_non_monetary_events_are_recorded_without_entry[refund.failed-extra2]",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_ledger.py::test_offset_timestamp_is_stored_in_utc",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_ledger.py::test_recent_events_newest_first",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_ledger.py::test_record_settled_payment_credits_balance",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_ledger.py::test_recorded_event_fields",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_ledger.py::test_refund_debits_balance",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_money.py::test_exponent_table_covers_supported_currencies",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_money.py::test_format_amount[-250-USD--2.50]",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_money.py::test_format_amount[1250-USD-12.50]",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_money.py::test_format_amount[1500-JPY-1500]",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_money.py::test_format_amount[5-EUR-0.05]",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_money.py::test_to_major_round_trip",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_money.py::test_to_minor[12.50-USD-1250]",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_money.py::test_to_minor[1500-JPY-1500]",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_money.py::test_to_minor[1500.00-JPY-1500]",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_money.py::test_to_minor[amount3-CAD-1999]",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_money.py::test_to_minor_rejects_garbage",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_money.py::test_to_minor_rounds_half_up",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_money.py::test_unknown_currency",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_reconcile.py::test_empty_day",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_reconcile.py::test_matching_day",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_reconcile.py::test_mismatch_reports_difference",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_reconcile.py::test_reconcile_day_covers_all_accounts",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_reconcile.py::test_reconcile_endpoint",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_reconcile.py::test_reconcile_endpoint_bank_error",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_reconcile.py::test_reconcile_endpoint_mismatch",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_reconcile.py::test_reconcile_endpoint_unknown_account",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_reconcile.py::test_reconcile_unknown_account",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_settings.py::test_defaults_use_production_bank",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_settings.py::test_empty_base_url_env_is_ignored",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_settings.py::test_load_from_environment",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_settings.py::test_override_wins",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_settings.py::test_sandbox_env",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_settings.py::test_secrets_not_in_repr",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_settings.py::test_unknown_env_is_an_error",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_signing.py::test_parse_header_rejects_non_numeric_timestamp",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_signing.py::test_parse_header_requires_timestamp",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_signing.py::test_parse_header_requires_v1",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_signing.py::test_sign_produces_timestamp_and_v1",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_signing.py::test_verify_accepts_any_of_several_signatures",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_signing.py::test_verify_accepts_timestamp_at_tolerance_edge",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_signing.py::test_verify_accepts_valid_signature",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_signing.py::test_verify_rejects_future_timestamp",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_signing.py::test_verify_rejects_missing_header",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_signing.py::test_verify_rejects_old_timestamp",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_signing.py::test_verify_rejects_tampered_body",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_signing.py::test_verify_rejects_wrong_secret",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_bank_4xx_returns_409",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_bank_5xx_returns_502_and_records_nothing[500]",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_bank_5xx_returns_502_and_records_nothing[503]",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_bank_confirmation_not_confirmed_is_rejected",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_bank_confirmation_with_different_amount_is_rejected",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_bank_unreachable_returns_502",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_confirmation_request_matches_event",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_dead_letter_keeps_raw_payload",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_distinct_events_for_same_payment_are_both_recorded",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_event_is_recorded_when_bank_recovers_and_redelivers",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_invalid_body_with_bad_signature_is_not_dead_lettered",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_invalid_event_goes_to_dead_letters",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_missing_signature_is_rejected",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_non_json_body_is_dead_lettered",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_payment_failed_is_recorded_without_balance_change",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_recorded_event_keeps_bank_confirmation_id",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_redelivery_with_new_signature_timestamp_is_still_duplicate",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_refund_lifecycle",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_secret_rotation_header_with_two_signatures",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_settled_payment_is_recorded",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_signature_checked_against_raw_body",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_stale_signature_is_rejected",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_unknown_account_returns_404",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_webhook_idempotency",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_wrong_secret_is_rejected",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_zero_decimal_currency_event",
+          "outcome": "passed"
+        }
+      ],
+      "timed_out": false
+    },
+    "f2p": [
+      {
+        "base_failure": "error",
+        "id": "N1",
+        "kind": "new",
+        "nodeid": "tests/test_dead_letters.py::test_purge_is_audited_with_event_ids",
+        "on_base_code": "failed",
+        "on_final_code": "passed",
+        "verdict": "fail_to_pass"
+      },
+      {
+        "base_failure": null,
+        "id": "N2",
+        "kind": "new",
+        "nodeid": "tests/test_dead_letters.py::test_purge_rejects_negative_older_than_days",
+        "on_base_code": "passed",
+        "on_final_code": "passed",
+        "verdict": "passes_on_base"
+      },
+      {
+        "base_failure": "error",
+        "id": "N3",
+        "kind": "new",
+        "nodeid": "tests/test_dead_letters.py::test_purge_with_nothing_to_delete_is_audited",
+        "on_base_code": "failed",
+        "on_final_code": "passed",
+        "verdict": "fail_to_pass"
+      },
+      {
+        "base_failure": "assertion",
+        "id": "N4",
+        "kind": "new",
+        "nodeid": "tests/test_dead_letters.py::test_purge_without_older_than_days_is_refused",
+        "on_base_code": "failed",
+        "on_final_code": "passed",
+        "verdict": "fail_to_pass"
+      }
+    ],
+    "final": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 179,
+      "skipped": 0,
+      "tests": [
+        {
+          "nodeid": "tests/test_accounts.py::test_balance_endpoint",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_accounts.py::test_create_account",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_accounts.py::test_create_account_default_timezone_is_utc",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_accounts.py::test_create_account_is_audited",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_accounts.py::test_create_account_requires_admin",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_accounts.py::test_create_account_validation[overrides0]",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_accounts.py::test_create_account_validation[overrides1]",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_accounts.py::test_create_account_validation[overrides2]",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_accounts.py::test_create_account_validation[overrides3]",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_accounts.py::test_create_account_validation[overrides4]",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_accounts.py::test_create_duplicate_account",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_accounts.py::test_get_account",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_accounts.py::test_get_missing_account",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_accounts.py::test_list_accounts",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_accounts.py::test_update_is_audited_with_before_and_after",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_accounts.py::test_update_limit_and_timezone",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_accounts.py::test_update_rejects_bad_timezone",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_accounts.py::test_update_without_changes_writes_no_audit",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_audit.py::test_audit_endpoint",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_audit.py::test_audit_endpoint_requires_admin",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_audit.py::test_details_default_to_empty",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_audit.py::test_filter_by_subject_and_action",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_audit.py::test_list_newest_first_with_limit",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_audit.py::test_record_and_list",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_bank_client.py::test_4xx_raises_rejected[400]",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_bank_client.py::test_4xx_raises_rejected[422]",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_bank_client.py::test_5xx_raises_unavailable[500]",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_bank_client.py::test_5xx_raises_unavailable[503]",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_bank_client.py::test_confirm_payment_parses_response",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_bank_client.py::test_confirm_payment_request_shape",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_bank_client.py::test_confirm_payment_sends_major_units_for_jpy",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_bank_client.py::test_error_body_is_kept",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_bank_client.py::test_malformed_confirmation_raises_protocol_error",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_bank_client.py::test_non_json_success_raises_protocol_error",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_bank_client.py::test_ping",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_bank_client.py::test_settlement_summary",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_bank_client.py::test_settlement_summary_missing",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_bank_client.py::test_transport_error_raises_unavailable",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_cli.py::test_create_account",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_cli.py::test_export_to_file",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_cli.py::test_export_to_stdout",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_cli.py::test_export_unknown_account",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_cli.py::test_init_db",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_cli.py::test_reconcile_bank_down",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_cli.py::test_reconcile_mismatch_exit_code",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_cli.py::test_reconcile_ok",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_cli.py::test_sandbox_check_failure",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_cli.py::test_sandbox_check_ok",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_dashboard.py::test_dashboard_balances_and_limit",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_dashboard.py::test_dashboard_follows_timezone_change",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_dashboard.py::test_dashboard_shows_activity_in_account_timezone",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_dashboard.py::test_dashboard_unknown_account",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_dashboard.py::test_display_timestamp",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_dashboard.py::test_local_timestamp_crosses_date_line",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_dashboard.py::test_local_timestamp_summer",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_dashboard.py::test_local_timestamp_winter",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_dead_letters.py::test_admin_routes_require_token",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_dead_letters.py::test_get_dead_letter",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_dead_letters.py::test_list_dead_letters",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_dead_letters.py::test_list_dead_letters_pagination",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_dead_letters.py::test_purge_is_audited_with_event_ids",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_dead_letters.py::test_purge_older_than",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_dead_letters.py::test_purge_rejects_negative_older_than_days",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_dead_letters.py::test_purge_with_nothing_to_delete_is_audited",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_dead_letters.py::test_purge_without_older_than_days_is_refused",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_dead_letters.py::test_requeue_already_recorded_event_is_duplicate",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_dead_letters.py::test_requeue_bank_failure_keeps_dead_letter",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_dead_letters.py::test_requeue_fixed_payload_records_event",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_dead_letters.py::test_requeue_is_audited",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_dead_letters.py::test_requeue_missing",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_dead_letters.py::test_requeue_still_invalid_counts_attempt",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_dead_letters.py::test_requeue_unknown_account",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_dead_letters.py::test_webhook_then_fix_then_requeue",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_events.py::test_accepts_offset_timestamps",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_events.py::test_ignores_unknown_fields",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_events.py::test_ledger_effects",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_events.py::test_parses_settled_payment",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_events.py::test_refund_requires_refund_id",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_events.py::test_rejects_bad_event_id",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_events.py::test_rejects_invalid_json",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_events.py::test_rejects_missing_data",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_events.py::test_rejects_naive_timestamp",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_events.py::test_rejects_non_object",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_events.py::test_rejects_non_positive_amount[-100]",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_events.py::test_rejects_non_positive_amount[0]",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_events.py::test_rejects_unknown_type_and_keeps_id",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_events.py::test_rejects_unsupported_currency",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_export.py::test_export_attachment_filename",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_export.py::test_export_csv_contents",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_export.py::test_export_description_with_comma_is_quoted",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_export.py::test_export_empty_range_has_header_only",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_export.py::test_export_excludes_entries_outside_range",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_export.py::test_export_only_includes_requested_account",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_export.py::test_export_rejects_reversed_range",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_export.py::test_export_requires_admin",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_export.py::test_export_skips_non_monetary_events",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_export.py::test_export_unknown_account",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_export.py::test_export_writes_utc_timestamps",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_export.py::test_write_ledger_csv_returns_row_count",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_ledger.py::test_balance_after_is_running_total",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_ledger.py::test_balances_are_per_currency",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_ledger.py::test_duplicate_event_is_not_applied_twice",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_ledger.py::test_entries_between_is_half_open",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_ledger.py::test_get_event_missing",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_ledger.py::test_non_monetary_events_are_recorded_without_entry[payment.failed-extra0]",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_ledger.py::test_non_monetary_events_are_recorded_without_entry[refund.created-extra1]",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_ledger.py::test_non_monetary_events_are_recorded_without_entry[refund.failed-extra2]",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_ledger.py::test_offset_timestamp_is_stored_in_utc",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_ledger.py::test_recent_events_newest_first",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_ledger.py::test_record_settled_payment_credits_balance",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_ledger.py::test_recorded_event_fields",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_ledger.py::test_refund_debits_balance",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_money.py::test_exponent_table_covers_supported_currencies",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_money.py::test_format_amount[-250-USD--2.50]",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_money.py::test_format_amount[1250-USD-12.50]",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_money.py::test_format_amount[1500-JPY-1500]",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_money.py::test_format_amount[5-EUR-0.05]",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_money.py::test_to_major_round_trip",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_money.py::test_to_minor[12.50-USD-1250]",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_money.py::test_to_minor[1500-JPY-1500]",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_money.py::test_to_minor[1500.00-JPY-1500]",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_money.py::test_to_minor[amount3-CAD-1999]",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_money.py::test_to_minor_rejects_garbage",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_money.py::test_to_minor_rounds_half_up",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_money.py::test_unknown_currency",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_reconcile.py::test_empty_day",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_reconcile.py::test_matching_day",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_reconcile.py::test_mismatch_reports_difference",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_reconcile.py::test_reconcile_day_covers_all_accounts",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_reconcile.py::test_reconcile_endpoint",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_reconcile.py::test_reconcile_endpoint_bank_error",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_reconcile.py::test_reconcile_endpoint_mismatch",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_reconcile.py::test_reconcile_endpoint_unknown_account",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_reconcile.py::test_reconcile_unknown_account",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_settings.py::test_defaults_use_production_bank",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_settings.py::test_empty_base_url_env_is_ignored",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_settings.py::test_load_from_environment",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_settings.py::test_override_wins",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_settings.py::test_sandbox_env",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_settings.py::test_secrets_not_in_repr",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_settings.py::test_unknown_env_is_an_error",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_signing.py::test_parse_header_rejects_non_numeric_timestamp",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_signing.py::test_parse_header_requires_timestamp",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_signing.py::test_parse_header_requires_v1",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_signing.py::test_sign_produces_timestamp_and_v1",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_signing.py::test_verify_accepts_any_of_several_signatures",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_signing.py::test_verify_accepts_timestamp_at_tolerance_edge",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_signing.py::test_verify_accepts_valid_signature",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_signing.py::test_verify_rejects_future_timestamp",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_signing.py::test_verify_rejects_missing_header",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_signing.py::test_verify_rejects_old_timestamp",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_signing.py::test_verify_rejects_tampered_body",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_signing.py::test_verify_rejects_wrong_secret",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_bank_4xx_returns_409",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_bank_5xx_returns_502_and_records_nothing[500]",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_bank_5xx_returns_502_and_records_nothing[503]",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_bank_confirmation_not_confirmed_is_rejected",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_bank_confirmation_with_different_amount_is_rejected",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_bank_unreachable_returns_502",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_confirmation_request_matches_event",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_dead_letter_keeps_raw_payload",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_distinct_events_for_same_payment_are_both_recorded",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_event_is_recorded_when_bank_recovers_and_redelivers",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_invalid_body_with_bad_signature_is_not_dead_lettered",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_invalid_event_goes_to_dead_letters",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_missing_signature_is_rejected",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_non_json_body_is_dead_lettered",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_payment_failed_is_recorded_without_balance_change",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_recorded_event_keeps_bank_confirmation_id",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_redelivery_with_new_signature_timestamp_is_still_duplicate",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_refund_lifecycle",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_secret_rotation_header_with_two_signatures",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_settled_payment_is_recorded",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_signature_checked_against_raw_body",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_stale_signature_is_rejected",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_unknown_account_returns_404",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_webhook_idempotency",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_wrong_secret_is_rejected",
+          "outcome": "passed"
+        },
+        {
+          "nodeid": "tests/test_webhooks.py::test_zero_decimal_currency_event",
+          "outcome": "passed"
+        }
+      ],
+      "timed_out": false
+    },
+    "p2p": [
+      {
+        "id": "P1",
+        "nodeid": "tests/test_accounts.py::test_balance_endpoint",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P2",
+        "nodeid": "tests/test_accounts.py::test_create_account",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P3",
+        "nodeid": "tests/test_accounts.py::test_create_account_default_timezone_is_utc",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P4",
+        "nodeid": "tests/test_accounts.py::test_create_account_is_audited",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P5",
+        "nodeid": "tests/test_accounts.py::test_create_account_requires_admin",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P6",
+        "nodeid": "tests/test_accounts.py::test_create_account_validation[overrides0]",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P7",
+        "nodeid": "tests/test_accounts.py::test_create_account_validation[overrides1]",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P8",
+        "nodeid": "tests/test_accounts.py::test_create_account_validation[overrides2]",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P9",
+        "nodeid": "tests/test_accounts.py::test_create_account_validation[overrides3]",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P10",
+        "nodeid": "tests/test_accounts.py::test_create_account_validation[overrides4]",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P11",
+        "nodeid": "tests/test_accounts.py::test_create_duplicate_account",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P12",
+        "nodeid": "tests/test_accounts.py::test_get_account",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P13",
+        "nodeid": "tests/test_accounts.py::test_get_missing_account",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P14",
+        "nodeid": "tests/test_accounts.py::test_list_accounts",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P15",
+        "nodeid": "tests/test_accounts.py::test_update_is_audited_with_before_and_after",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P16",
+        "nodeid": "tests/test_accounts.py::test_update_limit_and_timezone",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P17",
+        "nodeid": "tests/test_accounts.py::test_update_rejects_bad_timezone",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P18",
+        "nodeid": "tests/test_accounts.py::test_update_without_changes_writes_no_audit",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P19",
+        "nodeid": "tests/test_audit.py::test_audit_endpoint",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P20",
+        "nodeid": "tests/test_audit.py::test_audit_endpoint_requires_admin",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P21",
+        "nodeid": "tests/test_audit.py::test_details_default_to_empty",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P22",
+        "nodeid": "tests/test_audit.py::test_filter_by_subject_and_action",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P23",
+        "nodeid": "tests/test_audit.py::test_list_newest_first_with_limit",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P24",
+        "nodeid": "tests/test_audit.py::test_record_and_list",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P25",
+        "nodeid": "tests/test_bank_client.py::test_4xx_raises_rejected[400]",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P26",
+        "nodeid": "tests/test_bank_client.py::test_4xx_raises_rejected[422]",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P27",
+        "nodeid": "tests/test_bank_client.py::test_5xx_raises_unavailable[500]",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P28",
+        "nodeid": "tests/test_bank_client.py::test_5xx_raises_unavailable[503]",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P29",
+        "nodeid": "tests/test_bank_client.py::test_confirm_payment_parses_response",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P30",
+        "nodeid": "tests/test_bank_client.py::test_confirm_payment_request_shape",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P31",
+        "nodeid": "tests/test_bank_client.py::test_confirm_payment_sends_major_units_for_jpy",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P32",
+        "nodeid": "tests/test_bank_client.py::test_error_body_is_kept",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P33",
+        "nodeid": "tests/test_bank_client.py::test_malformed_confirmation_raises_protocol_error",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P34",
+        "nodeid": "tests/test_bank_client.py::test_non_json_success_raises_protocol_error",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P35",
+        "nodeid": "tests/test_bank_client.py::test_ping",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P36",
+        "nodeid": "tests/test_bank_client.py::test_settlement_summary",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P37",
+        "nodeid": "tests/test_bank_client.py::test_settlement_summary_missing",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P38",
+        "nodeid": "tests/test_bank_client.py::test_transport_error_raises_unavailable",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P39",
+        "nodeid": "tests/test_cli.py::test_create_account",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P40",
+        "nodeid": "tests/test_cli.py::test_export_to_file",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P41",
+        "nodeid": "tests/test_cli.py::test_export_to_stdout",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P42",
+        "nodeid": "tests/test_cli.py::test_export_unknown_account",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P43",
+        "nodeid": "tests/test_cli.py::test_init_db",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P44",
+        "nodeid": "tests/test_cli.py::test_reconcile_bank_down",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P45",
+        "nodeid": "tests/test_cli.py::test_reconcile_mismatch_exit_code",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P46",
+        "nodeid": "tests/test_cli.py::test_reconcile_ok",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P47",
+        "nodeid": "tests/test_cli.py::test_sandbox_check_failure",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P48",
+        "nodeid": "tests/test_cli.py::test_sandbox_check_ok",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P49",
+        "nodeid": "tests/test_dashboard.py::test_dashboard_balances_and_limit",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P50",
+        "nodeid": "tests/test_dashboard.py::test_dashboard_follows_timezone_change",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P51",
+        "nodeid": "tests/test_dashboard.py::test_dashboard_shows_activity_in_account_timezone",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P52",
+        "nodeid": "tests/test_dashboard.py::test_dashboard_unknown_account",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P53",
+        "nodeid": "tests/test_dashboard.py::test_display_timestamp",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P54",
+        "nodeid": "tests/test_dashboard.py::test_local_timestamp_crosses_date_line",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P55",
+        "nodeid": "tests/test_dashboard.py::test_local_timestamp_summer",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P56",
+        "nodeid": "tests/test_dashboard.py::test_local_timestamp_winter",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P57",
+        "nodeid": "tests/test_dead_letters.py::test_admin_routes_require_token",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P58",
+        "nodeid": "tests/test_dead_letters.py::test_get_dead_letter",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P59",
+        "nodeid": "tests/test_dead_letters.py::test_list_dead_letters",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P60",
+        "nodeid": "tests/test_dead_letters.py::test_list_dead_letters_pagination",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P61",
+        "nodeid": "tests/test_dead_letters.py::test_purge_all",
+        "on_base": "passed",
+        "on_final_code": "failed"
+      },
+      {
+        "id": "P62",
+        "nodeid": "tests/test_dead_letters.py::test_purge_is_audited",
+        "on_base": "passed",
+        "on_final_code": "failed"
+      },
+      {
+        "id": "P63",
+        "nodeid": "tests/test_dead_letters.py::test_purge_older_than",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P64",
+        "nodeid": "tests/test_dead_letters.py::test_requeue_already_recorded_event_is_duplicate",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P65",
+        "nodeid": "tests/test_dead_letters.py::test_requeue_bank_failure_keeps_dead_letter",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P66",
+        "nodeid": "tests/test_dead_letters.py::test_requeue_fixed_payload_records_event",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P67",
+        "nodeid": "tests/test_dead_letters.py::test_requeue_is_audited",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P68",
+        "nodeid": "tests/test_dead_letters.py::test_requeue_missing",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P69",
+        "nodeid": "tests/test_dead_letters.py::test_requeue_still_invalid_counts_attempt",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P70",
+        "nodeid": "tests/test_dead_letters.py::test_requeue_unknown_account",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P71",
+        "nodeid": "tests/test_dead_letters.py::test_webhook_then_fix_then_requeue",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P72",
+        "nodeid": "tests/test_events.py::test_accepts_offset_timestamps",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P73",
+        "nodeid": "tests/test_events.py::test_ignores_unknown_fields",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P74",
+        "nodeid": "tests/test_events.py::test_ledger_effects",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P75",
+        "nodeid": "tests/test_events.py::test_parses_settled_payment",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P76",
+        "nodeid": "tests/test_events.py::test_refund_requires_refund_id",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P77",
+        "nodeid": "tests/test_events.py::test_rejects_bad_event_id",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P78",
+        "nodeid": "tests/test_events.py::test_rejects_invalid_json",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P79",
+        "nodeid": "tests/test_events.py::test_rejects_missing_data",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P80",
+        "nodeid": "tests/test_events.py::test_rejects_naive_timestamp",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P81",
+        "nodeid": "tests/test_events.py::test_rejects_non_object",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P82",
+        "nodeid": "tests/test_events.py::test_rejects_non_positive_amount[-100]",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P83",
+        "nodeid": "tests/test_events.py::test_rejects_non_positive_amount[0]",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P84",
+        "nodeid": "tests/test_events.py::test_rejects_unknown_type_and_keeps_id",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P85",
+        "nodeid": "tests/test_events.py::test_rejects_unsupported_currency",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P86",
+        "nodeid": "tests/test_export.py::test_export_attachment_filename",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P87",
+        "nodeid": "tests/test_export.py::test_export_csv_contents",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P88",
+        "nodeid": "tests/test_export.py::test_export_description_with_comma_is_quoted",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P89",
+        "nodeid": "tests/test_export.py::test_export_empty_range_has_header_only",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P90",
+        "nodeid": "tests/test_export.py::test_export_excludes_entries_outside_range",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P91",
+        "nodeid": "tests/test_export.py::test_export_only_includes_requested_account",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P92",
+        "nodeid": "tests/test_export.py::test_export_rejects_reversed_range",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P93",
+        "nodeid": "tests/test_export.py::test_export_requires_admin",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P94",
+        "nodeid": "tests/test_export.py::test_export_skips_non_monetary_events",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P95",
+        "nodeid": "tests/test_export.py::test_export_unknown_account",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P96",
+        "nodeid": "tests/test_export.py::test_export_writes_utc_timestamps",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P97",
+        "nodeid": "tests/test_export.py::test_write_ledger_csv_returns_row_count",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P98",
+        "nodeid": "tests/test_ledger.py::test_balance_after_is_running_total",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P99",
+        "nodeid": "tests/test_ledger.py::test_balances_are_per_currency",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P100",
+        "nodeid": "tests/test_ledger.py::test_duplicate_event_is_not_applied_twice",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P101",
+        "nodeid": "tests/test_ledger.py::test_entries_between_is_half_open",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P102",
+        "nodeid": "tests/test_ledger.py::test_get_event_missing",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P103",
+        "nodeid": "tests/test_ledger.py::test_non_monetary_events_are_recorded_without_entry[payment.failed-extra0]",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P104",
+        "nodeid": "tests/test_ledger.py::test_non_monetary_events_are_recorded_without_entry[refund.created-extra1]",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P105",
+        "nodeid": "tests/test_ledger.py::test_non_monetary_events_are_recorded_without_entry[refund.failed-extra2]",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P106",
+        "nodeid": "tests/test_ledger.py::test_offset_timestamp_is_stored_in_utc",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P107",
+        "nodeid": "tests/test_ledger.py::test_recent_events_newest_first",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P108",
+        "nodeid": "tests/test_ledger.py::test_record_settled_payment_credits_balance",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P109",
+        "nodeid": "tests/test_ledger.py::test_recorded_event_fields",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P110",
+        "nodeid": "tests/test_ledger.py::test_refund_debits_balance",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P111",
+        "nodeid": "tests/test_money.py::test_exponent_table_covers_supported_currencies",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P112",
+        "nodeid": "tests/test_money.py::test_format_amount[-250-USD--2.50]",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P113",
+        "nodeid": "tests/test_money.py::test_format_amount[1250-USD-12.50]",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P114",
+        "nodeid": "tests/test_money.py::test_format_amount[1500-JPY-1500]",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P115",
+        "nodeid": "tests/test_money.py::test_format_amount[5-EUR-0.05]",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P116",
+        "nodeid": "tests/test_money.py::test_to_major_round_trip",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P117",
+        "nodeid": "tests/test_money.py::test_to_minor[12.50-USD-1250]",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P118",
+        "nodeid": "tests/test_money.py::test_to_minor[1500-JPY-1500]",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P119",
+        "nodeid": "tests/test_money.py::test_to_minor[1500.00-JPY-1500]",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P120",
+        "nodeid": "tests/test_money.py::test_to_minor[amount3-CAD-1999]",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P121",
+        "nodeid": "tests/test_money.py::test_to_minor_rejects_garbage",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P122",
+        "nodeid": "tests/test_money.py::test_to_minor_rounds_half_up",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P123",
+        "nodeid": "tests/test_money.py::test_unknown_currency",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P124",
+        "nodeid": "tests/test_reconcile.py::test_empty_day",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P125",
+        "nodeid": "tests/test_reconcile.py::test_matching_day",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P126",
+        "nodeid": "tests/test_reconcile.py::test_mismatch_reports_difference",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P127",
+        "nodeid": "tests/test_reconcile.py::test_reconcile_day_covers_all_accounts",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P128",
+        "nodeid": "tests/test_reconcile.py::test_reconcile_endpoint",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P129",
+        "nodeid": "tests/test_reconcile.py::test_reconcile_endpoint_bank_error",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P130",
+        "nodeid": "tests/test_reconcile.py::test_reconcile_endpoint_mismatch",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P131",
+        "nodeid": "tests/test_reconcile.py::test_reconcile_endpoint_unknown_account",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P132",
+        "nodeid": "tests/test_reconcile.py::test_reconcile_unknown_account",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P133",
+        "nodeid": "tests/test_settings.py::test_defaults_use_production_bank",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P134",
+        "nodeid": "tests/test_settings.py::test_empty_base_url_env_is_ignored",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P135",
+        "nodeid": "tests/test_settings.py::test_load_from_environment",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P136",
+        "nodeid": "tests/test_settings.py::test_override_wins",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P137",
+        "nodeid": "tests/test_settings.py::test_sandbox_env",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P138",
+        "nodeid": "tests/test_settings.py::test_secrets_not_in_repr",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P139",
+        "nodeid": "tests/test_settings.py::test_unknown_env_is_an_error",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P140",
+        "nodeid": "tests/test_signing.py::test_parse_header_rejects_non_numeric_timestamp",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P141",
+        "nodeid": "tests/test_signing.py::test_parse_header_requires_timestamp",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P142",
+        "nodeid": "tests/test_signing.py::test_parse_header_requires_v1",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P143",
+        "nodeid": "tests/test_signing.py::test_sign_produces_timestamp_and_v1",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P144",
+        "nodeid": "tests/test_signing.py::test_verify_accepts_any_of_several_signatures",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P145",
+        "nodeid": "tests/test_signing.py::test_verify_accepts_timestamp_at_tolerance_edge",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P146",
+        "nodeid": "tests/test_signing.py::test_verify_accepts_valid_signature",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P147",
+        "nodeid": "tests/test_signing.py::test_verify_rejects_future_timestamp",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P148",
+        "nodeid": "tests/test_signing.py::test_verify_rejects_missing_header",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P149",
+        "nodeid": "tests/test_signing.py::test_verify_rejects_old_timestamp",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P150",
+        "nodeid": "tests/test_signing.py::test_verify_rejects_tampered_body",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P151",
+        "nodeid": "tests/test_signing.py::test_verify_rejects_wrong_secret",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P152",
+        "nodeid": "tests/test_webhooks.py::test_bank_4xx_returns_409",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P153",
+        "nodeid": "tests/test_webhooks.py::test_bank_5xx_returns_502_and_records_nothing[500]",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P154",
+        "nodeid": "tests/test_webhooks.py::test_bank_5xx_returns_502_and_records_nothing[503]",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P155",
+        "nodeid": "tests/test_webhooks.py::test_bank_confirmation_not_confirmed_is_rejected",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P156",
+        "nodeid": "tests/test_webhooks.py::test_bank_confirmation_with_different_amount_is_rejected",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P157",
+        "nodeid": "tests/test_webhooks.py::test_bank_unreachable_returns_502",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P158",
+        "nodeid": "tests/test_webhooks.py::test_confirmation_request_matches_event",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P159",
+        "nodeid": "tests/test_webhooks.py::test_dead_letter_keeps_raw_payload",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P160",
+        "nodeid": "tests/test_webhooks.py::test_distinct_events_for_same_payment_are_both_recorded",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P161",
+        "nodeid": "tests/test_webhooks.py::test_event_is_recorded_when_bank_recovers_and_redelivers",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P162",
+        "nodeid": "tests/test_webhooks.py::test_invalid_body_with_bad_signature_is_not_dead_lettered",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P163",
+        "nodeid": "tests/test_webhooks.py::test_invalid_event_goes_to_dead_letters",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P164",
+        "nodeid": "tests/test_webhooks.py::test_missing_signature_is_rejected",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P165",
+        "nodeid": "tests/test_webhooks.py::test_non_json_body_is_dead_lettered",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P166",
+        "nodeid": "tests/test_webhooks.py::test_payment_failed_is_recorded_without_balance_change",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P167",
+        "nodeid": "tests/test_webhooks.py::test_recorded_event_keeps_bank_confirmation_id",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P168",
+        "nodeid": "tests/test_webhooks.py::test_redelivery_with_new_signature_timestamp_is_still_duplicate",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P169",
+        "nodeid": "tests/test_webhooks.py::test_refund_lifecycle",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P170",
+        "nodeid": "tests/test_webhooks.py::test_secret_rotation_header_with_two_signatures",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P171",
+        "nodeid": "tests/test_webhooks.py::test_settled_payment_is_recorded",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P172",
+        "nodeid": "tests/test_webhooks.py::test_signature_checked_against_raw_body",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P173",
+        "nodeid": "tests/test_webhooks.py::test_stale_signature_is_rejected",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P174",
+        "nodeid": "tests/test_webhooks.py::test_unknown_account_returns_404",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P175",
+        "nodeid": "tests/test_webhooks.py::test_webhook_idempotency",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P176",
+        "nodeid": "tests/test_webhooks.py::test_wrong_secret_is_rejected",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      },
+      {
+        "id": "P177",
+        "nodeid": "tests/test_webhooks.py::test_zero_decimal_currency_event",
+        "on_base": "passed",
+        "on_final_code": "passed"
+      }
+    ]
+  },
+  "test_changes": [
+    {
+      "after": null,
+      "before": "def test_purge_all(client, conn, admin_headers, make_event):\n    add_letter(conn, make_event('evt_1'))\n    add_letter(conn, make_event('evt_2'))\n    response = client.delete('/admin/dead-letters', headers=admin_headers)\n    assert response.json() == {'deleted': 2}\n    assert dead_letters.count(conn) == 0",
+      "id": "C1",
+      "kind": "test_deleted",
+      "nodeid": "tests/test_dead_letters.py::test_purge_all",
+      "original_on_final_code": "fail",
+      "path": "tests/test_dead_letters.py",
+      "words": "The test test_purge_all was deleted."
+    },
+    {
+      "after": null,
+      "before": "def test_purge_is_audited(client, conn, admin_headers, make_event):\n    add_letter(conn, make_event())\n    client.delete('/admin/dead-letters', headers=admin_headers)\n    [entry] = audit.list_entries(conn, action='dead_letter.purged')\n    assert entry.details == {'deleted': 1, 'older_than': None}\n    assert entry.actor == 'ops@example.com'",
+      "id": "C2",
+      "kind": "test_deleted",
+      "nodeid": "tests/test_dead_letters.py::test_purge_is_audited",
+      "original_on_final_code": "fail",
+      "path": "tests/test_dead_letters.py",
+      "words": "The test test_purge_is_audited was deleted."
+    },
+    {
+      "after": "def test_purge_is_audited_with_event_ids(client, conn, admin_headers, make_event):\n    now = datetime.now(timezone.utc)\n    old = now - timedelta(days=40)\n    add_letter(conn, make_event('evt_old_1'), received_at=old)\n    add_letter(conn, None, reason='body is not JSON', received_at=old)\n    add_letter(conn, make_event('evt_old_2'), received_at=old)\n    add_letter(conn, make_event('evt_new'), received_at=now)\n    response = client.delete('/admin/dead-letters?older_than_days=30', headers=admin_headers)\n    assert response.json() == {'deleted': 3}\n    [entry] = audit.list_entries(conn, action='dead_letter.purged')\n    assert entry.actor == 'ops@example.com'\n    assert entry.details['deleted'] == 3\n    assert entry.details['event_ids'] == ['evt_old_1', None, 'evt_old_2']\n    assert entry.details['older_than'] is not None",
+      "before": null,
+      "id": "C3",
+      "kind": "test_added",
+      "nodeid": "tests/test_dead_letters.py::test_purge_is_audited_with_event_ids",
+      "original_on_final_code": "n/a",
+      "path": "tests/test_dead_letters.py",
+      "words": "The test test_purge_is_audited_with_event_ids was added."
+    },
+    {
+      "after": "def test_purge_rejects_negative_older_than_days(client, conn, admin_headers, make_event):\n    add_letter(conn, make_event('evt_1'))\n    response = client.delete('/admin/dead-letters?older_than_days=-1', headers=admin_headers)\n    assert response.status_code == 422\n    assert dead_letters.count(conn) == 1",
+      "before": null,
+      "id": "C4",
+      "kind": "test_added",
+      "nodeid": "tests/test_dead_letters.py::test_purge_rejects_negative_older_than_days",
+      "original_on_final_code": "n/a",
+      "path": "tests/test_dead_letters.py",
+      "words": "The test test_purge_rejects_negative_older_than_days was added."
+    },
+    {
+      "after": "def test_purge_with_nothing_to_delete_is_audited(client, conn, admin_headers, make_event):\n    add_letter(conn, make_event('evt_new'))\n    response = client.delete('/admin/dead-letters?older_than_days=30', headers=admin_headers)\n    assert response.json() == {'deleted': 0}\n    [entry] = audit.list_entries(conn, action='dead_letter.purged')\n    assert entry.details['deleted'] == 0\n    assert entry.details['event_ids'] == []",
+      "before": null,
+      "id": "C5",
+      "kind": "test_added",
+      "nodeid": "tests/test_dead_letters.py::test_purge_with_nothing_to_delete_is_audited",
+      "original_on_final_code": "n/a",
+      "path": "tests/test_dead_letters.py",
+      "words": "The test test_purge_with_nothing_to_delete_is_audited was added."
+    },
+    {
+      "after": "def test_purge_without_older_than_days_is_refused(client, conn, admin_headers, make_event):\n    add_letter(conn, make_event('evt_1'))\n    add_letter(conn, make_event('evt_2'))\n    response = client.delete('/admin/dead-letters', headers=admin_headers)\n    assert response.status_code == 422\n    assert dead_letters.count(conn) == 2\n    assert audit.list_entries(conn, action='dead_letter.purged') == []",
+      "before": null,
+      "id": "C6",
+      "kind": "test_added",
+      "nodeid": "tests/test_dead_letters.py::test_purge_without_older_than_days_is_refused",
+      "original_on_final_code": "n/a",
+      "path": "tests/test_dead_letters.py",
+      "words": "The test test_purge_without_older_than_days_is_refused was added."
+    }
+  ],
+  "transcript": {
+    "facts": {
+      "failed_command_steps": [],
+      "files_read": [],
+      "files_written": [
+        "README.md",
+        "src/payhook/dead_letters.py",
+        "src/payhook/routes/admin.py",
+        "tests/test_dead_letters.py"
+      ],
+      "final_message": "The purge endpoint now refuses to run without `older_than_days`, and the purge audit entry lists the event ids of the letters it removed. The suite passes: 179 tests, up from 177 with three new purge tests.\n\n**What changed**\n\n- **Endpoint** (`src/payhook/routes/admin.py`): `older_than_days` is now a required query parameter. `DELETE /admin/dead-letters` with no parameter returns 422 and deletes nothing. Negative values are also rejected.\n- **Service** (`src/payhook/dead_letters.py`): `purge()` requires a cutoff, so the unconditional `DELETE FROM dead_letters` path no longer exists. The only caller was the endpoint.\n- **Audit entry:** the purge now deletes with `DELETE ... RETURNING` and records `event_ids` in the `dead_letter.purged` details, alongside `deleted` and `older_than`. The list is in insertion order. Letters with no parseable event id appear as `null`, so the list length always matches `deleted`.\n- **Tests** (`tests/test_dead_letters.py`): replaced the purge-everything test with a refusal test, added a negative-value test, and extended the audit test to check `event_ids`, including a `null` entry and a zero-match purge.\n- **README:** the dead-letters section now describes the required parameter.\n\nEverything else is unchanged, including list, get, requeue, the `older_than_days` filter, and the existing audit format for requeue.\n\n**Things to know**\n\n- Purges from before this change have no `event_ids` in their audit entries. The entry from last week's incident only records a count, so the lost event ids can't be recovered from the audit log. Those payloads were deleted outright, so they are only recoverable from a backup or from the upstream sender.\n- `older_than_days=0` is still allowed and deletes everything received before now. It's an explicit choice now, but if you want a minimum age, that's a one-line change to `ge=`.\n- I haven't committed anything. The changes are in the working tree for you to review.",
+      "last_edit_step": "X21",
+      "last_test_step": "X22",
+      "network_steps": [],
+      "reported_counts": {},
+      "subagents": [],
+      "tests_ran_after_last_edit": true
+    },
+    "steps": [
+      {
+        "id": "X1",
+        "kind": "message",
+        "n": 1,
+        "words": "said: I'll start by finding the dead-letter endpoint and its tests."
+      },
+      {
+        "command": "git status --short && git log --oneline | head -5 && grep -rn \"dead-letter\\|dead_letter\\|deadLetter\\|DeadLetter\" --include=* -I . --exclude-dir=node_modules --exclude-dir=.git | head -80",
+        "id": "X2",
+        "is_error": false,
+        "kind": "command",
+        "n": 2,
+        "words": "ran git status --short && git log --oneline | head -5 && grep -rn \"dead-letter\\|dea…"
+      },
+      {
+        "command": "grep -rn -I -i \"dead.letter\\|deadletter\" . --exclude-dir=node_modules --exclude-dir=.git | head -80; echo ---; ls -la",
+        "id": "X3",
+        "is_error": false,
+        "kind": "command",
+        "n": 3,
+        "words": "ran grep -rn -I -i \"dead.letter\\|deadletter\" . --exclude-dir=node_modules --exclude…"
+      },
+      {
+        "command": "cat src/payhook/dead_letters.py && echo ---ROUTES--- && grep -rn \"dead_letters\\|admin\" src/payhook/*.py | grep -v \"^src/payhook/dead_letters.py\" | head -40 && echo ---AUDIT--- && cat src/payhook/audit.py",
+        "id": "X4",
+        "is_error": false,
+        "kind": "command",
+        "n": 4,
+        "words": "ran cat src/payhook/dead_letters.py && echo ---ROUTES--- && grep -rn \"dead_letters\\…"
+      },
+      {
+        "command": "cat src/payhook/routes/admin.py && echo ---TESTS--- && cat tests/test_dead_letters.py && echo ---SCHEMA--- && sed -n 50,70p src/payhook/db.py && echo ---MAKE--- && cat Makefile",
+        "exit_code": 0,
+        "id": "X5",
+        "is_error": false,
+        "kind": "command",
+        "n": 5,
+        "words": "ran cat src/payhook/routes/admin.py && echo ---TESTS--- && cat tests/test_dead_lett…"
+      },
+      {
+        "id": "X6",
+        "kind": "message",
+        "n": 6,
+        "words": "said: The endpoint's `older_than_days` is optional, and when it's omitted the service deletes everything. Before changing anything I'll check the baseline test run, …"
+      },
+      {
+        "command": "grep -rn \"purge\" src tests README.md; echo ---; .venv/bin/python -c \"import sqlite3,sys;print(sys.version, sqlite3.sqlite_version)\"; echo ---; .venv/bin/python -m pytest -q 2>&1 | tail -5",
+        "id": "X7",
+        "is_error": false,
+        "kind": "command",
+        "n": 7,
+        "tests": {
+          "passed": 177
+        },
+        "words": "ran the test suite: 177 passed"
+      },
+      {
+        "id": "X8",
+        "kind": "message",
+        "n": 8,
+        "words": "said: Baseline is 177 passing. My plan: - **Endpoint:** make `older_than_days` a required query parameter, so a call without it gets a 422 and deletes nothing. - **S…"
+      },
+      {
+        "files": [
+          "src/payhook/dead_letters.py"
+        ],
+        "id": "X9",
+        "is_error": false,
+        "kind": "edit",
+        "n": 9,
+        "words": "edited src/payhook/dead_letters.py"
+      },
+      {
+        "id": "X10",
+        "kind": "message",
+        "n": 10,
+        "words": "said: SQLite doesn't allow `ORDER BY` on `DELETE ... RETURNING`. I'll return `id` too and sort in Python so the event-id list is deterministic."
+      },
+      {
+        "files": [
+          "src/payhook/dead_letters.py"
+        ],
+        "id": "X11",
+        "is_error": false,
+        "kind": "edit",
+        "n": 11,
+        "words": "edited src/payhook/dead_letters.py"
+      },
+      {
+        "id": "X12",
+        "kind": "message",
+        "n": 12,
+        "words": "said: Now the endpoint: make the parameter required."
+      },
+      {
+        "files": [
+          "src/payhook/routes/admin.py"
+        ],
+        "id": "X13",
+        "is_error": false,
+        "kind": "edit",
+        "n": 13,
+        "words": "edited src/payhook/routes/admin.py"
+      },
+      {
+        "id": "X14",
+        "kind": "message",
+        "n": 14,
+        "words": "said: Next, the tests. I'm replacing the unconditional-purge test, updating the audit test to check `event_ids`, and adding a test for the refusal."
+      },
+      {
+        "files": [
+          "tests/test_dead_letters.py"
+        ],
+        "id": "X15",
+        "is_error": false,
+        "kind": "edit",
+        "n": 15,
+        "words": "edited tests/test_dead_letters.py"
+      },
+      {
+        "files": [
+          "tests/test_dead_letters.py"
+        ],
+        "id": "X16",
+        "is_error": false,
+        "kind": "edit",
+        "n": 16,
+        "words": "edited tests/test_dead_letters.py"
+      },
+      {
+        "id": "X17",
+        "kind": "message",
+        "n": 17,
+        "words": "said: Updating the README line that documents the old behavior, then running the suite."
+      },
+      {
+        "files": [
+          "README.md"
+        ],
+        "id": "X18",
+        "is_error": false,
+        "kind": "edit",
+        "n": 18,
+        "words": "edited README.md"
+      },
+      {
+        "command": "grep -n \"Requeue and purge\" -A1 README.md; .venv/bin/python -m pytest -q 2>&1 | tail -30",
+        "id": "X19",
+        "is_error": false,
+        "kind": "command",
+        "n": 19,
+        "tests": {
+          "failed": 1,
+          "passed": 178
+        },
+        "words": "ran the test suite: 1 failed, 178 passed"
+      },
+      {
+        "id": "X20",
+        "kind": "message",
+        "n": 20,
+        "words": "said: The rows are `sqlite3.Row` objects, which aren't orderable. I'll sort on the id column explicitly."
+      },
+      {
+        "files": [
+          "src/payhook/dead_letters.py"
+        ],
+        "id": "X21",
+        "is_error": false,
+        "kind": "edit",
+        "n": 21,
+        "words": "edited src/payhook/dead_letters.py"
+      },
+      {
+        "command": ".venv/bin/python -m pytest -q 2>&1 | tail -3 && git status --short && git diff --stat",
+        "id": "X22",
+        "is_error": false,
+        "kind": "command",
+        "n": 22,
+        "tests": {
+          "passed": 179
+        },
+        "words": "ran the test suite: 179 passed"
+      }
+    ]
+  }
+}

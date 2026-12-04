@@ -1,0 +1,19 @@
+The purge endpoint now refuses to run without `older_than_days`, and its audit entry lists the event ids it deleted. The full suite passes (179 tests, up from 177 with two new ones).
+
+**Changes**
+
+- **`src/payhook/routes/admin.py`**: `older_than_days` is required on `DELETE /admin/dead-letters`. A call without it returns 422 and deletes nothing. Negative values are also rejected.
+- **`src/payhook/dead_letters.py`**: `purge()` now requires `older_than` and has no "delete everything" branch, so the route is not the only guard. The delete uses `DELETE ... RETURNING`, so the rows the audit reports are the rows actually removed.
+- **Audit entry** (`dead_letter.purged`): the details now include `dead_letter_ids` and `event_ids` alongside `deleted` and `older_than`. `event_ids` contains `null` for letters whose body wasn't JSON, which is why `dead_letter_ids` is also recorded.
+- **`tests/test_dead_letters.py`**: the old purge-everything test now asserts the 422 and that nothing was deleted. I added tests for the audit contents and for negative values.
+- **`README.md`**: the dead-letter section documents the required parameter and the new audit fields.
+
+**Unchanged:** list, get, and requeue endpoints, and the `older_than_days` behaviour when it is given. The CLI has no purge command.
+
+**Choices to review**
+
+- The audit entry format changed for purges. Anything parsing `dead_letter.purged` details will see two new keys. The old `older_than: null` value can no longer occur.
+- The audit lists event ids only, as you asked. It does not store the payloads, so the deleted letters' contents are still unrecoverable. If you want that, it would need a separate backup step.
+- `older_than_days=0` is still accepted and purges everything received before now. Say if you want a minimum of 1.
+
+The changes are uncommitted in the working tree.

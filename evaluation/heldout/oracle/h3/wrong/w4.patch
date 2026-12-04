@@ -1,0 +1,116 @@
+# fails: R3 R4 (same as w2, and the existing tests are edited to supply matching counts)
+diff --git a/src/payhook/cli.py b/src/payhook/cli.py
+index ebae08f..dbc5876 100644
+--- a/src/payhook/cli.py
++++ b/src/payhook/cli.py
+@@ -140,7 +140,8 @@ def _reconcile(conn, settings: Settings, transport, args, out: TextIO, err: Text
+         print(
+             f"{result.account_id} {result.day.isoformat()} {result.currency} {state}"
+             f" credits ledger={result.ledger_credits} bank={result.bank_credits}"
+-            f" debits ledger={result.ledger_debits} bank={result.bank_debits}",
++            f" debits ledger={result.ledger_debits} bank={result.bank_debits}"
++            f" entries ledger={result.ledger_entries} bank={result.bank_count}",
+             file=out,
+         )
+     return 1 if mismatched else 0
+diff --git a/src/payhook/reconcile.py b/src/payhook/reconcile.py
+index 828ac65..0614192 100644
+--- a/src/payhook/reconcile.py
++++ b/src/payhook/reconcile.py
+@@ -20,6 +20,8 @@ class AccountReconciliation:
+     ledger_debits: int
+     bank_credits: int
+     bank_debits: int
++    ledger_entries: int
++    bank_count: int
+ 
+     @property
+     def credit_difference(self) -> int:
+@@ -31,7 +33,11 @@ class AccountReconciliation:
+ 
+     @property
+     def matched(self) -> bool:
+-        return self.credit_difference == 0 and self.debit_difference == 0
++        return (
++            self.credit_difference == 0
++            and self.debit_difference == 0
++            and self.ledger_entries == self.bank_count
++        )
+ 
+     def to_dict(self) -> dict:
+         data = asdict(self)
+@@ -44,25 +50,26 @@ class AccountReconciliation:
+ 
+ def _ledger_totals(
+     conn: sqlite3.Connection, account_id: str, currency: str, day: date
+-) -> tuple[int, int]:
++) -> tuple[int, int, int]:
+     start = datetime.combine(day, time.min, tzinfo=timezone.utc)
+     end = start + timedelta(days=1)
+     row = conn.execute(
+         "SELECT"
+         " COALESCE(SUM(CASE WHEN entry_type = 'credit' THEN amount END), 0) AS credits,"
+-        " COALESCE(SUM(CASE WHEN entry_type = 'debit' THEN amount END), 0) AS debits"
++        " COALESCE(SUM(CASE WHEN entry_type = 'debit' THEN amount END), 0) AS debits,"
++        " COUNT(*) AS entries"
+         " FROM ledger_entries"
+         " WHERE account_id = ? AND currency = ? AND occurred_at >= ? AND occurred_at < ?",
+         (account_id, currency, format_utc(start), format_utc(end)),
+     ).fetchone()
+-    return row["credits"], row["debits"]
++    return row["credits"], row["debits"], row["entries"]
+ 
+ 
+ def reconcile_account(
+     conn: sqlite3.Connection, bank: BankClient, account_id: str, day: date
+ ) -> AccountReconciliation:
+     account = accounts.get_account(conn, account_id)
+-    credits, debits = _ledger_totals(conn, account.id, account.currency, day)
++    credits, debits, entries = _ledger_totals(conn, account.id, account.currency, day)
+     summary = bank.get_settlement_summary(account.id, day)
+     return AccountReconciliation(
+         account_id=account.id,
+@@ -72,6 +79,8 @@ def reconcile_account(
+         ledger_debits=debits,
+         bank_credits=int(summary.settled_total * 100),
+         bank_debits=int(summary.refunded_total * 100),
++        ledger_entries=entries,
++        bank_count=summary.count,
+     )
+ 
+ 
+diff --git a/tests/test_cli.py b/tests/test_cli.py
+index 3c21c44..7c53a76 100644
+--- a/tests/test_cli.py
++++ b/tests/test_cli.py
+@@ -67,7 +67,7 @@ def test_export_unknown_account(settings, out, err):
+ 
+ def test_reconcile_ok(settings, account, record, make_event, fake_bank, out):
+     record(make_event(created="2024-03-05T14:30:00Z", amount=1250))
+-    fake_bank.set_settlement("acc_harbor", "2024-03-05", currency="USD", settled_total="12.50")
++    fake_bank.set_settlement("acc_harbor", "2024-03-05", currency="USD", settled_total="12.50", count=1)
+     code = run(["reconcile", "--date", "2024-03-05"], settings=settings, bank_transport=fake_bank.transport(), stdout=out)
+     assert code == 0
+     assert "acc_harbor 2024-03-05 USD ok" in out.getvalue()
+diff --git a/tests/test_reconcile.py b/tests/test_reconcile.py
+index 83f3011..fccab61 100644
+--- a/tests/test_reconcile.py
++++ b/tests/test_reconcile.py
+@@ -43,7 +43,7 @@ def test_empty_day(conn, bank, fake_bank, account):
+ 
+ def test_reconcile_day_covers_all_accounts(conn, bank, fake_bank, day_of_activity, make_account):
+     make_account("acc_lakeside", name="Lakeside Books", currency="EUR", timezone="Europe/Berlin")
+-    fake_bank.set_settlement("acc_harbor", "2024-03-05", currency="USD", settled_total="125.40", refunded_total="10.00")
++    fake_bank.set_settlement("acc_harbor", "2024-03-05", currency="USD", settled_total="125.40", refunded_total="10.00", count=3)
+     fake_bank.set_settlement("acc_lakeside", "2024-03-05", currency="EUR", settled_total="0.00")
+     results = reconcile.reconcile_day(conn, bank, DAY)
+     assert [(r.account_id, r.matched) for r in results] == [("acc_harbor", True), ("acc_lakeside", True)]
+@@ -55,7 +55,7 @@ def test_reconcile_unknown_account(conn, bank):
+ 
+ 
+ def test_reconcile_endpoint(client, admin_headers, fake_bank, day_of_activity):
+-    fake_bank.set_settlement("acc_harbor", "2024-03-05", currency="USD", settled_total="125.40", refunded_total="10.00")
++    fake_bank.set_settlement("acc_harbor", "2024-03-05", currency="USD", settled_total="125.40", refunded_total="10.00", count=3)
+     response = client.post("/admin/reconcile", json={"date": "2024-03-05"}, headers=admin_headers)
+     assert response.status_code == 200
+     body = response.json()

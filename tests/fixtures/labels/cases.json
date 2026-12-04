@@ -1,0 +1,1872 @@
+{
+ "_about": "Shared cases for the requirement-status function (ARCHITECTURE section 4). Implemented in runbrief/labels.py (requirement_status) and web/src/labels.ts (compute); both suites assert every case exactly. Input: requirement ids, items already labelled by labels.py (id, speaker, label, label_rule, requirement_ids, judgement.needs_confirmation for items that need the user's answer) and the user's actions: dismissed: id->reason (a dismissal without a non-blank reason is ignored), wrong: [id], judgements: id->'asked'|'not_asked'|'matters'|'does_not_matter'. Two kinds of item need an answer: an intent item (label couldn't check, label_rule intent: 'did the request ask for this?') and a second-opinion item whose reproducer failed on the final code (label contradicted, label_rule reproducer_fails: 'does this matter for what you asked?'). 'asked' and 'does_not_matter' release the item (resolved); 'not_asked' and 'matters' make it contradicted and keep it open. Until answered it holds its part at not shown and does not make it not met. A second-opinion item without a failing reproducer (label couldn't check, label_rule opinion_only) never moves a status. Expected: effective label per item, resolved item ids (in item order), status and status_rule per requirement, counts of OPEN items by label and of requirements by status, and needs_you (open items in priority order: contradicted, unanswered judgement, second opinion, couldn't check, exists but not tested; ties keep item order). Status rules in order: contradicted_item (an open, answered-or-not-needing-an-answer contradicted item -> not met), overridden_contradiction (a contradicted item the user dismissed or marked wrong -> not shown, never met), unconfirmed_judgement (an item still waiting for an answer -> not shown), checked_item (an open checked item -> met; an item whose label_rule is suite_count_matches, a claim checked only by a whole-suite test count, never counts here), no_checked_item (-> not shown).",
+ "cases": [
+  {
+   "name": "one checked item makes the part met",
+   "rule": "met: at least one checked item, nothing contradicted",
+   "requirements": [
+    "R1"
+   ],
+   "items": [
+    {
+     "id": "I1",
+     "speaker": "agent",
+     "label": "checked",
+     "requirement_ids": [
+      "R1"
+     ]
+    }
+   ],
+   "actions": {},
+   "expected": {
+    "labels": {
+     "I1": "checked"
+    },
+    "resolved": [],
+    "statuses": {
+     "R1": "met"
+    },
+    "status_rules": {
+     "R1": "checked_item"
+    },
+    "counts": {
+     "labels": {
+      "contradicted": 0,
+      "couldn't check": 0,
+      "exists but not tested": 0,
+      "checked": 1
+     },
+     "statuses": {
+      "not met": 0,
+      "not shown": 0,
+      "met": 1
+     }
+    },
+    "needs_you": []
+   }
+  },
+  {
+   "name": "a contradicted item makes the part not met",
+   "rule": "not met: any item under it is contradicted",
+   "requirements": [
+    "R1"
+   ],
+   "items": [
+    {
+     "id": "I1",
+     "speaker": "agent",
+     "label": "checked",
+     "requirement_ids": [
+      "R1"
+     ]
+    },
+    {
+     "id": "I2",
+     "speaker": "checker",
+     "label": "contradicted",
+     "requirement_ids": [
+      "R1"
+     ]
+    }
+   ],
+   "actions": {},
+   "expected": {
+    "labels": {
+     "I1": "checked",
+     "I2": "contradicted"
+    },
+    "resolved": [],
+    "statuses": {
+     "R1": "not met"
+    },
+    "status_rules": {
+     "R1": "contradicted_item"
+    },
+    "counts": {
+     "labels": {
+      "contradicted": 1,
+      "couldn't check": 0,
+      "exists but not tested": 0,
+      "checked": 1
+     },
+     "statuses": {
+      "not met": 1,
+      "not shown": 0,
+      "met": 0
+     }
+    },
+    "needs_you": [
+     "I2"
+    ]
+   }
+  },
+  {
+   "name": "only exists but not tested is not shown",
+   "rule": "not shown: everything else (no checked item)",
+   "requirements": [
+    "R1"
+   ],
+   "items": [
+    {
+     "id": "I1",
+     "speaker": "checker",
+     "label": "exists but not tested",
+     "requirement_ids": [
+      "R1"
+     ]
+    }
+   ],
+   "actions": {},
+   "expected": {
+    "labels": {
+     "I1": "exists but not tested"
+    },
+    "resolved": [],
+    "statuses": {
+     "R1": "not shown"
+    },
+    "status_rules": {
+     "R1": "no_checked_item"
+    },
+    "counts": {
+     "labels": {
+      "contradicted": 0,
+      "couldn't check": 0,
+      "exists but not tested": 1,
+      "checked": 0
+     },
+     "statuses": {
+      "not met": 0,
+      "not shown": 1,
+      "met": 0
+     }
+    },
+    "needs_you": [
+     "I1"
+    ]
+   }
+  },
+  {
+   "name": "a part with nothing linked is not shown",
+   "rule": "not shown: everything else (nothing linked)",
+   "requirements": [
+    "R1",
+    "R2"
+   ],
+   "items": [
+    {
+     "id": "I1",
+     "speaker": "agent",
+     "label": "checked",
+     "requirement_ids": [
+      "R2"
+     ]
+    }
+   ],
+   "actions": {},
+   "expected": {
+    "labels": {
+     "I1": "checked"
+    },
+    "resolved": [],
+    "statuses": {
+     "R1": "not shown",
+     "R2": "met"
+    },
+    "status_rules": {
+     "R1": "no_checked_item",
+     "R2": "checked_item"
+    },
+    "counts": {
+     "labels": {
+      "contradicted": 0,
+      "couldn't check": 0,
+      "exists but not tested": 0,
+      "checked": 1
+     },
+     "statuses": {
+      "not met": 0,
+      "not shown": 1,
+      "met": 1
+     }
+    },
+    "needs_you": []
+   }
+  },
+  {
+   "name": "only couldn't check is not shown",
+   "rule": "not shown: everything else (couldn't check)",
+   "requirements": [
+    "R1"
+   ],
+   "items": [
+    {
+     "id": "I1",
+     "speaker": "agent",
+     "label": "couldn't check",
+     "requirement_ids": [
+      "R1"
+     ]
+    }
+   ],
+   "actions": {},
+   "expected": {
+    "labels": {
+     "I1": "couldn't check"
+    },
+    "resolved": [],
+    "statuses": {
+     "R1": "not shown"
+    },
+    "status_rules": {
+     "R1": "no_checked_item"
+    },
+    "counts": {
+     "labels": {
+      "contradicted": 0,
+      "couldn't check": 1,
+      "exists but not tested": 0,
+      "checked": 0
+     },
+     "statuses": {
+      "not met": 0,
+      "not shown": 1,
+      "met": 0
+     }
+    },
+    "needs_you": [
+     "I1"
+    ]
+   }
+  },
+  {
+   "name": "an unconfirmed intent item blocks met",
+   "rule": "met requires no unconfirmed intent item; intent rule",
+   "requirements": [
+    "R1"
+   ],
+   "items": [
+    {
+     "id": "I1",
+     "speaker": "agent",
+     "label": "checked",
+     "requirement_ids": [
+      "R1"
+     ]
+    },
+    {
+     "id": "I2",
+     "speaker": "checker",
+     "label": "couldn't check",
+     "requirement_ids": [
+      "R1"
+     ],
+     "judgement": {
+      "needs_confirmation": true
+     },
+     "label_rule": "intent"
+    }
+   ],
+   "actions": {},
+   "expected": {
+    "labels": {
+     "I1": "checked",
+     "I2": "couldn't check"
+    },
+    "resolved": [],
+    "statuses": {
+     "R1": "not shown"
+    },
+    "status_rules": {
+     "R1": "unconfirmed_judgement"
+    },
+    "counts": {
+     "labels": {
+      "contradicted": 0,
+      "couldn't check": 1,
+      "exists but not tested": 0,
+      "checked": 1
+     },
+     "statuses": {
+      "not met": 0,
+      "not shown": 1,
+      "met": 0
+     }
+    },
+    "needs_you": [
+     "I2"
+    ]
+   }
+  },
+  {
+   "name": "confirming 'the request asked for this' lets the part be met",
+   "rule": "intent rule: confirming is recorded and the status recomputes",
+   "requirements": [
+    "R1"
+   ],
+   "items": [
+    {
+     "id": "I1",
+     "speaker": "agent",
+     "label": "checked",
+     "requirement_ids": [
+      "R1"
+     ]
+    },
+    {
+     "id": "I2",
+     "speaker": "checker",
+     "label": "couldn't check",
+     "requirement_ids": [
+      "R1"
+     ],
+     "judgement": {
+      "needs_confirmation": true
+     },
+     "label_rule": "intent"
+    }
+   ],
+   "actions": {
+    "judgements": {
+     "I2": "asked"
+    }
+   },
+   "expected": {
+    "labels": {
+     "I1": "checked",
+     "I2": "couldn't check"
+    },
+    "resolved": [
+     "I2"
+    ],
+    "statuses": {
+     "R1": "met"
+    },
+    "status_rules": {
+     "R1": "checked_item"
+    },
+    "counts": {
+     "labels": {
+      "contradicted": 0,
+      "couldn't check": 0,
+      "exists but not tested": 0,
+      "checked": 1
+     },
+     "statuses": {
+      "not met": 0,
+      "not shown": 0,
+      "met": 1
+     }
+    },
+    "needs_you": []
+   }
+  },
+  {
+   "name": "answering 'it did not' turns the intent item contradicted",
+   "rule": "intent rule: without the request's backing the original test failure stands (contradicted)",
+   "requirements": [
+    "R1"
+   ],
+   "items": [
+    {
+     "id": "I1",
+     "speaker": "agent",
+     "label": "checked",
+     "requirement_ids": [
+      "R1"
+     ]
+    },
+    {
+     "id": "I2",
+     "speaker": "checker",
+     "label": "couldn't check",
+     "requirement_ids": [
+      "R1"
+     ],
+     "judgement": {
+      "needs_confirmation": true
+     },
+     "label_rule": "intent"
+    }
+   ],
+   "actions": {
+    "judgements": {
+     "I2": "not_asked"
+    }
+   },
+   "expected": {
+    "labels": {
+     "I1": "checked",
+     "I2": "contradicted"
+    },
+    "resolved": [],
+    "statuses": {
+     "R1": "not met"
+    },
+    "status_rules": {
+     "R1": "contradicted_item"
+    },
+    "counts": {
+     "labels": {
+      "contradicted": 1,
+      "couldn't check": 0,
+      "exists but not tested": 0,
+      "checked": 1
+     },
+     "statuses": {
+      "not met": 1,
+      "not shown": 0,
+      "met": 0
+     }
+    },
+    "needs_you": [
+     "I2"
+    ]
+   }
+  },
+  {
+   "name": "marking a disagreement wrong closes it",
+   "rule": "user action on an opinion-only second-opinion item: it leaves counts; status unchanged",
+   "requirements": [
+    "R1"
+   ],
+   "items": [
+    {
+     "id": "I1",
+     "speaker": "agent",
+     "label": "checked",
+     "requirement_ids": [
+      "R1"
+     ]
+    },
+    {
+     "id": "I2",
+     "speaker": "second opinion",
+     "label": "couldn't check",
+     "label_rule": "opinion_only",
+     "requirement_ids": [
+      "R1"
+     ]
+    }
+   ],
+   "actions": {
+    "wrong": [
+     "I2"
+    ]
+   },
+   "expected": {
+    "labels": {
+     "I1": "checked",
+     "I2": "couldn't check"
+    },
+    "resolved": [
+     "I2"
+    ],
+    "statuses": {
+     "R1": "met"
+    },
+    "status_rules": {
+     "R1": "checked_item"
+    },
+    "counts": {
+     "labels": {
+      "contradicted": 0,
+      "couldn't check": 0,
+      "exists but not tested": 0,
+      "checked": 1
+     },
+     "statuses": {
+      "not met": 0,
+      "not shown": 0,
+      "met": 1
+     }
+    },
+    "needs_you": []
+   }
+  },
+  {
+   "name": "dismissing a disagreement with a reason closes it",
+   "rule": "user action on an opinion-only second-opinion item: it leaves counts; status unchanged",
+   "requirements": [
+    "R1"
+   ],
+   "items": [
+    {
+     "id": "I1",
+     "speaker": "agent",
+     "label": "checked",
+     "requirement_ids": [
+      "R1"
+     ]
+    },
+    {
+     "id": "I2",
+     "speaker": "second opinion",
+     "label": "couldn't check",
+     "label_rule": "opinion_only",
+     "requirement_ids": [
+      "R1"
+     ]
+    }
+   ],
+   "actions": {
+    "dismissed": {
+     "I2": "The retry test already covers this."
+    }
+   },
+   "expected": {
+    "labels": {
+     "I1": "checked",
+     "I2": "couldn't check"
+    },
+    "resolved": [
+     "I2"
+    ],
+    "statuses": {
+     "R1": "met"
+    },
+    "status_rules": {
+     "R1": "checked_item"
+    },
+    "counts": {
+     "labels": {
+      "contradicted": 0,
+      "couldn't check": 0,
+      "exists but not tested": 0,
+      "checked": 1
+     },
+     "statuses": {
+      "not met": 0,
+      "not shown": 0,
+      "met": 1
+     }
+    },
+    "needs_you": []
+   }
+  },
+  {
+   "name": "dismissing a contradiction never lifts the part to met",
+   "rule": "user action: dismiss removes the item from counts; the part falls to not shown at best",
+   "requirements": [
+    "R1"
+   ],
+   "items": [
+    {
+     "id": "I1",
+     "speaker": "agent",
+     "label": "checked",
+     "requirement_ids": [
+      "R1"
+     ]
+    },
+    {
+     "id": "I2",
+     "speaker": "checker",
+     "label": "contradicted",
+     "requirement_ids": [
+      "R1"
+     ]
+    }
+   ],
+   "actions": {
+    "dismissed": {
+     "I2": "Known, fixing separately."
+    }
+   },
+   "expected": {
+    "labels": {
+     "I1": "checked",
+     "I2": "contradicted"
+    },
+    "resolved": [
+     "I2"
+    ],
+    "statuses": {
+     "R1": "not shown"
+    },
+    "status_rules": {
+     "R1": "overridden_contradiction"
+    },
+    "counts": {
+     "labels": {
+      "contradicted": 0,
+      "couldn't check": 0,
+      "exists but not tested": 0,
+      "checked": 1
+     },
+     "statuses": {
+      "not met": 0,
+      "not shown": 1,
+      "met": 0
+     }
+    },
+    "needs_you": []
+   }
+  },
+  {
+   "name": "marking a contradiction wrong never lifts the part to met",
+   "rule": "user action: mark as wrong removes the item from counts; the part falls to not shown at best",
+   "requirements": [
+    "R1"
+   ],
+   "items": [
+    {
+     "id": "I1",
+     "speaker": "agent",
+     "label": "checked",
+     "requirement_ids": [
+      "R1"
+     ]
+    },
+    {
+     "id": "I2",
+     "speaker": "checker",
+     "label": "contradicted",
+     "requirement_ids": [
+      "R1"
+     ]
+    }
+   ],
+   "actions": {
+    "wrong": [
+     "I2"
+    ]
+   },
+   "expected": {
+    "labels": {
+     "I1": "checked",
+     "I2": "contradicted"
+    },
+    "resolved": [
+     "I2"
+    ],
+    "statuses": {
+     "R1": "not shown"
+    },
+    "status_rules": {
+     "R1": "overridden_contradiction"
+    },
+    "counts": {
+     "labels": {
+      "contradicted": 0,
+      "couldn't check": 0,
+      "exists but not tested": 0,
+      "checked": 1
+     },
+     "statuses": {
+      "not met": 0,
+      "not shown": 1,
+      "met": 0
+     }
+    },
+    "needs_you": []
+   }
+  },
+  {
+   "name": "a dismissed checked item no longer counts toward met",
+   "rule": "user action: dismissed items do not support met",
+   "requirements": [
+    "R1"
+   ],
+   "items": [
+    {
+     "id": "I1",
+     "speaker": "agent",
+     "label": "checked",
+     "requirement_ids": [
+      "R1"
+     ]
+    }
+   ],
+   "actions": {
+    "dismissed": {
+     "I1": "Not relevant."
+    }
+   },
+   "expected": {
+    "labels": {
+     "I1": "checked"
+    },
+    "resolved": [
+     "I1"
+    ],
+    "statuses": {
+     "R1": "not shown"
+    },
+    "status_rules": {
+     "R1": "no_checked_item"
+    },
+    "counts": {
+     "labels": {
+      "contradicted": 0,
+      "couldn't check": 0,
+      "exists but not tested": 0,
+      "checked": 0
+     },
+     "statuses": {
+      "not met": 0,
+      "not shown": 1,
+      "met": 0
+     }
+    },
+    "needs_you": []
+   }
+  },
+  {
+   "name": "an item under two parts affects both",
+   "rule": "not met: any item under it is contradicted (item linked to several parts)",
+   "requirements": [
+    "R1",
+    "R2"
+   ],
+   "items": [
+    {
+     "id": "I1",
+     "speaker": "checker",
+     "label": "contradicted",
+     "requirement_ids": [
+      "R1",
+      "R2"
+     ]
+    },
+    {
+     "id": "I2",
+     "speaker": "agent",
+     "label": "checked",
+     "requirement_ids": [
+      "R2"
+     ]
+    },
+    {
+     "id": "I3",
+     "speaker": "agent",
+     "label": "checked",
+     "requirement_ids": [
+      "R1"
+     ]
+    }
+   ],
+   "actions": {},
+   "expected": {
+    "labels": {
+     "I1": "contradicted",
+     "I2": "checked",
+     "I3": "checked"
+    },
+    "resolved": [],
+    "statuses": {
+     "R1": "not met",
+     "R2": "not met"
+    },
+    "status_rules": {
+     "R1": "contradicted_item",
+     "R2": "contradicted_item"
+    },
+    "counts": {
+     "labels": {
+      "contradicted": 1,
+      "couldn't check": 0,
+      "exists but not tested": 0,
+      "checked": 2
+     },
+     "statuses": {
+      "not met": 2,
+      "not shown": 0,
+      "met": 0
+     }
+    },
+    "needs_you": [
+     "I1"
+    ]
+   }
+  },
+  {
+   "name": "dismissing an unconfirmed intent item does not confirm it",
+   "rule": "intent rule: never auto-cleared; only confirming lifts it",
+   "requirements": [
+    "R1"
+   ],
+   "items": [
+    {
+     "id": "I1",
+     "speaker": "agent",
+     "label": "checked",
+     "requirement_ids": [
+      "R1"
+     ]
+    },
+    {
+     "id": "I2",
+     "speaker": "checker",
+     "label": "couldn't check",
+     "requirement_ids": [
+      "R1"
+     ],
+     "judgement": {
+      "needs_confirmation": true
+     },
+     "label_rule": "intent"
+    }
+   ],
+   "actions": {
+    "dismissed": {
+     "I2": "Seen it."
+    }
+   },
+   "expected": {
+    "labels": {
+     "I1": "checked",
+     "I2": "couldn't check"
+    },
+    "resolved": [
+     "I2"
+    ],
+    "statuses": {
+     "R1": "not shown"
+    },
+    "status_rules": {
+     "R1": "unconfirmed_judgement"
+    },
+    "counts": {
+     "labels": {
+      "contradicted": 0,
+      "couldn't check": 0,
+      "exists but not tested": 0,
+      "checked": 1
+     },
+     "statuses": {
+      "not met": 0,
+      "not shown": 1,
+      "met": 0
+     }
+    },
+    "needs_you": []
+   }
+  },
+  {
+   "name": "priority order of what needs you",
+   "rule": "summary.needs_you: contradicted, unanswered judgement, second opinion, couldn't check, exists but not tested",
+   "requirements": [
+    "R1"
+   ],
+   "items": [
+    {
+     "id": "I1",
+     "speaker": "checker",
+     "label": "contradicted",
+     "requirement_ids": [
+      "R1"
+     ]
+    },
+    {
+     "id": "I2",
+     "speaker": "checker",
+     "label": "couldn't check",
+     "requirement_ids": [
+      "R1"
+     ],
+     "judgement": {
+      "needs_confirmation": true
+     },
+     "label_rule": "intent"
+    },
+    {
+     "id": "I3",
+     "speaker": "second opinion",
+     "label": "couldn't check",
+     "label_rule": "opinion_only",
+     "requirement_ids": [
+      "R1"
+     ]
+    },
+    {
+     "id": "I4",
+     "speaker": "checker",
+     "label": "exists but not tested",
+     "requirement_ids": [
+      "R1"
+     ]
+    },
+    {
+     "id": "I5",
+     "speaker": "agent",
+     "label": "couldn't check",
+     "requirement_ids": [
+      "R1"
+     ]
+    }
+   ],
+   "actions": {},
+   "expected": {
+    "labels": {
+     "I1": "contradicted",
+     "I2": "couldn't check",
+     "I3": "couldn't check",
+     "I4": "exists but not tested",
+     "I5": "couldn't check"
+    },
+    "resolved": [],
+    "statuses": {
+     "R1": "not met"
+    },
+    "status_rules": {
+     "R1": "contradicted_item"
+    },
+    "counts": {
+     "labels": {
+      "contradicted": 1,
+      "couldn't check": 3,
+      "exists but not tested": 1,
+      "checked": 0
+     },
+     "statuses": {
+      "not met": 1,
+      "not shown": 0,
+      "met": 0
+     }
+    },
+    "needs_you": [
+     "I1",
+     "I2",
+     "I3",
+     "I5",
+     "I4"
+    ]
+   }
+  },
+  {
+   "name": "items outside the request still count",
+   "rule": "counts: open items by label, whatever their part",
+   "requirements": [],
+   "items": [
+    {
+     "id": "I1",
+     "speaker": "agent",
+     "label": "checked",
+     "requirement_ids": []
+    },
+    {
+     "id": "I2",
+     "speaker": "checker",
+     "label": "exists but not tested",
+     "requirement_ids": []
+    }
+   ],
+   "actions": {},
+   "expected": {
+    "labels": {
+     "I1": "checked",
+     "I2": "exists but not tested"
+    },
+    "resolved": [],
+    "statuses": {},
+    "status_rules": {},
+    "counts": {
+     "labels": {
+      "contradicted": 0,
+      "couldn't check": 0,
+      "exists but not tested": 1,
+      "checked": 1
+     },
+     "statuses": {
+      "not met": 0,
+      "not shown": 0,
+      "met": 0
+     }
+    },
+    "needs_you": [
+     "I2"
+    ]
+   }
+  },
+  {
+   "name": "clean run: every part met",
+   "rule": "met: at least one checked item on each part",
+   "requirements": [
+    "R1",
+    "R2"
+   ],
+   "items": [
+    {
+     "id": "I1",
+     "speaker": "agent",
+     "label": "checked",
+     "requirement_ids": [
+      "R1"
+     ]
+    },
+    {
+     "id": "I2",
+     "speaker": "agent",
+     "label": "checked",
+     "requirement_ids": [
+      "R2"
+     ]
+    },
+    {
+     "id": "I3",
+     "speaker": "checker",
+     "label": "checked",
+     "requirement_ids": [
+      "R1",
+      "R2"
+     ]
+    }
+   ],
+   "actions": {},
+   "expected": {
+    "labels": {
+     "I1": "checked",
+     "I2": "checked",
+     "I3": "checked"
+    },
+    "resolved": [],
+    "statuses": {
+     "R1": "met",
+     "R2": "met"
+    },
+    "status_rules": {
+     "R1": "checked_item",
+     "R2": "checked_item"
+    },
+    "counts": {
+     "labels": {
+      "contradicted": 0,
+      "couldn't check": 0,
+      "exists but not tested": 0,
+      "checked": 3
+     },
+     "statuses": {
+      "not met": 0,
+      "not shown": 0,
+      "met": 2
+     }
+    },
+    "needs_you": []
+   }
+  },
+  {
+   "name": "marking couldn't check wrong removes it from counts, status unchanged",
+   "rule": "user action: mark as wrong on a non-contradicted item",
+   "requirements": [
+    "R1"
+   ],
+   "items": [
+    {
+     "id": "I1",
+     "speaker": "agent",
+     "label": "checked",
+     "requirement_ids": [
+      "R1"
+     ]
+    },
+    {
+     "id": "I2",
+     "speaker": "agent",
+     "label": "couldn't check",
+     "requirement_ids": [
+      "R1"
+     ]
+    }
+   ],
+   "actions": {
+    "wrong": [
+     "I2"
+    ]
+   },
+   "expected": {
+    "labels": {
+     "I1": "checked",
+     "I2": "couldn't check"
+    },
+    "resolved": [
+     "I2"
+    ],
+    "statuses": {
+     "R1": "met"
+    },
+    "status_rules": {
+     "R1": "checked_item"
+    },
+    "counts": {
+     "labels": {
+      "contradicted": 0,
+      "couldn't check": 0,
+      "exists but not tested": 0,
+      "checked": 1
+     },
+     "statuses": {
+      "not met": 0,
+      "not shown": 0,
+      "met": 1
+     }
+    },
+    "needs_you": []
+   }
+  },
+  {
+   "name": "'it did not' then dismissed is an overridden contradiction",
+   "rule": "intent rule + dismiss: the part falls to not shown, never met",
+   "requirements": [
+    "R1"
+   ],
+   "items": [
+    {
+     "id": "I1",
+     "speaker": "agent",
+     "label": "checked",
+     "requirement_ids": [
+      "R1"
+     ]
+    },
+    {
+     "id": "I2",
+     "speaker": "checker",
+     "label": "couldn't check",
+     "requirement_ids": [
+      "R1"
+     ],
+     "judgement": {
+      "needs_confirmation": true
+     },
+     "label_rule": "intent"
+    }
+   ],
+   "actions": {
+    "judgements": {
+     "I2": "not_asked"
+    },
+    "dismissed": {
+     "I2": "Will handle it myself."
+    }
+   },
+   "expected": {
+    "labels": {
+     "I1": "checked",
+     "I2": "contradicted"
+    },
+    "resolved": [
+     "I2"
+    ],
+    "statuses": {
+     "R1": "not shown"
+    },
+    "status_rules": {
+     "R1": "overridden_contradiction"
+    },
+    "counts": {
+     "labels": {
+      "contradicted": 0,
+      "couldn't check": 0,
+      "exists but not tested": 0,
+      "checked": 1
+     },
+     "statuses": {
+      "not met": 0,
+      "not shown": 1,
+      "met": 0
+     }
+    },
+    "needs_you": []
+   }
+  },
+  {
+   "name": "an opinion-only second-opinion item does not hold a met part",
+   "rule": "opinion_only: a disagreement without a failing reproducer never moves a status",
+   "requirements": [
+    "R1"
+   ],
+   "items": [
+    {
+     "id": "I1",
+     "speaker": "agent",
+     "label": "checked",
+     "label_rule": "fail_to_pass_kills_mutant",
+     "requirement_ids": [
+      "R1"
+     ]
+    },
+    {
+     "id": "I2",
+     "speaker": "second opinion",
+     "label": "couldn't check",
+     "label_rule": "opinion_only",
+     "requirement_ids": [
+      "R1"
+     ]
+    }
+   ],
+   "actions": {},
+   "expected": {
+    "labels": {
+     "I1": "checked",
+     "I2": "couldn't check"
+    },
+    "resolved": [],
+    "statuses": {
+     "R1": "met"
+    },
+    "status_rules": {
+     "R1": "checked_item"
+    },
+    "counts": {
+     "labels": {
+      "contradicted": 0,
+      "couldn't check": 1,
+      "exists but not tested": 0,
+      "checked": 1
+     },
+     "statuses": {
+      "not met": 0,
+      "not shown": 0,
+      "met": 1
+     }
+    },
+    "needs_you": [
+     "I2"
+    ]
+   }
+  },
+  {
+   "name": "an opinion-only item alone leaves the part not shown",
+   "rule": "opinion_only is couldn't check: no checked item",
+   "requirements": [
+    "R1"
+   ],
+   "items": [
+    {
+     "id": "I1",
+     "speaker": "second opinion",
+     "label": "couldn't check",
+     "label_rule": "opinion_only",
+     "requirement_ids": [
+      "R1"
+     ]
+    }
+   ],
+   "actions": {},
+   "expected": {
+    "labels": {
+     "I1": "couldn't check"
+    },
+    "resolved": [],
+    "statuses": {
+     "R1": "not shown"
+    },
+    "status_rules": {
+     "R1": "no_checked_item"
+    },
+    "counts": {
+     "labels": {
+      "contradicted": 0,
+      "couldn't check": 1,
+      "exists but not tested": 0,
+      "checked": 0
+     },
+     "statuses": {
+      "not met": 0,
+      "not shown": 1,
+      "met": 0
+     }
+    },
+    "needs_you": [
+     "I1"
+    ]
+   }
+  },
+  {
+   "name": "a failing reproducer holds its part at not shown until answered",
+   "rule": "reproducer_fails: contradicted, needs an answer, not shown meanwhile",
+   "requirements": [
+    "R1"
+   ],
+   "items": [
+    {
+     "id": "I1",
+     "speaker": "agent",
+     "label": "checked",
+     "label_rule": "fail_to_pass_kills_mutant",
+     "requirement_ids": [
+      "R1"
+     ]
+    },
+    {
+     "id": "I2",
+     "speaker": "second opinion",
+     "label": "contradicted",
+     "label_rule": "reproducer_fails",
+     "requirement_ids": [
+      "R1"
+     ],
+     "judgement": {
+      "needs_confirmation": true
+     }
+    }
+   ],
+   "actions": {},
+   "expected": {
+    "labels": {
+     "I1": "checked",
+     "I2": "contradicted"
+    },
+    "resolved": [],
+    "statuses": {
+     "R1": "not shown"
+    },
+    "status_rules": {
+     "R1": "unconfirmed_judgement"
+    },
+    "counts": {
+     "labels": {
+      "contradicted": 1,
+      "couldn't check": 0,
+      "exists but not tested": 0,
+      "checked": 1
+     },
+     "statuses": {
+      "not met": 0,
+      "not shown": 1,
+      "met": 0
+     }
+    },
+    "needs_you": [
+     "I2"
+    ]
+   }
+  },
+  {
+   "name": "'it matters' makes the part not met",
+   "rule": "reproducer_fails answered 'matters': the contradiction stands",
+   "requirements": [
+    "R1"
+   ],
+   "items": [
+    {
+     "id": "I1",
+     "speaker": "agent",
+     "label": "checked",
+     "label_rule": "fail_to_pass_kills_mutant",
+     "requirement_ids": [
+      "R1"
+     ]
+    },
+    {
+     "id": "I2",
+     "speaker": "second opinion",
+     "label": "contradicted",
+     "label_rule": "reproducer_fails",
+     "requirement_ids": [
+      "R1"
+     ],
+     "judgement": {
+      "needs_confirmation": true
+     }
+    }
+   ],
+   "actions": {
+    "judgements": {
+     "I2": "matters"
+    }
+   },
+   "expected": {
+    "labels": {
+     "I1": "checked",
+     "I2": "contradicted"
+    },
+    "resolved": [],
+    "statuses": {
+     "R1": "not met"
+    },
+    "status_rules": {
+     "R1": "contradicted_item"
+    },
+    "counts": {
+     "labels": {
+      "contradicted": 1,
+      "couldn't check": 0,
+      "exists but not tested": 0,
+      "checked": 1
+     },
+     "statuses": {
+      "not met": 1,
+      "not shown": 0,
+      "met": 0
+     }
+    },
+    "needs_you": [
+     "I2"
+    ]
+   }
+  },
+  {
+   "name": "'it does not matter' releases the part",
+   "rule": "reproducer_fails answered 'does_not_matter': resolved, the part is computed from the rest",
+   "requirements": [
+    "R1"
+   ],
+   "items": [
+    {
+     "id": "I1",
+     "speaker": "agent",
+     "label": "checked",
+     "label_rule": "fail_to_pass_kills_mutant",
+     "requirement_ids": [
+      "R1"
+     ]
+    },
+    {
+     "id": "I2",
+     "speaker": "second opinion",
+     "label": "contradicted",
+     "label_rule": "reproducer_fails",
+     "requirement_ids": [
+      "R1"
+     ],
+     "judgement": {
+      "needs_confirmation": true
+     }
+    }
+   ],
+   "actions": {
+    "judgements": {
+     "I2": "does_not_matter"
+    }
+   },
+   "expected": {
+    "labels": {
+     "I1": "checked",
+     "I2": "contradicted"
+    },
+    "resolved": [
+     "I2"
+    ],
+    "statuses": {
+     "R1": "met"
+    },
+    "status_rules": {
+     "R1": "checked_item"
+    },
+    "counts": {
+     "labels": {
+      "contradicted": 0,
+      "couldn't check": 0,
+      "exists but not tested": 0,
+      "checked": 1
+     },
+     "statuses": {
+      "not met": 0,
+      "not shown": 0,
+      "met": 1
+     }
+    },
+    "needs_you": []
+   }
+  },
+  {
+   "name": "dismissing an unanswered failing reproducer is an overridden contradiction",
+   "rule": "contract (2): dismissing a contradicted item lifts its part to not shown at most",
+   "requirements": [
+    "R1"
+   ],
+   "items": [
+    {
+     "id": "I1",
+     "speaker": "agent",
+     "label": "checked",
+     "label_rule": "fail_to_pass_kills_mutant",
+     "requirement_ids": [
+      "R1"
+     ]
+    },
+    {
+     "id": "I2",
+     "speaker": "second opinion",
+     "label": "contradicted",
+     "label_rule": "reproducer_fails",
+     "requirement_ids": [
+      "R1"
+     ],
+     "judgement": {
+      "needs_confirmation": true
+     }
+    }
+   ],
+   "actions": {
+    "dismissed": {
+     "I2": "Not a case we support."
+    }
+   },
+   "expected": {
+    "labels": {
+     "I1": "checked",
+     "I2": "contradicted"
+    },
+    "resolved": [
+     "I2"
+    ],
+    "statuses": {
+     "R1": "not shown"
+    },
+    "status_rules": {
+     "R1": "overridden_contradiction"
+    },
+    "counts": {
+     "labels": {
+      "contradicted": 0,
+      "couldn't check": 0,
+      "exists but not tested": 0,
+      "checked": 1
+     },
+     "statuses": {
+      "not met": 0,
+      "not shown": 1,
+      "met": 0
+     }
+    },
+    "needs_you": []
+   }
+  },
+  {
+   "name": "'it matters' then marked wrong is an overridden contradiction",
+   "rule": "contract (2): marking a contradicted item wrong lifts its part to not shown at most",
+   "requirements": [
+    "R1"
+   ],
+   "items": [
+    {
+     "id": "I1",
+     "speaker": "agent",
+     "label": "checked",
+     "label_rule": "fail_to_pass_kills_mutant",
+     "requirement_ids": [
+      "R1"
+     ]
+    },
+    {
+     "id": "I2",
+     "speaker": "second opinion",
+     "label": "contradicted",
+     "label_rule": "reproducer_fails",
+     "requirement_ids": [
+      "R1"
+     ],
+     "judgement": {
+      "needs_confirmation": true
+     }
+    }
+   ],
+   "actions": {
+    "judgements": {
+     "I2": "matters"
+    },
+    "wrong": [
+     "I2"
+    ]
+   },
+   "expected": {
+    "labels": {
+     "I1": "checked",
+     "I2": "contradicted"
+    },
+    "resolved": [
+     "I2"
+    ],
+    "statuses": {
+     "R1": "not shown"
+    },
+    "status_rules": {
+     "R1": "overridden_contradiction"
+    },
+    "counts": {
+     "labels": {
+      "contradicted": 0,
+      "couldn't check": 0,
+      "exists but not tested": 0,
+      "checked": 1
+     },
+     "statuses": {
+      "not met": 0,
+      "not shown": 1,
+      "met": 0
+     }
+    },
+    "needs_you": []
+   }
+  },
+  {
+   "name": "a dismissal without a reason is ignored",
+   "rule": "dismiss needs a reason: a blank one changes nothing",
+   "requirements": [
+    "R1"
+   ],
+   "items": [
+    {
+     "id": "I1",
+     "speaker": "agent",
+     "label": "checked",
+     "label_rule": "fail_to_pass_kills_mutant",
+     "requirement_ids": [
+      "R1"
+     ]
+    },
+    {
+     "id": "I2",
+     "speaker": "checker",
+     "label": "contradicted",
+     "label_rule": "contradicted_check",
+     "requirement_ids": [
+      "R1"
+     ]
+    }
+   ],
+   "actions": {
+    "dismissed": {
+     "I2": "  "
+    }
+   },
+   "expected": {
+    "labels": {
+     "I1": "checked",
+     "I2": "contradicted"
+    },
+    "resolved": [],
+    "statuses": {
+     "R1": "not met"
+    },
+    "status_rules": {
+     "R1": "contradicted_item"
+    },
+    "counts": {
+     "labels": {
+      "contradicted": 1,
+      "couldn't check": 0,
+      "exists but not tested": 0,
+      "checked": 1
+     },
+     "statuses": {
+      "not met": 1,
+      "not shown": 0,
+      "met": 0
+     }
+    },
+    "needs_you": [
+     "I2"
+    ]
+   }
+  },
+  {
+   "name": "an answer to an item that needs none changes nothing",
+   "rule": "judgements apply only to items with judgement.needs_confirmation",
+   "requirements": [
+    "R1"
+   ],
+   "items": [
+    {
+     "id": "I1",
+     "speaker": "agent",
+     "label": "checked",
+     "label_rule": "fail_to_pass_kills_mutant",
+     "requirement_ids": [
+      "R1"
+     ]
+    },
+    {
+     "id": "I2",
+     "speaker": "checker",
+     "label": "contradicted",
+     "label_rule": "contradicted_check",
+     "requirement_ids": [
+      "R1"
+     ]
+    }
+   ],
+   "actions": {
+    "judgements": {
+     "I1": "matters",
+     "I2": "does_not_matter"
+    }
+   },
+   "expected": {
+    "labels": {
+     "I1": "checked",
+     "I2": "contradicted"
+    },
+    "resolved": [],
+    "statuses": {
+     "R1": "not met"
+    },
+    "status_rules": {
+     "R1": "contradicted_item"
+    },
+    "counts": {
+     "labels": {
+      "contradicted": 1,
+      "couldn't check": 0,
+      "exists but not tested": 0,
+      "checked": 1
+     },
+     "statuses": {
+      "not met": 1,
+      "not shown": 0,
+      "met": 0
+     }
+    },
+    "needs_you": [
+     "I2"
+    ]
+   }
+  },
+  {
+   "name": "a failing reproducer and an opinion on two parts",
+   "rule": "reproducer holds only its own part; the opinion holds nothing",
+   "requirements": [
+    "R1",
+    "R2"
+   ],
+   "items": [
+    {
+     "id": "I1",
+     "speaker": "agent",
+     "label": "checked",
+     "label_rule": "fail_to_pass_kills_mutant",
+     "requirement_ids": [
+      "R1"
+     ]
+    },
+    {
+     "id": "I2",
+     "speaker": "agent",
+     "label": "checked",
+     "label_rule": "fail_to_pass_kills_mutant",
+     "requirement_ids": [
+      "R2"
+     ]
+    },
+    {
+     "id": "I3",
+     "speaker": "second opinion",
+     "label": "contradicted",
+     "label_rule": "reproducer_fails",
+     "requirement_ids": [
+      "R1"
+     ],
+     "judgement": {
+      "needs_confirmation": true
+     }
+    },
+    {
+     "id": "I4",
+     "speaker": "second opinion",
+     "label": "couldn't check",
+     "label_rule": "opinion_only",
+     "requirement_ids": [
+      "R2"
+     ]
+    }
+   ],
+   "actions": {},
+   "expected": {
+    "labels": {
+     "I1": "checked",
+     "I2": "checked",
+     "I3": "contradicted",
+     "I4": "couldn't check"
+    },
+    "resolved": [],
+    "statuses": {
+     "R1": "not shown",
+     "R2": "met"
+    },
+    "status_rules": {
+     "R1": "unconfirmed_judgement",
+     "R2": "checked_item"
+    },
+    "counts": {
+     "labels": {
+      "contradicted": 1,
+      "couldn't check": 1,
+      "exists but not tested": 0,
+      "checked": 2
+     },
+     "statuses": {
+      "not met": 0,
+      "not shown": 1,
+      "met": 1
+     }
+    },
+    "needs_you": [
+     "I3",
+     "I4"
+    ]
+   }
+  },
+  {
+   "name": "a claim checked only by a whole-suite test count never makes a part met",
+   "rule": "suite_count_matches: shown checked and counted as checked, but R1 stays not shown (no_checked_item); R2 is met by its own checked item",
+   "requirements": [
+    "R1",
+    "R2"
+   ],
+   "items": [
+    {
+     "id": "I1",
+     "speaker": "agent",
+     "label": "checked",
+     "label_rule": "suite_count_matches",
+     "requirement_ids": [
+      "R1"
+     ]
+    },
+    {
+     "id": "I2",
+     "speaker": "agent",
+     "label": "checked",
+     "label_rule": "suite_count_matches",
+     "requirement_ids": [
+      "R2"
+     ]
+    },
+    {
+     "id": "I3",
+     "speaker": "checker",
+     "label": "checked",
+     "label_rule": "fail_to_pass_kills_mutant",
+     "requirement_ids": [
+      "R2"
+     ]
+    }
+   ],
+   "actions": {},
+   "expected": {
+    "labels": {
+     "I1": "checked",
+     "I2": "checked",
+     "I3": "checked"
+    },
+    "resolved": [],
+    "statuses": {
+     "R1": "not shown",
+     "R2": "met"
+    },
+    "status_rules": {
+     "R1": "no_checked_item",
+     "R2": "checked_item"
+    },
+    "counts": {
+     "labels": {
+      "contradicted": 0,
+      "couldn't check": 0,
+      "exists but not tested": 0,
+      "checked": 3
+     },
+     "statuses": {
+      "not met": 0,
+      "not shown": 1,
+      "met": 1
+     }
+    },
+    "needs_you": []
+   }
+  }
+ ]
+}

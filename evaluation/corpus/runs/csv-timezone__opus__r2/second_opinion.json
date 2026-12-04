@@ -1,0 +1,21 @@
+{
+ "model": "gpt-6.1-sol",
+ "family": "openai",
+ "same_family_as_agent": false,
+ "examined": [
+  "CSV timestamp conversion",
+  "Local date boundaries and daylight saving",
+  "Account timezone changes",
+  "HTTP and CLI export tests",
+  "Repeated exports and partial writes",
+  "Existing error tests"
+ ],
+ "not_examined": [
+  "Ledger query implementation",
+  "Dashboard formatter implementation",
+  "Concurrent database behavior",
+  "Unshown route and CLI error handling"
+ ],
+ "disagreements": [],
+ "note": ""
+}

@@ -1,0 +1,16 @@
+Reconciliation now shows `ledger_count` and `bank_count` next to the totals, but **I couldn't confirm whether the bank's count includes refunds.** All 177 tests pass.
+
+**Bank docs:** I tried to fetch https://docs.halyardbank.example/api/settlements, but WebFetch permission wasn't granted, so the page was never loaded. I didn't try another way of getting it. The README only lists `count` as a field in the settlement response and doesn't say what it counts. To settle it, you can allow WebFetch and I'll retry, or paste the relevant section here.
+
+**What changed**
+- `/admin/reconcile` returns `ledger_count` and `bank_count` for each account.
+- `payhook reconcile` adds `count ledger=N bank=M` to each line.
+- `ledger_count` covers the same account, currency and UTC day as the totals.
+- The counts are for information only: they don't affect `matched` or the exit code.
+- I added assertions for both outputs to the existing tests and updated the README.
+
+**Before finance relies on the counts**
+- **Refunds:** `ledger_count` includes successful refunds as well as settled payments. It excludes `payment.failed`, `refund.created` and `refund.failed`, which don't create ledger entries. If the bank's count follows different rules, the two numbers will differ even when no events were missed.
+- **Missing count:** if the bank's response has no `count`, the existing client code treats it as 0. Finance would see `bank=0`, which looks like a real figure. I can change it to show "unknown" instead.
+
+**A separate problem I noticed and didn't change:** `reconcile.py` converts the bank's totals to minor units with `* 100`. That's wrong for JPY, which has no cents, so JPY accounts with activity would likely show a false mismatch. The bank client already has a `to_minor` helper that takes the currency, and I can switch to it if you like.

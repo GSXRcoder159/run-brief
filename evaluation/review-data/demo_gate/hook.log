@@ -1,0 +1,77 @@
+2026-12-04T08:39:35 snapshot: run 445bbfc7-1 base cee0adda91 in ~/runbrief-demo/payhook
+2026-12-04T08:39:35 UserPromptSubmit hook took 136 ms
+2026-12-04T08:40:07 finish: run 445bbfc7-1 final 1b630ef623
+2026-12-04T08:40:07 Stop hook took 314 ms
+/var/folders/t1/b2ck8vn54dnbq7dk84lsrs8w0000gn/T/demo-home-makw9qm0/runs/445bbfc7-1
+   5.00s  brief_evidence_only
+   5.00s  brief_parts
+  18.09s  brief_links
+  26.47s  brief_words
+  26.47s  brief_second_opinion
+  31.88s  why (6 items)
+{
+ "parts": {
+  "Every morning I export yesterday's ledger for our bookkeeper": "met",
+  "The monthly export is off too: the March file stops at the 3": "met",
+  "Can you fix the export so the days I ask for are fully inclu": "met",
+  "Please make sure the existing tests still pass": "met"
+ },
+ "counts": {
+  "contradicted": 0,
+  "couldn't check": 4,
+  "exists but not tested": 2,
+  "checked": 11
+ },
+ "progress": {
+  "evidence": "done",
+  "parts": "done",
+  "links": "done",
+  "words": "done",
+  "second_opinion": "done"
+ }
+}
+2026-12-04T08:40:41 snapshot: run 66d97496-1 base cee0adda91 in ~/runbrief-demo/payhook
+2026-12-04T08:40:41 UserPromptSubmit hook took 58 ms
+2026-12-04T08:41:21 finish: run 66d97496-1 final d6cd7bcdd8
+2026-12-04T08:41:21 Stop hook took 337 ms
+/var/folders/t1/b2ck8vn54dnbq7dk84lsrs8w0000gn/T/demo-home-makw9qm0/runs/66d97496-1
+2026-12-04T08:41:48 snapshot: run 2d836835-1 base cee0adda91 in ~/runbrief-demo/payhook
+2026-12-04T08:41:48 UserPromptSubmit hook took 70 ms
+2026-12-04T08:43:04 finish: run 2d836835-1 final a3a982578f
+2026-12-04T08:43:04 Stop hook took 146 ms
+/var/folders/t1/b2ck8vn54dnbq7dk84lsrs8w0000gn/T/demo-home-makw9qm0/runs/2d836835-1
+2026-12-04T08:44:01 snapshot: run f41aae2b-1 base cee0adda91 in ~/runbrief-demo/payhook
+2026-12-04T08:44:01 UserPromptSubmit hook took 54 ms
+2026-12-04T08:44:21 finish: run f41aae2b-1 final 66114d75b8
+2026-12-04T08:44:21 Stop hook took 127 ms
+/var/folders/t1/b2ck8vn54dnbq7dk84lsrs8w0000gn/T/demo-home-makw9qm0/runs/f41aae2b-1
+2026-12-04T08:44:45 snapshot: run b9823b31-1 base cee0adda91 in ~/runbrief-demo/payhook
+2026-12-04T08:44:45 UserPromptSubmit hook took 56 ms
+2026-12-04T08:45:33 finish: run b9823b31-1 final b49652b00f
+2026-12-04T08:45:33 Stop hook took 136 ms
+/var/folders/t1/b2ck8vn54dnbq7dk84lsrs8w0000gn/T/demo-home-makw9qm0/runs/b9823b31-1
+   8.34s  brief_evidence_only
+   8.34s  brief_parts
+  15.19s  brief_links
+  23.12s  brief_words
+  23.32s  brief_second_opinion
+  28.76s  why (6 items)
+{
+ "parts": {
+  "Webhook events with a zero or negative amount should be reje": "not shown",
+  "Add tests": "met"
+ },
+ "counts": {
+  "contradicted": 1,
+  "couldn't check": 1,
+  "exists but not tested": 4,
+  "checked": 11
+ },
+ "progress": {
+  "evidence": "done",
+  "parts": "done",
+  "links": "done",
+  "words": "done",
+  "second_opinion": "done"
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "model": "gpt-6.1-sol",
+ "family": "openai",
+ "same_family_as_agent": false,
+ "examined": [
+  "Retry attempts and exponential delays",
+  "Retry exhaustion and redelivery",
+  "Lost responses and confirmation side effects",
+  "Duplicate and overlapping deliveries",
+  "Bank error paths",
+  "Settings and webhook wiring",
+  "Changes to existing tests"
+ ],
+ "not_examined": [
+  "Live bank idempotency behavior",
+  "Unprovided ledger and database implementation",
+  "Independent test execution"
+ ],
+ "disagreements": [],
+ "note": ""
+}

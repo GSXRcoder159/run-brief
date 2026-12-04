@@ -1,0 +1,23 @@
+The webhook handler now retries the bank confirmation with exponential backoff. All 192 tests pass against the fake bank; I haven't tried it against the sandbox or the real bank.
+
+**Behavior**
+- A network error or 5xx gets up to 3 attempts, waiting about 0.5s and then 1s, with jitter. If all fail, you get a 502 as before and nothing is stored, so the bank redelivers.
+- A `Retry-After` of 5s or less is honored. A longer one stops the retries immediately.
+- 4xx responses aren't retried.
+- Every attempt sends `Idempotency-Key: confirm-<event id>`. Without it, retrying after a lost response could confirm a payment twice.
+- Dead-letter requeue shares this code, so it retries too. Reconciliation and ping don't.
+
+The retry logic is in `src/payhook/retry.py`, the new tests are in `tests/test_retry.py`, and I updated the README.
+
+**Existing tests I changed**
+Some tests in `test_webhooks.py` and `test_dead_letters.py` assumed a single bank failure was final. They now fail all 3 attempts, and the expected call counts are higher to match. They still check for the same status codes and that nothing is recorded. I also added a no-wait `sleep` fixture to `conftest.py` and taught the fake bank about idempotency keys.
+
+**Check before deploying**
+- **Idempotency keys after a 5xx:** the README says a repeated key returns the "original result". If the bank also saves 5xx responses that way, retries would just replay the error, and so would redeliveries for 24 hours. Ask the bank, or test it in the sandbox. The fake bank assumes only successful results are saved.
+- **Request duration:** with the 10s per-attempt timeout, a slow bank can hold a webhook request for over 30s, or about 40s with `Retry-After`. If the bank gives up on deliveries sooner than that, lower `PAYHOOK_BANK_TIMEOUT_SECONDS` or the attempt count. Waiting requests also tie up server worker threads during an outage.
+
+**Noticed but didn't change**
+- A 429 from the bank is still treated as a rejection (409) and isn't retried. You may want it retried.
+- Reconciliation looks wrong for JPY: `reconcile.py` multiplies bank totals by 100, but yen has no minor unit, so JPY accounts with activity would show a mismatch. I can fix that separately.
+
+Nothing is committed.

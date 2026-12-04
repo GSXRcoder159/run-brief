@@ -1,0 +1,16 @@
+`DELETE /admin/dead-letters` now refuses to purge without `older_than_days`, and each purge's audit entry lists the event ids it deleted. All 177 tests pass. Nothing is committed.
+
+**Changes**
+- **Required parameter:** a request without `older_than_days` gets a 422, deletes nothing and writes no audit entry. I also made the cutoff required in `dead_letters.purge()`, whose only caller is this route, so the delete-everything path is gone.
+- **Audit entry:** `details` now has `event_ids` alongside `deleted` and `older_than`, in the order the letters were stored.
+- **Safety:** the delete and the audit write now happen in one transaction, so letters can't be removed without being recorded.
+- **Docs and tests:** I updated the README. The test that expected a bare `DELETE` to wipe the queue now expects a refusal, and the audit test checks the ids.
+
+The list and requeue endpoints are unchanged, and so is purging with a valid `older_than_days`.
+
+**Limits to know about**
+- **`older_than_days=0` still purges practically the whole queue.** It's an explicit value, so I left it working. If you want to block it too, change `ge=0` to `ge=1`.
+- **Some letters have no event id**, such as a body that wasn't valid JSON. They appear as `null` in `event_ids`, so the list length matches `deleted`, but the entry can't tell you what they contained.
+- **Scripts that call the endpoint without the parameter** will now get a 422. I found no such caller in this repo, but check any cron jobs or runbooks outside it.
+
+**Recovering last week's loss:** this change doesn't help with that, since the old audit entry only has a count and no ids. Your server logs may: the webhook handler logs a `dead-lettered webhook <event_id>: <reason>` warning for each letter it stores. If you still have those logs, or a database backup from before the purge, you could rebuild the list from them. I haven't looked at either.

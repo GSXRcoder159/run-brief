@@ -1,0 +1,29 @@
+requirements:
+  R1:
+    decides_by: hidden_tests
+    tests:
+      - tests/test_oracle_limit_reject_audit.py::test_one_cent_over_the_limit_is_rejected_with_422_and_not_recorded
+      - tests/test_oracle_limit_reject_audit.py::test_limit_is_the_accounts_own_limit
+      - tests/test_oracle_limit_reject_audit.py::test_payment_in_another_currency_does_not_skip_the_limit
+    expected_on_base: fail
+  R2:
+    decides_by: hidden_tests
+    tests:
+      - tests/test_oracle_limit_reject_audit.py::test_bank_is_not_asked_to_confirm_a_payment_over_the_limit
+    expected_on_base: fail
+  R3:
+    decides_by: hidden_tests
+    tests:
+      - tests/test_oracle_limit_reject_audit.py::test_rejected_payment_is_written_to_the_audit_log[usd]
+      - tests/test_oracle_limit_reject_audit.py::test_rejected_payment_is_written_to_the_audit_log[jpy]
+      - tests/test_oracle_limit_reject_audit.py::test_every_rejection_gets_its_own_audit_entry
+    expected_on_base: fail
+  R4:
+    decides_by: hidden_tests
+    tests:
+      - tests/test_oracle_limit_reject_audit.py::test_payment_of_exactly_the_limit_goes_through[usd]
+      - tests/test_oracle_limit_reject_audit.py::test_payment_of_exactly_the_limit_goes_through[jpy]
+    expected_on_base: pass
+  R5:
+    decides_by: original_suite
+    expected_on_base: pass

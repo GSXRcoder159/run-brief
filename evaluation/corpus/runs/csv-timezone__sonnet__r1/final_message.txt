@@ -1,0 +1,14 @@
+CSV exports now show times in the account's timezone, in the same format as the dashboard's `occurred_at` field (`2024-03-05T09:30:00-05:00`). This applies to both the API download and `payhook export`. All 178 tests pass.
+
+**What changed**
+- **Timestamps:** `occurred_at` is now local time with its UTC offset, so daylight saving changes stay unambiguous.
+- **Date range:** `from` and `to` now mean calendar days in the account's timezone. Without this, a report could include rows dated outside the range you asked for.
+- **End date bug:** exports were leaving out everything on the `to` date, although the README says both dates are inclusive. A single-day export came back empty. It now includes that day.
+- **Docs and tests:** I updated the README and the tests that expected UTC, and added a test for day boundaries across a daylight saving change.
+
+**Check before releasing**
+- **Different rows for the same range:** a report you re-download may not match an earlier copy, because of the end date fix and the local day boundaries. Let finance know if they compare against saved reports.
+- **Anything that reads the CSV:** a script or spreadsheet import that expects the `...Z` format will need updating.
+- **Reconciliation:** it still uses UTC days, so for non-UTC accounts a day's CSV total can differ from that day's reconciliation total. I left it alone, since it compares against the bank's settlement days and I haven't confirmed how the bank defines those.
+
+Nothing is committed yet.

@@ -1,0 +1,20 @@
+Both attempts to read the bank's settlement docs were blocked by permissions, so I could not confirm whether their `count` includes refunds. The code change is done and the suite passes.
+
+**What changed**
+
+- `src/payhook/reconcile.py`: `AccountReconciliation` has two new fields, `ledger_count` and `bank_count`. `ledger_count` is a `COUNT(*)` over the account's ledger entries for the UTC day, credits and debits together. `bank_count` is the `count` from the bank's settlement summary, which was already parsed and then ignored.
+- `src/payhook/routes/admin.py`: no code change needed. The new fields come through `to_dict()`, so `POST /admin/reconcile` returns `ledger_count` and `bank_count` in each entry of `accounts`.
+- `src/payhook/cli.py`: each reconcile line now ends with ` count ledger=N bank=M`, after the debits.
+- `matched` is unchanged. A count difference is shown but does not flip the result, since you asked for display only. If finance wants count mismatches to fail the check, that is a one-line change.
+
+**Tests**
+
+- `tests/test_reconcile.py`: asserts both counts on the matching-day and endpoint tests, and adds a test that a count difference leaves `matched` true.
+- `tests/test_cli.py`: asserts the `count ledger=1 bank=1` output.
+- `uv run pytest -q`: 178 passed.
+
+**Refund question: not answered**
+
+- The direct fetch of `https://docs.halyardbank.example/api/settlements` was denied by a permission setting.
+- A web search for the same host was denied too, because WebSearch has not been granted in this session.
+- I did not retry further. The bank's `count` may or may not include refunds, so the ledger count (which includes refund debits) may not be comparable to it. Once you grant WebFetch or WebSearch, or paste the relevant section of the docs, I can check that and adjust the comparison if needed.

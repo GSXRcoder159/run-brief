@@ -1,0 +1,25 @@
+{
+ "model": "claude-opus-5-5",
+ "family": "anthropic",
+ "same_family_as_agent": true,
+ "examined": [
+  "limit check placement before bank confirmation",
+  "boundary at exactly the limit",
+  "audit entry contents",
+  "redelivery audit dedupe",
+  "dead-letter requeue path",
+  "duplicate-event early return",
+  "new tests versus old code results",
+  "README claims versus code"
+ ],
+ "not_examined": [
+  "webhook route error handling code",
+  "database transaction helper locking behavior",
+  "audit module listing and default limit",
+  "concurrent delivery behavior under real sqlite locking",
+  "dead-letter requeue implementation",
+  "currency mismatch between event and account"
+ ],
+ "disagreements": [],
+ "note": "codex unavailable: ModelLimit: codex: exceeded retry limit, last status: 429 Too Many Requests"
+}

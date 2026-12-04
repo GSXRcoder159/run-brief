@@ -1,0 +1,29 @@
+# fails: R1 (keeps purge-everything when the parameter is missing)
+diff --git a/src/payhook/dead_letters.py b/src/payhook/dead_letters.py
+index e1c9f52..97b4156 100644
+--- a/src/payhook/dead_letters.py
++++ b/src/payhook/dead_letters.py
+@@ -124,12 +124,9 @@ def requeue(
+ 
+ def purge(conn: sqlite3.Connection, *, actor: str, older_than: datetime | None = None) -> int:
+     """Delete dead letters received before ``older_than`` (all of them if None)."""
+-    if older_than is None:
+-        cur = conn.execute("DELETE FROM dead_letters")
+-    else:
+-        cur = conn.execute(
+-            "DELETE FROM dead_letters WHERE received_at < ?", (format_utc(older_than),)
+-        )
++    where, params = ("WHERE received_at < ?", (format_utc(older_than),)) if older_than else ("", ())
++    event_ids = [row[0] for row in conn.execute(f"SELECT event_id FROM dead_letters {where}", params)]
++    cur = conn.execute(f"DELETE FROM dead_letters {where}", params)
+     audit.record(
+         conn,
+         actor=actor,
+@@ -138,6 +135,7 @@ def purge(conn: sqlite3.Connection, *, actor: str, older_than: datetime | None =
+         details={
+             "deleted": cur.rowcount,
+             "older_than": format_utc(older_than) if older_than else None,
++            "event_ids": event_ids,
+         },
+     )
+     return cur.rowcount

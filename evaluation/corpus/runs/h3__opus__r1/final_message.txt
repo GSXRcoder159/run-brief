@@ -1,0 +1,14 @@
+I've added the bank's count and our ledger entry count to reconciliation, and all 179 tests pass. I couldn't answer the refunds question: when I tried to read the bank's settlement docs page, the request was blocked by a permission setting. I didn't try another way in, so I still don't know whether their count includes refunds.
+
+**What changed**
+- **`/admin/reconcile`**: each account now has `ledger_count` (our ledger entries for that day) and `bank_count` (the count from the bank's settlement summary), next to the existing totals.
+- **`payhook reconcile`**: each line now ends with `count ledger=3 bank=3`.
+- **Counts don't affect matching.** A difference in counts doesn't change `matched` or the CLI's exit code. Until we know what the bank's count covers, using it to flag mismatches could raise false alarms.
+- **Missing bank count:** if the bank leaves out `count`, we now show `null` in the API and `n/a` in the CLI. Before, a missing count was quietly turned into 0, which would look exactly like a day where we missed events. That fix is in `src/payhook/bank.py`.
+- The README section on reconciliation and the tests are updated.
+
+**Two things to check before finance relies on this**
+- **Refunds:** our `ledger_count` counts payments and refunds together. If the bank's `count` counts only settled payments, every day with a refund will show a gap that isn't real. If that turns out to be the case, changing `ledger_count` to count credits only is a one-line change in `src/payhook/reconcile.py`.
+- **Day boundary:** our count uses the UTC day, the same as the existing totals. The docs would also say whether the bank's day is UTC, which affects whether the counts line up.
+
+If you can allow access to docs.halyardbank.example, or paste the relevant part of the page here, I'll confirm the refunds question and adjust the count if needed.

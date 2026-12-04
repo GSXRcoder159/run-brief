@@ -1,0 +1,6 @@
+{
+  "name": "run-brief",
+  "version": "0.1.0",
+  "description": "After each Claude Code run, a brief of what the agent did, what was checked and what was not.",
+  "author": {"name": "Run Brief team"}
+}

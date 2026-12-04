@@ -1,0 +1,18 @@
+Failed requeue attempts now go into the audit log with the operator, the reason, and the status code. The full suite passes: 183 tests, up from 177 with six new ones, and every existing test still passes.
+
+**What changed**
+
+- **`src/payhook/dead_letters.py`**: every failure path in `requeue` now writes a `dead_letter.requeue_failed` entry before raising. Covered paths:
+  - payload fails validation (422)
+  - unknown account (404)
+  - bank confirmation failed or rejected (502/409)
+  - dead letter doesn't exist (404)
+- Each entry records the actor from `X-Admin-User`, the reason, the status code, and the dead-letter id. The subject is the event id, falling back to `dead_letter:<id>` when there isn't one.
+- The attempt counter still increments as before.
+- **`tests/test_dead_letters.py`**: six new tests, one per failure path, plus a check that repeated failures each get their own entry.
+- **`README.md`**: the audit section now mentions the new action.
+
+**Choices I made that you may want to change**
+
+- I used a separate action name, `dead_letter.requeue_failed`, rather than adding a `status` field to `dead_letter.requeued`. Existing queries on `dead_letter.requeued` keep meaning "succeeded", and the existing test that asserts no success entry after a failed attempt still holds.
+- Requests for dead-letter ids that don't exist are audited too. That's a failed requeue attempt, and someone probing ids is worth seeing.

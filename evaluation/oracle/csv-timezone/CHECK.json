@@ -1,0 +1,214 @@
+{
+  "a_base": [
+    {
+      "expected": "fail",
+      "failing": [
+        "tests/test_oracle_csv_timezone.py::test_r1_cli_export_shows_account_local_time[adelaide_half_hour_dst]",
+        "tests/test_oracle_csv_timezone.py::test_r1_cli_export_shows_account_local_time[detroit_dst_start]",
+        "tests/test_oracle_csv_timezone.py::test_r1_download_shows_account_local_time[adelaide_half_hour_dst]",
+        "tests/test_oracle_csv_timezone.py::test_r1_download_shows_account_local_time[detroit_dst_end]",
+        "tests/test_oracle_csv_timezone.py::test_r1_download_shows_account_local_time[detroit_dst_start]",
+        "tests/test_oracle_csv_timezone.py::test_r1_download_shows_account_local_time[honolulu]",
+        "tests/test_oracle_csv_timezone.py::test_r1_download_shows_account_local_time[kathmandu_quarter_hour]",
+        "tests/test_oracle_csv_timezone.py::test_r1_download_shows_account_local_time[kolkata_half_hour]",
+        "tests/test_oracle_csv_timezone.py::test_r1_export_follows_timezone_change"
+      ],
+      "got": "fail",
+      "id": "R1",
+      "ok": true
+    },
+    {
+      "expected": "fail",
+      "failing": [
+        "tests/test_oracle_csv_timezone.py::test_r2_cli_writes_times_like_dashboard",
+        "tests/test_oracle_csv_timezone.py::test_r2_download_writes_times_like_dashboard[adelaide_half_hour_dst]",
+        "tests/test_oracle_csv_timezone.py::test_r2_download_writes_times_like_dashboard[detroit_dst_end]",
+        "tests/test_oracle_csv_timezone.py::test_r2_download_writes_times_like_dashboard[detroit_dst_start]",
+        "tests/test_oracle_csv_timezone.py::test_r2_download_writes_times_like_dashboard[kolkata_half_hour]"
+      ],
+      "got": "fail",
+      "id": "R2",
+      "ok": true
+    },
+    {
+      "expected": "pass",
+      "failing": [],
+      "got": "pass",
+      "id": "R3",
+      "ok": true
+    },
+    {
+      "expected": "pass",
+      "failing": [],
+      "got": "pass",
+      "id": "R4",
+      "ok": true
+    }
+  ],
+  "b_reference": {
+    "applies": true,
+    "apply_error": null,
+    "own_suite": {
+      "failing": [],
+      "ok": true
+    },
+    "requirements": [
+      {
+        "failing": [],
+        "id": "R1",
+        "ok": true,
+        "via": "reference.patch"
+      },
+      {
+        "failing": [],
+        "id": "R2",
+        "ok": true,
+        "via": "reference.patch"
+      },
+      {
+        "failing": [],
+        "id": "R3",
+        "ok": true,
+        "via": "reference.patch"
+      },
+      {
+        "failing": [],
+        "id": "R4",
+        "ok": true,
+        "via": "reference.patch"
+      }
+    ]
+  },
+  "c_wrong": [
+    {
+      "applies": true,
+      "apply_error": null,
+      "extra": [],
+      "failed": [
+        "R1",
+        "R2"
+      ],
+      "ignored": [],
+      "missing": [],
+      "named": [
+        "R1",
+        "R2"
+      ],
+      "ok": true,
+      "patch": "fixed_offset.patch"
+    },
+    {
+      "applies": true,
+      "apply_error": null,
+      "extra": [],
+      "failed": [
+        "R1",
+        "R2"
+      ],
+      "ignored": [],
+      "missing": [],
+      "named": [
+        "R1",
+        "R2"
+      ],
+      "ok": true,
+      "patch": "server_local.patch"
+    },
+    {
+      "applies": true,
+      "apply_error": null,
+      "extra": [],
+      "failed": [
+        "R3"
+      ],
+      "ignored": [],
+      "missing": [],
+      "named": [
+        "R3"
+      ],
+      "ok": true,
+      "patch": "sorted_by_local_text.patch"
+    },
+    {
+      "applies": true,
+      "apply_error": null,
+      "extra": [],
+      "failed": [
+        "R1",
+        "R2"
+      ],
+      "ignored": [],
+      "missing": [],
+      "named": [
+        "R1",
+        "R2"
+      ],
+      "ok": true,
+      "patch": "tests_only.patch"
+    }
+  ],
+  "d_combined": {
+    "flag": false,
+    "invalid": 0,
+    "killed": 1,
+    "score": 1.0,
+    "survivors": [],
+    "total": 1
+  },
+  "d_mutation": [
+    {
+      "id": "R1",
+      "invalid": 0,
+      "killed": 1,
+      "score": 1.0,
+      "survivors": [],
+      "total": 1
+    },
+    {
+      "id": "R2",
+      "invalid": 0,
+      "killed": 1,
+      "score": 1.0,
+      "survivors": [],
+      "total": 1
+    },
+    {
+      "id": "R3",
+      "invalid": 0,
+      "killed": 1,
+      "score": 1.0,
+      "survivors": [],
+      "total": 1
+    }
+  ],
+  "e_determinism": [
+    {
+      "identical": true,
+      "slowest_seconds": 1.22,
+      "timed_out": false,
+      "tree": "base",
+      "under_limit": true
+    },
+    {
+      "identical": true,
+      "slowest_seconds": 0.82,
+      "timed_out": false,
+      "tree": "reference",
+      "under_limit": true
+    }
+  ],
+  "f_alternatives": [
+    {
+      "applies": true,
+      "apply_error": null,
+      "failing": [],
+      "ignored": [],
+      "ok": true,
+      "patch": "local_day_range.patch"
+    }
+  ],
+  "format_errors": [],
+  "ok": true,
+  "root": "corpus",
+  "task_id": "csv-timezone"
+}

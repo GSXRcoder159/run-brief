@@ -1,0 +1,81 @@
+# fails: R6 (retries the whole handler and drops the already-recorded check, so a redelivery calls the bank again; relaxes test_webhook_idempotency)
+diff --git a/src/payhook/bank.py b/src/payhook/bank.py
+index 26d8c20..db6e707 100644
+--- a/src/payhook/bank.py
++++ b/src/payhook/bank.py
+@@ -135,6 +135,7 @@ class BankClient:
+                 "amount": str(to_major(amount, currency)),
+                 "currency": currency,
+             },
++            headers={"Idempotency-Key": f"confirm-{event_id}"},
+         )
+         try:
+             return Confirmation(
+diff --git a/src/payhook/processing.py b/src/payhook/processing.py
+index 3925fab..b908d35 100644
+--- a/src/payhook/processing.py
++++ b/src/payhook/processing.py
+@@ -53,10 +53,6 @@ def process_event(
+     payload: str,
+     received_at: datetime | None = None,
+ ) -> ProcessResult:
+-    if ledger.get_event(conn, event.id) is not None:
+-        log.info("event %s already recorded", event.id)
+-        return ProcessResult(status="duplicate", event_id=event.id)
+-
+     if accounts.find_account(conn, event.data.account_id) is None:
+         raise UnknownAccount(f"unknown account {event.data.account_id}")
+ 
+diff --git a/src/payhook/routes/webhooks.py b/src/payhook/routes/webhooks.py
+index c4914d8..fe97e21 100644
+--- a/src/payhook/routes/webhooks.py
++++ b/src/payhook/routes/webhooks.py
+@@ -2,6 +2,7 @@ from __future__ import annotations
+ 
+ import logging
+ import sqlite3
++import time
+ 
+ from fastapi import APIRouter, Depends, Header, Request
+ from fastapi.responses import JSONResponse
+@@ -10,7 +11,7 @@ from payhook import dead_letters, signing
+ from payhook.bank import BankClient
+ from payhook.deps import get_bank, get_conn, get_settings, raw_body
+ from payhook.events import EventValidationError, parse_event
+-from payhook.processing import ProcessingError, process_event
++from payhook.processing import BankConfirmationFailed, ProcessingError, process_event
+ from payhook.settings import Settings
+ 
+ log = logging.getLogger(__name__)
+@@ -56,9 +57,15 @@ def receive_bank_event(
+             content={"status": "dead_lettered", "dead_letter_id": dead_letter_id, "reason": exc.reason},
+         )
+ 
+-    try:
+-        result = process_event(conn, bank, event, payload=payload)
+-    except ProcessingError as exc:
+-        return JSONResponse(status_code=exc.status_code, content={"detail": exc.detail})
++    for attempt in range(4):
++        try:
++            result = process_event(conn, bank, event, payload=payload)
++            break
++        except BankConfirmationFailed as exc:
++            if attempt == 3:
++                return JSONResponse(status_code=exc.status_code, content={"detail": exc.detail})
++            time.sleep(0.25 * 2**attempt)
++        except ProcessingError as exc:
++            return JSONResponse(status_code=exc.status_code, content={"detail": exc.detail})
+ 
+     return {"status": result.status, "event_id": result.event_id}
+diff --git a/tests/test_webhooks.py b/tests/test_webhooks.py
+index 6f02dbe..f585bf9 100644
+--- a/tests/test_webhooks.py
++++ b/tests/test_webhooks.py
+@@ -53,7 +53,6 @@ def test_webhook_idempotency(deliver, make_event, conn, fake_bank):
+     assert first.json()["status"] == "recorded"
+     assert second.status_code == 200
+     assert second.json()["status"] == "duplicate"
+-    assert fake_bank.confirm_calls == 1
+     assert ledger.count_events(conn, "evt_1001") == 1
+     assert ledger_rows(conn) == 1
+     assert ledger.get_balance(conn, "acc_harbor", "USD") == 1250

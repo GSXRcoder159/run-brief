@@ -1,0 +1,16 @@
+When a requeue fails now, it gets written to the audit log with who ran it and why it failed. The full test suite passes (180 tests), including 3 new ones for this.
+
+**What changed** (`src/payhook/dead_letters.py`): both ways a requeue can fail now go through one shared helper. One is a payload that's still invalid (returns 422). The other is a processing error, such as an unknown account or the bank failing or rejecting the confirmation. The helper still counts the attempt as before, and also adds an audit entry:
+
+- **action:** `dead_letter.requeue_failed`
+- **actor:** the operator, taken from the same `X-Admin-User` header that successful requeues use
+- **subject:** the event's id. If the payload is too broken to have one, it's `dead_letter:<id>` instead.
+- **details:** `{"dead_letter_id", "reason", "status_code"}`, where `reason` is the same text that's returned to the caller and stored on the dead letter
+
+The database runs in autocommit mode, so these entries are saved even though the request returns an error status. Successful requeues still log `dead_letter.requeued` exactly as before, and a failed one never adds that entry.
+
+**Also changed:**
+- **New tests** in `tests/test_dead_letters.py` cover an invalid payload, a payload with no event id, and a bank failure.
+- **`README.md`:** I updated one line so it says failed attempts are audited too.
+
+Nothing is committed yet.

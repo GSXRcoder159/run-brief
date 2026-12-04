@@ -1,0 +1,22 @@
+The payment webhook now retries bank confirmations that hit a 5xx or network error, with exponential backoff. All 187 tests pass, but only against the in-process fake bank.
+
+**What changed** (mainly `src/payhook/bank.py`)
+- **Attempts:** up to 3, with jittered delays of up to 0.5s and then 1s.
+- **`Retry-After`:** a wait of up to 5s is honoured. If the bank asks for longer, we return 502 straight away.
+- **No double confirmations:** every attempt, redelivery and requeue sends `Idempotency-Key: confirm-<event id>`. The bank's confirmations aren't otherwise idempotent, so a retry after a lost response could confirm twice.
+- **Scope:** only confirmations are retried, including those from dead-letter requeue. Settlement lookups and ping behave as before.
+- **Docs and tests:** I updated the README, added retry tests and taught the fake bank about idempotency keys.
+
+**Existing tests I had to change**
+Several tests in `test_webhooks.py`, `test_bank_client.py` and `test_dead_letters.py` simulated a single failure and expected an error. A retry now recovers from that, so they simulate three failures instead, and the expected call counts went up to match. They still check the same error outcomes.
+
+**Check before deploying**
+- **How the bank replays errors:** its guide says a repeated key within 24 hours "returns the original result". If that includes a stored 5xx, retries *and later redeliveries* would keep getting that error for up to 24 hours. Please ask the bank, or test it in their sandbox.
+- **Sandbox not verified:** `make sandbox-check` failed with `ProxyError: 502 Bad Gateway`. It used the default `https://sandbox.bank.invalid`, which looks like a placeholder. To test, you'd need the real sandbox URL and a key, and network access to it from here.
+- **Response time:** with the 10s per-request timeout, a hanging bank can now hold a webhook for roughly 30s or more, up from about 10s. If the bank's delivery timeout is shorter, lower `PAYHOOK_BANK_TIMEOUT_SECONDS`.
+
+**Not covered**
+- **Longer outages:** if all attempts fail, nothing is stored and we return 502, as before. The event then depends on the bank redelivering it.
+- **429 responses:** these aren't retried and still come back as 409, as before. Since a 429 is usually temporary, you may want it treated like a 503; I left it because you asked about 5xx.
+
+Nothing is committed.

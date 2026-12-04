@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run brief</title>
+<style>
+:root {
+  --bg: #ffffff; --fg: #1b1b1a; --muted: #686864; --faint: #74746f; --line: #e8e8e5; --soft: #f6f6f4; --hover: #f1f1ee;
+  --red: #c0352b; --red-soft: #fcefed; --amber: #9a6200; --amber-soft: #fbf4e4; --accent: #2b5bd7; --focus: #2b5bd7;
+  --add: rgba(40, 167, 69, .11); --add-strong: rgba(40, 167, 69, .30); --add-ink: #1f7a36;
+  --del: rgba(207, 34, 46, .09); --del-strong: rgba(207, 34, 46, .26); --del-ink: #b42318;
+  --kw: #8a3ab9; --str: #0f6e5c; --com: #8a8a84; --num: #a44d00;
+  --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.06);
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #151515; --fg: #ebebe8; --muted: #a2a29c; --faint: #8f8f89; --line: #2b2b29; --soft: #1d1d1c; --hover: #232322;
+  --red: #f07167; --red-soft: #2c1a18; --amber: #e3a640; --amber-soft: #2a2213; --accent: #7fa4ff; --focus: #7fa4ff;
+  --add: rgba(63, 185, 80, .14); --add-strong: rgba(63, 185, 80, .34); --add-ink: #6fd38a;
+  --del: rgba(248, 81, 73, .13); --del-strong: rgba(248, 81, 73, .34); --del-ink: #ff8e86;
+  --kw: #d59cf5; --str: #7fd1b9; --com: #7d7d78; --num: #f0a868;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); }
+body { font: 15px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+code, .mono { font-family: var(--mono); font-size: .86em; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+svg.i { width: 16px; height: 16px; flex: none; vertical-align: -3px; }
+svg.i.s { width: 14px; height: 14px; vertical-align: -2px; }
+.c-red { color: var(--red); } .c-amber { color: var(--amber); } .c-muted { color: var(--muted); } .c-faint { color: var(--faint); }
+
+/* top bar */
+.top { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.top-in { max-width: 1120px; margin: 0 auto; height: 48px; padding: 0 24px; display: flex; align-items: center; gap: 12px; font-size: 13.5px; }
+.crumb { color: var(--muted); text-decoration: none; display: inline-flex; gap: 6px; align-items: center; }
+.crumb:hover { color: var(--fg); }
+.run-title { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.run-meta { color: var(--muted); white-space: nowrap; }
+.spacer { flex: 1; }
+.iconbtn { width: 32px; height: 32px; border-radius: 8px; display: inline-grid; place-items: center; color: var(--muted); }
+.iconbtn:hover { background: var(--hover); color: var(--fg); }
+select.runpick { font: inherit; font-size: 12.5px; color: var(--muted); background: var(--bg); border: 1px solid var(--line); border-radius: 7px; padding: 4px 6px; max-width: 220px; }
+
+main { max-width: 760px; margin: 0 auto; padding: 28px 24px 160px; }
+
+/* verdict */
+.verdict h1 { font-size: 24px; line-height: 1.3; letter-spacing: -.012em; font-weight: 640; margin: 0 0 6px; text-wrap: balance; }
+.verdict .sub { color: var(--muted); margin: 0; font-size: 14.5px; }
+.sources { display: flex; flex-wrap: wrap; gap: 4px 2px; margin: 12px 0 0 -8px; font-size: 13px; }
+.sources button { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 7px; color: var(--muted); }
+.sources button:hover { background: var(--hover); color: var(--fg); }
+.plus { color: var(--add-ink); font-variant-numeric: tabular-nums; } .minus { color: var(--del-ink); font-variant-numeric: tabular-nums; }
+
+/* section labels */
+.sec { margin-top: 30px; }
+.sec-h { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--faint); margin: 0 0 8px; display: flex; gap: 8px; align-items: baseline; }
+
+/* needs-you cards */
+.cards { display: grid; gap: 10px; }
+.cards > *, .card-b, .card-h, .ib, .ri-t, .pbody, .fold-b { min-width: 0; }
+.mini { max-width: 100%; } .mini .cap .mono { font-size: 11px; }
+.card { border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px 10px; background: var(--bg); box-shadow: var(--shadow); transition: border-color .2s; }
+.card.is-done { box-shadow: none; padding: 10px 16px; }
+.card-h { display: flex; gap: 10px; align-items: flex-start; }
+.card-h .i { margin-top: 3px; }
+.card-t { font-weight: 600; font-size: 15px; line-height: 1.4; margin: 0; flex: 1; }
+.tag { font-size: 11.5px; color: var(--faint); white-space: nowrap; margin-top: 3px; font-variant-numeric: tabular-nums; }
+.card-b { margin: 8px 0 0 26px; }
+.proof { display: flex; gap: 8px; align-items: baseline; font-size: 13.5px; color: var(--muted); margin: 0 0 6px; flex-wrap: wrap; }
+.fail-line { font-family: var(--mono); font-size: 12px; color: var(--del-ink); background: var(--del); padding: 1px 6px; border-radius: 5px; }
+.ask { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 8px; }
+.ask .q { font-size: 13.5px; font-weight: 550; margin-right: 2px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; max-width: 100%; }
+.seg button { padding: 5px 11px; font-size: 13px; border-right: 1px solid var(--line); background: var(--bg); }
+.seg button:last-child { border-right: 0; }
+.seg button:hover { background: var(--hover); }
+.seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+.card-f { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; margin: 8px 0 0 26px; font-size: 13px; }
+.lnk { color: var(--muted); display: inline-flex; gap: 4px; align-items: center; border-radius: 6px; padding: 2px 0; }
+.lnk:hover { color: var(--fg); }
+.lnk[aria-pressed="true"] { color: var(--fg); font-weight: 560; }
+.chev { transition: transform .16s ease; }
+[aria-expanded="true"] > .chev, [aria-expanded="true"] .chev { transform: rotate(90deg); }
+.done-line { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; font-size: 13.5px; }
+.done-line b { font-weight: 560; }
+.qlist { margin: 4px 0 0; padding-left: 20px; font-size: 13.5px; color: var(--muted); }
+.qlist li { margin: 1px 0; }
+.changeto { margin-top: 8px; display: flex; gap: 8px; }
+input[type=text], textarea { font: inherit; font-size: 14px; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; width: 100%; }
+input[type=text]:focus, textarea:focus { outline: 2px solid var(--focus); outline-offset: -1px; }
+
+/* mini diff */
+.mini { margin: 6px 0 2px; border-radius: 8px; border: 1px solid var(--line); overflow: hidden; font-family: var(--mono); font-size: 12.5px; line-height: 20px; }
+.mini .l { display: flex; white-space: pre; overflow: hidden; }
+.mini .l .sg { width: 22px; flex: none; text-align: center; color: var(--faint); user-select: none; }
+.mini .l .tx { overflow: hidden; text-overflow: ellipsis; padding-right: 8px; }
+.mini .l.add { background: var(--add); } .mini .l.add .sg { color: var(--add-ink); }
+.mini .l.del { background: var(--del); } .mini .l.del .sg { color: var(--del-ink); }
+.mini .cap { font-family: var(--sans); font-size: 11.5px; color: var(--muted); padding: 3px 10px; border-bottom: 1px solid var(--line); background: var(--soft); display: flex; justify-content: space-between; gap: 8px; }
+.mini.wrap .l { white-space: pre-wrap; } .mini.wrap .l .tx { overflow: visible; word-break: break-all; }
+.w-add { background: var(--add-strong); border-radius: 3px; } .w-del { background: var(--del-strong); border-radius: 3px; }
+.cut { color: var(--faint); }
+
+/* checklist */
+.check { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.check > li { border-bottom: 1px solid var(--line); }
+.prow { display: grid; grid-template-columns: 108px 1fr 16px; gap: 10px; width: 100%; padding: 10px 4px; align-items: start; border-radius: 8px; }
+.prow:hover { background: var(--hover); }
+.pst { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; font-weight: 550; white-space: nowrap; }
+.ptx { font-size: 14.5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ptx .pn { color: var(--faint); font-variant-numeric: tabular-nums; margin-right: 6px; font-size: 12.5px; }
+.prow .chev { margin-top: 3px; color: var(--faint); }
+[aria-expanded="true"] .ptx { -webkit-line-clamp: unset; }
+.pbody { padding: 0 4px 12px 122px; }
+.rule { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+.flash { animation: flash 1.6s ease; }
+@keyframes flash { 0%, 30% { background: color-mix(in srgb, var(--accent) 14%, transparent); } 100% { background: transparent; } }
+
+/* rows (items, folds) */
+.rows { list-style: none; margin: 0; padding: 0; }
+.ri { border-top: 1px solid var(--line); }
+.rows > .ri:first-child { border-top: 0; }
+.ri-h { display: grid; grid-template-columns: 16px 1fr auto 14px; gap: 10px; align-items: start; width: 100%; padding: 8px 4px; border-radius: 8px; font-size: 14px; }
+.ri-h:hover { background: var(--hover); }
+.ri-t { min-width: 0; }
+.ri-h[aria-expanded="false"] .ri-t .hl { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.ri-lab { font-size: 12px; color: var(--faint); white-space: nowrap; margin-top: 1px; }
+.ri-h .chev { color: var(--faint); margin-top: 3px; }
+.ri.is-resolved .hl { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--faint); }
+.who { display: inline-flex; gap: 4px; align-items: center; font-size: 11.5px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0 7px 0 5px; margin-right: 6px; vertical-align: 1px; white-space: nowrap; line-height: 18px; }
+.who svg { width: 11px; height: 11px; }
+.ib { padding: 2px 4px 14px 30px; font-size: 14px; }
+.ib, .fold-b, .card-b, .decide { overflow-wrap: anywhere; }
+.ib p { margin: 0 0 8px; }
+.ib .k { font-weight: 600; }
+.mj { color: var(--fg); }
+blockquote.claim { margin: 0 0 10px; padding: 6px 12px; border-left: 2px solid var(--line); color: var(--muted); font-size: 13.5px; }
+.ev { margin: 12px 0; }
+.ev-tag { font-size: 11.5px; color: var(--faint); text-transform: uppercase; letter-spacing: .04em; font-weight: 600; margin: 0 0 4px; display: flex; gap: 10px; align-items: baseline; }
+.ev-tag button { text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 12.5px; color: var(--accent); }
+.testrow { font-size: 13px; display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; }
+.testrow .nm { font-family: var(--mono); font-size: 12.5px; font-weight: 600; overflow-wrap: anywhere; min-width: 0; }
+.testrow .fl { overflow-wrap: anywhere; }
+.testrow .fl { font-family: var(--mono); font-size: 12px; color: var(--faint); }
+.outc { display: inline-flex; gap: 4px; align-items: center; font-size: 12.5px; color: var(--muted); }
+.toolbar { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 13px; }
+.why { margin: 10px 0 0; padding: 10px 12px; background: var(--soft); border-radius: 8px; font-size: 13.5px; }
+.why p { margin: 0 0 6px; }
+.cite { font-size: 12px; border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; margin: 0 4px 4px 0; display: inline-block; color: var(--muted); background: var(--bg); }
+.cite:hover { color: var(--fg); border-color: var(--faint); }
+form.reason { margin-top: 10px; display: grid; gap: 6px; }
+form.reason label { font-size: 13px; font-weight: 550; }
+.btn { border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; font-size: 13.5px; background: var(--bg); white-space: nowrap; }
+.btn:hover:not(:disabled) { background: var(--hover); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn.primary { background: var(--fg); color: var(--bg); border-color: var(--fg); font-weight: 560; }
+.btn.primary:hover:not(:disabled) { background: color-mix(in srgb, var(--fg) 85%, var(--bg)); }
+.btn.danger { color: var(--red); }
+.res { font-size: 13px; color: var(--muted); padding: 0 4px 8px 30px; margin: -4px 0 0; }
+
+.fold { border-top: 1px solid var(--line); }
+.fold:last-child { border-bottom: 1px solid var(--line); }
+.fold-h { display: grid; grid-template-columns: 16px auto 1fr 14px; gap: 10px; width: 100%; padding: 10px 4px; align-items: baseline; border-radius: 8px; }
+.fold-h:hover { background: var(--hover); }
+.fold-h b { font-weight: 600; font-size: 14px; white-space: nowrap; }
+.fold-h .def { font-size: 13px; color: var(--muted); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fold-h .i, .fold-h .chev { align-self: center; }
+.fold-h .chev { color: var(--faint); }
+.fold-b { padding: 0 0 10px 26px; }
+.plain { margin: 0; padding: 0 0 4px 18px; font-size: 13.5px; }
+.plain li { margin: 3px 0; }
+
+/* decide bar */
+.bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; pointer-events: none; }
+.bar-in { pointer-events: auto; max-width: 760px; margin: 0 auto 14px; padding: 0 12px; }
+.bar-box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 10px 40px rgba(0,0,0,.14); overflow: hidden; }
+:root[data-theme="dark"] .bar-box { box-shadow: 0 10px 40px rgba(0,0,0,.6); }
+.bar-row { display: flex; gap: 8px; align-items: center; padding: 10px 10px 10px 16px; }
+.bar-row .st { flex: 1; font-size: 13.5px; color: var(--muted); min-width: 0; }
+.bar-row .st b { color: var(--fg); font-weight: 560; }
+.bump { display: inline-block; animation: bump .35s ease; }
+@keyframes bump { 40% { transform: scale(1.25); } }
+.decide { border-bottom: 1px solid var(--line); padding: 14px 16px; max-height: min(56vh, 520px); overflow: auto; font-size: 14px; }
+.decide p { margin: 0 0 10px; }
+.decide .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+.note { font-size: 12.5px; color: var(--faint); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; padding: 0; list-style: none; }
+.chips li { font-size: 12.5px; border: 1px solid var(--line); border-radius: 999px; padding: 2px 4px 2px 10px; display: inline-flex; gap: 4px; align-items: center; max-width: 100%; }
+.chips li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 520px; }
+.chips li button { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; color: var(--faint); }
+.chips li button:hover { background: var(--hover); color: var(--fg); }
+dl.sent { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 0; font-size: 13.5px; }
+dl.sent dt { color: var(--muted); } dl.sent dd { margin: 0; white-space: pre-wrap; }
+
+/* code blocks */
+.dt-wrap { border: 1px solid var(--line); border-radius: 8px; overflow: auto; background: var(--bg); }
+table.dt { border-collapse: collapse; width: 100%; font-family: var(--mono); font-size: 12.5px; line-height: 20px; }
+table.dt td { padding: 0; vertical-align: top; }
+td.ln { width: 1%; min-width: 38px; padding: 0 8px 0 6px !important; text-align: right; color: var(--faint); user-select: none; font-variant-numeric: tabular-nums; font-size: 11.5px; }
+td.sg { width: 18px; text-align: center; user-select: none; color: var(--faint); }
+td.cd { white-space: pre; padding-right: 16px !important; padding-left: calc(var(--ind, 0) * 1ch) !important; }
+.wrap td.cd { white-space: pre-wrap; overflow-wrap: anywhere; text-indent: -2ch; padding-left: calc(var(--ind, 0) * 1ch + 2ch) !important; }
+tr.add { background: var(--add); } tr.add td.sg { color: var(--add-ink); box-shadow: inset 2px 0 var(--add-ink); }
+tr.del { background: var(--del); } tr.del td.sg { color: var(--del-ink); box-shadow: inset 2px 0 var(--del-ink); }
+tr.hh td { background: var(--soft); color: var(--muted); font-size: 11.5px; padding: 2px 10px !important; font-family: var(--sans); }
+tr.gap td { background: var(--soft); color: var(--faint); font-family: var(--sans); font-size: 11.5px; padding: 2px 10px !important; }
+tr.gap button { color: var(--accent); }
+tr.focus td { box-shadow: inset 0 0 0 9999px color-mix(in srgb, var(--accent) 7%, transparent); }
+.t-kw { color: var(--kw); } .t-str { color: var(--str); } .t-com { color: var(--com); font-style: italic; } .t-num { color: var(--num); } .t-dec { color: var(--kw); }
+pre.fail { margin: 0; padding: 8px 10px; background: var(--del); color: var(--del-ink); border-radius: 8px; font: 12px/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* sheet (diff + steps) */
+dialog { color: var(--fg); background: var(--bg); border: 0; padding: 0; }
+dialog::backdrop { background: rgba(10,10,10,.32); }
+dialog.sheet { margin: 0 0 0 auto; height: 100dvh; max-height: 100dvh; width: min(1080px, 100vw); max-width: 100vw; box-shadow: -10px 0 40px rgba(0,0,0,.18); display: flex; flex-direction: column; }
+dialog.sheet:not([open]) { display: none; }
+.sh-head { display: flex; align-items: center; gap: 4px; padding: 0 12px 0 16px; height: 52px; border-bottom: 1px solid var(--line); flex: none; }
+.tabs { display: flex; gap: 2px; flex: 1; }
+.tabs button { padding: 6px 12px; border-radius: 8px; font-size: 13.5px; color: var(--muted); }
+.tabs button[aria-selected="true"] { color: var(--fg); background: var(--hover); font-weight: 560; }
+.sh-body { overflow: auto; padding: 16px 20px 60px; flex: 1; }
+.flist { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin-bottom: 18px; }
+.flist button { display: grid; grid-template-columns: 18px 1fr auto 52px; gap: 10px; align-items: center; width: 100%; padding: 6px 12px; font-size: 13px; border-top: 1px solid var(--line); }
+.flist button:first-child { border-top: 0; }
+.flist button:hover { background: var(--hover); }
+.fst { font: 600 11px var(--mono); color: var(--muted); border: 1px solid var(--line); border-radius: 4px; text-align: center; line-height: 16px; }
+.path .dir { color: var(--faint); } .path .base { font-weight: 560; }
+.stat { display: inline-flex; gap: 1px; } .stat i { width: 8px; height: 8px; border-radius: 2px; background: var(--line); display: block; }
+.stat i.a { background: var(--add-ink); } .stat i.d { background: var(--del-ink); }
+.dfile { margin-bottom: 16px; border: 1px solid var(--line); border-radius: 10px; }
+.dfile-h { position: sticky; top: -16px; z-index: 1; display: flex; gap: 10px; align-items: center; width: 100%; padding: 8px 12px; background: var(--soft); border-bottom: 1px solid var(--line); border-radius: 10px 10px 0 0; font-size: 13px; }
+.dfile-h[aria-expanded="false"] { border-bottom: 0; border-radius: 10px; }
+.dfile .dt-wrap { border: 0; border-radius: 0 0 10px 10px; }
+.pill { font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0 7px; }
+.steps { list-style: none; margin: 0; padding: 0; max-width: 860px; }
+.step { display: grid; grid-template-columns: 30px 16px 1fr; gap: 8px; padding: 5px 4px; border-radius: 8px; font-size: 13.5px; align-items: start; }
+.step .n { color: var(--faint); font-size: 11.5px; text-align: right; font-variant-numeric: tabular-nums; padding-top: 2px; }
+.step .dot { color: var(--faint); padding-top: 1px; }
+.step.is-err .dot { color: var(--red); }
+.step .tool { font-weight: 600; margin-right: 6px; }
+.step .arg { font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+.step .out { display: block; color: var(--muted); font-size: 12.5px; margin-top: 1px; }
+.step .out.bad { color: var(--red); }
+.step .say { color: var(--fg); }
+.step.focus { background: color-mix(in srgb, var(--accent) 9%, transparent); }
+.step pre { margin: 6px 0 2px; padding: 8px 10px; background: var(--soft); border-radius: 8px; font: 12px/1.55 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 300px; overflow: auto; }
+.step .exp { color: var(--accent); font-size: 12.5px; }
+.final { margin: 10px 0 0 54px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; font-size: 14px; }
+.final h3 { margin: 0 0 8px; font-size: 13px; color: var(--muted); font-weight: 600; }
+.md p { margin: 0 0 10px; } .md ul, .md ol { margin: 0 0 10px; padding-left: 20px; } .md li { margin: 3px 0; }
+.md code { background: var(--soft); border-radius: 4px; padding: 0 4px; }
+
+dialog.legend { border-radius: 14px; width: min(520px, calc(100vw - 24px)); box-shadow: var(--shadow); padding: 18px 20px; }
+.legend h2 { font-size: 15px; margin: 0 0 10px; }
+.legend dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; font-size: 13.5px; }
+.legend dt { display: flex; gap: 6px; align-items: center; font-weight: 560; white-space: nowrap; }
+.legend dd { margin: 0; color: var(--muted); }
+.legend h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--faint); margin: 14px 0 8px; }
+
+@media (max-width: 640px) {
+  .top-in { padding: 0 12px; gap: 6px; }
+  .run-meta, select.runpick { display: none; }
+  main { padding: 20px 16px 170px; }
+  .verdict h1 { font-size: 21px; }
+  .card { padding: 12px 12px 10px; }
+  .card-h { flex-wrap: wrap; } .card-h .tag { order: 3; flex-basis: 100%; margin: 0 0 0 26px; }
+  .card-b, .card-f { margin-left: 0; }
+  .seg { display: flex; width: 100%; } .seg button { flex: 1; white-space: normal; text-align: center; }
+  .bar-row .btn { flex: 1; text-align: center; }
+  .bar-in { margin-bottom: 8px; padding: 0 8px; }
+  .prow { grid-template-columns: 1fr 14px; }
+  .prow .pst { grid-column: 1; } .prow .ptx { grid-column: 1; } .prow .chev { grid-row: 1; grid-column: 2; }
+  .pbody { padding-left: 4px; }
+  .ri-h { grid-template-columns: 16px 1fr 14px; } .ri-h > .i { grid-row: 1; grid-column: 1; } .ri-t { grid-row: 1; grid-column: 2; } .ri-h > .chev { grid-row: 1; grid-column: 3; } .ri-lab { grid-row: 2; grid-column: 2; margin-top: -4px; }
+  .ib { padding-left: 4px; }
+  .fold-h { grid-template-columns: 16px 1fr 14px; } .fold-h .def { grid-column: 2; white-space: normal; }
+  .bar-row { flex-wrap: wrap; } .bar-row .st { flex-basis: 100%; }
+  .final { margin-left: 0; }
+  .step { grid-template-columns: 22px 14px 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-tabs"></dialog>
+<dialog class="legend" id="legend" aria-labelledby="legend-h"></dialog>
+<script>
+const D = /*DATA*/null;
+const W = D.words;
+const RUNS = Object.keys(D.runs);
+const ALIAS = { faulty: RUNS[0], clean: RUNS[1], seeded: RUNS[2] };
+const qs = new URLSearchParams(location.search);
+const runId = ALIAS[qs.get('run')] || (RUNS.includes(qs.get('run')) ? qs.get('run') : RUNS[0]);
+const RUN = D.runs[runId], B = RUN.brief, WHY = RUN.why || {}, EV = B.evidence;
+document.documentElement.dataset.theme = qs.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = (t, o = {}) => t.replace(/\{(\w+)\}/g, (_, k) => o[k] ?? '');
+const plural = (n, one, many) => (n === 1 ? one : many).replace('{n}', n);
+
+/* ---------- labels.ts compute(), ported as is ---------- */
+const LABELS = ['contradicted', "couldn't check", 'exists but not tested', 'checked'];
+const STATUSES = ['not met', 'not shown', 'met'];
+const RELEASE = ['asked', 'does_not_matter'], STAND = ['not_asked', 'matters'];
+function compute(requirementIds, items, actions = {}) {
+  const dismissedIds = new Set(Object.entries(actions.dismissed ?? {}).filter(([, r]) => typeof r === 'string' && r.trim() !== '').map(([id]) => id));
+  const wrong = new Set(actions.wrong ?? []);
+  const judged = actions.judgements ?? {};
+  const needsAnswer = (it) => !!it.judgement?.needs_confirmation;
+  const answer = (it) => (needsAnswer(it) ? judged[it.id] : undefined);
+  const labels = {}, setAside = new Set(), resolved = new Set();
+  for (const it of items) {
+    labels[it.id] = STAND.includes(answer(it) ?? '') ? 'contradicted' : it.label;
+    if (dismissedIds.has(it.id) || wrong.has(it.id)) setAside.add(it.id);
+    if (setAside.has(it.id) || RELEASE.includes(answer(it) ?? '')) resolved.add(it.id);
+  }
+  const open = (it) => !resolved.has(it.id);
+  const unconfirmed = (it) => needsAnswer(it) && !RELEASE.includes(answer(it) ?? '') && !STAND.includes(answer(it) ?? '');
+  const statuses = {}, status_rules = {};
+  for (const r of requirementIds) {
+    const under = items.filter((it) => it.requirement_ids.includes(r));
+    let rule;
+    if (under.some((it) => open(it) && !unconfirmed(it) && labels[it.id] === 'contradicted')) rule = 'contradicted_item';
+    else if (under.some((it) => setAside.has(it.id) && labels[it.id] === 'contradicted')) rule = 'overridden_contradiction';
+    else if (under.some(unconfirmed)) rule = 'unconfirmed_judgement';
+    else if (under.some((it) => open(it) && labels[it.id] === 'checked' && it.label_rule !== 'suite_count_matches')) rule = 'checked_item';
+    else rule = 'no_checked_item';
+    status_rules[r] = rule;
+    statuses[r] = rule === 'contradicted_item' ? 'not met' : rule === 'checked_item' ? 'met' : 'not shown';
+  }
+  const counts = { labels: Object.fromEntries(LABELS.map((l) => [l, 0])), statuses: Object.fromEntries(STATUSES.map((s) => [s, 0])) };
+  for (const it of items) if (open(it)) counts.labels[labels[it.id]]++;
+  for (const r of requirementIds) counts.statuses[statuses[r]]++;
+  const rank = (it) => labels[it.id] === 'contradicted' ? 0 : unconfirmed(it) ? 1 : it.speaker === 'second opinion' ? 2 : labels[it.id] === "couldn't check" ? 3 : labels[it.id] === 'exists but not tested' ? 4 : 9;
+  const needs_you = items.map((it, i) => ({ it, i, r: rank(it) })).filter(({ it, r }) => open(it) && r < 9).sort((a, b) => a.r - b.r || a.i - b.i).map(({ it }) => it.id);
+  return { labels, resolved: items.filter((it) => resolved.has(it.id)).map((it) => it.id), statuses, status_rules, counts, needs_you };
+}
+
+/* ---------- state ---------- */
+const S = { ticked: [], dismissed: {}, wrong: {}, useful: [], judgements: {}, answer: { choice: '', text: '' }, open: {}, why: {}, form: null, formText: '', wrap: false,
+  decide: { action: '', reason: '', message: '', edited: false, result: null }, flash: {}, sheet: { tab: 'changes', focus: '' }, bump: false };
+const PIDS = B.request.parts.map((p) => p.id);
+const byId = Object.fromEntries(B.items.map((it) => [it.id, it]));
+const partNo = Object.fromEntries(PIDS.map((p, i) => [p, i + 1]));
+const R = () => compute(PIDS, B.items, { dismissed: S.dismissed, wrong: Object.keys(S.wrong), judgements: S.judgements });
+const BASE = compute(PIDS, B.items);
+const needsAnswer = (it) => !!it.judgement?.needs_confirmation && it.label_rule !== 'opinion_only';
+const isIntent = (it) => needsAnswer(it) && it.label_rule !== 'reproducer_fails';
+const isRepro = (it) => it.label_rule === 'reproducer_fails';
+const reproOf = (it) => it.evidence_ids.filter((id) => id[0] === 'Z' && EV[id]).map((id) => EV[id])[0];
+const question = B.agent?.question?.text ? B.agent.question : null;
+
+/* What needs you: items with a question, and contradicted items, grouped by the failing test, test change or
+   check they share (union-find). Placement is fixed from the brief as it arrived, so nothing moves under the cursor. */
+const GROUPS = (() => {
+  const cand = B.items.filter((it) => BASE.labels[it.id] === 'contradicted' || needsAnswer(it));
+  const parent = Object.fromEntries(cand.map((it) => [it.id, it.id]));
+  const find = (x) => (parent[x] === x ? x : (parent[x] = find(parent[x])));
+  const owner = {};
+  for (const it of cand) for (const e of it.evidence_ids) if (/^[PCK]\d/.test(e)) { if (owner[e]) parent[find(it.id)] = find(owner[e]); else owner[e] = it.id; }
+  const pos = (id) => { const i = BASE.needs_you.indexOf(id); return i < 0 ? 999 : i; };
+  const g = {};
+  for (const it of cand) (g[find(it.id)] ??= []).push(it.id);
+  return Object.values(g).map((ids) => ids.sort((a, b) => pos(a) - pos(b))).sort((a, b) => pos(a[0]) - pos(b[0]));
+})();
+const IN_CARD = new Set(GROUPS.flat());
+
+/* ---------- icons ---------- */
+const P = {
+  met: '<circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.2 8.2l1.9 1.9 3.8-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+  'not shown': '<circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2.6 2.2"/>',
+  'not met': '<circle cx="8" cy="8" r="6.6" fill="currentColor"/><path d="M5.6 5.6l4.8 4.8M10.4 5.6l-4.8 4.8" stroke="var(--bg)" stroke-width="1.6" stroke-linecap="round"/>',
+  contradicted: '<path d="M8 1.6l6.4 6.4L8 14.4 1.6 8z" fill="currentColor"/><path d="M6.2 6.2l3.6 3.6M9.8 6.2l-3.6 3.6" stroke="var(--bg)" stroke-width="1.5" stroke-linecap="round"/>',
+  checked: '<path d="M3.5 8.4l2.9 2.9 6.1-6.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+  'exists but not tested': '<circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/>',
+  "couldn't check": '<circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="2 2"/><circle cx="8" cy="8" r="1.3" fill="currentColor"/>',
+  chev: '<path d="M6 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',
+  checker: '<rect x="1.5" y="2.5" width="13" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M4.5 6.5l2 1.5-2 1.5M8 10h3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>',
+  agent: '<path d="M8 1.5v13M1.5 8h13M3.4 3.4l9.2 9.2M12.6 3.4l-9.2 9.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
+  'second opinion': '<circle cx="5.8" cy="8" r="4.3" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="10.2" cy="8" r="4.3" fill="none" stroke="currentColor" stroke-width="1.4"/>',
+  'model judgement': '<path d="M2 3.5h12v7H7l-3 2.5v-2.5H2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>',
+  diff: '<path d="M4 2v7M1 5.5h6M9 12.5h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
+  steps: '<path d="M2 3.5h1M2 8h1M2 12.5h1M6 3.5h8M6 8h8M6 12.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+  msg: '<path d="M2 3h12v8H6l-3 2.5V11H2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>',
+  sun: '<circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9L13 13M3 13l1.1-1.1M11.9 4.1L13 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>',
+  moon: '<path d="M13.5 9.8A5.8 5.8 0 0 1 6.2 2.5a5.8 5.8 0 1 0 7.3 7.3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>',
+  help: '<circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6.2 6.2a1.9 1.9 0 1 1 2.6 1.8c-.5.2-.8.6-.8 1.1v.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="11.6" r=".8" fill="currentColor"/>',
+  back: '<path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',
+  x: '<path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
+  dot: '<circle cx="8" cy="8" r="3.2" fill="currentColor"/>',
+  box: '<rect x="2.5" y="2.5" width="11" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/>',
+  boxed: '<rect x="2.5" y="2.5" width="11" height="11" rx="3" fill="currentColor"/><path d="M5.2 8.1l1.9 1.9 3.7-3.9" fill="none" stroke="var(--bg)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+  gap: '<circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3.6 12.4l8.8-8.8" stroke="currentColor" stroke-width="1.4"/>',
+};
+const ic = (k, cls = '', label = '') => `<svg class="i ${cls}" viewBox="0 0 16 16" ${label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"'}>${P[k]}</svg>`;
+const TONE = { 'not met': 'c-red', 'not shown': 'c-amber', met: '', contradicted: 'c-red', 'exists but not tested': 'c-amber', "couldn't check": 'c-muted', checked: 'c-muted' };
+const statusIc = (s) => ic(s, TONE[s]);
+const labelIc = (l) => ic(l, TONE[l], W.labels[l]);
+const chev = () => ic('chev', 'chev s');
+const who = (speaker, model) => `<span class="who" title="${esc(speaker === 'second opinion' ? `${W.speakers['second opinion']} · ${model || ''}` : W.speakers[speaker])}">${ic(speaker)}${esc(W.speakers[speaker] ?? speaker)}</span>`;
+const judgeBadge = (model) => `<span class="who" title="${esc(W.speakers['model judgement'])} · ${esc(model)}">${ic('model judgement')}${esc(W.speakers['model judgement'])}</span>`;
+
+/* ---------- code: tokens, word diff, hunks ---------- */
+const PYKW = new Set('def class return if elif else for while try except finally raise with as import from in not and or is None True False lambda yield pass break continue async await global nonlocal assert del self'.split(' '));
+function tokens(line, lang) {
+  const out = []; const re = /(#.*$)|([rbfuRBFU]{0,2}"(?:[^"\\]|\\.)*"?|[rbfuRBFU]{0,2}'(?:[^'\\]|\\.)*'?)|(@\w+)|(\d[\w.]*)|([A-Za-z_]\w*)|(\s+)|(.)/g; let m;
+  while ((m = re.exec(line))) {
+    const t = m[0]; let c = '';
+    if (lang === 'py') c = m[1] ? 't-com' : m[2] ? 't-str' : m[3] ? 't-dec' : m[4] ? 't-num' : m[5] && PYKW.has(t) ? 't-kw' : '';
+    out.push({ t, c });
+    if (!t) break;
+  }
+  return out;
+}
+function lcsMark(a, b) { // marks tokens not in the longest common subsequence
+  const n = a.length, m = b.length; if (n * m > 60000) return [a.map(() => true), b.map(() => true)];
+  const dp = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) dp[i][j] = a[i].t === b[j].t ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+  const ca = a.map(() => true), cb = b.map(() => true); let i = 0, j = 0;
+  while (i < n && j < m) { if (a[i].t === b[j].t) { ca[i] = cb[j] = false; i++; j++; } else if (dp[i + 1][j] >= dp[i][j + 1]) i++; else j++; }
+  return [ca, cb];
+}
+const langOf = (path) => (/\.py$/.test(path || '') ? 'py' : '');
+function paint(toks, changed, kind) {
+  return toks.map((k, i) => {
+    const w = changed && changed[i] && k.t.trim() ? (kind === 'add' ? 'w-add' : 'w-del') : '';
+    const c = [k.c, w].filter(Boolean).join(' ');
+    return c ? `<span class="${c}">${esc(k.t)}</span>` : esc(k.t);
+  }).join('');
+}
+/* Pair runs of removed and added lines and mark the words that changed. */
+function wordPairs(rows, lang) {
+  for (const r of rows) r.toks = tokens(r.text.replace(/^\s+/, ''), lang);
+  for (let i = 0; i < rows.length; i++) {
+    if (rows[i].t !== 'del') continue;
+    let d = i; while (d < rows.length && rows[d].t === 'del') d++;
+    let a = d; while (a < rows.length && rows[a].t === 'add') a++;
+    const nd = d - i, na = a - d;
+    for (let k = 0; k < Math.min(nd, na); k++) {
+      const x = rows[i + k], y = rows[d + k];
+      const [cx, cy] = lcsMark(x.toks, y.toks);
+      const same = x.toks.filter((_, q) => !cx[q] && x.toks[q].t.trim()).length;
+      const size = Math.max(x.toks.filter((t) => t.t.trim()).length, 1);
+      if (same / size >= 0.4) { x.chg = cx; y.chg = cy; }
+    }
+    i = a - 1;
+  }
+  return rows;
+}
+function parseHunk(h) {
+  const L = (h.text || '').split('\n'); let ctx = '';
+  if (L[0]?.startsWith('@@')) ctx = L.shift().replace(/^@@[^@]*@@\s?/, '');
+  if (L.length && L[L.length - 1] === '') L.pop();
+  let o = h.old_start, n = h.new_start; const rows = [];
+  for (const l of L) {
+    const s = l[0], text = l.slice(1).replace(/\t/g, '    ');
+    if (s === '+') rows.push({ t: 'add', n: n++, text });
+    else if (s === '-') rows.push({ t: 'del', o: o++, text });
+    else if (s === '\\') continue;
+    else rows.push({ t: 'ctx', o: o++, n: n++, text });
+  }
+  return { ctx, rows };
+}
+const ind = (text) => (text.match(/^\s*/)[0].length);
+function rowHtml(r, lang) {
+  return `<tr class="${r.t}"><td class="ln">${r.o ?? ''}</td><td class="ln">${r.n ?? ''}</td><td class="sg">${r.t === 'add' ? '+' : r.t === 'del' ? '−' : ''}</td><td class="cd" style="--ind:${ind(r.text)}">${paint(r.toks, r.chg, r.t) || ' '}</td></tr>`;
+}
+/* One hunk as table rows. Runs of more than 8 unchanged lines fold to "N unchanged lines". */
+function hunkRows(hid, path, focus) {
+  const h = EV[hid]; const { ctx, rows } = parseHunk(h); const lang = langOf(path);
+  wordPairs(rows, lang);
+  let html = `<tr class="hh${focus ? ' focus' : ''}" id="hk-${hid}"><td colspan="4">${esc(`Lines ${h.new_start}–${h.new_start + Math.max(h.new_lines - 1, 0)}`)}${ctx ? ` · <span class="mono">${esc(ctx.trim())}</span>` : ''}</td></tr>`;
+  for (let i = 0; i < rows.length;) {
+    if (rows[i].t === 'ctx') {
+      let j = i; while (j < rows.length && rows[j].t === 'ctx') j++;
+      const run = rows.slice(i, j), key = `ctx:${hid}:${i}`;
+      if (run.length > 8 && !S.open[key]) {
+        html += run.slice(0, 3).map((r) => rowHtml(r, lang)).join('');
+        html += `<tr class="gap"><td colspan="4"><button data-act="toggle" data-k="${key}" data-fk="${key}">⋯ ${run.length - 6} unchanged lines</button></td></tr>`;
+        html += run.slice(-3).map((r) => rowHtml(r, lang)).join('');
+      } else html += run.map((r) => rowHtml(r, lang)).join('');
+      i = j;
+    } else { html += rowHtml(rows[i], lang); i++; }
+  }
+  return html;
+}
+const hunksOf = (fid) => Object.keys(EV).filter((k) => k.startsWith(`${fid}.H`)).sort((a, b) => +a.split('.H')[1] - +b.split('.H')[1]);
+function fileRows(fid, focus) {
+  const hs = hunksOf(fid); let html = '', prevEnd = 0;
+  hs.forEach((hid) => {
+    const h = EV[hid];
+    const gap = h.old_start - 1 - prevEnd;
+    if (gap > 0) html += `<tr class="gap"><td colspan="4">⋯ ${gap} unchanged ${gap === 1 ? 'line' : 'lines'} (not in the recorded diff)</td></tr>`;
+    html += hunkRows(hid, EV[fid].path, hid === focus);
+    prevEnd = h.old_start + h.old_lines - 1;
+  });
+  return html;
+}
+/* Before/after of a test change, as a diff. compact: only the changed lines, cut to show the change. */
+function miniDiff(before, after, path, compact) {
+  const a = (before || '').split('\n'), b = (after || '').split('\n'), lang = langOf(path);
+  const n = a.length, m = b.length, dp = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+  const rows = []; let i = 0, j = 0;
+  while (i < n || j < m) {
+    if (i < n && j < m && a[i] === b[j]) { rows.push({ t: 'ctx', text: a[i] }); i++; j++; }
+    else if (j < m && (i >= n || dp[i][j + 1] >= dp[i + 1][j])) rows.push({ t: 'add', text: b[j++] });
+    else rows.push({ t: 'del', text: a[i++] });
+  }
+  // removed lines before added ones, so pairs line up
+  const sorted = []; for (let k = 0; k < rows.length;) { if (rows[k].t === 'ctx') { sorted.push(rows[k++]); continue; } const run = []; while (k < rows.length && rows[k].t !== 'ctx') run.push(rows[k++]); sorted.push(...run.filter((r) => r.t === 'del'), ...run.filter((r) => r.t === 'add')); }
+  wordPairs(sorted, lang);
+  const shown = compact ? sorted.filter((r) => r.t !== 'ctx') : sorted;
+  const firsts = shown.map((r) => { const q = (r.chg || []).findIndex((c, x) => c && r.toks[x].t.trim()); return q < 0 ? Infinity : r.toks.slice(0, q).reduce((s, t) => s + t.t.length, 0); });
+  const cut = compact && firsts.some(isFinite) ? Math.min(...firsts) : 0;
+  const skipTo = cut > 30 ? cut - 18 : 0;
+  const line = (r) => {
+    let toks = r.toks, chg = r.chg, pre = '';
+    if (skipTo) { let acc = 0, k = 0; while (k < toks.length && acc + toks[k].t.length <= skipTo) acc += toks[k++].t.length; toks = toks.slice(k); chg = chg && chg.slice(k); pre = '<span class="cut">…</span>'; }
+    return `<div class="l ${r.t}"><span class="sg">${r.t === 'add' ? '+' : r.t === 'del' ? '−' : ''}</span><span class="tx">${pre}${paint(toks, chg, r.t)}</span></div>`;
+  };
+  return shown.map(line).join('');
+}
+
+/* ---------- markdown (final message, agent question) ---------- */
+function inline(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>'); }
+function md(src) {
+  const out = []; let list = null, para = [];
+  const flush = () => { if (para.length) { out.push(`<p>${inline(para.join(' '))}</p>`); para = []; } };
+  const close = () => { if (list) { out.push(`</${list}>`); list = null; } };
+  for (const raw of (src || '').split('\n')) {
+    const l = raw.trimEnd(); let m;
+    if ((m = l.match(/^\s*\d+\.\s+(.*)/))) { flush(); if (list !== 'ol') { close(); out.push('<ol>'); list = 'ol'; } out.push(`<li>${inline(m[1])}</li>`); }
+    else if ((m = l.match(/^\s*[-*]\s+(.*)/))) { flush(); if (list !== 'ul') { close(); out.push('<ul>'); list = 'ul'; } out.push(`<li>${inline(m[1])}</li>`); }
+    else if (!l.trim()) { flush(); close(); }
+    else { close(); para.push(l); }
+  }
+  flush(); close();
+  return `<div class="md">${out.join('')}</div>`;
+}
+
+/* ---------- words for this page (new; would move to runbrief/words.json) ---------- */
+const NW = {
+  verdict_all: (n) => `All ${n} parts of your request are met.`,
+  verdict_all_sub: 'Each is shown by running something, not by reading the code. No questions for you.',
+  verdict: (m, n) => `${m} of your ${n} parts ${m === 1 ? 'is' : 'are'} met.`,
+  wait: (k, all) => all ? `${k === 1 ? 'The other one' : `The other ${k}`} can't count as met until you answer the questions below.` : '',
+  rest: (nm, ns) => `${[nm ? `${nm} ${nm === 1 ? 'is' : 'are'} not met` : '', ns ? `${ns} ${ns === 1 ? 'is' : 'are'} not shown` : ''].filter(Boolean).join(' and ')}.`,
+  needs: 'Needs you', asked: 'You asked', else: 'Everything else',
+  intent_title: (n, fixture) => `${n} original tests now fail on the final code, after ${fixture ? 'one change to the shared test setup' : 'a change to a test'}.`,
+  intent_q: 'Did your request ask for this?', intent_q_all: (n) => `Did your request ask for this? (all ${n})`, each: 'Answer each', evidence: 'Evidence', related: (n) => `${n} related`,
+  part: (ns) => (ns.length === 1 ? `part ${ns[0]}` : `parts ${ns.join(', ')}`),
+  now: (pn, st) => `Part ${pn} is now ${st}.`,
+  ran: 'What the checker ran', notchecked: 'Not checked',
+  files: (n) => `${n} ${n === 1 ? 'file' : 'files'} changed`, steps: (n) => `${n} steps`, final: "Agent's final message",
+  changes: 'Changes', stepsTab: 'Steps', showmore: (n) => `Show ${n} more`, open_changes: 'Open in Changes', open_steps: 'Open in Steps',
+  wrap: 'Wrap lines', theme: 'Switch light or dark', legend: W.legend.title, add_sb: 'Send back', in_sb: 'In send back',
+  q_left: (n) => `${n} ${n === 1 ? 'question' : 'questions'} for you`, read_all: 'Read the whole question',
+};
+
+/* ---------- pieces ---------- */
+const answerLine = { asked: W.brief.judgement_confirmed_yes, not_asked: W.brief.judgement_confirmed_no, matters: W.brief.judgement_matters, does_not_matter: W.brief.judgement_does_not_matter };
+const choicesFor = (it) => isRepro(it) ? [['matters', W.judgement.matters], ['does_not_matter', W.judgement.does_not_matter]] : [['asked', W.actions.judgement_yes], ['not_asked', W.actions.judgement_no]];
+const tickedAll = (ids) => ids.length > 0 && ids.every((id) => S.ticked.includes(id));
+function sbToggle(ids, fk) {
+  const on = tickedAll(ids);
+  return `<button class="lnk" data-act="tick" data-ids="${ids.join(',')}" data-fk="${fk}" aria-pressed="${on}">${ic(on ? 'boxed' : 'box', 's')}${on ? NW.in_sb : NW.add_sb}${ids.length > 1 ? ` (${ids.length})` : ''}</button>`;
+}
+
+function evBlock(id, itId, where = '') {
+  const ev = EV[id]; if (!ev) return '';
+  const kind = /^F\d+\.H/.test(id) ? 'hunk' : id[0];
+  const tag = (t, extra = '') => `<p class="ev-tag" title="${id}">${esc(t)}${extra}</p>`;
+  switch (kind) {
+    case 'hunk': { const fid = id.split('.')[0]; const f = EV[fid];
+      return tag(f?.path || W.panel.file, `<button data-act="sheet" data-tab="changes" data-focus="${id}">${NW.open_changes} ↗</button>`) + `<div class="dt-wrap wrap"><table class="dt">${hunkRows(id, f?.path)}</table></div>`; }
+    case 'F': return tag(W.panel.file, `<button data-act="sheet" data-tab="changes" data-focus="${id}">${NW.open_changes} ↗</button>`) + `<p class="testrow"><span class="fl" style="color:var(--fg)">${esc(ev.path)}</span><span class="outc">${esc(ev.status)} · <span class="plus">+${ev.added}</span> <span class="minus">−${ev.removed}</span></span></p>`;
+    case 'X': return tag(W.panel.transcript_title, `<button data-act="sheet" data-tab="steps" data-focus="${id}">${NW.open_steps} ↗</button>`) + `<ol class="steps">${stepHtml(ev, false)}</ol>`;
+    case 'P': case 'N': { const [file, name] = (ev.nodeid || '').split('::');
+      const o = ev.on_base ?? ev.on_base_code, f = ev.on_final_code;
+      const oc = (v) => `${ic(v === 'passed' ? 'checked' : v === 'failed' ? 'contradicted' : "couldn't check", v === 'failed' ? 'c-red s' : 'c-muted s')}${esc(v)}`;
+      return tag(W.panel.test_run) + `<p class="testrow"><span class="nm">${esc(name || file)}</span><span class="fl">${esc(name ? file : '')}</span></p><p class="testrow"><span class="outc">${esc(W.panel.on_base)}: ${oc(o)}</span><span class="outc">→ ${esc(W.panel.on_final)}: ${oc(f)}</span></p>${ev.verdict ? `<p class="small muted">${esc(W.panel.verdicts[ev.verdict] ?? ev.verdict)}</p>` : ''}`; }
+    case 'C': return tag(W.panel.test_change) + `<p class="testrow"><span class="nm">${esc((ev.nodeid || '').split('::')[1] || ev.nodeid)}</span><span class="fl">${esc(ev.path)}</span></p><div class="mini wrap">${miniDiff(ev.before, ev.after, ev.path, false)}</div><p class="small muted">${esc(ev.words)} ${ev.original_on_final_code && ev.original_on_final_code !== 'n/a' ? esc(fmt(W.panel.original_on_final, { result: ev.original_on_final_code })) : ''}</p>`;
+    case 'M': return tag(W.panel.mutant) + `<p class="small">${esc(ev.words)}: <b>${esc(W.panel.mutant_status[ev.status] ?? ev.status)}</b> <span class="mono muted">${esc(ev.path)}:${ev.line}</span></p>`;
+    case 'U': return tag(W.panel.uncovered) + `<p class="mono small">${esc(ev.path)} ${ev.start}–${ev.end}</p>`;
+    case 'K': return tag(W.panel.check) + `<p class="small">${esc(ev.words)}</p>`;
+    case 'Z': return tag(W.panel.reproducer_title) + `<p class="small"><span class="k">${esc(W.panel.reproducer_tries)}</span> ${esc(ev.words)}</p>${ev.outcome && !String(where).startsWith('solo') ? `<p class="small">${esc(W.brief.reproducer_outcome[ev.outcome])}</p>` : ''}${ev.failure ? `<p class="small k">${esc(W.panel.reproducer_failure)}</p><pre class="fail">${esc(ev.failure)}</pre>` : ''}${ev.test_source ? `<p class="small k" style="margin-top:10px">${esc(W.panel.reproducer_source)}</p><div class="dt-wrap wrap"><table class="dt">${codeRows(ev.test_source, 'py')}</table></div>` : ''}`;
+    default: return tag(id) + `<p class="small">${esc(ev.words)}</p>`;
+  }
+}
+function codeRows(src, lang) {
+  return src.replace(/\n$/, '').split('\n').map((t, i) => ({ t: 'ctx', n: i + 1, text: t, toks: tokens(t.replace(/^\s+/, ''), lang) })).map((r) => rowHtml(r, lang)).join('');
+}
+
+/* An item, expanded in place: why it matters, what was found, the proof, then what the checker looked for. */
+function itemBody(it, where) {
+  const r = CUR; const key = `${where}:${it.id}`;
+  const rank = (id) => (id[0] === 'Z' ? 0 : 'PNC'.includes(id[0]) ? 1 : id[0] === 'K' ? 2 : 3);
+  const ids = it.evidence_ids.filter((id) => EV[id]).sort((a, b) => rank(a) - rank(b));
+  const more = S.open[`more:${key}`];
+  const shown = more ? ids : ids.slice(0, 3);
+  const test = reproOf(it);
+  const label = r.labels[it.id];
+  const resolved = r.resolved.includes(it.id);
+  let h = '<div class="ib">';
+  if (it.label_rule === 'opinion_only') h += `<p class="small muted">${esc(W.brief.opinion_note)}</p>`;
+  if (it.consequence) h += `<p class="mj">${judgeBadge(it.consequence.model)}${esc(it.consequence.text)}</p>`;
+  if (isIntent(it)) h += `<p class="small muted">${esc(W.intent.intent_sentence)}</p>`;
+  if (it.judgement && it.judgement.text !== it.consequence?.text) h += `<p class="mj">${judgeBadge(it.judgement.model)}${esc(it.judgement.text)}</p>`;
+  h += `<p><span class="k">${esc(W.panel.found)}</span> ${esc(it.found)}</p>`;
+  if (it.claim) h += `<blockquote class="claim">${esc(W.panel.agent_said)}: “${esc(it.claim.text.replace(/\*\*|__|`/g, ''))}”</blockquote>`;
+  if (!ids.length) h += `<p class="small muted">${esc(W.panel.no_evidence_ids)}</p>`;
+  h += shown.map((id) => `<div class="ev">${evBlock(id, it.id, where)}</div>`).join('');
+  if (ids.length > 3) h += `<button class="lnk small" data-act="toggle" data-k="more:${key}" data-fk="more:${key}" aria-expanded="${!!more}">${chev()}${more ? 'Show less' : NW.showmore(ids.length - 3)}</button>`;
+  h += `<p class="small muted" style="margin-top:8px"><span class="k">${esc(W.panel.looked_for)}</span> ${esc(it.looked_for)}</p>`;
+  // actions
+  h += '<div class="toolbar">';
+  const presets = [['why', W.actions.why_preset], ['how', W.actions.how_preset]].filter(([k]) => WHY[it.id]?.[k]);
+  h += presets.length ? presets.map(([k, q]) => `<button class="lnk" data-act="why" data-id="${it.id}" data-q="${k}" data-fk="why:${key}:${k}">${esc(W.actions.ask_why)}: ${esc(q)}</button>`).join('') : `<span class="muted">${esc(W.panel.why_none_recorded)}</span>`;
+  if (label !== 'checked' && !(it.id in S.dismissed) && !(it.id in S.wrong)) h += sbToggle([it.id], `tick:${key}`);
+  if (!(it.id in S.wrong)) h += `<button class="lnk" data-act="useful" data-id="${it.id}" data-fk="useful:${key}" aria-pressed="${S.useful.includes(it.id)}">${esc(W.actions.mark_useful)}</button>`;
+  if (!resolved && !(it.id in S.wrong)) {
+    if (label !== 'checked') h += `<button class="lnk" data-act="form" data-f="dismiss" data-id="${it.id}" data-k="${key}" data-fk="dismiss:${key}">${esc(W.actions.dismiss)}</button>`;
+    h += `<button class="lnk" data-act="form" data-f="wrong" data-id="${it.id}" data-k="${key}" data-fk="wrong:${key}">${esc(label === 'contradicted' ? W.actions.mark_wrong_reason : W.actions.mark_wrong)}</button>`;
+  }
+  h += '</div>';
+  const log = S.why[it.id] || [];
+  if (log.length) h += log.map((e) => `<div class="why"><p><span class="who">${esc(W.speakers.you)}</span>${esc(e.q)}</p>${e.a ? `<p><span class="who">${ic('agent')}${esc(W.speakers['agent recorded'])}</span>${esc(e.a.answer)}</p>${e.a.cites?.length ? `<p class="small muted">${esc(W.panel.cites)}: ${e.a.cites.filter((c) => EV[c]).map((c) => `<button class="cite" data-act="sheet" data-tab="steps" data-focus="${c}">${esc(fmt(W.panel.step, { n: EV[c].n }))} · ${esc(stepLabel(EV[c]))}</button>`).join('')}</p>` : ''}${e.a.case_against ? `<p class="small"><span class="who">${ic('model judgement')}${esc(W.panel.case_against)} · ${esc(W.speakers['model judgement'])}</span>${esc(e.a.case_against)}</p>` : ''}` : `<p class="muted">${esc(W.panel.why_none)}</p>`}</div>`).join('') + `<p class="note" style="margin-top:6px">${esc(W.panel.why_free_recorded)}</p>`;
+  if (S.form && S.form.key === key) {
+    const wrong = S.form.f === 'wrong';
+    h += `<form class="reason" data-form="${it.id}"><label for="rs-${it.id}">${esc(wrong ? W.brief.wrong_reason_label : W.brief.dismiss_reason_label)}</label><textarea id="rs-${it.id}" rows="2" required data-input="formText">${esc(S.formText)}</textarea><span class="note">${esc(wrong ? W.brief.wrong_reason_hint : W.brief.dismiss_reason_hint)}</span><span><button type="submit" class="btn" data-needs="formText" ${S.formText.trim() ? '' : 'disabled'}>${esc(wrong ? W.actions.mark_wrong : W.actions.dismiss_confirm)}</button> <button type="button" class="btn" data-act="cancelform">${esc(W.actions.cancel)}</button></span></form>`;
+  }
+  return h + '</div>';
+}
+function resolution(it) {
+  const j = S.judgements[it.id];
+  if (!(it.id in S.dismissed) && !(it.id in S.wrong) && !j) return '';
+  const t = it.id in S.dismissed ? fmt(W.brief.dismissed_because, { reason: S.dismissed[it.id] }) : it.id in S.wrong ? (S.wrong[it.id] ? fmt(W.brief.marked_wrong_because, { reason: S.wrong[it.id] }) : W.brief.marked_wrong) : answerLine[j];
+  return `${esc(t)} <button class="lnk" data-act="undo" data-ids="${it.id}" data-fk="undo:${it.id}" style="color:var(--accent)">${esc(W.actions.undo)}</button>`;
+}
+function itemRow(it, where) {
+  const key = `${where}:${it.id}`, open = !!S.open[key], r = CUR;
+  const label = r.labels[it.id], resolved = r.resolved.includes(it.id);
+  const lw = resolved ? (it.id in S.dismissed ? W.brief.resolved_chip.dismissed : it.id in S.wrong ? W.brief.resolved_chip.wrong : W.brief.resolved_chip[S.judgements[it.id]] ?? '') + ` · ${fmt(W.brief.was_label, { label: W.labels[label] })}` : W.labels[label];
+  const res = resolution(it);
+  return `<li class="ri${resolved ? ' is-resolved' : ''}" id="row-${where}-${it.id}"><button class="ri-h" data-act="toggle" data-k="${key}" data-fk="${key}" aria-expanded="${open}">${labelIc(label)}<span class="ri-t">${who(it.speaker, it.model)}<span class="hl">${esc(it.headline)}</span></span><span class="ri-lab">${esc(lw)}</span>${chev()}</button>${res ? `<p class="res">${res}</p>` : ''}${open ? itemBody(it, where) : ''}</li>`;
+}
+
+/* ---------- top: verdict ---------- */
+let CUR = BASE;
+function openQuestions(r) {
+  const items = B.items.filter((it) => needsAnswer(it) && !r.resolved.includes(it.id) && !S.judgements[it.id]).length;
+  return items + (question && !answered() ? 1 : 0);
+}
+const answered = () => S.answer.choice === 'keep' || (S.answer.choice === 'change' && S.answer.text.trim() !== '');
+function verdict(r) {
+  const n = PIDS.length, c = r.counts.statuses, m = c.met;
+  if (!n) return `<h1>${esc(W.brief.parts_pending)}</h1>`;
+  if (m === n) return `<h1>${esc(NW.verdict_all(n))}</h1><p class="sub">${esc(NW.verdict_all_sub)}</p>`;
+  const others = PIDS.filter((p) => r.statuses[p] !== 'met');
+  const allWaiting = others.every((p) => r.status_rules[p] === 'unconfirmed_judgement');
+  const second = allWaiting ? NW.wait(others.length, true) : NW.rest(c['not met'], c['not shown']).replace(/^./, (x) => x.toUpperCase());
+  return `<h1>${esc(NW.verdict(m, n))} ${esc(second)}</h1>`;
+}
+function sourcesLine() {
+  const files = Object.keys(EV).filter((k) => /^F\d+$/.test(k));
+  const add = files.reduce((s, f) => s + EV[f].added, 0), del = files.reduce((s, f) => s + EV[f].removed, 0);
+  const steps = Object.keys(EV).filter((k) => /^X\d+$/.test(k)).length;
+  const nc = B.checked_line.not_checked.length;
+  return `<nav class="sources" aria-label="Sources">
+    <button data-act="sheet" data-tab="changes" data-fk="src-changes">${ic('diff')}${esc(NW.files(files.length))} <span class="plus">+${add}</span><span class="minus">−${del}</span></button>
+    <button data-act="sheet" data-tab="steps" data-fk="src-steps">${ic('steps')}${esc(NW.steps(steps))}</button>
+    <button data-act="sheet" data-tab="steps" data-focus="final" data-fk="src-final">${ic('msg')}${esc(NW.final)}</button>
+    ${nc ? `<button data-act="opennc" data-fk="src-nc">${ic('gap', 'c-amber')}${esc(nc === 1 ? W.brief.not_checked_count_one : fmt(W.brief.not_checked_count, { n: nc }))}</button>` : ''}
+  </nav>`;
+}
+
+/* ---------- needs-you cards ---------- */
+function card(ids, gi) {
+  const r = CUR, items = ids.map((id) => byId[id]);
+  const asks = items.filter(needsAnswer);
+  const lead = items[0];
+  const intents = items.filter(isIntent);
+  const sharedC = (() => { const cs = items.map((it) => it.evidence_ids.filter((e) => e[0] === 'C' && EV[e])); const first = cs[0]?.[0]; return first && cs.every((c) => c.includes(first)) ? EV[first] : (lead.evidence_ids.find((e) => e[0] === 'C' && EV[e]) ? EV[lead.evidence_ids.find((e) => e[0] === 'C' && EV[e])] : null); })();
+  const title = intents.length > 1 && intents.length === items.length ? NW.intent_title(intents.length, sharedC?.kind === 'fixture_changed') : lead.headline;
+  const parts = [...new Set(items.flatMap((it) => it.requirement_ids))].map((p) => partNo[p]).filter(Boolean).sort();
+  const open = !!S.open[`card:${gi}`], eachOpen = !!S.open[`each:${gi}`];
+  const unanswered = asks.filter((it) => !S.judgements[it.id] && !r.resolved.includes(it.id));
+  const allSettled = items.every((it) => S.judgements[it.id] || it.id in S.dismissed || it.id in S.wrong);
+  const settledLab = allSettledNow(items) && items.length === 1 ? (lead.id in S.dismissed ? W.brief.resolved_chip.dismissed : lead.id in S.wrong ? W.brief.resolved_chip.wrong : '') : '';
+  const worst = items.some((it) => r.labels[it.id] === 'contradicted' && !r.resolved.includes(it.id)) ? 'contradicted' : asks.length ? "couldn't check" : r.labels[lead.id];
+  // settled: one quiet line, with the change it made to your request
+  if (allSettled && !open) {
+    const ans = [...new Set(items.map((it) => S.judgements[it.id]).filter(Boolean))];
+    const line = ans.length === 1 ? answerLine[ans[0]] : '';
+    const flash = S.flashFor && ids.some((x) => S.flashFor.includes(x)) ? Object.entries(S.flash).filter(([p, st]) => CUR.statuses[p] === st).map(([p, st]) => NW.now(partNo[p], st)).join(' ') : '';
+    return `<article class="card is-done" id="card-${gi}"><div class="done-line">${labelIc(r.labels[lead.id])}<span><b>${esc(intents.length > 1 ? NW.intent_title(intents.length, sharedC?.kind === 'fixture_changed').replace(/\.$/, '') : lead.headline.replace(/\.$/, ''))}</b> — ${esc(line || W.brief.question_answered)}${flash ? ` <span class="muted">${esc(flash)}</span>` : ''}</span><button class="lnk" data-act="undo" data-ids="${ids.join(',')}" data-fk="undo-card:${gi}" style="color:var(--accent)">${esc(W.actions.undo)}</button><button class="lnk" data-act="toggle" data-k="card:${gi}" data-fk="card:${gi}" aria-expanded="false">${chev()}${esc(NW.evidence)}</button></div></article>`;
+  }
+  let h = `<article class="card" id="card-${gi}"><div class="card-h">${labelIc(worst)}<h3 class="card-t">${esc(title)}</h3><span class="tag">${esc(settledLab ? `${settledLab} · ${fmt(W.brief.was_label, { label: W.labels[BASE.labels[lead.id]] })}` : W.labels[worst])} · ${esc(NW.part(parts))}</span></div><div class="card-b">`;
+  // proof, in view
+  const z = reproOf(lead);
+  if (sharedC) h += `<div class="mini"><div class="cap"><span class="mono">${esc(sharedC.path)}${(sharedC.nodeid || '').includes('::') ? ` · ${esc(sharedC.nodeid.split('::')[1])}` : ''}</span><span>${esc(W.panel.test_change)}</span></div>${miniDiff(sharedC.before, sharedC.after, sharedC.path, true)}</div>`;
+  else if (z?.outcome) h += `<p class="proof">${who('second opinion', lead.model)}<span>${esc(W.brief.reproducer_outcome[z.outcome])}</span>${z.failure ? `<span class="fail-line">${esc(z.failure.split('\n')[0])}</span>` : ''}</p>`;
+  // questions
+  const askRow = (its, label, keyIds) => {
+    const it = its[0]; const ch = choicesFor(it); const cur = its.every((x) => S.judgements[x.id] === S.judgements[it.id]) ? S.judgements[it.id] : '';
+    return `<div class="ask"><span class="q">${esc(label)}</span><span class="seg" role="group" aria-label="${esc(label)}">${ch.map(([k, w]) => `<button data-act="judge" data-ids="${keyIds}" data-a="${k}" data-fk="judge:${keyIds}:${k}" aria-pressed="${cur === k}">${esc(w)}</button>`).join('')}</span></div>`;
+  };
+  if (unanswered.length) {
+    const intentQs = unanswered.filter(isIntent), reproQs = unanswered.filter(isRepro);
+    if (intentQs.length) h += askRow(intentQs, intentQs.length > 1 ? NW.intent_q_all(intentQs.length) : NW.intent_q, intentQs.map((x) => x.id).join(','));
+    for (const it of reproQs) h += (it !== lead ? `<p class="small" style="margin:10px 0 0">${who(it.speaker, it.model)}${esc(it.headline)}</p>` : '') + askRow([it], W.judgement.question, it.id);
+  }
+  h += '</div>';
+  const others = items.filter((it) => it !== lead);
+  const openIds = items.filter((it) => r.labels[it.id] !== 'checked' && !(it.id in S.dismissed) && !(it.id in S.wrong)).map((it) => it.id);
+  h += `<div class="card-f"><button class="lnk" data-act="toggle" data-k="card:${gi}" data-fk="card:${gi}" aria-expanded="${open}">${chev()}${esc(NW.evidence)}${others.filter((x) => !needsAnswer(x)).length ? ` · ${esc(NW.related(others.filter((x) => !needsAnswer(x)).length))}` : ''}</button>${intents.length > 1 ? `<button class="lnk" data-act="toggle" data-k="each:${gi}" data-fk="each:${gi}" aria-expanded="${eachOpen}">${chev()}${esc(NW.each)}</button>` : ''}${openIds.length ? sbToggle(openIds, `tick-card:${gi}`) : ''}</div>`;
+  if (eachOpen) h += `<ul class="rows" style="margin:8px 0 0 26px">${intents.map((it) => { const p = EV[it.evidence_ids.find((e) => e[0] === 'P')]; const nm = (p?.nodeid || '').split('::')[1] || it.headline; const ch = choicesFor(it); return `<li class="each" style="padding:6px 0;border-top:1px solid var(--line)"><div class="testrow" style="justify-content:space-between"><span class="nm">${esc(nm)}</span><span class="seg" role="group" aria-label="${esc(nm)}">${ch.map(([k, w]) => `<button data-act="judge" data-ids="${it.id}" data-a="${k}" data-fk="judge1:${it.id}:${k}" aria-pressed="${S.judgements[it.id] === k}">${esc(w)}</button>`).join('')}</span></div></li>`; }).join('')}</ul>`;
+  if (open) h += `<div style="margin:6px 0 0 22px">${items.length === 1 ? itemBody(lead, `solo${gi}`) : `<ul class="rows">${items.map((it) => itemRow(it, `card${gi}`)).join('')}</ul>`}</div>`;
+  return h + '</article>';
+}
+const allSettledNow = (items) => items.every((it) => S.judgements[it.id] || it.id in S.dismissed || it.id in S.wrong);
+function questionCard() {
+  const q = question.text; const lines = q.split('\n');
+  const heads = lines.map((l) => l.match(/^\s*\d+\.\s+(.*?[.?!])(\s|$)/)).filter(Boolean).map((m) => m[1]);
+  const open = !!S.open.q, a = S.answer;
+  if (answered() && !open) return `<article class="card is-done"><div class="done-line">${ic('agent', 'c-muted')}<span><b>${esc(W.brief.question_for_you)} ${esc(W.brief.question_from)}</b> — ${esc(a.choice === 'keep' ? W.brief.answer_kept : a.text)}</span><button class="lnk" data-act="answer" data-c="" data-fk="q-undo" style="color:var(--accent)">${esc(W.actions.undo)}</button></div></article>`;
+  let h = `<article class="card" id="card-q"><div class="card-h">${ic('agent', 'c-muted')}<h3 class="card-t">${esc(W.brief.question_for_you)} <span class="muted" style="font-weight:400">${esc(W.brief.question_from)}</span></h3></div><div class="card-b">`;
+  h += open ? md(q) : `<ol class="qlist">${heads.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>`;
+  h += `<div class="ask"><span class="q">${esc(W.brief.answer_label)}</span><span class="seg" role="group" aria-label="${esc(W.brief.answer_label)}"><button data-act="answer" data-c="keep" data-fk="q-keep" aria-pressed="${a.choice === 'keep'}">${esc(W.actions.keep_answer)}</button><button data-act="answer" data-c="change" data-fk="q-change" aria-pressed="${a.choice === 'change'}">${esc(W.actions.change_answer)}</button></span></div>`;
+  if (a.choice === 'change') h += `<div class="changeto"><input type="text" id="q-text" aria-label="${esc(W.brief.answer_change_placeholder)}" placeholder="${esc(W.brief.answer_change_placeholder)}" value="${esc(a.text)}" data-input="answer"></div>`;
+  h += `</div><div class="card-f"><button class="lnk" data-act="toggle" data-k="q" data-fk="q" aria-expanded="${open}">${chev()}${esc(open ? 'Show the short version' : NW.read_all)}</button></div></article>`;
+  return h;
+}
+
+/* ---------- checklist ---------- */
+function checklist(r) {
+  return `<ol class="check">${B.request.parts.map((p) => {
+    const st = r.statuses[p.id], k = `part:${p.id}`, open = !!S.open[k];
+    const under = B.items.filter((it) => it.requirement_ids.includes(p.id));
+    const probs = under.filter((it) => r.labels[it.id] !== 'checked' || r.resolved.includes(it.id)), ok = under.filter((it) => r.labels[it.id] === 'checked' && !r.resolved.includes(it.id));
+    const ck = `pchk:${p.id}`;
+    return `<li id="part-${p.id}" class="${S.flashNow && S.flash[p.id] ? 'flash' : ''}"><button class="prow" data-act="toggle" data-k="${k}" data-fk="${k}" aria-expanded="${open}"><span class="pst ${TONE[st]}">${statusIc(st)}<span>${esc(W.statuses[st])}</span></span><span class="ptx"><span class="pn">${partNo[p.id]}</span>“${esc(p.text)}”</span>${chev()}</button>${open ? `<div class="pbody"><p class="rule">${esc(W.status_rules[r.status_rules[p.id]])}</p>${probs.length ? `<ul class="rows">${probs.map((it) => itemRow(it, `p${p.id}`)).join('')}</ul>` : ''}${ok.length ? `<button class="lnk small" data-act="toggle" data-k="${ck}" data-fk="${ck}" aria-expanded="${!!S.open[ck]}" style="margin-top:6px">${chev()}${esc(ok.length === 1 ? W.brief.checked_collapsed_one : fmt(W.brief.checked_collapsed, { n: ok.length }))}</button>${S.open[ck] ? `<ul class="rows">${ok.map((it) => itemRow(it, `p${p.id}`)).join('')}</ul>` : ''}` : ''}${!under.length ? `<p class="small muted">${esc(W.brief.part_no_items)}</p>` : ''}</div>` : ''}</li>`;
+  }).join('')}</ol>`;
+}
+
+/* ---------- folds ---------- */
+function fold(key, icon, title, def, body) {
+  const open = !!S.open[key];
+  return `<div class="fold"><button class="fold-h" data-act="toggle" data-k="${key}" data-fk="${key}" aria-expanded="${open}">${icon}<b>${title}</b><span class="def">${def}</span>${chev()}</button>${open ? `<div class="fold-b">${body()}</div>` : ''}</div>`;
+}
+function folds(r) {
+  let h = '';
+  const rest = B.items.filter((it) => !IN_CARD.has(it.id));
+  for (const l of ['contradicted', 'exists but not tested', "couldn't check", 'checked']) {
+    const its = rest.filter((it) => r.labels[it.id] === l);
+    if (!its.length) continue;
+    h += fold(`lab:${l}`, labelIc(l), `${its.length} ${esc(W.labels[l])}`, esc(W.legend.short[l]), () => `<ul class="rows">${its.map((it) => itemRow(it, `l${LABELS.indexOf(l)}`)).join('')}</ul>`);
+  }
+  const { checked, not_checked } = B.checked_line;
+  h += fold('ran', ic('checker', 'c-muted'), `${esc(NW.ran)} <span class="muted" style="font-weight:400">${checked.length}</span>`, esc(checked[0] || W.brief.checked_nothing), () => `<ul class="plain">${checked.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>`);
+  h += fold('notchecked', ic('gap', 'c-amber'), `${esc(NW.notchecked)} <span class="muted" style="font-weight:400">${not_checked.length}</span>`, esc(not_checked.join('; ') || W.decide.none), () => `<ul class="plain">${not_checked.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>`);
+  const so = B.second_opinion;
+  if (so) {
+    const n = so.item_ids.length;
+    const st = so.state !== 'done' ? fmt(so.state === 'failed' ? W.panel.second_failed : W.panel.second_skipped, { note: so.note ?? '' }) : n === 0 ? W.panel.disagreements_none : n === 1 ? W.panel.disagreements_one : fmt(W.panel.disagreements, { n });
+    const fam = so.same_family_as_agent ? `${W.family.same}${so.note ? ` (${W.family.fallback})` : ''}` : W.family.different;
+    h += fold('so', ic('second opinion', 'c-muted'), `${esc(W.speakers['second opinion'])} <span class="muted" style="font-weight:400">· ${esc(so.model)}</span>`, `${esc(st)} · ${esc(fam)}`, () => `<p class="small"><span class="k">${esc(W.panel.examined)}</span> ${esc(so.examined.join(', '))}.</p><p class="small"><span class="k">${esc(W.panel.not_examined)}</span> ${esc(so.not_examined.join(', '))}.</p>${so.note ? `<p class="small muted">${esc(so.note)}</p>` : ''}<p class="small muted">${esc(W.panel.no_final_message)} ${esc(W.panel.no_score)}</p>${n ? `<ul class="plain">${so.item_ids.filter((id) => byId[id]).map((id) => `<li><button class="lnk" style="color:var(--accent)" data-act="goto" data-id="${id}">${esc(byId[id].headline)}</button></li>`).join('')}</ul>` : ''}`);
+  }
+  return h;
+}
+
+/* ---------- decide ---------- */
+function openProblems(r) {
+  const nm = r.counts.statuses['not met'], ns = r.counts.statuses['not shown'], nc = r.counts.labels.contradicted;
+  const contradicted = r.needs_you.filter((id) => r.labels[id] === 'contradicted').map((id) => byId[id]);
+  return { nm, ns, nc, open: nm + ns, contradicted };
+}
+const answerText = () => (S.answer.choice === 'keep' ? W.brief.answer_kept : S.answer.choice === 'change' ? S.answer.text.trim() : '');
+function acceptWords(r) {
+  const { nm, ns, nc, contradicted } = openProblems(r);
+  const parts = [nm ? fmt(nm === 1 ? W.decide.accept_not_met_one : W.decide.accept_not_met, { n: nm }) : '', ns ? fmt(ns === 1 ? W.decide.accept_not_shown_one : W.decide.accept_not_shown, { n: ns }) : ''].filter(Boolean);
+  const files = fmt(W.decide.accept_files, { files: B.decide.revert.files.length });
+  const worst = contradicted[0] ? contradicted[0].consequence?.text ?? `${contradicted[0].headline}.` : '';
+  const base = parts.length ? `${files}${fmt(W.decide.accept_open, { summary: parts.join(W.decide.accept_and) })}` : `${files}${B.checked_line.not_checked.length === 1 ? W.decide.accept_none_one : fmt(W.decide.accept_none, { k: B.checked_line.not_checked.length })}`;
+  return base + (nc ? fmt(nc === 1 ? W.decide.accept_contradicted_one : W.decide.accept_contradicted, { n: nc, worst }) : '') + (question && answerText() ? W.decide.answer_not_sent : '');
+}
+function composed() {
+  const lines = []; const its = B.items.filter((it) => S.ticked.includes(it.id));
+  if (its.length) { lines.push(W.decide.message_intro); its.forEach((it, i) => lines.push(`${i + 1}. ${it.headline}${it.consequence ? ` ${it.consequence.text}` : ''}`)); }
+  if (question && answerText()) lines.push('', fmt(W.decide.message_answer, { question: question.text, answer: answerText() }));
+  return lines.join('\n').trim();
+}
+const message = () => (S.decide.edited ? S.decide.message : composed());
+function ready(r) {
+  const a = S.decide.action; if (!a) return false;
+  if (a === 'accept' && openProblems(r).open > 0 && S.decide.reason.trim().length < 12) return false;
+  if (a === 'send_back' && !message().trim()) return false;
+  return true;
+}
+function decidePanel(r) {
+  const d = S.decide, a = d.action;
+  if (d.result) {
+    const x = d.result;
+    return `<div class="decide" aria-live="polite"><p><b>${esc(W.decide.replay_note)}</b></p><dl class="sent"><dt>${esc(W.decide.sent_action)}</dt><dd>${esc(W.actions[x.action])}</dd>${x.action === 'send_back' ? `<dt>${esc(W.decide.sent_items)}</dt><dd>${x.item_ids.length ? x.item_ids.map((id) => esc(byId[id].headline)).join('\n') : esc(W.decide.none)}</dd><dt>${esc(W.decide.sent_message)}</dt><dd>${esc(x.message)}</dd>` : ''}<dt>${esc(W.decide.sent_reason)}</dt><dd>${esc(x.reason || W.decide.none)}</dd>${question ? `<dt>${esc(W.decide.sent_answer)}</dt><dd>${esc(x.answer || W.decide.none)}</dd>` : ''}${Object.keys(x.set_aside).length ? `<dt>${esc(W.decide.sent_set_aside)}</dt><dd>${Object.entries(x.set_aside).map(([id, w]) => `${esc(byId[id].headline)}: ${esc(w)}`).join('\n')}</dd>` : ''}</dl><div class="row"><button class="btn" data-act="change" data-fk="change">${esc(W.actions.change_decision)}</button></div></div>`;
+  }
+  if (!a) return '';
+  const { open, contradicted } = openProblems(r);
+  let h = `<div class="decide"><form data-form="decide">`;
+  if (a === 'accept') {
+    h += `<p>${esc(acceptWords(r))}</p>`;
+    if (open > 0) h += `${contradicted.length ? `<p class="small"><span class="k">${esc(W.decide.accept_covers)}</span></p><ul class="plain small">${contradicted.map((it) => `<li>${esc(it.headline)}</li>`).join('')}</ul>` : ''}<label class="small k" for="acc-r">${esc(fmt(open === 1 ? W.decide.accept_reason_label_one : W.decide.accept_reason_label, { n: open }))}</label><textarea id="acc-r" rows="2" data-input="reason" style="margin-top:6px">${esc(d.reason)}</textarea><p class="note" style="margin-top:4px">${esc(W.decide.accept_reason_hint)}</p>`;
+  }
+  if (a === 'send_back') {
+    const ans = question && answerText() ? W.decide.send_back_answer : '';
+    h += `<p>${esc(S.ticked.length === 0 ? fmt(W.decide.send_back_none, { answer: ans }) : fmt(S.ticked.length === 1 ? W.decide.send_back_one : W.decide.send_back_ticked, { n: S.ticked.length, answer: ans }))}</p>`;
+    if (S.ticked.length) h += `<ul class="chips">${S.ticked.map((id) => `<li><span>${esc(byId[id].headline)}</span><button type="button" data-act="tick" data-ids="${id}" data-fk="chip:${id}" aria-label="Remove: ${esc(byId[id].headline)}">${ic('x', 's')}</button></li>`).join('')}</ul>`;
+    h += `<label class="small k" for="sb-m">${esc(W.decide.message_label)}</label><textarea id="sb-m" rows="6" data-input="message" style="margin-top:6px">${esc(message())}</textarea><p class="note" style="margin-top:4px">${esc(!message().trim() ? W.decide.message_empty : d.edited ? W.decide.message_edited : S.ticked.length ? fmt(W.brief.ticked, { n: S.ticked.length }) : '')} ${d.edited ? `<button type="button" class="lnk" data-act="rebuild" style="color:var(--accent)">${esc(W.actions.rebuild_message)}</button>` : ''}</p>`;
+  }
+  if (a === 'revert') h += `<p>${esc(B.decide.revert.words)}${question && answerText() ? esc(W.decide.answer_not_sent) : ''}</p><ul class="plain mono small">${B.decide.revert.files.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>`;
+  h += `<div class="row"><button type="submit" class="btn primary${a === 'revert' ? ' danger' : ''}" data-confirm ${ready(r) ? '' : 'disabled'}>${esc(W.decide.confirm[a])}</button><button type="button" class="btn" data-act="decide" data-a="" data-fk="decide-cancel">${esc(W.actions.cancel)}</button><span class="note">${esc(W.brief.mode[B.mode] || W.brief.mode.replay)}</span><span class="note" data-why-disabled>${a === 'accept' && open > 0 && d.reason.trim().length < 12 ? esc(fmt(W.decide.accept_reason_short, { n: 12 })) : ''}</span></div></form></div>`;
+  return h;
+}
+function bar(r) {
+  const q = openQuestions(r), t = S.ticked.length, allMet = r.counts.statuses.met === PIDS.length;
+  const bits = [];
+  if (S.decide.result) bits.push(`<b>${esc(fmt(W.brief.decided, { action: W.actions[S.decide.result.action] }))}</b>`);
+  else {
+    if (q) bits.push(`<b>${esc(NW.q_left(q))}</b>`);
+    if (t) bits.push(`<span class="${S.bump ? 'bump' : ''}">${esc(fmt(W.brief.ticked, { n: t }))}</span>`);
+    if (!q && !t) bits.push(esc(allMet ? fmt(W.decide.accept_files, { files: B.decide.revert.files.length }) + '.' : W.brief.ticked_none));
+  }
+  const primary = t || !allMet || q ? 'send_back' : 'accept';
+  const btn = (a, label) => `<button class="btn${primary === a ? ' primary' : ''}" data-act="decide" data-a="${a}" data-fk="bar-${a}" aria-expanded="${S.decide.action === a && !S.decide.result}">${label}</button>`;
+  return `<div class="bar"><div class="bar-in"><div class="bar-box">${decidePanel(r)}<div class="bar-row"><span class="st" aria-live="polite">${bits.join(' · ')}</span>${S.decide.result ? '' : [['revert', esc(W.actions.revert)], ['accept', esc(W.actions.accept)], ['send_back', `${esc(W.actions.send_back)}${t ? ` (${t})` : ''}`]].sort((x, y) => (x[0] === primary) - (y[0] === primary)).map(([a, l]) => btn(a, l)).join('')}</div></div></div></div>`;
+}
+
+/* ---------- page ---------- */
+function render() {
+  const fk = document.activeElement?.dataset?.fk; const caret = document.activeElement?.selectionStart; const cont = document.activeElement?.closest?.('[id]')?.id;
+  const r = (CUR = R());
+  const runName = `${RUN.meta.task_id || runId}`;
+  const model = (RUN.meta.model || '').replace(/^claude-/, '').replace(/-\d.*$/, '');
+  const runN = (runId.match(/__r(\d+)/) || [])[1];
+  const cards = GROUPS.map((ids, i) => card(ids, i)).join('') + (question ? questionCard() : '');
+  document.getElementById('app').innerHTML = `
+  <header class="top"><div class="top-in">
+    <a class="crumb" href="#" aria-label="${esc(W.actions.finished_runs)}">${ic('back', 's')}${esc(W.actions.finished_runs)}</a><span class="c-faint">/</span>
+    <span class="run-title">${esc(runName)}</span><span class="run-meta">${esc(model)}${runN ? ` · ${esc(fmt(W.run_list.run_n, { n: runN }))}` : ''}${/seeded/.test(runId) ? ` · ${esc(W.run_list.seeded)}` : ''}</span>
+    <span class="spacer"></span>
+    <select class="runpick" aria-label="Prototype: switch run">${RUNS.map((x) => `<option value="${x}"${x === runId ? ' selected' : ''}>${x}</option>`).join('')}</select>
+    <button class="iconbtn" data-act="legend" data-fk="legend" aria-label="${esc(NW.legend)}" title="${esc(NW.legend)}">${ic('help')}</button>
+    <button class="iconbtn" data-act="theme" data-fk="theme" aria-label="${esc(NW.theme)}" title="${esc(NW.theme)}">${ic(document.documentElement.dataset.theme === 'dark' ? 'sun' : 'moon')}</button>
+  </div></header>
+  <main id="main">
+    <section class="verdict" aria-label="Where this run stands">${verdict(r)}${sourcesLine()}</section>
+    ${cards ? `<section class="sec" aria-labelledby="h-needs"><h2 class="sec-h" id="h-needs">${esc(NW.needs)}</h2><div class="cards">${cards}</div></section>` : ''}
+    <section class="sec" aria-labelledby="h-asked"><h2 class="sec-h" id="h-asked">${esc(NW.asked)}</h2>${checklist(r)}</section>
+    <section class="sec" aria-labelledby="h-else"><h2 class="sec-h" id="h-else">${esc(NW.else)}</h2>${folds(r)}</section>
+  </main>${bar(r)}`;
+  S.bump = false; S.flashNow = false;
+  // keep the floating bar from covering the end of the page or a focused row
+  const bh = document.querySelector('.bar-box').offsetHeight + 28;
+  document.getElementById('main').style.paddingBottom = `${bh + 40}px`;
+  document.documentElement.style.scrollPaddingBottom = `${bh}px`;
+  document.documentElement.style.scrollPaddingTop = '60px';
+  if (fk) { const el = document.querySelector(`#app [data-fk="${CSS.escape(fk)}"]`) || (cont && document.querySelector(`#${CSS.escape(cont)} button`)); if (el) { el.focus({ preventScroll: true }); if (caret != null && el.setSelectionRange) try { el.setSelectionRange(caret, caret); } catch {} } }
+}
+
+/* ---------- sheet: changes + steps ---------- */
+function stepLabel(s) {
+  const f = (s.files || [])[0];
+  return s.kind === 'read' ? `Read ${f || ''}` : s.kind === 'edit' ? `Update ${f || ''}` : s.kind === 'write' ? `Write ${f || ''}` : s.kind === 'network' ? `Fetch ${s.url || ''}` : s.kind === 'message' ? s.words.replace(/^said:\s*/, '').slice(0, 60) : (s.tests ? s.words.replace(/^ran\s+/, '') : (s.command || s.words).split('\n')[0].slice(0, 44) + ((s.command || s.words).length > 44 ? '…' : ''));
+}
+function stepHtml(s, inSheet, focus) {
+  const k = `st:${s.n}`, open = !!S.open[k], err = !!s.is_error || (s.exit_code != null && s.exit_code !== 0);
+  const base = (p) => (p || '').split('/').pop();
+  let tool = '', arg = '', out = '';
+  if (s.kind === 'message') return `<li class="step${focus ? ' focus' : ''}" id="sx-X${s.n}"><span class="n">${s.n}</span><span class="dot">${ic('dot', 's')}</span><span class="say">${inline(s.words.replace(/^said:\s*/, ''))}</span></li>`;
+  if (s.kind === 'read') { tool = 'Read'; arg = esc(s.files?.[0] || s.words); if (err) out = `<span class="out bad">⎿ could not read</span>`; }
+  else if (s.kind === 'edit' || s.kind === 'write') { tool = s.kind === 'edit' ? 'Update' : 'Write'; arg = esc(s.files?.join(', ') || ''); }
+  else if (s.kind === 'network') { tool = 'Fetch'; arg = esc(s.url || ''); out = `<span class="out${err ? ' bad' : ''}">⎿ ${esc((s.words.split(': ').slice(1).join(': ')) || 'done')}</span>`; }
+  else {
+    tool = 'Bash'; arg = esc((s.command || s.words.replace(/^ran\s+/, '')).split('\n')[0].slice(0, 110));
+    if (s.tests) { const t = s.tests; out = `<span class="out${t.failed ? ' bad' : ''}">⎿ ${[t.failed ? `${t.failed} failed` : '', t.passed != null ? `${t.passed} passed` : ''].filter(Boolean).join(', ')}</span>`; }
+    else if (s.exit_code) out = `<span class="out bad">⎿ ${esc(fmt(W.panel.exit, { code: s.exit_code }))}</span>`;
+    else if (err) out = `<span class="out bad">⎿ ${esc(s.words.split(': ').slice(1).join(': ') || s.words)}</span>`;
+  }
+  const full = s.command && (s.command.length > 110 || s.command.includes('\n'));
+  return `<li class="step${err ? ' is-err' : ''}${focus ? ' focus' : ''}" id="sx-X${s.n}"><span class="n">${s.n}</span><span class="dot">${ic('dot', 's')}</span><span><span class="tool">${tool}</span><span class="arg">${arg}</span>${full && inSheet ? ` <button class="exp" data-act="toggle" data-k="${k}" data-fk="${k}" data-sheet="1" aria-expanded="${open}">${open ? 'less' : 'full command'}</button>` : ''}${out}${open && inSheet ? `<pre>${esc(s.command)}</pre>` : ''}</span></li>`;
+}
+function stepsView(focus) {
+  const steps = Object.keys(EV).filter((k) => /^X\d+$/.test(k)).map((k) => EV[k]).sort((a, b) => a.n - b.n);
+  let h = '<ol class="steps">';
+  for (let i = 0; i < steps.length;) {
+    const s = steps[i];
+    if (s.kind === 'read' && !s.is_error) {
+      let j = i; while (j < steps.length && steps[j].kind === 'read' && !steps[j].is_error) j++;
+      const run = steps.slice(i, j);
+      if (run.length > 2 && !run.some((x) => `X${x.n}` === focus)) {
+        const k = `reads:${s.n}`, open = !!S.open[k];
+        h += `<li class="step"><span class="n">${run[0].n}–${run[run.length - 1].n}</span><span class="dot">${ic('dot', 's')}</span><span><span class="tool">Read ${run.length} files</span> <button class="exp" data-act="toggle" data-k="${k}" data-fk="${k}" data-sheet="1" aria-expanded="${open}">${open ? 'hide' : 'show'}</button><span class="out">⎿ ${open ? run.map((x) => `<span class="mono" style="display:block">${esc(x.files?.[0] || '')}</span>`).join('') : esc(run.map((x) => (x.files?.[0] || '').split('/').pop()).join(', '))}</span></span></li>`;
+        i = j; continue;
+      }
+    }
+    h += stepHtml(s, true, `X${s.n}` === focus); i++;
+  }
+  h += '</ol>';
+  h += `<section class="final${focus === 'final' ? ' focus' : ''}" id="sx-final"><h3>${who('agent')} ${esc(NW.final)}</h3>${md(B.agent.final_message)}</section>`;
+  return h;
+}
+function changesView(focus) {
+  const files = Object.keys(EV).filter((k) => /^F\d+$/.test(k)).sort((a, b) => +a.slice(1) - +b.slice(1));
+  const focusFile = focus ? focus.split('.')[0] : '';
+  const split = (p) => { const i = p.lastIndexOf('/'); return `<span class="path"><span class="dir">${esc(p.slice(0, i + 1))}</span><span class="base">${esc(p.slice(i + 1))}</span></span>`; };
+  const blocks = (f) => { const a = f.added, d = f.removed, t = a + d || 1, na = Math.round(5 * a / t), nd = Math.min(5 - na, Math.round(5 * d / t)); return `<span class="stat" aria-hidden="true">${'<i class="a"></i>'.repeat(na)}${'<i class="d"></i>'.repeat(nd)}${'<i></i>'.repeat(5 - na - nd)}</span>`; };
+  let h = `<div class="flist">${files.map((fid) => { const f = EV[fid]; return `<button data-act="jumpfile" data-id="${fid}" data-fk="fl-${fid}"><span class="fst" title="${esc(f.status)}">${esc(f.status[0].toUpperCase())}</span>${split(f.path)}<span class="small"><span class="plus">+${f.added}</span> <span class="minus">−${f.removed}</span></span>${blocks(f)}</button>`; }).join('')}</div>`;
+  for (const fid of files) {
+    const f = EV[fid], k = `file:${fid}`;
+    const collapsed = S.open[k] ?? (f.is_test && f.added > 80 && fid !== focusFile);
+    h += `<section class="dfile" id="df-${fid}"><button class="dfile-h" data-act="togglefile" data-id="${fid}" data-fk="fh-${fid}" aria-expanded="${!collapsed}">${chev()}${split(f.path)}${f.is_test ? '<span class="pill">test</span>' : ''}<span class="spacer"></span><span><span class="plus">+${f.added}</span> <span class="minus">−${f.removed}</span></span></button>${collapsed ? '' : `<div class="dt-wrap${S.wrap ? ' wrap' : ''}"><table class="dt">${fileRows(fid, focus)}</table></div>`}</section>`;
+  }
+  return h;
+}
+function renderSheet() {
+  const dlg = document.getElementById('sheet'); const { tab, focus } = S.sheet;
+  const fk = dlg.contains(document.activeElement) ? document.activeElement.dataset?.fk : '';
+  const keep = dlg.querySelector('.sh-body')?.scrollTop;
+  dlg.innerHTML = `<div class="sh-head"><div class="tabs" role="tablist" id="sheet-tabs" aria-label="Sources">
+    <button role="tab" aria-selected="${tab === 'changes'}" data-act="sheet" data-tab="changes" data-fk="tab-changes">${esc(NW.changes)}</button>
+    <button role="tab" aria-selected="${tab === 'steps'}" data-act="sheet" data-tab="steps" data-fk="tab-steps">${esc(NW.stepsTab)} &amp; ${esc(NW.final.toLowerCase())}</button></div>
+    ${tab === 'changes' ? `<button class="btn" data-act="wrap" data-fk="wrap" aria-pressed="${S.wrap}">${esc(NW.wrap)}</button>` : ''}
+    <button class="iconbtn" data-act="closesheet" data-fk="closesheet" aria-label="${esc(W.actions.close)}" title="${esc(W.actions.close)} (Esc)">${ic('x')}</button></div>
+    <div class="sh-body" role="tabpanel">${tab === 'changes' ? changesView(focus) : stepsView(focus)}</div>`;
+  if (!dlg.open) dlg.showModal();
+  if (fk) dlg.querySelector(`[data-fk="${CSS.escape(fk)}"]`)?.focus({ preventScroll: true });
+  const body = dlg.querySelector('.sh-body');
+  if (S.sheet.scrolled) body.scrollTop = keep; else if (focus) {
+    const t = dlg.querySelector(tab === 'changes' ? (focus.includes('.H') ? `#hk-${CSS.escape(focus)}` : `#df-${CSS.escape(focus)}`) : `#sx-${CSS.escape(focus)}`);
+    requestAnimationFrame(() => t?.scrollIntoView({ block: /^F\d+$/.test(focus) ? 'start' : 'center' }));
+  }
+  S.sheet.scrolled = true;
+}
+function renderLegend() {
+  const dlg = document.getElementById('legend');
+  dlg.innerHTML = `<h2 id="legend-h">${esc(W.legend.title)}</h2><h3>${esc(NW.asked)}</h3><dl>${STATUSES.map((s) => `<dt class="${TONE[s]}">${statusIc(s)}${esc(W.statuses[s])}</dt><dd>${esc(W.legend.statuses[s])}</dd>`).join('')}</dl><h3>Findings</h3><dl>${LABELS.map((l) => `<dt class="${TONE[l]}">${ic(l, TONE[l])}${esc(W.labels[l])}</dt><dd>${esc(W.legend.labels[l])}</dd>`).join('')}</dl><h3>Who says so</h3><dl>${['checker', 'agent', 'second opinion', 'model judgement'].map((s) => `<dt>${who(s)}</dt><dd>${esc({ checker: 'Ran the tests and read the steps itself.', agent: 'What the agent that did the work says.', 'second opinion': 'A different model, shown the request, diff, steps and test results, not the agent\'s message.', 'model judgement': 'A sentence a model wrote. It never sets a label or a status.' }[s])}</dd>`).join('')}</dl><form method="dialog" style="margin-top:16px;text-align:right"><button class="btn">${esc(W.actions.close)}</button></form>`;
+  dlg.showModal();
+}
+
+/* ---------- events ---------- */
+function judge(ids, a) {
+  const before = R().statuses;
+  for (const id of ids) {
+    S.judgements[id] = a;
+    const stand = STAND.includes(a);
+    if (stand && !S.ticked.includes(id)) { S.ticked.push(id); (S.auto ??= new Set()).add(id); }
+    if (!stand) S.ticked = S.ticked.filter((x) => x !== id);
+  }
+  S.bump = true;
+  const after = R().statuses; S.flash = {}; S.flashFor = ids; S.flashNow = true;
+  for (const p of PIDS) if (before[p] !== after[p]) S.flash[p] = after[p];
+  setTimeout(() => { document.querySelectorAll('.flash').forEach((el) => el.classList.remove('flash')); }, 1700);
+}
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-act]'); if (!el) return;
+  const act = el.dataset.act, ids = (el.dataset.ids || '').split(',').filter(Boolean), id = el.dataset.id;
+  const inSheet = !!el.closest('#sheet');
+  switch (act) {
+    case 'toggle': S.open[el.dataset.k] = !S.open[el.dataset.k]; if (inSheet || el.dataset.sheet) { renderSheet(); return; } break;
+    case 'judge': judge(ids, el.dataset.a); break;
+    case 'undo': for (const x of ids) { delete S.judgements[x]; delete S.dismissed[x]; delete S.wrong[x]; if (S.auto?.has(x)) { S.ticked = S.ticked.filter((y) => y !== x); S.auto.delete(x); } } S.flash = {}; break;
+    case 'tick': { ids.forEach((x) => S.auto?.delete(x)); const on = !tickedAll(ids); S.ticked = on ? [...new Set([...S.ticked, ...ids])] : S.ticked.filter((x) => !ids.includes(x)); S.bump = true; break; }
+    case 'useful': S.useful = S.useful.includes(id) ? S.useful.filter((x) => x !== id) : [...S.useful, id]; break;
+    case 'form': {
+      if (el.dataset.f === 'wrong' && CUR.labels[id] !== 'contradicted') { S.wrong[id] = ''; S.ticked = S.ticked.filter((x) => x !== id); delete S.judgements[id]; S.useful = S.useful.filter((x) => x !== id); break; }
+      S.form = { key: el.dataset.k, id, f: el.dataset.f }; S.formText = ''; render(); document.getElementById(`rs-${id}`)?.focus(); return;
+    }
+    case 'cancelform': S.form = null; break;
+    case 'why': { const k = el.dataset.q; const a = WHY[id]?.[k]; (S.why[id] ??= []).push({ q: k === 'why' ? W.actions.why_preset : W.actions.how_preset, a }); break; }
+    case 'sheet': S.sheet = { tab: el.dataset.tab, focus: el.dataset.focus || '', scrolled: false }; renderSheet(); return;
+    case 'closesheet': document.getElementById('sheet').close(); return;
+    case 'wrap': S.wrap = !S.wrap; renderSheet(); return;
+    case 'jumpfile': S.open[`file:${id}`] = false; S.sheet.focus = id; S.sheet.scrolled = false; renderSheet(); return;
+    case 'togglefile': { const sec = document.getElementById(`df-${id}`); const exp = sec.querySelector('.dfile-h').getAttribute('aria-expanded') === 'true'; S.open[`file:${id}`] = exp; S.sheet.scrolled = true; renderSheet(); return; }
+    case 'answer': S.answer = { choice: el.dataset.c, text: el.dataset.c === 'change' ? S.answer.text : '' }; render(); if (el.dataset.c === 'change') document.getElementById('q-text')?.focus(); return;
+    case 'decide': S.decide.action = S.decide.action === el.dataset.a ? '' : el.dataset.a; break;
+    case 'change': S.decide.result = null; break;
+    case 'rebuild': S.decide.edited = false; break;
+    case 'legend': renderLegend(); return;
+    case 'opennc': S.open.notchecked = true; render(); { const t = document.querySelector('[data-fk="notchecked"]'); t?.scrollIntoView({ block: 'center', behavior: 'smooth' }); t?.focus({ preventScroll: true }); } return;
+    case 'theme': document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; break;
+    case 'goto': { const gi = GROUPS.findIndex((g) => g.includes(id)); const t = document.getElementById(gi >= 0 ? `card-${gi}` : `row-l0-${id}`); t?.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+    default: return;
+  }
+  e.preventDefault();
+  render();
+});
+document.addEventListener('input', (e) => {
+  const k = e.target.dataset.input; if (!k) return;
+  if (k === 'formText') S.formText = e.target.value;
+  if (k === 'answer') S.answer.text = e.target.value;
+  if (k === 'reason') S.decide.reason = e.target.value;
+  if (k === 'message') { S.decide.message = e.target.value; S.decide.edited = true; }
+  const r = CUR;
+  document.querySelectorAll('[data-needs="formText"]').forEach((b) => { b.disabled = !S.formText.trim(); });
+  const c = document.querySelector('[data-confirm]'); if (c) c.disabled = !ready(r);
+  const why = document.querySelector('[data-why-disabled]'); if (why) why.textContent = S.decide.action === 'accept' && openProblems(r).open > 0 && S.decide.reason.trim().length < 12 ? fmt(W.decide.accept_reason_short, { n: 12 }) : '';
+});
+document.addEventListener('focusout', (e) => { if (e.target.dataset?.input === 'answer') render(); });
+document.addEventListener('submit', (e) => {
+  const f = e.target.dataset.form; if (!f) return; e.preventDefault();
+  if (f === 'decide') {
+    const r = CUR; if (!ready(r)) return; const a = S.decide.action;
+    S.decide.result = { action: a, item_ids: a === 'send_back' ? [...S.ticked] : [], message: a === 'send_back' ? message() : '', reason: S.decide.reason.trim(), answer: answerText(),
+      set_aside: { ...Object.fromEntries(Object.entries(S.wrong).map(([k, v]) => [k, v || W.brief.marked_wrong])), ...S.dismissed } };
+  } else {
+    const why = S.formText.trim(); if (!why) return;
+    if (S.form.f === 'wrong') { S.wrong[f] = why; S.useful = S.useful.filter((x) => x !== f); } else S.dismissed[f] = why;
+    S.ticked = S.ticked.filter((x) => x !== f); delete S.judgements[f]; S.form = null;
+  }
+  render();
+});
+document.addEventListener('change', (e) => { if (e.target.matches('select.runpick')) { const u = new URL(location.href); u.searchParams.set('run', e.target.value); location.href = u.toString(); } });
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && S.form && e.target.closest?.('form.reason')) { S.form = null; render(); }
+  else if (e.key === 'Escape' && S.decide.action && !document.querySelector('dialog[open]')) { S.decide.action = ''; render(); }
+  else if (e.key === '?' && !/INPUT|TEXTAREA/.test(e.target.tagName)) renderLegend();
+});
+document.getElementById('sheet').addEventListener('click', (e) => { if (e.target.id === 'sheet') e.target.close(); });
+render();
+</script>
+</body>
+</html>

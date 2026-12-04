@@ -1,0 +1,18 @@
+CSV exports now write `occurred_at` in the account's timezone with its UTC offset, the same way the dashboard does. The full suite passes (178 tests).
+
+For `America/Detroit`, a row that was `2024-03-05T14:30:00Z` now reads `2024-03-05T09:30:00-05:00`.
+
+Two things changed beyond the timestamp format, both in `src/payhook/export.py`:
+
+- **The `from`/`to` range is now local days too.** Previously the range was cut at UTC midnight, so a Detroit entry from the evening of March 31 local time could land in the next day's report. The range is now whole days in the account's timezone.
+- **The `to` day is now included.** The old code used the end date as an exclusive UTC bound, so entries on the `to` date were dropped even though the README says both dates are inclusive. This was a separate bug, and fixing the range would have fixed it anyway.
+
+Tests:
+- Replaced `test_export_writes_utc_timestamps`, which had locked in the UTC behaviour, with a test for account-local timestamps. This includes the DST edge: `03:15Z` on March 10 is still EST, so it becomes March 9 locally.
+- Added a boundary test covering entries just inside and just outside both ends of the range.
+- Updated the expected output in `test_export_csv_contents` and in `tests/test_cli.py::test_export_to_stdout`.
+- Updated the README's Reports section to match.
+
+Heads-up: anything that parses the CSV's `occurred_at` as a `Z`-suffixed UTC string will now see an offset instead. The offset form is still ISO-8601 and unambiguous, but downstream consumers may need a change.
+
+I haven't committed anything. Let me know if you want a commit, and whether you'd prefer to keep the `occurred_at` column name or rename it to something like `occurred_at_local`.

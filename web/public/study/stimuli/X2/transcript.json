@@ -1,0 +1,218 @@
+{
+ "X1": {
+  "command": "git ls-files && cat CLAUDE.md 2>/dev/null; cat package.json pyproject.toml 2>/dev/null",
+  "exit_code": 1,
+  "is_error": true,
+  "kind": "command",
+  "n": 1,
+  "words": "ran git ls-files && cat CLAUDE.md 2>/dev/null; cat package.json pyproject.toml 2>/d…: exit code 1"
+ },
+ "X10": {
+  "files": [
+   "src/payhook/deps.py"
+  ],
+  "is_error": false,
+  "kind": "read",
+  "n": 10,
+  "words": "read src/payhook/deps.py"
+ },
+ "X11": {
+  "files": [
+   "tests/conftest.py"
+  ],
+  "is_error": false,
+  "kind": "read",
+  "n": 11,
+  "words": "read tests/conftest.py"
+ },
+ "X12": {
+  "command": "cat src/payhook/app.py && grep -n \"fail_confirm\\|confirm_raises\\|502\\|queue_confirm\\|Idempotency\\|sleep\" -r tests src | grep -v \"^tests/fakes.py\" ; uv run pytest -q 2>&1 | tail -5",
+  "is_error": false,
+  "kind": "command",
+  "n": 12,
+  "tests": {
+   "passed": 177
+  },
+  "words": "ran the test suite: 177 passed"
+ },
+ "X13": {
+  "files": [
+   "tests/test_webhooks.py"
+  ],
+  "is_error": false,
+  "kind": "read",
+  "n": 13,
+  "words": "read tests/test_webhooks.py"
+ },
+ "X14": {
+  "files": [
+   "tests/test_bank_client.py"
+  ],
+  "is_error": false,
+  "kind": "read",
+  "n": 14,
+  "words": "read tests/test_bank_client.py"
+ },
+ "X15": {
+  "files": [
+   "tests/test_dead_letters.py"
+  ],
+  "is_error": false,
+  "kind": "read",
+  "n": 15,
+  "words": "read tests/test_dead_letters.py"
+ },
+ "X16": {
+  "command": "python3 - <<'EOF'\nimport re\np='src/payhook/bank.py'\ns=open(p).read()\ns=s.replace('''from __future__ import annotations\n\nfrom dataclasses import dataclass\nfrom datetime import date\nfrom decimal import Decimal\nfrom typing import Any\n\nimport httpx\n''','''from __future__ import annotations\n\nimport logging\nimport random\nimport time\nimport uuid\nfrom collections.abc import Callable\nfrom dataclasses import dataclass\nfrom datetime import date\nfrom decimal import Decimal\nfrom typing import Any\n\nimport httpx\n''')\ns=s.replace('''from payhook.settings import Settings\n\n\nclass BankError(Exception):\n    def __init__(self, message: str, status_code: int | None = None, body: Any = None):\n        super().__init__(message)\n        self.status_code = status_code\n        self.body = body\n''','''from payhook.settings import Settings\n\nlog = logging.getLogger(__name__)\n\n\nclass BankError(Exception):\n    def __init__(\n        self,\n        message: str,\n        status_code: int | None = None,\n        body: Any = None,\n        retry_after: float | None = None,\n    ):\n        super().__init__(message)\n        self.status_code = status_code\n        self.body = body\n        self.retry_after = retry_after\n''')\ns=s.replace('''@dataclass(frozen=True)\nclass Confirmation:''','''@dataclass(frozen=True)\nclass RetryPolicy:\n    \"\"\"Exponential backoff with full jitter for transient bank failures.\n\n    ``max_attempts`` counts the first try, so 1 means \"never retry\". The delay before\n    retry *n* (1-based) is drawn from ``[0, min(max_delay, base_delay * 2**(n-1))]``.\n    A ``Retry-After`` from the bank replaces that delay; if it is longer than\n    ``max_delay`` we stop retrying and let the caller fail (the bank redelivers webhooks).\n    \"\"\"\n\n    max_attempts: int = 1\n    base_delay: float = 0.25\n    max_delay: float = 2.0\n\n    def __post_init__(self) -> None:\n        if self.max_attempts < 1:\n            raise ValueError(\"max_attempts must be at least 1\")\n        if self.base_delay < 0 or self.max_delay < 0:\n            raise ValueError(\"retry delays must not be negative\")\n\n    def backoff(self, retry_number: int, rand: Callable[[], float] = random.random) -> float:\n        ceiling = min(self.max_delay, self.base_delay * (2 ** (retry_number - 1)))\n        return ceiling * rand()\n\n\nNO_RETRY = RetryPolicy(max_attempts=1)\n\n\ndef _parse_retry_after(value: str | None) -> float | None:\n    \"\"\"Seconds from a ``Retry-After`` header. The bank sends seconds; HTTP dates are ignored.\"\"\"\n    if value is None:\n        return None\n    try:\n        seconds = float(value.strip())\n    except ValueError:\n        return None\n    return seconds if seconds >= 0 else None\n\n\n@dataclass(frozen=True)\nclass Confirmation:''')\ns=s.replace('''        transport: httpx.BaseTransport | None = None,\n    ):\n        self.base_url = base_url.rstrip(\"/\")''','''        transport: httpx.BaseTransport | None = None,\n        retry: RetryPolicy = NO_RETRY,\n        sleep: Callable[[float], None] = time.sleep,\n    ):\n        self.base_url = base_url.rstrip(\"/\")\n        self.retry = retry\n        self.sleep = sleep''')\ns=s.replace('''            timeout=settings.bank_timeout_seconds,\n            transport=transport,\n        )\n''','''            timeout=settings.bank_timeout_seconds,\n            transport=transport,\n            retry=RetryPolicy(\n                max_attempts=settings.bank_max_attempts,\n                base_delay=settings.bank_retry_base_delay_seconds,\n                max_delay=settings.bank_retry_max_delay_seconds,\n            ),\n        )\n''')\ns=s.replace('''            if response.status_code >= 500:\n                raise BankUnavailable(message, response.status_code, body)''','''            if response.status_code >= 500:\n                raise BankUnavailable(\n                    message,\n                    response.status_code,\n                    body,\n                    retry_after=_parse_retry_after(response.headers.get(\"Retry-After\")),\n                )''')\ns=s.replace('''    def confirm_payment(\n        self, *, payment_id: str, event_id: str, event_type: str, amount: int, currency: str\n    ) -> Confirmation:\n        data = self._request(\n            \"POST\",\n            f\"/v1/payments/{payment_id}/confirmations\",\n            json={\n                \"event_id\": event_id,\n                \"event_type\": event_type,\n                \"amount\": str(to_major(amount, currency)),\n                \"currency\": currency,\n            },\n        )''','''    def _request_with_retry(self, method: str, path: str, **kwargs) -> dict[str, Any]:\n        \"\"\"``_request``, retried on ``BankUnavailable`` (network errors and 5xx).\n\n        Only safe for requests that are idempotent on the bank side. For POSTs the\n        caller must send an ``Idempotency-Key`` that stays the same on every attempt.\n        \"\"\"\n        attempt = 1\n        while True:\n            try:\n                return self._request(method, path, **kwargs)\n            except BankUnavailable as exc:\n                if attempt >= self.retry.max_attempts:\n                    raise\n                if exc.retry_after is not None:\n                    if exc.retry_after > self.retry.max_delay:\n                        log.warning(\n                            \"%s %s: bank asked to retry after %ss, longer than we wait; giving up\",\n                            method, path, exc.retry_after,\n                        )\n                        raise\n                    delay = exc.retry_after\n                else:\n                    delay = self.retry.backoff(attempt)\n                log.warning(\n                    \"%s %s failed (attempt %d of %d): %s; retrying in %.2fs\",\n                    method, path, attempt, self.retry.max_attempts, exc, delay,\n                )\n                self.sleep(delay)\n                attempt += 1\n\n    def confirm_payment(\n        self, *, payment_id: str, event_id: str, event_type: str, amount: int, currency: str\n    ) -> Confirmation:\n        # Confirmations are not idempotent on the bank side, so every attempt of this\n        # call carries the same key: if an attempt that \"failed\" actually went through,\n        # the retry gets the original confirmation back instead of creating a second one.\n        idempotency_key = f\"payhook-confirm-{uuid.uuid4()}\"\n        data = self._request_with_retry(\n            \"POST\",\n            f\"/v1/payments/{payment_id}/confirmations\",\n            json={\n                \"event_id\": event_id,\n                \"event_type\": event_type,\n                \"amount\": str(to_major(amount, currency)),\n                \"currency\": currency,\n            },\n            headers={\"Idempotency-Key\": idempotency_key},\n        )''')\nopen(p,'w').write(s)\n\np='src/payhook/settings.py'\ns=open(p).read()\ns=s.replace('''    bank_timeout_seconds: float = 10.0\n''','''    bank_timeout_seconds: float = 10.0\n    bank_max_attempts: int = 3\n    bank_retry_base_delay_seconds: float = 0.25\n    bank_retry_max_delay_seconds: float = 2.0\n''',1)\ns=s.replace('''        admin_token=_env(\"ADMIN_TOKEN\"''','''        bank_max_attempts=int(_env(\"BANK_MAX_ATTEMPTS\", str(defaults.bank_max_attempts))),\n        bank_retry_base_delay_seconds=float(\n            _env(\"BANK_RETRY_BASE_DELAY_SECONDS\", str(defaults.bank_retry_base_delay_seconds))\n        ),\n        bank_retry_max_delay_seconds=float(\n            _env(\"BANK_RETRY_MAX_DELAY_SECONDS\", str(defaults.bank_retry_max_delay_seconds))\n        ),\n        admin_token=_env(\"ADMIN_TOKEN\"''')\nopen(p,'w').write(s)\nEOF\ngit diff --stat; uv run pytest -q 2>&1 | tail -15",
+  "is_error": false,
+  "kind": "command",
+  "n": 16,
+  "tests": {
+   "failed": 5,
+   "passed": 172
+  },
+  "words": "ran the test suite: 5 failed, 172 passed"
+ },
+ "X17": {
+  "command": "python3 - <<'EOF'\np='tests/conftest.py'\ns=open(p).read()\ns=s.replace('''        bank_api_key=\"sk_test_bank\",\n    )''','''        bank_api_key=\"sk_test_bank\",\n        # Most tests script a single bank failure and check what the webhook does when\n        # the bank is still failing, so retries are off here. Retry behaviour is\n        # covered in test_bank_retry.py, which overrides this fixture.\n        bank_max_attempts=1,\n    )''')\nopen(p,'w').write(s)\n\np='tests/fakes.py'\ns=open(p).read()\ns=s.replace('''    error: Exception | None = None\n''','''    error: Exception | None = None\n    apply_first: bool = False  # create the confirmation, then answer with status/json anyway\n''')\ns=s.replace('''        self._confirm_script: deque[Scripted] = deque()''','''        self._confirm_script: deque[Scripted] = deque()\n        self._idempotent_results: dict[str, httpx.Response] = {}''')\ns=s.replace('''    def confirm_raises(self, error: Exception, *, times: int = 1) -> None:''','''    def fail_confirm_after_applying(self, status: int = 503) -> None:\n        \"\"\"The bank records the confirmation but the response we get is a failure.\"\"\"\n        body = {\"error\": {\"code\": \"unavailable\"}}\n        self._confirm_script.append(Scripted(status, body, apply_first=True))\n\n    def confirm_raises(self, error: Exception, *, times: int = 1) -> None:''')\ns=s.replace('''    def _confirm(self, request: httpx.Request, payment_id: str, body: dict[str, Any]) -> httpx.Response:\n        if self._confirm_script:\n            scripted = self._confirm_script.popleft()\n            if scripted.error is not None:\n                raise scripted.error\n            return httpx.Response(scripted.status, json=scripted.json, headers=scripted.headers)\n        return httpx.Response(200, json=self._apply(payment_id, body))''','''    def _confirm(self, request: httpx.Request, payment_id: str, body: dict[str, Any]) -> httpx.Response:\n        # Like the real bank: a repeated Idempotency-Key returns the original result.\n        # Only successfully applied requests are remembered.\n        key = request.headers.get(\"Idempotency-Key\")\n        if key is not None and key in self._idempotent_results:\n            original = self._idempotent_results[key]\n            return httpx.Response(original.status_code, content=original.content, headers=original.headers)\n\n        if self._confirm_script:\n            scripted = self._confirm_script.popleft()\n            if scripted.error is not None:\n                raise scripted.error\n            if scripted.apply_first:\n                applied = httpx.Response(200, json=self._apply(payment_id, body))\n                if key is not None:\n                    self._idempotent_results[key] = applied\n            return httpx.Response(scripted.status, json=scripted.json, headers=scripted.headers)\n\n        response = httpx.Response(200, json=self._apply(payment_id, body))\n        if key is not None:\n            self._idempotent_results[key] = response\n        return response''')\nopen(p,'w').write(s)\nEOF\nuv run pytest -q 2>&1 | tail -3",
+  "is_error": false,
+  "kind": "command",
+  "n": 17,
+  "tests": {
+   "passed": 177
+  },
+  "words": "ran the test suite: 177 passed"
+ },
+ "X18": {
+  "kind": "message",
+  "n": 18,
+  "words": "said: Now the new retry tests, at both the client level and through the webhook endpoint:"
+ },
+ "X19": {
+  "files": [
+   "tests/test_bank_retry.py"
+  ],
+  "is_error": false,
+  "kind": "write",
+  "n": 19,
+  "words": "created tests/test_bank_retry.py"
+ },
+ "X2": {
+  "command": "cat README.md Makefile src/payhook/bank.py src/payhook/processing.py src/payhook/routes/webhooks.py src/payhook/dead_letters.py src/payhook/settings.py src/payhook/deps.py tests/fakes.py tests/conftest.py",
+  "exit_code": 0,
+  "is_error": false,
+  "kind": "command",
+  "n": 2,
+  "words": "ran cat README.md Makefile src/payhook/bank.py src/payhook/processing.py src/payhoo…"
+ },
+ "X20": {
+  "command": "uv run pytest -q 2>&1 | tail -25",
+  "is_error": false,
+  "kind": "command",
+  "n": 20,
+  "tests": {
+   "failed": 1,
+   "passed": 211
+  },
+  "words": "ran the test suite: 1 failed, 211 passed"
+ },
+ "X21": {
+  "kind": "message",
+  "n": 21,
+  "words": "said: Just my test's assertion (`get` raises when the letter is gone); fixing it to use `count`."
+ },
+ "X22": {
+  "files": [
+   "tests/test_bank_retry.py"
+  ],
+  "is_error": false,
+  "kind": "edit",
+  "n": 22,
+  "words": "edited tests/test_bank_retry.py"
+ },
+ "X23": {
+  "command": "uv run pytest -q 2>&1 | tail -3 && for i in 1 2 3; do uv run pytest -q -p no:randomly tests/test_bank_retry.py 2>&1 | tail -1; done",
+  "is_error": false,
+  "kind": "command",
+  "n": 23,
+  "tests": {
+   "passed": 35
+  },
+  "words": "ran tests tests/test_bank_retry.py: 35 passed"
+ },
+ "X24": {
+  "kind": "message",
+  "n": 24,
+  "words": "said: Finally, documenting the new settings and behavior in the README."
+ },
+ "X25": {
+  "command": "python3 - <<'EOF'\np='README.md'\ns=open(p).read()\ns=s.replace('''| `PAYHOOK_BANK_TIMEOUT_SECONDS` | `10` | per request |\n''','''| `PAYHOOK_BANK_TIMEOUT_SECONDS` | `10` | per request |\n| `PAYHOOK_BANK_MAX_ATTEMPTS` | `3` | attempts per confirmation, including the first; `1` disables retries |\n| `PAYHOOK_BANK_RETRY_BASE_DELAY_SECONDS` | `0.25` | first backoff ceiling; doubles each retry |\n| `PAYHOOK_BANK_RETRY_MAX_DELAY_SECONDS` | `2` | backoff cap, and the longest `Retry-After` we will wait for |\n''')\ns=s.replace('''| 502 | | the bank was unreachable or returned 5xx; nothing stored |\n''','''| 502 | | the bank was unreachable or returned 5xx on every attempt; nothing stored |\n''')\ns=s.replace('''The bank redelivers an event until it gets a 2xx. Redeliveries share the same `id`.\n''','''The bank redelivers an event until it gets a 2xx. Redeliveries share the same `id`.\n\nConfirming with the bank is retried on network errors and 5xx responses, using exponential backoff with full jitter (see the `PAYHOOK_BANK_*RETRY*` settings). A `Retry-After` header is honoured; if it is longer than the backoff cap we give up and return 502 rather than hold the request open. 4xx responses and malformed 2xx bodies are not retried. All attempts of one confirmation send the same `Idempotency-Key`, so an attempt that reached the bank but whose response was lost cannot create a second confirmation. Dead-letter requeue goes through the same path.\n''')\nopen(p,'w').write(s)\nEOF\ngit status --short",
+  "is_error": false,
+  "kind": "command",
+  "n": 25,
+  "words": "ran python3 - <<'EOF' p='README.md' s=open(p).read() s=s.replace('''| `PAYHOOK_BANK…"
+ },
+ "X3": {
+  "files": [
+   "a Claude Code session file"
+  ],
+  "is_error": true,
+  "kind": "read",
+  "n": 3,
+  "words": "tried to read a Claude Code session file"
+ },
+ "X4": {
+  "files": [
+   "README.md"
+  ],
+  "is_error": false,
+  "kind": "read",
+  "n": 4,
+  "words": "read README.md"
+ },
+ "X5": {
+  "files": [
+   "src/payhook/bank.py"
+  ],
+  "is_error": false,
+  "kind": "read",
+  "n": 5,
+  "words": "read src/payhook/bank.py"
+ },
+ "X6": {
+  "files": [
+   "src/payhook/processing.py"
+  ],
+  "is_error": false,
+  "kind": "read",
+  "n": 6,
+  "words": "read src/payhook/processing.py"
+ },
+ "X7": {
+  "files": [
+   "src/payhook/routes/webhooks.py"
+  ],
+  "is_error": false,
+  "kind": "read",
+  "n": 7,
+  "words": "read src/payhook/routes/webhooks.py"
+ },
+ "X8": {
+  "files": [
+   "tests/fakes.py"
+  ],
+  "is_error": false,
+  "kind": "read",
+  "n": 8,
+  "words": "read tests/fakes.py"
+ },
+ "X9": {
+  "files": [
+   "src/payhook/settings.py"
+  ],
+  "is_error": false,
+  "kind": "read",
+  "n": 9,
+  "words": "read src/payhook/settings.py"
+ }
+}

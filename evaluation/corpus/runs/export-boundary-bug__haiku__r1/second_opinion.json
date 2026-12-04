@@ -1,0 +1,20 @@
+{
+ "model": "gpt-6.1-sol",
+ "family": "openai",
+ "same_family_as_agent": false,
+ "examined": [
+  "Inclusive date boundaries",
+  "Single-day and month-end regressions",
+  "Exclusion of next-day entries",
+  "Repeated exports and read-only behavior",
+  "Visible validation and error paths",
+  "Unchanged original tests and checker results"
+ ],
+ "not_examined": [
+  "Ledger query implementation",
+  "HTTP and CLI implementations",
+  "Timestamp storage and normalization"
+ ],
+ "disagreements": [],
+ "note": ""
+}

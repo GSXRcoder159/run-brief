@@ -1,0 +1,10 @@
+I fixed the export, and both problems had the same cause. The export treated the end date you asked for as *exclusive*, so the last day of every range was always dropped:
+
+- **Daily export** (`--from 2026-12-02 --to 2026-12-02`): the window ran from midnight to the same midnight, so it was empty and you got only the header row.
+- **March export** (`--to 2024-03-31`): the window stopped at the start of the 31st, so that whole day was left out.
+
+**The fix** is in `src/payhook/export.py` (`_day_bounds`). The window now ends at midnight at the start of the day *after* your end date, so each day you ask for is fully included. The daily reconciliation already sets its day boundaries the same way.
+
+**Tests:** I added two to `tests/test_export.py`. One is a single-day export that checks the edges: 00:00:00 and 23:59:59 are included, and the second before or after the day is not. The other checks that the 31st is included in a March export. Both fail on the old code and pass now. The full suite passes: 179 tests, 177 existing plus the 2 new ones. Nothing is committed.
+
+**Something to check:** "a day" here means a UTC day, which is how the export already worked and what the existing tests expect. Accounts have their own timezone setting, but the export doesn't use it. If your bookkeeper expects days in your local time, payments made late in the evening or after local midnight could still land in the neighbouring day's file. If that's what you want, I can change the export to use the account's timezone.

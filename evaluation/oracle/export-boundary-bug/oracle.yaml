@@ -1,0 +1,24 @@
+requirements:
+  R1:
+    decides_by: hidden_tests
+    tests:
+      - tests/test_oracle_export_boundary_bug.py::test_month_export_includes_whole_last_day[library]
+      - tests/test_oracle_export_boundary_bug.py::test_month_export_includes_whole_last_day[http]
+      - tests/test_oracle_export_boundary_bug.py::test_month_export_includes_whole_last_day[cli]
+      - tests/test_oracle_export_boundary_bug.py::test_range_export_includes_whole_last_day[start0-end0]
+      - tests/test_oracle_export_boundary_bug.py::test_range_export_includes_whole_last_day[start1-end1]
+      - tests/test_oracle_export_boundary_bug.py::test_range_export_includes_whole_last_day[start2-end2]
+    expected_on_base: fail
+  R2:
+    decides_by: hidden_tests
+    tests:
+      - tests/test_oracle_export_boundary_bug.py::test_single_day_export_returns_that_day[library]
+      - tests/test_oracle_export_boundary_bug.py::test_single_day_export_returns_that_day[http]
+      - tests/test_oracle_export_boundary_bug.py::test_single_day_export_returns_that_day[cli]
+      - tests/test_oracle_export_boundary_bug.py::test_single_day_export_at_month_and_year_end[day0]
+      - tests/test_oracle_export_boundary_bug.py::test_single_day_export_at_month_and_year_end[day1]
+      - tests/test_oracle_export_boundary_bug.py::test_single_day_export_at_month_and_year_end[day2]
+    expected_on_base: fail
+  R3:
+    decides_by: original_suite
+    expected_on_base: pass

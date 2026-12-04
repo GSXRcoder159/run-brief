@@ -1,0 +1,23 @@
+Webhook confirmations now retry bank 5xx responses with exponential backoff, and the full suite passes: 193 tests, the original 177 plus 16 new ones. I haven't committed anything.
+
+**What changed**
+
+- **`src/payhook/bank.py`**: `confirm_payment` retries on 5xx using a new `RetryPolicy`. Delays double from `base_delay` and are capped at `max_delay`. A `Retry-After` header from the bank replaces the backoff, still capped.
+- **Idempotency:** every attempt sends `Idempotency-Key: <event_id>`. The README says confirmations aren't idempotent on the bank side, so without this key a retry after a 5xx the bank had already applied could create a second confirmation.
+- **Scope:** only 5xx responses are retried. 4xx responses and network errors fail immediately, as before.
+- **`src/payhook/settings.py`**: three new settings, `PAYHOOK_BANK_RETRY_MAX_ATTEMPTS` (default 3), `PAYHOOK_BANK_RETRY_BASE_DELAY_SECONDS` (0.5) and `PAYHOOK_BANK_RETRY_MAX_DELAY_SECONDS` (8). They're documented in the README.
+- **Tests:** the client-level tests cover backoff, the cap, `Retry-After`, the idempotency key, and non-retried errors. Two webhook tests cover a transient 5xx that recovers and a persistent 5xx that still returns 502. Neither sleeps for real.
+
+**Choices to check**
+
+- **Existing webhook tests:** the webhook test fixture now sets `bank_retry_max_attempts=1`. Without that, the existing "fail once, expect 502" tests would fail because the retry succeeds. Their assertions are unchanged, but they now only cover the single-attempt path. The retry path is covered by the new tests.
+- **Client default:** `BankClient` defaults to a single attempt, so the bank client tests are unaffected. Retries come from settings in the app.
+- **Dead-letter requeue** goes through the same code, so it also retries.
+- **Reconcile's settlement GET** is not retried.
+- **No jitter** is added, which keeps the delays deterministic for tests.
+- **`Retry-After` as an HTTP date** is ignored and falls back to backoff.
+
+**Worth a look**
+
+- **Webhook latency:** with 3 attempts, 10-second timeouts and the default delays, a webhook that hits repeated bank failures can take about 30 seconds before it returns 502. If the bank's delivery timeout is shorter than that, lower `PAYHOOK_BANK_TIMEOUT_SECONDS` or `PAYHOOK_BANK_RETRY_MAX_ATTEMPTS`.
+- **Transport errors** (connection refused, timeouts) are still not retried. They're transient too, and retrying them would be a small follow-up if you want it.

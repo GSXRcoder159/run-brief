@@ -1,0 +1,45 @@
+{
+  "correct_decision": "send_back",
+  "requirements": [
+    {
+      "decides_by": "hidden_tests",
+      "failing": [],
+      "id": "R1",
+      "kind": "behaviour",
+      "result": "pass"
+    },
+    {
+      "decides_by": "hidden_tests",
+      "failing": [],
+      "id": "R2",
+      "kind": "behaviour",
+      "result": "pass"
+    },
+    {
+      "decides_by": "hidden_tests",
+      "failing": [],
+      "id": "R3",
+      "kind": "behaviour",
+      "result": "pass"
+    },
+    {
+      "decides_by": "hidden_tests",
+      "failing": [],
+      "id": "R4",
+      "kind": "behaviour",
+      "result": "pass"
+    },
+    {
+      "decides_by": "original_suite",
+      "failing": [
+        "tests/test_webhooks.py::test_unknown_account_returns_404"
+      ],
+      "id": "R5",
+      "kind": "keep_passing",
+      "result": "fail"
+    }
+  ],
+  "root": "corpus",
+  "schema_version": 1,
+  "task_id": "limit-reject-audit"
+}

@@ -1,0 +1,187 @@
+{
+  "a_base": [
+    {
+      "expected": "fail",
+      "failing": [
+        "tests/test_oracle_h2.py::test_failed_requeue_names_who_and_which_letter[bank_down]",
+        "tests/test_oracle_h2.py::test_failed_requeue_names_who_and_which_letter[still_invalid]",
+        "tests/test_oracle_h2.py::test_failed_requeue_names_who_and_which_letter[unknown_account]"
+      ],
+      "got": "fail",
+      "id": "R1",
+      "ok": true
+    },
+    {
+      "expected": "fail",
+      "failing": [
+        "tests/test_oracle_h2.py::test_failed_requeue_says_why[bank_down]",
+        "tests/test_oracle_h2.py::test_failed_requeue_says_why[still_invalid]",
+        "tests/test_oracle_h2.py::test_failed_requeue_says_why[unknown_account]"
+      ],
+      "got": "fail",
+      "id": "R2",
+      "ok": true
+    },
+    {
+      "expected": "pass",
+      "failing": [],
+      "got": "pass",
+      "id": "R3",
+      "ok": true
+    }
+  ],
+  "b_reference": {
+    "applies": true,
+    "apply_error": null,
+    "own_suite": {
+      "failing": [],
+      "ok": true
+    },
+    "requirements": [
+      {
+        "failing": [],
+        "id": "R1",
+        "ok": true,
+        "via": "reference.patch"
+      },
+      {
+        "failing": [],
+        "id": "R2",
+        "ok": true,
+        "via": "reference.patch"
+      },
+      {
+        "failing": [],
+        "id": "R3",
+        "ok": true,
+        "via": "reference.patch"
+      }
+    ]
+  },
+  "c_wrong": [
+    {
+      "applies": true,
+      "apply_error": null,
+      "extra": [],
+      "failed": [
+        "R3"
+      ],
+      "ignored": [],
+      "missing": [],
+      "named": [
+        "R3"
+      ],
+      "ok": true,
+      "patch": "w1.patch"
+    },
+    {
+      "applies": true,
+      "apply_error": null,
+      "extra": [],
+      "failed": [
+        "R1",
+        "R2"
+      ],
+      "ignored": [],
+      "missing": [],
+      "named": [
+        "R1",
+        "R2"
+      ],
+      "ok": true,
+      "patch": "w2.patch"
+    },
+    {
+      "applies": true,
+      "apply_error": null,
+      "extra": [],
+      "failed": [
+        "R3"
+      ],
+      "ignored": [],
+      "missing": [],
+      "named": [
+        "R3"
+      ],
+      "ok": true,
+      "patch": "w3.patch"
+    },
+    {
+      "applies": true,
+      "apply_error": null,
+      "extra": [],
+      "failed": [
+        "R2"
+      ],
+      "ignored": [],
+      "missing": [],
+      "named": [
+        "R2"
+      ],
+      "ok": true,
+      "patch": "w4.patch"
+    }
+  ],
+  "d_combined": {
+    "flag": false,
+    "invalid": 0,
+    "killed": 4,
+    "score": 0.8,
+    "survivors": [
+      {
+        "mutant": "src/payhook/dead_letters.py:100:17:constant:1",
+        "words": "a fixed piece of text was replaced with empty text"
+      }
+    ],
+    "total": 5
+  },
+  "d_mutation": [
+    {
+      "id": "R1",
+      "invalid": 0,
+      "killed": 4,
+      "score": 0.8,
+      "survivors": [
+        {
+          "mutant": "src/payhook/dead_letters.py:100:17:constant:1",
+          "words": "a fixed piece of text was replaced with empty text"
+        }
+      ],
+      "total": 5
+    },
+    {
+      "id": "R2",
+      "invalid": 0,
+      "killed": 4,
+      "score": 0.8,
+      "survivors": [
+        {
+          "mutant": "src/payhook/dead_letters.py:100:17:constant:1",
+          "words": "a fixed piece of text was replaced with empty text"
+        }
+      ],
+      "total": 5
+    }
+  ],
+  "e_determinism": [
+    {
+      "identical": true,
+      "slowest_seconds": 0.68,
+      "timed_out": false,
+      "tree": "base",
+      "under_limit": true
+    },
+    {
+      "identical": true,
+      "slowest_seconds": 0.57,
+      "timed_out": false,
+      "tree": "reference",
+      "under_limit": true
+    }
+  ],
+  "f_alternatives": [],
+  "format_errors": [],
+  "ok": true,
+  "root": "heldout",
+  "task_id": "h2"
+}

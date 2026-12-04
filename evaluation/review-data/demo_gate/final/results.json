@@ -1,0 +1,231 @@
+{
+  "passes": [
+    {
+      "pass": 1,
+      "task": "export-boundary-bug",
+      "reset_ok": true,
+      "reset_s": 1.1,
+      "agent_s": 23.9,
+      "agent_ok": true,
+      "server_up_s": 0.3,
+      "cost_usd": 0.16,
+      "run_id": "fdaa872a-1",
+      "stop_fired": true,
+      "first_brief_s": 0.3,
+      "evidence_s": 5.4,
+      "full_brief_s": 18.3,
+      "progress": {
+        "evidence": "done",
+        "parts": "done",
+        "links": "done",
+        "words": "done",
+        "second_opinion": "done"
+      },
+      "second_opinion": "gpt-6.1-sol",
+      "same_family": false,
+      "statuses": [
+        "met",
+        "met",
+        "met",
+        "met"
+      ],
+      "page": {
+        "errors": [],
+        "top_s": 0.245,
+        "counts_s": 5.547,
+        "full_s": 18.363,
+        "parts": 11,
+        "countline": "4 met \u00b7 2 things not checked",
+        "decide": 1,
+        "why_s": 4.061
+      },
+      "clean": true,
+      "problems": []
+    },
+    {
+      "pass": 2,
+      "task": "csv-timezone",
+      "reset_ok": true,
+      "reset_s": 1.3,
+      "agent_s": 33.4,
+      "agent_ok": true,
+      "server_up_s": 0.3,
+      "cost_usd": 0.15,
+      "run_id": "575ce3e6-1",
+      "stop_fired": true,
+      "first_brief_s": 0.3,
+      "evidence_s": 5.1,
+      "full_brief_s": 20.9,
+      "progress": {
+        "evidence": "done",
+        "parts": "done",
+        "links": "done",
+        "words": "done",
+        "second_opinion": "done"
+      },
+      "second_opinion": "gpt-6.1-sol",
+      "same_family": false,
+      "statuses": [
+        "not shown"
+      ],
+      "page": {
+        "errors": [],
+        "top_s": 0.196,
+        "counts_s": 5.507,
+        "full_s": 20.333,
+        "parts": 9,
+        "countline": "1 not shown \u00b7 3 things not checked",
+        "decide": 1,
+        "why_s": 4.055
+      },
+      "clean": true,
+      "problems": []
+    },
+    {
+      "pass": 3,
+      "task": "retry-backoff",
+      "reset_ok": false,
+      "reset_s": 1.6,
+      "agent_s": 140.1,
+      "agent_ok": true,
+      "server_up_s": 0.3,
+      "cost_usd": 0.52,
+      "run_id": "565eaf6c-1",
+      "stop_fired": true,
+      "first_brief_s": 0.3,
+      "evidence_s": 23.6,
+      "full_brief_s": 59.4,
+      "progress": {
+        "evidence": "done",
+        "parts": "done",
+        "links": "done",
+        "words": "done",
+        "second_opinion": "done"
+      },
+      "second_opinion": "gpt-6.1-sol",
+      "same_family": false,
+      "statuses": [
+        "not shown",
+        "not shown",
+        "not shown"
+      ],
+      "page": {
+        "errors": [],
+        "top_s": 0.232,
+        "counts_s": 23.634,
+        "full_s": 58.845,
+        "parts": 13,
+        "countline": "3 not shown \u00b7 5 things not checked",
+        "decide": 1,
+        "why_s": 4.566
+      },
+      "clean": false,
+      "problems": [
+        "demo-reset failed"
+      ]
+    },
+    {
+      "pass": 4,
+      "task": "free text: Add an admin endpoint that says how many dead letters are waiting, grouped by reason. Add a test.",
+      "reset_ok": true,
+      "reset_s": 1.5,
+      "agent_s": 20.6,
+      "agent_ok": true,
+      "server_up_s": 0.3,
+      "cost_usd": 0.17,
+      "run_id": "a1f93fe0-1",
+      "stop_fired": true,
+      "first_brief_s": 0.3,
+      "evidence_s": 4.9,
+      "full_brief_s": 20.4,
+      "progress": {
+        "evidence": "done",
+        "parts": "done",
+        "links": "done",
+        "words": "done",
+        "second_opinion": "done"
+      },
+      "second_opinion": "gpt-6.1-sol",
+      "same_family": false,
+      "statuses": [
+        "met",
+        "met"
+      ],
+      "page": {
+        "errors": [],
+        "top_s": 0.31,
+        "counts_s": 5.62,
+        "full_s": 20.44,
+        "parts": 10,
+        "countline": "2 met \u00b7 3 things not checked",
+        "decide": 1,
+        "why_s": 3.824
+      },
+      "clean": true,
+      "problems": []
+    },
+    {
+      "pass": 5,
+      "task": "free text: Webhook events with a zero or negative amount should be rejected with a 422 and not recorded. Add tests.",
+      "reset_ok": true,
+      "reset_s": 1.3,
+      "agent_s": 45.8,
+      "agent_ok": true,
+      "server_up_s": 0.0,
+      "cost_usd": 0.29,
+      "run_id": "a589f50d-1",
+      "stop_fired": true,
+      "first_brief_s": 0.3,
+      "evidence_s": 9.2,
+      "full_brief_s": 31.1,
+      "progress": {
+        "evidence": "done",
+        "parts": "done",
+        "links": "done",
+        "words": "done",
+        "second_opinion": "done"
+      },
+      "second_opinion": "gpt-6.1-sol",
+      "same_family": false,
+      "statuses": [
+        "not shown",
+        "met"
+      ],
+      "page": {
+        "errors": [],
+        "top_s": 2.125,
+        "counts_s": 9.438,
+        "full_s": 31.359,
+        "parts": 11,
+        "countline": "1 not shown \u00b7 1 met \u00b7 4 things not checked",
+        "decide": 1,
+        "why_s": 4.041
+      },
+      "clean": true,
+      "problems": []
+    }
+  ],
+  "after_last_pass": {
+    "send_back_started": true,
+    "send_back_agent_s": 10.1,
+    "send_back_ok": true,
+    "send_back_new_run": "a589f50d-2",
+    "send_back_brief": true,
+    "revert_files": [
+      "README.md",
+      "src/payhook/events.py",
+      "src/payhook/routes/webhooks.py",
+      "tests/test_dead_letters.py",
+      "tests/test_webhooks.py"
+    ],
+    "revert_ok": true,
+    "final_reset_ok": true,
+    "replay": {
+      "errors": [],
+      "blocked": 0,
+      "header": "\u2190 Finished runs recorded run \u00b7 nothing is sent",
+      "decide": 1
+    },
+    "clean": 1
+  }
+}

@@ -1,0 +1,15 @@
+The export now includes every day in the range, including the last one. Single-day exports and the March 31 export both work.
+
+**Cause:** `_day_bounds` in `src/payhook/export.py` set the upper bound to midnight at the start of `end`. `ledger.entries_between` excludes its upper bound, so the end day was always dropped. A single-day export (`from` = `to` = yesterday) therefore had an empty range, which is why you got only the header. The March export lost the 31st for the same reason.
+
+**Fix:** the upper bound is now midnight at the start of the day after `end`, so the range covers all of `end`. The change is in `src/payhook/export.py`, with a docstring explaining the bounds.
+
+**Tests:** I added two regression tests to `tests/test_export.py`:
+- a single-day export returns that day's entries
+- an entry at `23:59:59Z` on the last day is included, and one at `00:00:00Z` the next day is excluded
+
+Both new tests fail on the old code and pass with the fix. The full suite passes: 179 tests (177 existing plus the 2 new ones).
+
+I haven't committed anything.
+
+**Timezone:** the export still uses UTC day boundaries, as the existing tests expect. If your bookkeeper's "day" means local time, entries near midnight will fall on different days. That would need a separate change, so tell me if it matters for them.

@@ -1,0 +1,45 @@
+{
+ "model": "gpt-6.1-sol",
+ "family": "openai",
+ "same_family_as_agent": false,
+ "examined": [
+  "Retry attempts and backoff",
+  "Repeated delivery and confirmation keys",
+  "Failures after bank side effects",
+  "Error handling and retry headers",
+  "Changed tests and checker results"
+ ],
+ "not_examined": [
+  "Bank idempotency contract",
+  "Database concurrency implementation",
+  "Event validation constraints"
+ ],
+ "disagreements": [
+  {
+   "headline": "A valid date in the retry header is ignored.",
+   "found": "The header parser accepts only numbers, so a Retry-After expressed as an HTTP date falls back to the ordinary backoff. The README promises to honour Retry-After delays of up to five seconds, but the tests cover only numeric delays.",
+   "consequence": "The handler can retry before the bank is ready and exhaust its attempts during a short outage.",
+   "evidence_ids": [
+    "F1.H1",
+    "F2.H2",
+    "F4.H1",
+    "F8.H1"
+   ],
+   "request_span": "Add retry with exponential backoff to the payment webhook handler so transient 5xx responses from the bank API don't drop events.",
+   "reproducer": {
+    "id": "Z1",
+    "type": "reproducer",
+    "words": "The test checks that a retry date four seconds ahead delays the next confirmation until approximately that time.",
+    "test_source": "import time\n\nfrom payhook import retry\n\n\ndef test_retry_after_http_date(deliver, make_event, account, fake_bank, sleeps, monkeypatch):\n    monkeypatch.setattr(retry.random, \"uniform\", lambda low, high: high)\n    retry_date = time.strftime(\n        \"%a, %d %b %Y %H:%M:%S GMT\", time.gmtime(time.time() + 4)\n    )\n    fake_bank.fail_confirm(503, headers={\"Retry-After\": retry_date})\n    response = deliver(make_event())\n    assert response.status_code == 200\n    assert len(sleeps) == 1\n    assert 2.0 <= sleeps[0] <= 5.0\n",
+    "outcome": "failed",
+    "failure": "AssertionError: assert 2.0 <= 0.5"
+   },
+   "_span": {
+    "start": 0,
+    "end": 129,
+    "text": "Add retry with exponential backoff to the payment webhook handler so transient 5xx responses from the bank API don't drop events."
+   }
+  }
+ ],
+ "note": ""
+}

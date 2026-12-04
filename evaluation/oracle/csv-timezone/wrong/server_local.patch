@@ -1,0 +1,22 @@
+# fails: R1 R2 (converts to the server's own local zone, not the account's; right only when they happen to match)
+diff --git a/src/payhook/export.py b/src/payhook/export.py
+index 793efe7..b9e6da5 100644
+--- a/src/payhook/export.py
++++ b/src/payhook/export.py
+@@ -10,6 +10,7 @@ from typing import TextIO
+ 
+ from payhook import accounts, ledger
+ from payhook.money import format_amount
++from payhook.timeutil import parse_utc
+ 
+ COLUMNS = [
+     "entry_id",
+@@ -54,7 +55,7 @@ def write_ledger_csv(
+             [
+                 entry.id,
+                 entry.event_id,
+-                entry.occurred_at,
++                parse_utc(entry.occurred_at).astimezone().isoformat(),
+                 entry.entry_type,
+                 format_amount(entry.amount, entry.currency),
+                 entry.currency,

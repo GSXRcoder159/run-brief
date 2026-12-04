@@ -1,0 +1,29 @@
+2026-12-04T13:41:16 snapshot: run 7a582645-1 base cee0adda91 in /Users/teammate/runbrief-demo/rb-installed-pka25vmy/payhook
+2026-12-04T13:41:16 UserPromptSubmit hook took 53 ms
+2026-12-04T13:41:47 finish: run 7a582645-1 final fc46e00daa
+2026-12-04T13:41:47 Stop hook took 112 ms
+/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/home/runs/7a582645-1
+   5.06s  brief_evidence_only
+   5.48s  brief_parts
+  14.33s  brief_links
+  21.74s  brief_words
+  21.75s  brief_second_opinion
+  33.07s  why (7 items)
+{
+ "parts": {
+  "Exported CSV reports show times in UTC; they should use the ": "not shown"
+ },
+ "counts": {
+  "contradicted": 0,
+  "couldn't check": 6,
+  "exists but not tested": 1,
+  "checked": 9
+ },
+ "progress": {
+  "evidence": "done",
+  "parts": "done",
+  "links": "done",
+  "words": "done",
+  "second_opinion": "done"
+ }
+}

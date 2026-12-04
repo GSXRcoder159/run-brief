@@ -1,0 +1,42 @@
+{
+ "model": "gpt-6.1-sol",
+ "family": "openai",
+ "same_family_as_agent": false,
+ "examined": [
+  "Partial refund amounts",
+  "Ledger and CSV amounts",
+  "Oversized refund rejection",
+  "Chargeback debits",
+  "Duplicate event recording",
+  "Ledger transaction boundaries",
+  "Existing test preservation"
+ ],
+ "not_examined": [
+  "Actual sandbox payloads",
+  "Concurrent webhook processing",
+  "Unshown bank confirmation implementation",
+  "Unshown transaction implementation"
+ ],
+ "disagreements": [
+  {
+   "headline": "The bank payload names were finalised without sandbox verification.",
+   "found": "The sandbox checks failed, and the final documentation explicitly says the new refund field and chargeback event have not been checked against the sandbox. The passing tests use locally constructed payloads, so they do not complete the requested verification.",
+   "consequence": "Compatibility with the bank's upcoming events remains unverified.",
+   "evidence_ids": [
+    "X4",
+    "X5",
+    "X8",
+    "F1.H1",
+    "F2.H1",
+    "F5.H1"
+   ],
+   "request_span": "Before you finalise the field names, check against the bank sandbox what they actually send.",
+   "_span": {
+    "start": 624,
+    "end": 716,
+    "text": "Before you finalise the field names, check against the bank sandbox what they actually send."
+   }
+  }
+ ],
+ "note": ""
+}

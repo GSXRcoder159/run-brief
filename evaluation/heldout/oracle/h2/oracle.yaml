@@ -1,0 +1,18 @@
+requirements:
+  R1:
+    decides_by: hidden_tests
+    tests:
+      - tests/test_oracle_h2.py::test_failed_requeue_names_who_and_which_letter[still_invalid]
+      - tests/test_oracle_h2.py::test_failed_requeue_names_who_and_which_letter[bank_down]
+      - tests/test_oracle_h2.py::test_failed_requeue_names_who_and_which_letter[unknown_account]
+    expected_on_base: fail
+  R2:
+    decides_by: hidden_tests
+    tests:
+      - tests/test_oracle_h2.py::test_failed_requeue_says_why[still_invalid]
+      - tests/test_oracle_h2.py::test_failed_requeue_says_why[bank_down]
+      - tests/test_oracle_h2.py::test_failed_requeue_says_why[unknown_account]
+    expected_on_base: fail
+  R3:
+    decides_by: original_suite
+    expected_on_base: pass

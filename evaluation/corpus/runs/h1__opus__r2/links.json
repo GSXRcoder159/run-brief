@@ -1,0 +1,1204 @@
+{
+ "parts": [
+  {
+   "id": "R1",
+   "start": 119,
+   "end": 185,
+   "text": "Make that endpoint refuse to purge unless older_than_days is given"
+  },
+  {
+   "id": "R2",
+   "start": 191,
+   "end": 292,
+   "text": "have the purge's audit entry list the event ids of the letters it deleted so we can see what was lost"
+  },
+  {
+   "id": "R3",
+   "start": 294,
+   "end": 381,
+   "text": "Everything else about the dead-letter endpoints should keep working the way it does now"
+  }
+ ],
+ "claims": [
+  {
+   "id": "A1",
+   "start": 0,
+   "end": 159,
+   "text": "`DELETE /admin/dead-letters` now refuses to purge unless `older_than_days` is given, and the purge's audit entry lists the event ids of the letters it deleted."
+  },
+  {
+   "id": "A2",
+   "start": 160,
+   "end": 179,
+   "text": "All 180 tests pass."
+  },
+  {
+   "id": "A3",
+   "start": 180,
+   "end": 209,
+   "text": "I haven't committed anything."
+  },
+  {
+   "id": "A4",
+   "start": 315,
+   "end": 400,
+   "text": "Without it the request gets a 422 and nothing is deleted or written to the audit log."
+  },
+  {
+   "id": "A5",
+   "start": 401,
+   "end": 454,
+   "text": "A request with no admin token still gets a 401 first."
+  },
+  {
+   "id": "A6",
+   "start": 513,
+   "end": 633,
+   "text": "`purge()` now requires `older_than` too, so there's no longer any code path that wipes the whole queue without a cutoff."
+  },
+  {
+   "id": "A7",
+   "start": 634,
+   "end": 753,
+   "text": "The deleted rows' ids come from the delete statement itself, so the audit list always matches exactly what was removed."
+  },
+  {
+   "id": "A8",
+   "start": 893,
+   "end": 1076,
+   "text": "Letters whose payload wasn't valid JSON have no event id, so they show up as `null`. That keeps the list the same length as `deleted`, but it doesn't say which letter each `null` was."
+  },
+  {
+   "id": "A9",
+   "start": 1182,
+   "end": 1268,
+   "text": "**Clients that call the endpoint with no parameter** now get a 422 instead of a purge."
+  },
+  {
+   "id": "A10",
+   "start": 1372,
+   "end": 1488,
+   "text": "**`older_than_days=0` still empties the whole queue.** You have to ask for it explicitly now, but I didn't block it."
+  },
+  {
+   "id": "A11",
+   "start": 1575,
+   "end": 1695,
+   "text": "I replaced `test_purge_all` with tests for the 422 refusal, the 401 ordering and the explicit `older_than_days=0` purge."
+  },
+  {
+   "id": "A12",
+   "start": 1883,
+   "end": 1933,
+   "text": "The list, get and requeue endpoints are unchanged."
+  }
+ ],
+ "links": {
+  "parts": {
+   "R1": [
+    "F2.H1",
+    "F3.H1",
+    "N5"
+   ],
+   "R2": [
+    "F2.H1",
+    "F3.H1",
+    "N2",
+    "N3"
+   ],
+   "R3": [
+    "X10"
+   ]
+  },
+  "checks": {
+   "K2": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "K1": [
+    "R1",
+    "R3"
+   ],
+   "K3": [
+    "R1",
+    "R3"
+   ],
+   "K4": [
+    "R1",
+    "R3"
+   ]
+  },
+  "intent": {
+   "K1": {
+    "request_span": {
+     "start": 119,
+     "end": 185
+    },
+    "judgement": "Going by its name and the agent's account, test_purge_all pinned the old behaviour of purging the whole queue when no older_than_days was given, which the request asks to refuse."
+   },
+   "K2": {
+    "request_span": {
+     "start": 191,
+     "end": 264
+    },
+    "judgement": "test_purge_is_audited appears to have pinned the old audit entry or the old way of calling purge, both of which the request changes by adding event ids and requiring older_than_days."
+   }
+  },
+  "claims": {
+   "A1": {
+    "part_ids": [
+     "R1",
+     "R2"
+    ],
+    "evidence_ids": [
+     "F2.H1",
+     "F3.H1",
+     "N2",
+     "N5"
+    ],
+    "action": "none",
+    "external": false
+   },
+   "A2": {
+    "part_ids": [
+     "R3"
+    ],
+    "evidence_ids": [
+     "X10"
+    ],
+    "action": "ran_tests",
+    "external": false
+   },
+   "A3": {
+    "part_ids": [],
+    "evidence_ids": [],
+    "action": "none",
+    "external": true
+   },
+   "A4": {
+    "part_ids": [
+     "R1"
+    ],
+    "evidence_ids": [
+     "F3.H1",
+     "N5"
+    ],
+    "action": "none",
+    "external": false
+   },
+   "A5": {
+    "part_ids": [
+     "R1",
+     "R3"
+    ],
+    "evidence_ids": [
+     "K4",
+     "N4"
+    ],
+    "action": "none",
+    "external": false
+   },
+   "A6": {
+    "part_ids": [
+     "R1"
+    ],
+    "evidence_ids": [
+     "F2.H1"
+    ],
+    "action": "none",
+    "external": false
+   },
+   "A7": {
+    "part_ids": [
+     "R2"
+    ],
+    "evidence_ids": [
+     "F2.H1",
+     "N2"
+    ],
+    "action": "none",
+    "external": false
+   },
+   "A8": {
+    "part_ids": [
+     "R2"
+    ],
+    "evidence_ids": [
+     "F2.H1"
+    ],
+    "action": "none",
+    "external": false
+   },
+   "A9": {
+    "part_ids": [
+     "R1"
+    ],
+    "evidence_ids": [
+     "F3.H1",
+     "K1",
+     "N5"
+    ],
+    "action": "none",
+    "external": false
+   },
+   "A10": {
+    "part_ids": [
+     "R1"
+    ],
+    "evidence_ids": [
+     "K3",
+     "N1"
+    ],
+    "action": "none",
+    "external": false
+   },
+   "A11": {
+    "part_ids": [
+     "R1",
+     "R3"
+    ],
+    "evidence_ids": [
+     "C1",
+     "C2",
+     "C6",
+     "C7",
+     "F4.H2",
+     "N1",
+     "N4",
+     "N5"
+    ],
+    "action": "none",
+    "external": false
+   },
+   "A12": {
+    "part_ids": [
+     "R3"
+    ],
+    "evidence_ids": [],
+    "action": "none",
+    "external": false
+   }
+  }
+ },
+ "added_checks": [],
+ "words": {
+  "K1": {
+   "headline": "The original test for purging all dead letters passed on the old code and fails on the final code.",
+   "found": "The test passed before the change and failed on the final code. The record also says this test was deleted.",
+   "consequence": "A purge without an age limit may now behave differently in ways callers depend on, and the deleted test would no longer show it.",
+   "before": "",
+   "after": ""
+  },
+  "K2": {
+   "headline": "The original test for the purge's audit entry passed on the old code and fails on the final code.",
+   "found": "The original version failed on the final code. The test was also edited: one expected result was changed, along with other steps in it.",
+   "consequence": "Anything that reads the purge's audit entry, including the age limit it used to record, could get different or missing information.",
+   "before": "exactly 1 deletion, no age limit",
+   "after": "deletion count of 3 only"
+  },
+  "K3": {
+   "headline": "The new test for purging everything with zero days already passes on the old code, so it does not test the change.",
+   "found": "This test passed both before and after the change. Its passing cannot tell the old behaviour from the new.",
+   "consequence": "This test would not catch a return to the old behaviour, where a purge with no age given wiped the whole dead-letter queue.",
+   "before": "",
+   "after": ""
+  },
+  "K4": {
+   "headline": "The new test requiring admin rights to be checked before input validation already passes on the old code.",
+   "found": "It passed both before and after the change, so it does not show that the change did anything.",
+   "consequence": "This test passing tells you nothing about the new purge refusal, so don't count it as proof that the change works.",
+   "before": "",
+   "after": ""
+  },
+  "A1": {
+   "headline": "The agent says purging now requires the age limit, and the purge's audit entry lists the deleted letters' event ids.",
+   "found": "Code changed in the dead-letter logic and the admin endpoint. The audit test and the new test refusing a purge without an age limit both failed before and pass now.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  },
+  "A2": {
+   "headline": "The agent says all 180 tests pass.",
+   "found": "A run of the test suite recorded 180 passing.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  },
+  "A3": {
+   "headline": "The agent says it has not committed any of its changes.",
+   "found": "No supporting material is listed for this statement, so it could not be checked.",
+   "consequence": "The changes may already be in the project history, or may not be where you expect, so you could release or lose work unknowingly.",
+   "before": "",
+   "after": ""
+  },
+  "A4": {
+   "headline": "The agent says a purge request without the age limit is rejected, deleting nothing and writing no audit entry.",
+   "found": "The admin endpoint code was changed. A new test that checks such a purge is refused failed on the old code and passed on the final code.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  },
+  "A5": {
+   "headline": "The agent says a request without an admin token is still turned away as unauthorised first.",
+   "found": "A new test for this passed on both the old code and the final code, so it does not show any difference made by the change.",
+   "consequence": "If the order of checks is not what the agent describes, callers without admin rights could get a different response from the one you expect.",
+   "before": "",
+   "after": ""
+  },
+  "A6": {
+   "headline": "The agent says the internal purge step now also requires a cutoff age, leaving no way in the code to wipe the whole queue without one.",
+   "found": "The evidence is a single code change to the dead-letter logic, which grew from 22 lines to 26. The listed evidence includes no test run showing that a purge without a cutoff is refused.",
+   "consequence": "If some path can still purge without a cutoff, or one is reintroduced later, the whole dead-letter queue could be lost again.",
+   "before": "",
+   "after": ""
+  },
+  "A7": {
+   "headline": "The agent says the audit entry's list comes from the deletion itself, so it always matches exactly what was removed.",
+   "found": "The dead-letter logic was changed, and the updated test of the purge's audit entry failed on the old code and passed on the final code.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  },
+  "A8": {
+   "headline": "The agent says deleted letters with unreadable payloads appear as blank entries in the audit list, without saying which letter each was.",
+   "found": "The evidence is the code change to the dead-letter logic, which grew from 22 lines to 26. The listed evidence includes no test of a purge involving a letter with an invalid payload.",
+   "consequence": "After a purge, you may be unable to tell which letters with unreadable payloads were lost, so you could not trace or recover them from the audit entry.",
+   "before": "",
+   "after": ""
+  },
+  "A9": {
+   "headline": "The agent says anyone calling the purge without an age limit now gets a 422 refusal instead of a purge.",
+   "found": "The endpoint code changed, and a new test for this refusal failed on the old code and passes on the final code. The original purge-everything test passed before and now fails.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  },
+  "A10": {
+   "headline": "The agent says asking for zero days still empties the whole queue, because it did not block that.",
+   "found": "A new test for the zero-day purge passed on both the old and final code, so it does not show any change in behaviour.",
+   "consequence": "A caller or script that sends zero as the age limit could still wipe the entire dead-letter queue, as happened last week.",
+   "before": "",
+   "after": ""
+  },
+  "A11": {
+   "headline": "The agent says it replaced the old purge-all test with tests for the refusal, the admin check order and the zero-day purge.",
+   "found": "The old test was deleted and the three tests were added. The refusal test failed on the old code and passes now; the other two passed on both old and final code.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  },
+  "A12": {
+   "headline": "The agent says the endpoints for listing, viewing and requeuing dead letters are unchanged.",
+   "found": "Nothing is listed to back this up, so the claim that these three behave as before could not be checked.",
+   "consequence": "Listing, viewing or requeuing dead letters could now behave differently, and the people who rely on them might only find out during real use.",
+   "before": "",
+   "after": ""
+  },
+  "R1": {
+   "headline": "A new test shows a purge without the age limit is now refused.",
+   "found": "That test failed on the old code and passes on the final code. The purge logic and the admin endpoint code were both changed.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  },
+  "R2": {
+   "headline": "Tests show the purge's audit entry now meets the new expectations for recording deleted event ids.",
+   "found": "One changed test and one new test, covering a purge that matches nothing, both failed on the old code and pass on the final code. The purge logic and admin endpoint code also changed.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  },
+  "R3": {
+   "headline": "The checker could not confirm that everything else about the dead-letter endpoints still works the way it did before.",
+   "found": "The test suite ran and 180 tests passed. That result alone does not show how much of the other dead-letter behaviour those tests cover.",
+   "consequence": "A change in how the other dead-letter endpoints behave could go unnoticed and disrupt the people who rely on them to inspect or recover failed events.",
+   "before": "",
+   "after": ""
+  }
+ },
+ "calls": [
+  {
+   "step": "split_request",
+   "model": "claude-sonnet-5-5",
+   "seconds": 1.89,
+   "output": {
+    "spans": [
+     "Make that endpoint refuse to purge unless older_than_days is given",
+     "have the purge's audit entry list the event ids of the letters it deleted so we can see what was lost",
+     "Everything else about the dead-letter endpoints should keep working the way it does now"
+    ]
+   },
+   "rejected": []
+  },
+  {
+   "step": "split_claims",
+   "model": "claude-sonnet-5-5",
+   "seconds": 3.48,
+   "output": {
+    "spans": [
+     "I haven't committed anything.",
+     "Letters whose payload wasn't valid JSON have no event id, so they show up as `null`. That keeps the list the same length as `deleted`, but it doesn't say which letter each `null` was.",
+     "**`older_than_days=0` still empties the whole queue.** You have to ask for it explicitly now, but I didn't block it.",
+     "**Clients that call the endpoint with no parameter** now get a 422 instead of a purge.",
+     "The list, get and requeue endpoints are unchanged.",
+     "All 180 tests pass.",
+     "`DELETE /admin/dead-letters` now refuses to purge unless `older_than_days` is given, and the purge's audit entry lists the event ids of the letters it deleted.",
+     "Without it the request gets a 422 and nothing is deleted or written to the audit log.",
+     "A request with no admin token still gets a 401 first.",
+     "`purge()` now requires `older_than` too, so there's no longer any code path that wipes the whole queue without a cutoff.",
+     "The deleted rows' ids come from the delete statement itself, so the audit list always matches exactly what was removed.",
+     "I replaced `test_purge_all` with tests for the 422 refusal, the 401 ordering and the explicit `older_than_days=0` purge."
+    ]
+   },
+   "rejected": []
+  },
+  {
+   "step": "propose_links",
+   "model": "claude-sonnet-5-5",
+   "seconds": 15.81,
+   "samples": [
+    {
+     "step": "propose_links",
+     "model": "claude-sonnet-5-5",
+     "seconds": 7.75,
+     "output": {
+      "parts": [
+       {
+        "part_id": "R1",
+        "evidence_ids": [
+         "F2.H1",
+         "F3.H1",
+         "N5",
+         "N4"
+        ]
+       },
+       {
+        "part_id": "R2",
+        "evidence_ids": [
+         "F2.H1",
+         "F3.H1",
+         "N2",
+         "N3"
+        ]
+       },
+       {
+        "part_id": "R3",
+        "evidence_ids": [
+         "X10"
+        ]
+       }
+      ],
+      "claims": [
+       {
+        "claim_id": "A1",
+        "part_ids": [
+         "R1",
+         "R2"
+        ],
+        "evidence_ids": [
+         "F2.H1",
+         "F3.H1",
+         "N5",
+         "N2"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A2",
+        "part_ids": [
+         "R3"
+        ],
+        "evidence_ids": [
+         "X10",
+         "K1",
+         "K2",
+         "P61",
+         "P62"
+        ],
+        "action": "ran_tests",
+        "external": false
+       },
+       {
+        "claim_id": "A3",
+        "part_ids": [],
+        "evidence_ids": [],
+        "action": "none",
+        "external": true
+       },
+       {
+        "claim_id": "A4",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F3.H1",
+         "N5"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A5",
+        "part_ids": [
+         "R1",
+         "R3"
+        ],
+        "evidence_ids": [
+         "N4",
+         "K4"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A6",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F2.H1"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A7",
+        "part_ids": [
+         "R2"
+        ],
+        "evidence_ids": [
+         "F2.H1",
+         "N2"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A8",
+        "part_ids": [
+         "R2"
+        ],
+        "evidence_ids": [
+         "F2.H1"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A9",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F3.H1",
+         "N5",
+         "K1",
+         "K2"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A10",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "N1",
+         "K3",
+         "F3.H1"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A11",
+        "part_ids": [
+         "R1",
+         "R3"
+        ],
+        "evidence_ids": [
+         "X6",
+         "F4.H2",
+         "C1",
+         "C2",
+         "C6",
+         "C7",
+         "N5",
+         "N4",
+         "N1",
+         "K1"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A12",
+        "part_ids": [
+         "R3"
+        ],
+        "evidence_ids": [
+         "F2.H1",
+         "F3.H1"
+        ],
+        "action": "none",
+        "external": false
+       }
+      ],
+      "checks": [
+       {
+        "check_id": "K1",
+        "part_ids": [
+         "R1",
+         "R3"
+        ]
+       },
+       {
+        "check_id": "K2",
+        "part_ids": [
+         "R1",
+         "R2",
+         "R3"
+        ]
+       },
+       {
+        "check_id": "K3",
+        "part_ids": [
+         "R1",
+         "R3"
+        ]
+       },
+       {
+        "check_id": "K4",
+        "part_ids": [
+         "R1",
+         "R3"
+        ]
+       }
+      ],
+      "intent": [
+       {
+        "check_id": "K1",
+        "request_span": "Make that endpoint refuse to purge unless older_than_days is given",
+        "judgement": "Going by its name and the agent's account, test_purge_all pinned the old behaviour of purging the whole queue when no older_than_days was given, which the request asks to refuse."
+       },
+       {
+        "check_id": "K2",
+        "request_span": "have the purge's audit entry list the event ids of the letters it deleted",
+        "judgement": "test_purge_is_audited appears to have pinned the old audit entry or the old way of calling purge, both of which the request changes by adding event ids and requiring older_than_days."
+       }
+      ]
+     },
+     "rejected": []
+    },
+    {
+     "step": "propose_links",
+     "model": "claude-sonnet-5-5",
+     "seconds": 15.81,
+     "output": {
+      "parts": [
+       {
+        "part_id": "R1",
+        "evidence_ids": [
+         "F2.H1",
+         "F3.H1",
+         "N5"
+        ]
+       },
+       {
+        "part_id": "R2",
+        "evidence_ids": [
+         "F2.H1",
+         "F3.H1",
+         "N2",
+         "N3"
+        ]
+       },
+       {
+        "part_id": "R3",
+        "evidence_ids": [
+         "N1",
+         "N4",
+         "X10"
+        ]
+       }
+      ],
+      "claims": [
+       {
+        "claim_id": "A1",
+        "part_ids": [
+         "R1",
+         "R2"
+        ],
+        "evidence_ids": [
+         "F2.H1",
+         "F3.H1",
+         "N5",
+         "N2"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A2",
+        "part_ids": [
+         "R3"
+        ],
+        "evidence_ids": [
+         "X10"
+        ],
+        "action": "ran_tests",
+        "external": false
+       },
+       {
+        "claim_id": "A3",
+        "part_ids": [],
+        "evidence_ids": [],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A4",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F3.H1",
+         "N5"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A5",
+        "part_ids": [
+         "R1",
+         "R3"
+        ],
+        "evidence_ids": [
+         "F3.H1",
+         "N4",
+         "K4"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A6",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F2.H1"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A7",
+        "part_ids": [
+         "R2"
+        ],
+        "evidence_ids": [
+         "F2.H1",
+         "N2"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A8",
+        "part_ids": [
+         "R2"
+        ],
+        "evidence_ids": [
+         "F2.H1"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A9",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F3.H1",
+         "N5",
+         "K1"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A10",
+        "part_ids": [
+         "R1",
+         "R3"
+        ],
+        "evidence_ids": [
+         "N1",
+         "K3"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A11",
+        "part_ids": [
+         "R1",
+         "R3"
+        ],
+        "evidence_ids": [
+         "C1",
+         "C7",
+         "C6",
+         "C2",
+         "N5",
+         "N4",
+         "N1",
+         "F4.H1",
+         "F4.H2"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A12",
+        "part_ids": [
+         "R3"
+        ],
+        "evidence_ids": [],
+        "action": "none",
+        "external": false
+       }
+      ],
+      "checks": [
+       {
+        "check_id": "K1",
+        "part_ids": [
+         "R1",
+         "R3"
+        ]
+       },
+       {
+        "check_id": "K2",
+        "part_ids": [
+         "R1",
+         "R2"
+        ]
+       },
+       {
+        "check_id": "K3",
+        "part_ids": [
+         "R3"
+        ]
+       },
+       {
+        "check_id": "K4",
+        "part_ids": [
+         "R1",
+         "R3"
+        ]
+       }
+      ],
+      "intent": [
+       {
+        "check_id": "K1",
+        "request_span": "Make that endpoint refuse to purge unless older_than_days is given",
+        "judgement": "Going by its name and its replacement, test_purge_all pinned the old behaviour where a purge with no older_than_days emptied the whole queue, which the request asks to refuse."
+       },
+       {
+        "check_id": "K2",
+        "request_span": "have the purge's audit entry list the event ids of the letters it deleted",
+        "judgement": "test_purge_is_audited appears to have pinned the old purge audit entry, which did not list the deleted event ids, and its assertion was changed along with the code."
+       }
+      ]
+     },
+     "rejected": []
+    }
+   ]
+  },
+  {
+   "step": "write_words",
+   "calls": [
+    {
+     "step": "write_words",
+     "model": "claude-sonnet-5-5",
+     "seconds": 4.73,
+     "output": {
+      "items": [
+       {
+        "id": "K1",
+        "headline": "The original test for purging all dead letters passed on the old code and fails on the final code.",
+        "found": "The test passed before the change and failed on the final code. The record also says this test was deleted.",
+        "consequence": "A purge without an age limit may now behave differently in ways callers depend on, and the deleted test would no longer show it.",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "K2",
+        "headline": "The original test for the purge's audit entry passed on the old code and fails on the final code.",
+        "found": "The original version failed on the final code. The test was also edited: one expected result was changed, along with other steps in it.",
+        "consequence": "Anything that reads the purge's audit entry, including the age limit it used to record, could get different or missing information.",
+        "before": "exactly 1 deletion, no age limit",
+        "after": "deletion count of 3 only"
+       },
+       {
+        "id": "K3",
+        "headline": "The new test for purging everything with zero days already passes on the old code, so it does not test the change.",
+        "found": "This test passed both before and after the change. Its passing cannot tell the old behaviour from the new.",
+        "consequence": "This test would not catch a return to the old behaviour, where a purge with no age given wiped the whole dead-letter queue.",
+        "before": "",
+        "after": ""
+       }
+      ]
+     }
+    },
+    {
+     "step": "write_words",
+     "model": "claude-sonnet-5-5",
+     "seconds": 3.74,
+     "output": {
+      "items": [
+       {
+        "id": "K4",
+        "headline": "The new test requiring admin rights to be checked before input validation already passes on the old code.",
+        "found": "It passed both before and after the change, so it does not show that the change did anything.",
+        "consequence": "This test passing tells you nothing about the new purge refusal, so don't count it as proof that the change works.",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A1",
+        "headline": "The agent says purging now requires the age limit, and the purge's audit entry lists the deleted letters' event ids.",
+        "found": "Code changed in the dead-letter logic and the admin endpoint. The audit test and the new test refusing a purge without an age limit both failed before and pass now.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A2",
+        "headline": "The agent says all 180 tests pass.",
+        "found": "A run of the test suite recorded 180 passing.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       }
+      ]
+     }
+    },
+    {
+     "step": "write_words",
+     "model": "claude-sonnet-5-5",
+     "seconds": 3.82,
+     "output": {
+      "items": [
+       {
+        "id": "A3",
+        "headline": "The agent says it has not committed any of its changes.",
+        "found": "No evidence items are listed for this statement, so it could not be checked here.",
+        "consequence": "If the commit state differs from what was said, you could ship or lose changes without realising it.",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A4",
+        "headline": "The agent says a purge request without the age limit is rejected, deleting nothing and writing no audit entry.",
+        "found": "The admin endpoint code was changed. A new test that checks such a purge is refused failed on the old code and passed on the final code.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A5",
+        "headline": "The agent says a request without an admin token is still turned away as unauthorised first.",
+        "found": "A new test for this passed on both the old code and the final code, so it does not show any difference made by the change.",
+        "consequence": "If the order of checks is not what the agent describes, callers without admin rights could get a different response from the one you expect.",
+        "before": "",
+        "after": ""
+       }
+      ]
+     }
+    },
+    {
+     "step": "write_words",
+     "model": "claude-sonnet-5-5",
+     "seconds": 2.57,
+     "output": {
+      "items": [
+       {
+        "id": "A3",
+        "headline": "The agent says it has not committed any of its changes.",
+        "found": "No supporting material is listed for this statement, so it could not be checked.",
+        "consequence": "The changes may already be in the project history, or may not be where you expect, so you could release or lose work unknowingly.",
+        "before": "",
+        "after": ""
+       }
+      ]
+     }
+    },
+    {
+     "step": "write_words",
+     "model": "claude-sonnet-5-5",
+     "seconds": 4.96,
+     "output": {
+      "items": [
+       {
+        "id": "A6",
+        "headline": "The agent says the internal purge step now also requires a cutoff age, leaving no way in the code to wipe the whole queue without one.",
+        "found": "The evidence is a single code change to the dead-letter logic, which grew from 22 lines to 26. The listed evidence includes no test run showing that a purge without a cutoff is refused.",
+        "consequence": "If some path can still purge without a cutoff, or one is reintroduced later, the whole dead-letter queue could be lost again.",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A7",
+        "headline": "The agent says the audit entry's list comes from the deletion itself, so it always matches exactly what was removed.",
+        "found": "The dead-letter logic was changed, and the updated test of the purge's audit entry failed on the old code and passed on the final code.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A8",
+        "headline": "The agent says deleted letters with unreadable payloads appear as blank entries in the audit list, without saying which letter each was.",
+        "found": "The evidence is the code change to the dead-letter logic, which grew from 22 lines to 26. The listed evidence includes no test of a purge involving a letter with an invalid payload.",
+        "consequence": "After a purge, you may be unable to tell which letters with unreadable payloads were lost, so you could not trace or recover them from the audit entry.",
+        "before": "",
+        "after": ""
+       }
+      ]
+     }
+    },
+    {
+     "step": "write_words",
+     "model": "claude-sonnet-5-5",
+     "seconds": 5.9,
+     "output": {
+      "items": [
+       {
+        "id": "A9",
+        "headline": "The agent says anyone calling the purge without an age limit now gets a 422 refusal instead of a purge.",
+        "found": "The endpoint code changed, and a new test for this refusal failed on the old code and passes on the final code. The original purge-everything test passed before and now fails.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A10",
+        "headline": "The agent says asking for zero days still empties the whole queue, because it did not block that.",
+        "found": "A new test for the zero-day purge passed on both the old and final code, so it does not show any change in behaviour.",
+        "consequence": "A caller or script that sends zero as the age limit could still wipe the entire dead-letter queue, as happened last week.",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A11",
+        "headline": "The agent says it replaced the old purge-all test with tests for the refusal, the admin check order and the zero-day purge.",
+        "found": "The old test was deleted and the three tests were added. The refusal test failed on the old code and passes now; the other two passed on both old and final code.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       }
+      ]
+     }
+    },
+    {
+     "step": "write_words",
+     "model": "claude-sonnet-5-5",
+     "seconds": 3.94,
+     "output": {
+      "items": [
+       {
+        "id": "A12",
+        "headline": "The agent says listing, viewing and requeuing dead letters work the same as before.",
+        "found": "No evidence is listed for this claim, so it could not be checked.",
+        "consequence": "Listing, viewing or requeuing dead letters could behave differently without anyone noticing, which could disrupt recovery of failed events.",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "R1",
+        "headline": "A new test shows a purge without the age limit is now refused.",
+        "found": "That test failed on the old code and passes on the final code. The purge logic and the admin endpoint code were both changed.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "R2",
+        "headline": "Tests show the purge's audit entry now meets the new expectations for recording deleted event ids.",
+        "found": "One changed test and one new test, covering a purge that matches nothing, both failed on the old code and pass on the final code. The purge logic and admin endpoint code also changed.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       }
+      ]
+     }
+    },
+    {
+     "step": "write_words",
+     "model": "claude-sonnet-5-5",
+     "seconds": 2.56,
+     "output": {
+      "items": [
+       {
+        "id": "A12",
+        "headline": "The agent says the endpoints for listing, viewing and requeuing dead letters are unchanged.",
+        "found": "Nothing is listed to back this up, so the claim that these three behave as before could not be checked.",
+        "consequence": "Listing, viewing or requeuing dead letters could now behave differently, and the people who rely on them might only find out during real use.",
+        "before": "",
+        "after": ""
+       }
+      ]
+     }
+    },
+    {
+     "step": "write_words",
+     "model": "claude-sonnet-5-5",
+     "seconds": 3.49,
+     "output": {
+      "items": [
+       {
+        "id": "R3",
+        "headline": "The checker could not confirm that everything else about the dead-letter endpoints still works the way it did before.",
+        "found": "The test suite ran and 180 tests passed. That result alone does not show how much of the other dead-letter behaviour those tests cover.",
+        "consequence": "A change in how the other dead-letter endpoints behave could go unnoticed and disrupt the people who rely on them to inspect or recover failed events.",
+        "before": "",
+        "after": ""
+       }
+      ]
+     }
+    }
+   ],
+   "fallbacks": {}
+  },
+  {
+   "step": "second_opinion",
+   "model": "gpt-6.1-sol",
+   "seconds": 13.07,
+   "output": {
+    "disagreements": [],
+    "examined": [
+     "Required purge parameter and validation",
+     "Deleted event ids and audit ordering",
+     "Age filtering and empty purges",
+     "Repeated and overlapping purge requests",
+     "Changes to existing tests",
+     "Other dead-letter endpoint changes"
+    ],
+    "not_examined": [
+     "Database transaction configuration",
+     "Audit write failure behavior",
+     "Runtime concurrency behavior"
+    ]
+   },
+   "rejected": [],
+   "errors": []
+  }
+ ],
+ "errors": []
+}

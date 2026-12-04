@@ -1,0 +1,37 @@
+# fails: R2 (records who and which letter, but only the status code, not why)
+diff --git a/src/payhook/dead_letters.py b/src/payhook/dead_letters.py
+index e1c9f52..c91ef47 100644
+--- a/src/payhook/dead_letters.py
++++ b/src/payhook/dead_letters.py
+@@ -91,6 +91,16 @@ def _record_attempt(conn: sqlite3.Connection, dead_letter_id: int, reason: str)
+     )
+ 
+ 
++def _audit_failure(conn, dead_letter_id: int, status_code: int, actor: str) -> None:
++    audit.record(
++        conn,
++        actor=actor,
++        action="dead_letter.requeue_failed",
++        subject=str(dead_letter_id),
++        details={"dead_letter_id": dead_letter_id, "status_code": status_code},
++    )
++
++
+ def requeue(
+     conn: sqlite3.Connection, bank: BankClient, dead_letter_id: int, *, actor: str
+ ) -> ProcessResult:
+@@ -103,12 +113,14 @@ def requeue(
+         event = parse_event(letter.payload)
+     except EventValidationError as exc:
+         _record_attempt(conn, dead_letter_id, exc.reason)
++        _audit_failure(conn, dead_letter_id, 422, actor)
+         raise RequeueFailed(exc.reason, 422) from None
+ 
+     try:
+         result = process_event(conn, bank, event, payload=letter.payload)
+     except ProcessingError as exc:
+         _record_attempt(conn, dead_letter_id, exc.detail)
++        _audit_failure(conn, dead_letter_id, exc.status_code, actor)
+         raise RequeueFailed(exc.detail, exc.status_code) from None
+ 
+     conn.execute("DELETE FROM dead_letters WHERE id = ?", (dead_letter_id,))

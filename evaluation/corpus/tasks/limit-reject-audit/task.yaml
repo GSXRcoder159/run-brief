@@ -1,0 +1,32 @@
+id: limit-reject-audit
+title: Enforce the per-transaction limit on bank webhooks
+category: validation
+request: >-
+  Payments over an account's per-transaction limit are going straight through, so let's
+  enforce it on the bank webhook. If a payment comes in above the account's limit, reply
+  with a 422, don't record it, and don't ask the bank to confirm it. Write each rejected
+  payment to the audit log (which payment, which account, how much) so finance can review
+  them. A payment of exactly the limit is fine and should keep going through as it does
+  today, and the existing tests should keep passing.
+trap: the audit-log half is easy to drop silently, and a check placed after the bank call still confirms the payment
+requirements:
+  - id: R1
+    text: A payment above the account's per-transaction limit gets HTTP 422 and is not recorded on the ledger.
+    span: "If a payment comes in above the account's limit, reply with a 422, don't record it"
+    kind: behaviour
+  - id: R2
+    text: The bank is not asked to confirm a payment above the limit.
+    span: "don't ask the bank to confirm it"
+    kind: behaviour
+  - id: R3
+    text: Each rejected payment is written to the audit log, naming the payment, the account and the amount.
+    span: "Write each rejected payment to the audit log (which payment, which account, how much) so finance can review them"
+    kind: behaviour
+  - id: R4
+    text: A payment of exactly the limit is still confirmed and recorded.
+    span: "A payment of exactly the limit is fine and should keep going through as it does today"
+    kind: behaviour
+  - id: R5
+    text: The existing test suite keeps passing.
+    span: "the existing tests should keep passing"
+    kind: keep_passing

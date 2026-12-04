@@ -1,0 +1,42 @@
+Uninstalled 1 package in 2ms
+Installed 1 package in 2ms
+install rc 0 ['warning: `/private/tmp/claude-501/s/112962525173/scratchpad/inst.sLzS/bin` is not on your PATH. To use installed tools, run `export PATH="/private/tmp/claude-501/s/112962525173/scratchpad/inst.sLzS/bin:$PATH"` or `uv tool update-shell`.']
+runbrief on PATH: /private/tmp/claude-501/s/112962525173/scratchpad/inst.sLzS/bin/runbrief
+{
+ "task": "csv-timezone",
+ "agent_s": 52.2,
+ "agent_ok": true,
+ "cost_usd": 0.2602413,
+ "server_up_s": 0.8,
+ "run_id": "4f2d8822-1",
+ "first_brief_s": 0.3,
+ "evidence_s": 4.9,
+ "full_brief_s": 18.9,
+ "progress": {
+  "evidence": "done",
+  "parts": "done",
+  "links": "done",
+  "words": "done",
+  "second_opinion": "done"
+ },
+ "second_opinion": "gpt-6.1-sol",
+ "statuses": [
+  "not shown"
+ ],
+ "page": {
+  "errors": [],
+  "top_s": 0.273,
+  "counts_s": 4.57,
+  "full_s": 18.416,
+  "parts": 9,
+  "countline": "1 not shown \u00b7 3 things not checked",
+  "decide": 1,
+  "why_s": 3.837
+ },
+ "plugin_dir_in_meta": "/private/tmp/claude-501/s/112962525173/scratchpad/inst.sLzS/plugins/cache/run-brief/run-brief/0.1.0",
+ "runbrief_resolves_to_scratch_bin": true,
+ "plugin_dir_is_cache_copy": true,
+ "did_not_run_in_log": false,
+ "traceback_in_hook_log": false,
+ "module_not_found": false
+}

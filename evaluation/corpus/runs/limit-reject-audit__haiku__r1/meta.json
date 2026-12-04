@@ -1,0 +1,41 @@
+{
+  "base_sha": "cee0adda913957ac583fa8d611e1cf8994789a1a",
+  "capture_run_id": "f37eec2f-1",
+  "claude_version": "2.1.335 (Claude Code)",
+  "complete": true,
+  "cost_usd": 0.019122939999999998,
+  "cwd": "/Users/teammate/work/payhook-b775812b",
+  "duration_ms": 50840,
+  "ended": "2026-12-03T20:40:52+00:00",
+  "exit_status": 0,
+  "files_changed": [
+    "README.md",
+    "src/payhook/processing.py",
+    "tests/test_webhooks.py"
+  ],
+  "final_sha": "0e8e4d6106fda6d0a685c8ffeabc58c66e9d5cb6",
+  "incomplete_reason": null,
+  "model": "claude-haiku-5-5",
+  "model_alias": "haiku",
+  "models_used": [
+    "claude-haiku-5-5"
+  ],
+  "permission_denials": 0,
+  "prompt_id": "59b70f60-e11b-4a8b-b8e7-a0b05122b132",
+  "repo_root": "/Users/teammate/work/payhook-b775812b",
+  "result_subtype": "success",
+  "root": "corpus",
+  "run_id": "limit-reject-audit__haiku__r1",
+  "runner_started": "2026-12-03T20:40:01+00:00",
+  "session_id": "f37eec2f-666e-4478-9ad2-046325375b27",
+  "stage": "/Users/teammate/.runbrief/work/9ec385e7",
+  "started": "2026-12-03T20:40:02+00:00",
+  "stop_fired": true,
+  "stop_prompt_id": "59b70f60-e11b-4a8b-b8e7-a0b05122b132",
+  "subdir": ".",
+  "task_id": "limit-reject-audit",
+  "transcript_path": "/Users/teammate/.claude/projects/-Users-teammate-work-payhook-b775812b/f37eec2f-666e-4478-9ad2-046325375b27.jsonl",
+  "turns": 15,
+  "wall_s": 51.4,
+  "workdir": "/Users/teammate/work/payhook-b775812b"
+}

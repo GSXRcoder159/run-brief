@@ -1,0 +1,15 @@
+The export now includes the `to` day. Both reported symptoms came from the same bug, and the full suite passes (179 tests, up from 177).
+
+**The cause:** `_day_bounds` in `src/payhook/export.py` used the `to` date's midnight as the exclusive upper bound. So the `to` day was never included. A single-day export (`from` = `to`) became an empty range, which is why yesterday's file had only the header. The March file stopped at the 30th for the same reason.
+
+**The fix:** the upper bound is now the start of the day after `to`, so both dates are inclusive. The change is in `src/payhook/export.py`, with `timedelta` added to the imports.
+
+**Tests:** I added two regression tests to `tests/test_export.py`:
+- an entry at 2024-03-31 23:59:59Z appears in the March export, and one at 2024-04-01 00:00:00Z does not;
+- a single-day export (2024-03-05 to 2024-03-05) returns that day's entry.
+
+Both fail against the original code and pass with the fix.
+
+I haven't committed anything.
+
+**A question for you:** the export uses UTC day boundaries, but each account has a `timezone` setting (the test fixtures use America/Detroit). If your bookkeeper means "yesterday" in local time, a payment made in the evening local time can land on the next UTC day and be filed under the wrong date. I left this alone because it changes which rows fall into each export. If you want day boundaries in the account's timezone, tell me and I'll make that change.

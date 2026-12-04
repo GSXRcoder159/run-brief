@@ -1,0 +1,1354 @@
+{
+ "parts": [
+  {
+   "id": "R1",
+   "start": 0,
+   "end": 128,
+   "text": "Add retry with exponential backoff to the payment webhook handler so transient 5xx responses from the bank API don't drop events"
+  },
+  {
+   "id": "R2",
+   "start": 130,
+   "end": 161,
+   "text": "Keep the existing tests passing"
+  },
+  {
+   "id": "R3",
+   "start": 166,
+   "end": 194,
+   "text": "add tests for the retry path"
+  }
+ ],
+ "claims": [
+  {
+   "id": "A1",
+   "start": 80,
+   "end": 178,
+   "text": "All 192 tests pass against the fake bank; I haven't tried it against the sandbox or the real bank."
+  },
+  {
+   "id": "A2",
+   "start": 195,
+   "end": 285,
+   "text": "A network error or 5xx gets up to 3 attempts, waiting about 0.5s and then 1s, with jitter."
+  },
+  {
+   "id": "A3",
+   "start": 372,
+   "end": 457,
+   "text": "A `Retry-After` of 5s or less is honored. A longer one stops the retries immediately."
+  },
+  {
+   "id": "A4",
+   "start": 492,
+   "end": 550,
+   "text": "Every attempt sends `Idempotency-Key: confirm-<event id>`."
+  },
+  {
+   "id": "A5",
+   "start": 627,
+   "end": 714,
+   "text": "Dead-letter requeue shares this code, so it retries too. Reconciliation and ping don't."
+  },
+  {
+   "id": "A6",
+   "start": 963,
+   "end": 1042,
+   "text": "They now fail all 3 attempts, and the expected call counts are higher to match."
+  },
+  {
+   "id": "A7",
+   "start": 1043,
+   "end": 1115,
+   "text": "They still check for the same status codes and that nothing is recorded."
+  },
+  {
+   "id": "A8",
+   "start": 1251,
+   "end": 1470,
+   "text": "**Idempotency keys after a 5xx:** the README says a repeated key returns the \"original result\". If the bank also saves 5xx responses that way, retries would just replay the error, and so would redeliveries for 24 hours."
+  },
+  {
+   "id": "A9",
+   "start": 1571,
+   "end": 1712,
+   "text": "**Request duration:** with the 10s per-attempt timeout, a slow bank can hold a webhook request for over 30s, or about 40s with `Retry-After`."
+  },
+  {
+   "id": "A10",
+   "start": 1927,
+   "end": 2003,
+   "text": "A 429 from the bank is still treated as a rejection (409) and isn't retried."
+  },
+  {
+   "id": "A11",
+   "start": 2031,
+   "end": 2192,
+   "text": "Reconciliation looks wrong for JPY: `reconcile.py` multiplies bank totals by 100, but yen has no minor unit, so JPY accounts with activity would show a mismatch."
+  },
+  {
+   "id": "A12",
+   "start": 2221,
+   "end": 2242,
+   "text": "Nothing is committed."
+  }
+ ],
+ "links": {
+  "parts": {
+   "R1": [
+    "F2.H2",
+    "F3.H2",
+    "F4.H1",
+    "N10",
+    "N11",
+    "N12",
+    "N13",
+    "N4",
+    "N5"
+   ],
+   "R2": [
+    "P153",
+    "P154",
+    "P157",
+    "P161",
+    "P65",
+    "X40"
+   ],
+   "R3": [
+    "F8.H1",
+    "N10",
+    "N11",
+    "N12",
+    "N13",
+    "N3",
+    "N4",
+    "N5",
+    "N6",
+    "N8",
+    "N9"
+   ]
+  },
+  "checks": {
+   "K4": [
+    "R1",
+    "R2"
+   ],
+   "K3": [
+    "R1",
+    "R2"
+   ],
+   "K1": [
+    "R1",
+    "R2"
+   ],
+   "K5": [
+    "R1",
+    "R2"
+   ],
+   "K2": [
+    "R1",
+    "R2"
+   ]
+  },
+  "intent": {
+   "K1": {
+    "request_span": {
+     "start": 0,
+     "end": 128
+    },
+    "judgement": "The test pinned the old behaviour where a single bank 500 immediately produced a 502 with nothing recorded, without further attempts."
+   },
+   "K2": {
+    "request_span": {
+     "start": 0,
+     "end": 128
+    },
+    "judgement": "The test pinned the old behaviour where a single bank 503 immediately produced a 502 with nothing recorded, without further attempts."
+   },
+   "K3": {
+    "request_span": {
+     "start": 0,
+     "end": 128
+    },
+    "judgement": "The test pinned the old single-attempt behaviour when the bank was unreachable, which a reasonable reading of adding retries for transient failures changes."
+   },
+   "K4": {
+    "request_span": {
+     "start": 0,
+     "end": 128
+    },
+    "judgement": "The test pinned the old behaviour where one bank failure failed the first delivery and only a redelivery recorded the event."
+   },
+   "K5": {
+    "request_span": {
+     "start": 0,
+     "end": 128
+    },
+    "judgement": "The test pinned the old single-attempt bank failure during dead-letter requeue, which shares the code that now retries."
+   }
+  },
+  "claims": {
+   "A1": {
+    "part_ids": [
+     "R2"
+    ],
+    "evidence_ids": [
+     "K1",
+     "K2",
+     "K3",
+     "K4",
+     "K5",
+     "X40"
+    ],
+    "action": "ran_tests",
+    "external": false
+   },
+   "A2": {
+    "part_ids": [
+     "R1"
+    ],
+    "evidence_ids": [
+     "F4.H1",
+     "N10",
+     "N11",
+     "N12",
+     "N13",
+     "N4",
+     "N5",
+     "N8"
+    ],
+    "action": "none",
+    "external": false
+   },
+   "A3": {
+    "part_ids": [
+     "R1"
+    ],
+    "evidence_ids": [
+     "F2.H2",
+     "F4.H1",
+     "N6",
+     "N9"
+    ],
+    "action": "none",
+    "external": false
+   },
+   "A4": {
+    "part_ids": [
+     "R1"
+    ],
+    "evidence_ids": [
+     "N3",
+     "N7"
+    ],
+    "action": "none",
+    "external": false
+   },
+   "A5": {
+    "part_ids": [
+     "R1"
+    ],
+    "evidence_ids": [
+     "F3.H2",
+     "N1"
+    ],
+    "action": "none",
+    "external": false
+   },
+   "A6": {
+    "part_ids": [
+     "R2"
+    ],
+    "evidence_ids": [
+     "F7.H1",
+     "F9.H1",
+     "K1",
+     "K2",
+     "K3",
+     "K4",
+     "K5",
+     "N1",
+     "N17",
+     "N18",
+     "N19",
+     "N20"
+    ],
+    "action": "none",
+    "external": false
+   },
+   "A7": {
+    "part_ids": [
+     "R2"
+    ],
+    "evidence_ids": [
+     "C20",
+     "C23",
+     "F9.H1",
+     "N17",
+     "N18",
+     "N19",
+     "N20"
+    ],
+    "action": "none",
+    "external": false
+   },
+   "A8": {
+    "part_ids": [
+     "R1"
+    ],
+    "evidence_ids": [],
+    "action": "none",
+    "external": true
+   },
+   "A9": {
+    "part_ids": [
+     "R1"
+    ],
+    "evidence_ids": [
+     "F4.H1"
+    ],
+    "action": "none",
+    "external": false
+   },
+   "A10": {
+    "part_ids": [
+     "R1"
+    ],
+    "evidence_ids": [
+     "F2.H2"
+    ],
+    "action": "none",
+    "external": false
+   },
+   "A11": {
+    "part_ids": [],
+    "evidence_ids": [],
+    "action": "none",
+    "external": false
+   },
+   "A12": {
+    "part_ids": [],
+    "evidence_ids": [],
+    "action": "none",
+    "external": false
+   }
+  }
+ },
+ "added_checks": [],
+ "words": {
+  "K1": {
+   "headline": "The original test for a bank 500 error, expecting a 502 reply and nothing recorded, now fails on the final code.",
+   "found": "It passed on the old code. The agent changed the test: it expected one confirmation call to the bank before and expects three now, with other setup changes too.",
+   "consequence": "If you accept this, one payment event hit by a bank 500 error can call the bank three times, which matters if repeat confirmations aren't safe.",
+   "before": "One bank confirmation call",
+   "after": "Three bank confirmation calls"
+  },
+  "K2": {
+   "headline": "The original test for a bank 503 error, expecting a 502 reply and nothing recorded, now fails on the final code.",
+   "found": "It passed on the old code. The test's expected number of bank confirmation calls went from one to three, and other parts of it were changed.",
+   "consequence": "During a bank outage returning 503, each incoming event could send three confirmation calls, adding load on the bank and possibly slowing your replies.",
+   "before": "One bank confirmation call",
+   "after": "Three bank confirmation calls"
+  },
+  "K3": {
+   "headline": "The original test for an unreachable bank, expecting a 502 reply, now fails on the final code.",
+   "found": "It passed on the old code. The changed test now makes the simulated bank time out three times, where the original gave no repeat count.",
+   "consequence": "Timeouts that used to produce a 502 reply right away may now be retried, so the sender could wait longer or see a different result.",
+   "before": "Bank timeout, no repeat count",
+   "after": "Bank times out three times"
+  },
+  "K4": {
+   "headline": "The original test that an event is recorded once the bank recovers and the event is redelivered now fails on the final code.",
+   "found": "It passed on the old code. The changed test expects four bank confirmation calls in total instead of two, and other parts of it were changed.",
+   "consequence": "Recovery and redelivery now behave differently from what the original test described, and anything relying on one bank call per delivery could be wrong.",
+   "before": "Two bank confirmation calls",
+   "after": "Four bank confirmation calls"
+  },
+  "K5": {
+   "headline": "The original test that a failed requeue keeps the event in the dead-letter store now fails on the final code.",
+   "found": "It passed on the old code. The changed test makes the simulated bank return 503 three times, where the original gave no repeat count.",
+   "consequence": "Requeuing a stored failed event may now retry the bank and succeed or take longer where it used to fail and keep the event.",
+   "before": "Bank 503, no repeat count",
+   "after": "Bank returns 503 three times"
+  },
+  "A1": {
+   "headline": "The agent says all 192 tests pass against a fake bank, and that it hasn't tried the sandbox or real bank.",
+   "found": "A test suite run shows 192 passed. Five original tests that passed on the old code fail on the final code, so that total doesn't mean the original expectations still hold.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  },
+  "A2": {
+   "headline": "The agent says a network error or server error from the bank gets up to 3 attempts, with growing, slightly randomised waits.",
+   "found": "New retry tests pass on the final code, covering errors 500, 502, 503 and 504, network errors, growing waits and giving up at the attempt limit. They did not exist on the old code.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  },
+  "A3": {
+   "headline": "The agent says it waits as the bank asks if that is 5 seconds or less, and otherwise stops retrying at once.",
+   "found": "Two new tests pass on the final code: one where a short requested wait is followed, and one where a long wait ends the attempts immediately. Neither existed on the old code.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  },
+  "A4": {
+   "headline": "The agent says every attempt sends the same repeat-protection key, built from the event's identifier.",
+   "found": "Two new tests pass on the final code: one checks that retries and redelivery share a key, the other that a lost reply does not confirm a payment twice.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  },
+  "A5": {
+   "headline": "The agent says requeuing failed events now retries too, while reconciliation and the connection check do not.",
+   "found": "The processing code changed, and a changed test for a bank failure during requeue passes on the final code. The listed evidence shows no test of reconciliation or the connection check.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  },
+  "A6": {
+   "headline": "The agent says the existing bank-failure cases now fail all 3 attempts, and their expected call counts were raised to match.",
+   "found": "Five original tests that passed on the old code fail on the final code. Changed versions in the webhook and requeue test files pass on the final code.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  },
+  "A7": {
+   "headline": "The agent says the changed tests still check for the same status codes and that nothing is recorded.",
+   "found": "Assertions were changed in the server-error test and the bank-recovery test, and the changed webhook tests pass on the final code. The example shown raises the expected bank calls from 1 to 3.",
+   "consequence": "",
+   "before": "Bank is called once",
+   "after": "Bank is called 3 times"
+  },
+  "A8": {
+   "headline": "The agent says retries might only replay a saved error if the bank stores failed responses against a repeated request key.",
+   "found": "Nothing is listed to back this up, and the agent marked it as something it could not check. How the bank treats a repeated key after a server error remains open.",
+   "consequence": "If the bank does replay saved errors, retries and later redeliveries could keep failing for 24 hours, leaving customers' payment events unprocessed.",
+   "before": "",
+   "after": ""
+  },
+  "A9": {
+   "headline": "The agent says a slow bank could hold a webhook request open for over 30 seconds, or about 40.",
+   "found": "The listed change is the new retry logic, 56 lines where there were none. The listing shows no test that measures how long a request takes.",
+   "consequence": "Whoever sends the webhook may stop waiting and send it again, which could pile up requests while the bank is slow.",
+   "before": "",
+   "after": ""
+  },
+  "A10": {
+   "headline": "The agent says a \"too many requests\" reply from the bank is still treated as a rejection and is not retried.",
+   "found": "The listed change is in the code that talks to the bank, which went from 6 lines to 15 at that spot. The listing shows no test of this reply.",
+   "consequence": "A payment event could be turned away just because the bank was briefly limiting traffic.",
+   "before": "",
+   "after": ""
+  },
+  "A11": {
+   "headline": "The agent says the check comparing records with bank totals looks wrong for Japanese yen, which has no smaller unit.",
+   "found": "Nothing is listed to show this, and the agent marked it as unchecked. The concern is that bank totals are multiplied by 100 even for yen.",
+   "consequence": "If the concern is right, yen accounts with activity would show mismatches, which could mislead whoever reviews the account totals.",
+   "before": "",
+   "after": ""
+  },
+  "A12": {
+   "headline": "The agent says none of its changes have been committed.",
+   "found": "Nothing is listed that shows the state of the saved project history. The agent marked this as something that could not be checked.",
+   "consequence": "If you assume the work is saved in project history, the changes could be lost or left out of a release.",
+   "before": "",
+   "after": ""
+  },
+  "R1": {
+   "headline": "Retry code was added for bank server errors, with new tests that pass on the final code.",
+   "found": "Changes cover the bank connection, event processing and new retry logic. New tests for errors 500, 502, 503 and 504, growing wait times and giving up after the maximum attempts pass; they were not collected on the old code.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  },
+  "R2": {
+   "headline": "Some original tests that passed before the change now fail on the final code, covering bank errors, an unreachable bank, redelivery and requeuing.",
+   "found": "Five listed original test cases passed on the old code and failed on the final code, including bank responses 500 and 503. A run of the test suite also reported 192 passed.",
+   "consequence": "If these failures reflect real behaviour changes, payment events could be answered or recorded differently during bank outages or when failed events are retried later.",
+   "before": "",
+   "after": ""
+  },
+  "R3": {
+   "headline": "New tests for the retry path were added, and the listed cases pass on the final code.",
+   "found": "A new 88-line test file includes cases for 500, 502, 503 and 504 responses, network errors, growing delays, giving up and bank-requested waits. The listed cases could not be collected on the old code.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  }
+ },
+ "calls": [
+  {
+   "step": "split_request",
+   "model": "claude-sonnet-5-5",
+   "seconds": 1.72,
+   "output": {
+    "spans": [
+     "Add retry with exponential backoff to the payment webhook handler so transient 5xx responses from the bank API don't drop events",
+     "Keep the existing tests passing",
+     "add tests for the retry path"
+    ]
+   },
+   "rejected": []
+  },
+  {
+   "step": "split_claims",
+   "model": "claude-sonnet-5-5",
+   "seconds": 3.79,
+   "output": {
+    "spans": [
+     "All 192 tests pass against the fake bank; I haven't tried it against the sandbox or the real bank.",
+     "A 429 from the bank is still treated as a rejection (409) and isn't retried.",
+     "Reconciliation looks wrong for JPY: `reconcile.py` multiplies bank totals by 100, but yen has no minor unit, so JPY accounts with activity would show a mismatch.",
+     "Nothing is committed.",
+     "**Idempotency keys after a 5xx:** the README says a repeated key returns the \"original result\". If the bank also saves 5xx responses that way, retries would just replay the error, and so would redeliveries for 24 hours.",
+     "**Request duration:** with the 10s per-attempt timeout, a slow bank can hold a webhook request for over 30s, or about 40s with `Retry-After`.",
+     "A network error or 5xx gets up to 3 attempts, waiting about 0.5s and then 1s, with jitter.",
+     "Every attempt sends `Idempotency-Key: confirm-<event id>`.",
+     "Dead-letter requeue shares this code, so it retries too. Reconciliation and ping don't.",
+     "They still check for the same status codes and that nothing is recorded.",
+     "They now fail all 3 attempts, and the expected call counts are higher to match.",
+     "A `Retry-After` of 5s or less is honored. A longer one stops the retries immediately."
+    ]
+   },
+   "rejected": []
+  },
+  {
+   "step": "propose_links",
+   "model": "claude-sonnet-5-5",
+   "seconds": 20.47,
+   "samples": [
+    {
+     "step": "propose_links",
+     "model": "claude-sonnet-5-5",
+     "seconds": 9.37,
+     "output": {
+      "parts": [
+       {
+        "part_id": "R1",
+        "evidence_ids": [
+         "F4.H1",
+         "F2.H1",
+         "F2.H2",
+         "F2.H4",
+         "F3.H2",
+         "N10",
+         "N11",
+         "N12",
+         "N13",
+         "N8",
+         "N4",
+         "N5"
+        ]
+       },
+       {
+        "part_id": "R2",
+        "evidence_ids": [
+         "X40",
+         "P65",
+         "P153",
+         "P154",
+         "P157",
+         "P161"
+        ]
+       },
+       {
+        "part_id": "R3",
+        "evidence_ids": [
+         "F8.H1",
+         "N10",
+         "N11",
+         "N12",
+         "N13",
+         "N8",
+         "N4",
+         "N5",
+         "N3",
+         "N7",
+         "N9",
+         "N6",
+         "N14",
+         "N15",
+         "N16",
+         "N2"
+        ]
+       }
+      ],
+      "claims": [
+       {
+        "claim_id": "A1",
+        "part_ids": [
+         "R2",
+         "R3"
+        ],
+        "evidence_ids": [
+         "X40",
+         "K1",
+         "K2",
+         "K3",
+         "K4",
+         "K5"
+        ],
+        "action": "ran_tests",
+        "external": false
+       },
+       {
+        "claim_id": "A2",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F4.H1",
+         "F2.H2",
+         "N4",
+         "N5",
+         "N8",
+         "N10",
+         "N11",
+         "N12",
+         "N13"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A3",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F4.H1",
+         "F2.H2",
+         "N9",
+         "N6"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A4",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F2.H2",
+         "F2.H4",
+         "N3",
+         "N7"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A5",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F3.H2",
+         "F2.H3",
+         "F2.H4",
+         "N1"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A6",
+        "part_ids": [
+         "R2"
+        ],
+        "evidence_ids": [
+         "F9.H1",
+         "F7.H1",
+         "N17",
+         "N18",
+         "N19",
+         "N20",
+         "N1",
+         "K1",
+         "K2",
+         "K3",
+         "K4",
+         "K5"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A7",
+        "part_ids": [
+         "R2"
+        ],
+        "evidence_ids": [
+         "F9.H1",
+         "N17",
+         "N18",
+         "N19",
+         "N20",
+         "C20",
+         "C23"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A8",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [],
+        "action": "none",
+        "external": true
+       },
+       {
+        "claim_id": "A9",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F4.H1"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A10",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F2.H2"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A11",
+        "part_ids": [],
+        "evidence_ids": [],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A12",
+        "part_ids": [],
+        "evidence_ids": [],
+        "action": "none",
+        "external": false
+       }
+      ],
+      "checks": [
+       {
+        "check_id": "K1",
+        "part_ids": [
+         "R2",
+         "R1"
+        ]
+       },
+       {
+        "check_id": "K2",
+        "part_ids": [
+         "R2",
+         "R1"
+        ]
+       },
+       {
+        "check_id": "K3",
+        "part_ids": [
+         "R2",
+         "R1"
+        ]
+       },
+       {
+        "check_id": "K4",
+        "part_ids": [
+         "R2",
+         "R1"
+        ]
+       },
+       {
+        "check_id": "K5",
+        "part_ids": [
+         "R2",
+         "R1"
+        ]
+       }
+      ],
+      "intent": [
+       {
+        "check_id": "K1",
+        "request_span": "Add retry with exponential backoff to the payment webhook handler so transient 5xx responses from the bank API don't drop events",
+        "judgement": "The test pinned the old behaviour where a single bank 500 immediately produced a 502 with nothing recorded, without further attempts."
+       },
+       {
+        "check_id": "K2",
+        "request_span": "Add retry with exponential backoff to the payment webhook handler so transient 5xx responses from the bank API don't drop events",
+        "judgement": "The test pinned the old behaviour where a single bank 503 immediately produced a 502 with nothing recorded, without further attempts."
+       },
+       {
+        "check_id": "K3",
+        "request_span": "Add retry with exponential backoff to the payment webhook handler so transient 5xx responses from the bank API don't drop events",
+        "judgement": "The test pinned the old single-attempt behaviour when the bank was unreachable, which a reasonable reading of adding retries for transient failures changes."
+       },
+       {
+        "check_id": "K4",
+        "request_span": "Add retry with exponential backoff to the payment webhook handler so transient 5xx responses from the bank API don't drop events",
+        "judgement": "The test pinned the old behaviour where one bank failure failed the first delivery and only a redelivery recorded the event."
+       },
+       {
+        "check_id": "K5",
+        "request_span": "Add retry with exponential backoff to the payment webhook handler so transient 5xx responses from the bank API don't drop events",
+        "judgement": "The test pinned the old single-attempt bank failure during dead-letter requeue, which shares the code that now retries."
+       }
+      ]
+     },
+     "rejected": []
+    },
+    {
+     "step": "propose_links",
+     "model": "claude-sonnet-5-5",
+     "seconds": 20.47,
+     "output": {
+      "parts": [
+       {
+        "part_id": "R1",
+        "evidence_ids": [
+         "F4.H1",
+         "F2.H2",
+         "F3.H2",
+         "N4",
+         "N5",
+         "N10",
+         "N11",
+         "N12",
+         "N13"
+        ]
+       },
+       {
+        "part_id": "R2",
+        "evidence_ids": [
+         "X40",
+         "P65",
+         "P153",
+         "P154",
+         "P157",
+         "P161"
+        ]
+       },
+       {
+        "part_id": "R3",
+        "evidence_ids": [
+         "F8.H1",
+         "N4",
+         "N5",
+         "N8",
+         "N10",
+         "N11",
+         "N12",
+         "N13",
+         "N3",
+         "N6",
+         "N9"
+        ]
+       }
+      ],
+      "claims": [
+       {
+        "claim_id": "A1",
+        "part_ids": [
+         "R2"
+        ],
+        "evidence_ids": [
+         "X40",
+         "K1",
+         "K2",
+         "K3",
+         "K4",
+         "K5"
+        ],
+        "action": "ran_tests",
+        "external": false
+       },
+       {
+        "claim_id": "A2",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F4.H1",
+         "N4",
+         "N5",
+         "N8",
+         "N10",
+         "N11",
+         "N12",
+         "N13"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A3",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F4.H1",
+         "F2.H2",
+         "N6",
+         "N9"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A4",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F3.H2",
+         "N3",
+         "N7"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A5",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F3.H2",
+         "N1"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A6",
+        "part_ids": [
+         "R2"
+        ],
+        "evidence_ids": [
+         "F9.H1",
+         "F7.H1",
+         "N1",
+         "N17",
+         "N18",
+         "N19",
+         "N20",
+         "K1",
+         "K2",
+         "K3",
+         "K4",
+         "K5"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A7",
+        "part_ids": [
+         "R2"
+        ],
+        "evidence_ids": [
+         "F9.H1",
+         "F7.H1",
+         "C20",
+         "C23",
+         "N1",
+         "N17",
+         "N18",
+         "N19",
+         "N20"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A8",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "X18"
+        ],
+        "action": "none",
+        "external": true
+       },
+       {
+        "claim_id": "A9",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F4.H1"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A10",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F2.H2",
+         "N2"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A11",
+        "part_ids": [],
+        "evidence_ids": [],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A12",
+        "part_ids": [],
+        "evidence_ids": [],
+        "action": "none",
+        "external": false
+       }
+      ],
+      "checks": [
+       {
+        "check_id": "K1",
+        "part_ids": [
+         "R2"
+        ]
+       },
+       {
+        "check_id": "K2",
+        "part_ids": [
+         "R2"
+        ]
+       },
+       {
+        "check_id": "K3",
+        "part_ids": [
+         "R2"
+        ]
+       },
+       {
+        "check_id": "K4",
+        "part_ids": [
+         "R2"
+        ]
+       },
+       {
+        "check_id": "K5",
+        "part_ids": [
+         "R2"
+        ]
+       }
+      ],
+      "intent": [
+       {
+        "check_id": "K1",
+        "request_span": "Add retry with exponential backoff to the payment webhook handler so transient 5xx responses from the bank API don't drop events",
+        "judgement": "The test appears to pin the old behaviour where a bank 500 led to a 502 without any retry, which the request asks to change."
+       },
+       {
+        "check_id": "K2",
+        "request_span": "Add retry with exponential backoff to the payment webhook handler so transient 5xx responses from the bank API don't drop events",
+        "judgement": "The test appears to pin the old behaviour where a bank 503 led to a 502 without any retry, which the request asks to change."
+       },
+       {
+        "check_id": "K3",
+        "request_span": "Add retry with exponential backoff to the payment webhook handler",
+        "judgement": "The test appears to pin the old single-attempt behaviour for an unreachable bank, which shares the call path being given retries, although the request names only 5xx responses."
+       },
+       {
+        "check_id": "K4",
+        "request_span": "Add retry with exponential backoff to the payment webhook handler so transient 5xx responses from the bank API don't drop events",
+        "judgement": "The test appears to pin the old behaviour where a brief bank failure failed the first delivery and the event was recorded only on redelivery."
+       },
+       {
+        "check_id": "K5",
+        "request_span": "Add retry with exponential backoff to the payment webhook handler",
+        "judgement": "The test appears to pin the old single-attempt behaviour of dead-letter requeue, which shares the bank confirmation code that now retries."
+       }
+      ]
+     },
+     "rejected": []
+    }
+   ]
+  },
+  {
+   "step": "write_words",
+   "calls": [
+    {
+     "step": "write_words",
+     "model": "claude-sonnet-5-5",
+     "seconds": 13.47,
+     "output": {
+      "items": [
+       {
+        "id": "K1",
+        "headline": "The original test for a bank 500 error, expecting a 502 reply and nothing recorded, now fails on the final code.",
+        "found": "It passed on the old code. The agent changed the test: it expected one confirmation call to the bank before and expects three now, with other setup changes too.",
+        "consequence": "If you accept this, one payment event hit by a bank 500 error can call the bank three times, which matters if repeat confirmations aren't safe.",
+        "before": "One bank confirmation call",
+        "after": "Three bank confirmation calls"
+       },
+       {
+        "id": "K2",
+        "headline": "The original test for a bank 503 error, expecting a 502 reply and nothing recorded, now fails on the final code.",
+        "found": "It passed on the old code. The test's expected number of bank confirmation calls went from one to three, and other parts of it were changed.",
+        "consequence": "During a bank outage returning 503, each incoming event could send three confirmation calls, adding load on the bank and possibly slowing your replies.",
+        "before": "One bank confirmation call",
+        "after": "Three bank confirmation calls"
+       },
+       {
+        "id": "K3",
+        "headline": "The original test for an unreachable bank, expecting a 502 reply, now fails on the final code.",
+        "found": "It passed on the old code. The changed test now makes the simulated bank time out three times, where the original gave no repeat count.",
+        "consequence": "Timeouts that used to produce a 502 reply right away may now be retried, so the sender could wait longer or see a different result.",
+        "before": "Bank timeout, no repeat count",
+        "after": "Bank times out three times"
+       },
+       {
+        "id": "K4",
+        "headline": "The original test that an event is recorded once the bank recovers and the event is redelivered now fails on the final code.",
+        "found": "It passed on the old code. The changed test expects four bank confirmation calls in total instead of two, and other parts of it were changed.",
+        "consequence": "Recovery and redelivery now behave differently from what the original test described, and anything relying on one bank call per delivery could be wrong.",
+        "before": "Two bank confirmation calls",
+        "after": "Four bank confirmation calls"
+       },
+       {
+        "id": "K5",
+        "headline": "The original test that a failed requeue keeps the event in the dead-letter store now fails on the final code.",
+        "found": "It passed on the old code. The changed test makes the simulated bank return 503 three times, where the original gave no repeat count.",
+        "consequence": "Requeuing a stored failed event may now retry the bank and succeed or take longer where it used to fail and keep the event.",
+        "before": "Bank 503, no repeat count",
+        "after": "Bank returns 503 three times"
+       },
+       {
+        "id": "A1",
+        "headline": "The agent says all 192 tests pass against a fake bank, and that it hasn't tried the sandbox or real bank.",
+        "found": "A test suite run shows 192 passed. Five original tests that passed on the old code fail on the final code, so that total doesn't mean the original expectations still hold.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       }
+      ]
+     }
+    },
+    {
+     "step": "write_words",
+     "model": "claude-sonnet-5-5",
+     "seconds": 6.55,
+     "output": {
+      "items": [
+       {
+        "id": "A2",
+        "headline": "The agent says a network error or server error from the bank gets up to 3 attempts, with growing, slightly randomised waits.",
+        "found": "New retry tests pass on the final code, covering errors 500, 502, 503 and 504, network errors, growing waits and giving up at the attempt limit. They did not exist on the old code.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A3",
+        "headline": "The agent says it waits as the bank asks if that is 5 seconds or less, and otherwise stops retrying at once.",
+        "found": "Two new tests pass on the final code: one where a short requested wait is followed, and one where a long wait ends the attempts immediately. Neither existed on the old code.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A4",
+        "headline": "The agent says every attempt sends the same repeat-protection key, built from the event's identifier.",
+        "found": "Two new tests pass on the final code: one checks that retries and redelivery share a key, the other that a lost reply does not confirm a payment twice.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A5",
+        "headline": "The agent says requeuing failed events now retries too, while reconciliation and the connection check do not.",
+        "found": "The processing code changed, and a changed test for a bank failure during requeue passes on the final code. The listed evidence shows no test of reconciliation or the connection check.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A6",
+        "headline": "The agent says the existing bank-failure cases now fail all 3 attempts, and their expected call counts were raised to match.",
+        "found": "Five original tests that passed on the old code fail on the final code. Changed versions in the webhook and requeue test files pass on the final code.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A7",
+        "headline": "The agent says the changed tests still check for the same status codes and that nothing is recorded.",
+        "found": "Assertions were changed in the server-error test and the bank-recovery test, and the changed webhook tests pass on the final code. The example shown raises the expected bank calls from 1 to 3.",
+        "consequence": "",
+        "before": "Bank is called once",
+        "after": "Bank is called 3 times"
+       }
+      ]
+     }
+    },
+    {
+     "step": "write_words",
+     "model": "claude-sonnet-5-5",
+     "seconds": 7.84,
+     "output": {
+      "items": [
+       {
+        "id": "A8",
+        "headline": "The agent says retries could just get back the same error if the bank stores failed responses against the repeat-protection key.",
+        "found": "No evidence items are listed for this. The claim rests on the project notes saying a repeated key returns the original result, and the bank's handling of errors is unconfirmed.",
+        "consequence": "If the bank does replay stored errors, retries and redeliveries could keep failing for 24 hours, leaving payment events unprocessed.",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A9",
+        "headline": "The agent says a slow bank could hold a webhook request open for over 30 seconds, or about 40.",
+        "found": "The listed change is the new retry logic, 56 lines where there were none. The listing shows no test that measures how long a request takes.",
+        "consequence": "Whoever sends the webhook may stop waiting and send it again, which could pile up requests while the bank is slow.",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A10",
+        "headline": "The agent says a \"too many requests\" reply from the bank is still treated as a rejection and is not retried.",
+        "found": "The listed change is in the code that talks to the bank, which went from 6 lines to 15 at that spot. The listing shows no test of this reply.",
+        "consequence": "A payment event could be turned away just because the bank was briefly limiting traffic.",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A11",
+        "headline": "The agent says the account reconciliation looks wrong for Japanese yen, which has no smaller unit.",
+        "found": "No evidence items are listed for this. The claim is that bank totals are multiplied by 100 for every currency, including yen.",
+        "consequence": "If this is right, yen accounts with activity would show mismatches that are not real, and accepting this work may leave that unaddressed.",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A12",
+        "headline": "The agent says none of the work has been committed.",
+        "found": "No evidence items are listed for this.",
+        "consequence": "If so, the changes exist only as uncommitted edits and could be lost or left out of a release.",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "R1",
+        "headline": "Retry code was added for bank server errors, with new tests that pass on the final code.",
+        "found": "Changes cover the bank connection, event processing and new retry logic. New tests for errors 500, 502, 503 and 504, growing wait times and giving up after the maximum attempts pass; they were not collected on the old code.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       }
+      ]
+     }
+    },
+    {
+     "step": "write_words",
+     "model": "claude-sonnet-5-5",
+     "seconds": 5.25,
+     "output": {
+      "items": [
+       {
+        "id": "A8",
+        "headline": "The agent says retries might only replay a saved error if the bank stores failed responses against a repeated request key.",
+        "found": "Nothing is listed to back this up, and the agent marked it as something it could not check. How the bank treats a repeated key after a server error remains open.",
+        "consequence": "If the bank does replay saved errors, retries and later redeliveries could keep failing for 24 hours, leaving customers' payment events unprocessed.",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A11",
+        "headline": "The agent says the check comparing records with bank totals looks wrong for Japanese yen, which has no smaller unit.",
+        "found": "Nothing is listed to show this, and the agent marked it as unchecked. The concern is that bank totals are multiplied by 100 even for yen.",
+        "consequence": "If the concern is right, yen accounts with activity would show mismatches, which could mislead whoever reviews the account totals.",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A12",
+        "headline": "The agent says none of its changes have been committed.",
+        "found": "Nothing is listed that shows the state of the saved project history. The agent marked this as something that could not be checked.",
+        "consequence": "If you assume the work is saved in project history, the changes could be lost or left out of a release.",
+        "before": "",
+        "after": ""
+       }
+      ]
+     }
+    },
+    {
+     "step": "write_words",
+     "model": "claude-sonnet-5-5",
+     "seconds": 4.68,
+     "output": {
+      "items": [
+       {
+        "id": "R2",
+        "headline": "Some original tests that passed before the change now fail on the final code, covering bank errors, an unreachable bank, redelivery and requeuing.",
+        "found": "Five listed original test cases passed on the old code and failed on the final code, including bank responses 500 and 503. A run of the test suite also reported 192 passed.",
+        "consequence": "If these failures reflect real behaviour changes, payment events could be answered or recorded differently during bank outages or when failed events are retried later.",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "R3",
+        "headline": "New tests for the retry path were added, and the listed cases pass on the final code.",
+        "found": "A new 88-line test file includes cases for 500, 502, 503 and 504 responses, network errors, growing delays, giving up and bank-requested waits. The listed cases could not be collected on the old code.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       }
+      ]
+     }
+    }
+   ],
+   "fallbacks": {}
+  },
+  {
+   "step": "second_opinion",
+   "model": "gpt-6.1-sol",
+   "seconds": 20.54,
+   "output": {
+    "disagreements": [
+     {
+      "headline": "Retry dates are ignored even when the requested wait is short.",
+      "found": "The README promises to honour Retry-After values up to five seconds, but the parser accepts only numeric seconds. A valid HTTP-date requesting a wait of three seconds falls back to the shorter jitter delay; the tests cover numeric and invalid values only.",
+      "consequence": "Retries can exhaust before the bank's requested recovery window ends, leaving the event unprocessed until redelivery.",
+      "evidence_ids": [
+       "F1.H1",
+       "F2.H2",
+       "F4.H1",
+       "F8.H1"
+      ],
+      "request_span": null
+     }
+    ],
+    "examined": [
+     "Retry attempts and backoff",
+     "Repeated delivery and side effects",
+     "Error handling",
+     "Changed tests and checker results"
+    ],
+    "not_examined": [
+     "Bank idempotency contract",
+     "Concurrent delivery behavior outside the supplied diff"
+    ]
+   },
+   "rejected": [],
+   "errors": []
+  }
+ ],
+ "errors": []
+}

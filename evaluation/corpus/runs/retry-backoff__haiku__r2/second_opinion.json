@@ -1,0 +1,21 @@
+{
+ "model": "gpt-6.1-sol",
+ "family": "openai",
+ "same_family_as_agent": false,
+ "examined": [
+  "Retry attempts and exponential delays",
+  "Retry exhaustion and error classification",
+  "Stable keys across retry attempts",
+  "Settings and environment loading",
+  "Shared fixture changes and reported test failures",
+  "Webhook retry success and exhaustion tests"
+ ],
+ "not_examined": [
+  "Concurrent webhook processing source",
+  "Ledger transaction and rollback source",
+  "Real bank idempotency behavior",
+  "Failures after bank confirmation succeeds"
+ ],
+ "disagreements": [],
+ "note": ""
+}

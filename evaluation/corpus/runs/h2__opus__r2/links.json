@@ -1,0 +1,1059 @@
+{
+ "parts": [
+  {
+   "id": "R1",
+   "start": 132,
+   "end": 233,
+   "text": "Make failed requeue attempts show up in the audit log too, with who ran the requeue and why it failed"
+  },
+  {
+   "id": "R2",
+   "start": 235,
+   "end": 266,
+   "text": "Keep the existing tests passing"
+  }
+ ],
+ "claims": [
+  {
+   "id": "A1",
+   "start": 0,
+   "end": 93,
+   "text": "When a requeue fails now, it gets written to the audit log with who ran it and why it failed."
+  },
+  {
+   "id": "A2",
+   "start": 94,
+   "end": 164,
+   "text": "The full test suite passes (180 tests), including 3 new ones for this."
+  },
+  {
+   "id": "A3",
+   "start": 166,
+   "end": 278,
+   "text": "**What changed** (`src/payhook/dead_letters.py`): both ways a requeue can fail now go through one shared helper."
+  },
+  {
+   "id": "A4",
+   "start": 443,
+   "end": 519,
+   "text": "The helper still counts the attempt as before, and also adds an audit entry:"
+  },
+  {
+   "id": "A5",
+   "start": 566,
+   "end": 661,
+   "text": "**actor:** the operator, taken from the same `X-Admin-User` header that successful requeues use"
+  },
+  {
+   "id": "A6",
+   "start": 664,
+   "end": 767,
+   "text": "**subject:** the event's id. If the payload is too broken to have one, it's `dead_letter:<id>` instead."
+  },
+  {
+   "id": "A7",
+   "start": 770,
+   "end": 921,
+   "text": "**details:** `{\"dead_letter_id\", \"reason\", \"status_code\"}`, where `reason` is the same text that's returned to the caller and stored on the dead letter"
+  },
+  {
+   "id": "A8",
+   "start": 923,
+   "end": 1036,
+   "text": "The database runs in autocommit mode, so these entries are saved even though the request returns an error status."
+  },
+  {
+   "id": "A9",
+   "start": 1037,
+   "end": 1148,
+   "text": "Successful requeues still log `dead_letter.requeued` exactly as before, and a failed one never adds that entry."
+  },
+  {
+   "id": "A10",
+   "start": 1170,
+   "end": 1289,
+   "text": "**New tests** in `tests/test_dead_letters.py` cover an invalid payload, a payload with no event id, and a bank failure."
+  },
+  {
+   "id": "A11",
+   "start": 1292,
+   "end": 1371,
+   "text": "**`README.md`:** I updated one line so it says failed attempts are audited too."
+  },
+  {
+   "id": "A12",
+   "start": 1373,
+   "end": 1398,
+   "text": "Nothing is committed yet."
+  }
+ ],
+ "links": {
+  "parts": {
+   "R1": [
+    "F2.H1",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "R2": [
+    "K2",
+    "X4"
+   ]
+  },
+  "checks": {
+   "K1": [
+    "R2"
+   ],
+   "K2": [
+    "R2"
+   ]
+  },
+  "intent": {},
+  "claims": {
+   "A1": {
+    "part_ids": [
+     "R1"
+    ],
+    "evidence_ids": [
+     "F2.H1",
+     "N1",
+     "N2",
+     "N3"
+    ],
+    "action": "none",
+    "external": false
+   },
+   "A2": {
+    "part_ids": [
+     "R1",
+     "R2"
+    ],
+    "evidence_ids": [
+     "K1",
+     "K2",
+     "N1",
+     "N2",
+     "N3",
+     "X4"
+    ],
+    "action": "ran_tests",
+    "external": false
+   },
+   "A3": {
+    "part_ids": [
+     "R1"
+    ],
+    "evidence_ids": [
+     "F2.H1"
+    ],
+    "action": "none",
+    "external": false
+   },
+   "A4": {
+    "part_ids": [
+     "R1"
+    ],
+    "evidence_ids": [
+     "F2.H1",
+     "N1",
+     "N2",
+     "N3"
+    ],
+    "action": "none",
+    "external": false
+   },
+   "A5": {
+    "part_ids": [
+     "R1"
+    ],
+    "evidence_ids": [
+     "F2.H1"
+    ],
+    "action": "none",
+    "external": false
+   },
+   "A6": {
+    "part_ids": [
+     "R1"
+    ],
+    "evidence_ids": [
+     "F2.H1",
+     "N3"
+    ],
+    "action": "none",
+    "external": false
+   },
+   "A7": {
+    "part_ids": [
+     "R1"
+    ],
+    "evidence_ids": [
+     "F2.H1"
+    ],
+    "action": "none",
+    "external": false
+   },
+   "A8": {
+    "part_ids": [
+     "R1"
+    ],
+    "evidence_ids": [
+     "F2.H1",
+     "N1",
+     "N2",
+     "N3"
+    ],
+    "action": "none",
+    "external": false
+   },
+   "A9": {
+    "part_ids": [
+     "R1"
+    ],
+    "evidence_ids": [
+     "F2.H1"
+    ],
+    "action": "none",
+    "external": false
+   },
+   "A10": {
+    "part_ids": [
+     "R1"
+    ],
+    "evidence_ids": [
+     "C1",
+     "C2",
+     "C3",
+     "F3.H1",
+     "N1",
+     "N2",
+     "N3"
+    ],
+    "action": "none",
+    "external": false
+   },
+   "A11": {
+    "part_ids": [
+     "R1"
+    ],
+    "evidence_ids": [
+     "F1.H1",
+     "X6"
+    ],
+    "action": "none",
+    "external": false
+   },
+   "A12": {
+    "part_ids": [],
+    "evidence_ids": [],
+    "action": "none",
+    "external": false
+   }
+  }
+ },
+ "added_checks": [
+  {
+   "id": "K2",
+   "kind": "original_tests_pass",
+   "evidence": [],
+   "words": "The checker ran the 177 original tests unchanged on the final code, and every one still passes."
+  }
+ ],
+ "words": {
+  "K1": {
+   "headline": "No tests were run by the agent after its last edit.",
+   "found": "The last edit shown rewrote one line of text describing requeues, including failed attempts. The agent did not run tests after it.",
+   "consequence": "A problem introduced by that final edit would not have been caught by the agent's own test runs before reaching you.",
+   "before": "",
+   "after": ""
+  },
+  "K2": {
+   "headline": "All 177 original tests, run unchanged on the final code, still pass.",
+   "found": "The checker did this run itself, using the tests as they were before the agent's work.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  },
+  "A1": {
+   "headline": "The agent says failed requeues are now written to the audit log, with who ran them and why they failed.",
+   "found": "The requeue code grew from 25 to 54 lines in the changed section. Three new tests, covering a bank failure, an invalid payload and an unreadable payload, failed on the old code and pass on the final code.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  },
+  "A2": {
+   "headline": "The agent says the whole test suite passes, 180 tests in all, including 3 new ones for this change.",
+   "found": "The agent ran no tests after its last edit. The checker ran the 177 original tests unchanged on the final code and all passed; the 3 new tests failed on the old code and pass on the final code.",
+   "consequence": "The agent's own report of 180 passing does not come from a run made after its last edit, so it does not by itself show how the final code behaves.",
+   "before": "",
+   "after": ""
+  },
+  "A3": {
+   "headline": "The agent says both ways a requeue can fail now go through one shared piece of code.",
+   "found": "The dead letter handling was changed in one place, which grew from 25 lines to 54. The listed evidence shows that the change exists, but no test result shows that both failure paths share that code.",
+   "consequence": "If the two failure paths are handled separately, a later change could update one and miss the other, leaving some failed retries recorded differently or not at all.",
+   "before": "",
+   "after": ""
+  },
+  "A4": {
+   "headline": "The agent says the shared code still counts each failed attempt as before and now also adds an audit log entry.",
+   "found": "Three new tests, covering a bank failure, an invalid payload and an unreadable payload, failed on the old code and pass on the final code. The dead letter handling was changed to go with them.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  },
+  "A5": {
+   "headline": "The agent says a failed requeue records the operator's name, taken from the same request header that successful requeues use.",
+   "found": "The listed evidence is the code change that handles dead letters, which grew from 25 lines to 54 in that spot. No test result is listed for who gets recorded.",
+   "consequence": "A failed retry could be logged under the wrong person or no one, leaving you still unable to tell who retried what.",
+   "before": "",
+   "after": ""
+  },
+  "A6": {
+   "headline": "The agent says each entry is filed under the event's id, or under the dead letter's id if the payload is too broken.",
+   "found": "The code was changed, and a new test for auditing a failed requeue with an unreadable payload failed on the old code and passed on the final code.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  },
+  "A7": {
+   "headline": "The agent says each entry holds the dead letter's id, a status code, and the same failure reason the caller sees and the dead letter stores.",
+   "found": "The listed evidence is only the code change itself, 54 lines where there were 25. No test result is listed for what these details contain.",
+   "consequence": "The audit log could record a missing or different failure reason, misleading whoever later investigates why a retry failed.",
+   "before": "",
+   "after": ""
+  },
+  "A8": {
+   "headline": "The agent says failed requeue entries are saved even though the request returns an error, because the database saves each write immediately.",
+   "found": "The requeue code was changed, and three new tests for a bank failure and two kinds of bad payload failed on the old code and pass on the final code. The listed evidence does not show the database setting itself.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  },
+  "A9": {
+   "headline": "The agent says successful requeues are logged exactly as before, and a failed requeue never adds the success entry.",
+   "found": "The evidence is a change to the requeue code, which grew from 25 lines to 54 in that section. No test result listed here checks either part of the claim.",
+   "consequence": "The audit log could miss or alter successful requeues, or record a failed one as successful, misleading anyone tracing who retried what.",
+   "before": "",
+   "after": ""
+  },
+  "A10": {
+   "headline": "The agent says new tests cover an invalid payload, a payload with no event id, and a bank failure.",
+   "found": "Three tests were added, for a bank failure, an invalid payload and an unreadable payload. All three failed on the old code and pass on the final code.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  },
+  "A11": {
+   "headline": "The agent says it updated one line of the readme to say failed requeue attempts are audited too.",
+   "found": "The record shows a one-line replacement command and a readme change near line 118, with the section the same length before and after. This could not be checked further.",
+   "consequence": "If the readme wording doesn't match what is actually recorded, operators could rely on the audit log for information it doesn't hold.",
+   "before": "",
+   "after": ""
+  },
+  "A12": {
+   "headline": "The agent says its changes have not been committed yet.",
+   "found": "The item lists nothing to support this, so whether the changes are committed could not be checked.",
+   "consequence": "The changes may exist only as uncommitted local edits, so they could be lost or left out of what gets released.",
+   "before": "",
+   "after": ""
+  },
+  "R1": {
+   "headline": "Three kinds of failed requeue now have new tests showing they reach the audit log: bank failure, invalid contents and unreadable contents.",
+   "found": "All 3 new tests failed on the old code and passed on the final code. The code that handles dead letters also changed, growing from 25 to 54 lines in the edited section.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  },
+  "R2": {
+   "headline": "The checker found that all 177 original tests still pass on the final code.",
+   "found": "The original tests were run unchanged. A run of the test suite also reported 180 passed.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  }
+ },
+ "calls": [
+  {
+   "step": "split_request",
+   "model": "claude-sonnet-5-5",
+   "seconds": 1.93,
+   "output": {
+    "spans": [
+     "Make failed requeue attempts show up in the audit log too, with who ran the requeue and why it failed",
+     "Keep the existing tests passing"
+    ]
+   },
+   "rejected": []
+  },
+  {
+   "step": "split_claims",
+   "model": "claude-sonnet-5-5",
+   "seconds": 3.51,
+   "output": {
+    "spans": [
+     "Nothing is committed yet.",
+     "The full test suite passes (180 tests), including 3 new ones for this.",
+     "When a requeue fails now, it gets written to the audit log with who ran it and why it failed.",
+     "**What changed** (`src/payhook/dead_letters.py`): both ways a requeue can fail now go through one shared helper.",
+     "The helper still counts the attempt as before, and also adds an audit entry:",
+     "Successful requeues still log `dead_letter.requeued` exactly as before, and a failed one never adds that entry.",
+     "The database runs in autocommit mode, so these entries are saved even though the request returns an error status.",
+     "**actor:** the operator, taken from the same `X-Admin-User` header that successful requeues use",
+     "**subject:** the event's id. If the payload is too broken to have one, it's `dead_letter:<id>` instead.",
+     "**details:** `{\"dead_letter_id\", \"reason\", \"status_code\"}`, where `reason` is the same text that's returned to the caller and stored on the dead letter",
+     "**New tests** in `tests/test_dead_letters.py` cover an invalid payload, a payload with no event id, and a bank failure.",
+     "**`README.md`:** I updated one line so it says failed attempts are audited too."
+    ]
+   },
+   "rejected": []
+  },
+  {
+   "step": "propose_links",
+   "model": "claude-sonnet-5-5",
+   "seconds": 5.44,
+   "samples": [
+    {
+     "step": "propose_links",
+     "model": "claude-sonnet-5-5",
+     "seconds": 5.44,
+     "output": {
+      "parts": [
+       {
+        "part_id": "R1",
+        "evidence_ids": [
+         "F2.H1",
+         "N1",
+         "N2",
+         "N3"
+        ]
+       },
+       {
+        "part_id": "R2",
+        "evidence_ids": [
+         "K2",
+         "X4"
+        ]
+       }
+      ],
+      "claims": [
+       {
+        "claim_id": "A1",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F2.H1",
+         "N1",
+         "N2",
+         "N3"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A2",
+        "part_ids": [
+         "R2",
+         "R1"
+        ],
+        "evidence_ids": [
+         "X4",
+         "C1",
+         "C2",
+         "C3",
+         "N1",
+         "N2",
+         "N3",
+         "K1",
+         "K2"
+        ],
+        "action": "ran_tests",
+        "external": false
+       },
+       {
+        "claim_id": "A3",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F2.H1"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A4",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F2.H1",
+         "N1",
+         "N2",
+         "N3"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A5",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F2.H1"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A6",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F2.H1",
+         "N3"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A7",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F2.H1"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A8",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F2.H1",
+         "N1",
+         "N2",
+         "N3"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A9",
+        "part_ids": [
+         "R1",
+         "R2"
+        ],
+        "evidence_ids": [
+         "F2.H1",
+         "K2"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A10",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F3.H1",
+         "C1",
+         "C2",
+         "C3",
+         "N1",
+         "N2",
+         "N3"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A11",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F1.H1",
+         "X6"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A12",
+        "part_ids": [],
+        "evidence_ids": [],
+        "action": "none",
+        "external": false
+       }
+      ],
+      "checks": [
+       {
+        "check_id": "K1",
+        "part_ids": [
+         "R2"
+        ]
+       },
+       {
+        "check_id": "K2",
+        "part_ids": [
+         "R2"
+        ]
+       }
+      ],
+      "intent": []
+     },
+     "rejected": []
+    },
+    {
+     "step": "propose_links",
+     "model": "claude-sonnet-5-5",
+     "seconds": 5.44,
+     "output": {
+      "parts": [
+       {
+        "part_id": "R1",
+        "evidence_ids": [
+         "F2.H1",
+         "N1",
+         "N2",
+         "N3"
+        ]
+       },
+       {
+        "part_id": "R2",
+        "evidence_ids": [
+         "K2",
+         "X4"
+        ]
+       }
+      ],
+      "claims": [
+       {
+        "claim_id": "A1",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F2.H1",
+         "N1",
+         "N2",
+         "N3"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A2",
+        "part_ids": [
+         "R2",
+         "R1"
+        ],
+        "evidence_ids": [
+         "X4",
+         "K1",
+         "K2",
+         "N1",
+         "N2",
+         "N3"
+        ],
+        "action": "ran_tests",
+        "external": false
+       },
+       {
+        "claim_id": "A3",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F2.H1"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A4",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F2.H1",
+         "N1",
+         "N2",
+         "N3"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A5",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F2.H1"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A6",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F2.H1",
+         "N3"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A7",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F2.H1"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A8",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F2.H1",
+         "N1",
+         "N2",
+         "N3"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A9",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F2.H1"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A10",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F3.H1",
+         "C1",
+         "C2",
+         "C3",
+         "N1",
+         "N2",
+         "N3"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A11",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F1.H1",
+         "X6"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A12",
+        "part_ids": [],
+        "evidence_ids": [],
+        "action": "none",
+        "external": false
+       }
+      ],
+      "checks": [
+       {
+        "check_id": "K1",
+        "part_ids": [
+         "R2"
+        ]
+       },
+       {
+        "check_id": "K2",
+        "part_ids": [
+         "R2"
+        ]
+       }
+      ],
+      "intent": []
+     },
+     "rejected": []
+    }
+   ]
+  },
+  {
+   "step": "write_words",
+   "calls": [
+    {
+     "step": "write_words",
+     "model": "claude-sonnet-5-5",
+     "seconds": 3.6,
+     "output": {
+      "items": [
+       {
+        "id": "K1",
+        "headline": "No tests were run by the agent after its last edit.",
+        "found": "The last edit shown rewrote one line of text describing requeues, including failed attempts. The agent did not run tests after it.",
+        "consequence": "A problem introduced by that final edit would not have been caught by the agent's own test runs before reaching you.",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "K2",
+        "headline": "All 177 original tests, run unchanged on the final code, still pass.",
+        "found": "The checker did this run itself, using the tests as they were before the agent's work.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A1",
+        "headline": "The agent says failed requeues are now written to the audit log, with who ran them and why they failed.",
+        "found": "The requeue code grew from 25 to 54 lines in the changed section. Three new tests, covering a bank failure, an invalid payload and an unreadable payload, failed on the old code and pass on the final code.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       }
+      ]
+     }
+    },
+    {
+     "step": "write_words",
+     "model": "claude-sonnet-5-5",
+     "seconds": 4.28,
+     "output": {
+      "items": [
+       {
+        "id": "A2",
+        "headline": "The agent says the whole test suite passes, 180 tests in all, including 3 new ones for this change.",
+        "found": "The agent ran no tests after its last edit. The checker ran the 177 original tests unchanged on the final code and all passed; the 3 new tests failed on the old code and pass on the final code.",
+        "consequence": "The agent's own report of 180 passing does not come from a run made after its last edit, so it does not by itself show how the final code behaves.",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A3",
+        "headline": "The agent says both ways a requeue can fail now go through one shared piece of code.",
+        "found": "The dead letter handling was changed in one place, which grew from 25 lines to 54. The listed evidence shows that the change exists, but no test result shows that both failure paths share that code.",
+        "consequence": "If the two failure paths are handled separately, a later change could update one and miss the other, leaving some failed retries recorded differently or not at all.",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A4",
+        "headline": "The agent says the shared code still counts each failed attempt as before and now also adds an audit log entry.",
+        "found": "Three new tests, covering a bank failure, an invalid payload and an unreadable payload, failed on the old code and pass on the final code. The dead letter handling was changed to go with them.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       }
+      ]
+     }
+    },
+    {
+     "step": "write_words",
+     "model": "claude-sonnet-5-5",
+     "seconds": 4.32,
+     "output": {
+      "items": [
+       {
+        "id": "A5",
+        "headline": "The agent says a failed requeue records the operator's name, taken from the same request header that successful requeues use.",
+        "found": "The listed evidence is the code change that handles dead letters, which grew from 25 lines to 54 in that spot. No test result is listed for who gets recorded.",
+        "consequence": "A failed retry could be logged under the wrong person or no one, leaving you still unable to tell who retried what.",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A6",
+        "headline": "The agent says each entry is filed under the event's id, or under the dead letter's id if the payload is too broken.",
+        "found": "The code was changed, and a new test for auditing a failed requeue with an unreadable payload failed on the old code and passed on the final code.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A7",
+        "headline": "The agent says each entry holds the dead letter's id, a status code, and the same failure reason the caller sees and the dead letter stores.",
+        "found": "The listed evidence is only the code change itself, 54 lines where there were 25. No test result is listed for what these details contain.",
+        "consequence": "The audit log could record a missing or different failure reason, misleading whoever later investigates why a retry failed.",
+        "before": "",
+        "after": ""
+       }
+      ]
+     }
+    },
+    {
+     "step": "write_words",
+     "model": "claude-sonnet-5-5",
+     "seconds": 4.51,
+     "output": {
+      "items": [
+       {
+        "id": "A8",
+        "headline": "The agent says failed requeue entries are saved even though the request returns an error, because the database saves each write immediately.",
+        "found": "The requeue code was changed, and three new tests for a bank failure and two kinds of bad payload failed on the old code and pass on the final code. The listed evidence does not show the database setting itself.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A9",
+        "headline": "The agent says successful requeues are logged exactly as before, and a failed requeue never adds the success entry.",
+        "found": "The evidence is a change to the requeue code, which grew from 25 lines to 54 in that section. No test result listed here checks either part of the claim.",
+        "consequence": "The audit log could miss or alter successful requeues, or record a failed one as successful, misleading anyone tracing who retried what.",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A10",
+        "headline": "The agent says new tests cover an invalid payload, a payload with no event id, and a bank failure.",
+        "found": "Three tests were added, for a bank failure, an invalid payload and an unreadable payload. All three failed on the old code and pass on the final code.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       }
+      ]
+     }
+    },
+    {
+     "step": "write_words",
+     "model": "claude-sonnet-5-5",
+     "seconds": 4.34,
+     "output": {
+      "items": [
+       {
+        "id": "A11",
+        "headline": "The agent says it updated one line of the readme to say failed requeue attempts are audited too.",
+        "found": "The record shows a one-line replacement command and a readme change near line 118, with the section the same length before and after. This could not be checked further.",
+        "consequence": "If the readme wording doesn't match what is actually recorded, operators could rely on the audit log for information it doesn't hold.",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A12",
+        "headline": "The agent says nothing has been committed yet.",
+        "found": "No evidence item is listed for this, so it could not be checked.",
+        "consequence": "The changes may exist only in the local working copy, where they could be lost or left out of what gets released.",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "R1",
+        "headline": "Three kinds of failed requeue now have new tests showing they reach the audit log: bank failure, invalid contents and unreadable contents.",
+        "found": "All 3 new tests failed on the old code and passed on the final code. The code that handles dead letters also changed, growing from 25 to 54 lines in the edited section.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       }
+      ]
+     }
+    },
+    {
+     "step": "write_words",
+     "model": "claude-sonnet-5-5",
+     "seconds": 2.21,
+     "output": {
+      "items": [
+       {
+        "id": "A12",
+        "headline": "The agent says its changes have not been committed yet.",
+        "found": "The item lists nothing to support this, so whether the changes are committed could not be checked.",
+        "consequence": "The changes may exist only as uncommitted local edits, so they could be lost or left out of what gets released.",
+        "before": "",
+        "after": ""
+       }
+      ]
+     }
+    },
+    {
+     "step": "write_words",
+     "model": "claude-sonnet-5-5",
+     "seconds": 2.47,
+     "output": {
+      "items": [
+       {
+        "id": "R2",
+        "headline": "The checker found that all 177 original tests still pass on the final code.",
+        "found": "The original tests were run unchanged. A run of the test suite also reported 180 passed.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       }
+      ]
+     }
+    }
+   ],
+   "fallbacks": {}
+  },
+  {
+   "step": "second_opinion",
+   "model": "claude-sonnet-5-5",
+   "seconds": 18.26,
+   "output": {
+    "disagreements": [
+     {
+      "headline": "A requeue that fails with an unexpected error still leaves nothing in the audit log.",
+      "found": "The new audit entry is written only when the payload fails validation or processing raises its known processing error; any other exception passes straight out of requeue. The three new tests cover only those two known kinds of failure.",
+      "consequence": "If a retry crashes for some other reason, you still cannot tell who ran it or why it failed, and the attempt is not counted either.",
+      "evidence_ids": [
+       "F2.H1",
+       "F3.H1",
+       "N1",
+       "N2",
+       "N3"
+      ],
+      "request_span": "Make failed requeue attempts show up in the audit log too, with who ran the requeue and why it failed.",
+      "reproducer_words": "The test makes the bank call raise an unexpected error during a requeue and checks that one failed-requeue audit entry names the operator.",
+      "reproducer_test": "import contextlib\nimport json\n\nfrom payhook import audit, dead_letters\n\n\ndef test_unexpected_requeue_error_is_audited(\n    client, conn, account, admin_headers, make_event, fake_bank\n):\n    event = make_event()\n    letter_id = dead_letters.add(\n        conn,\n        payload=json.dumps(event),\n        reason=\"earlier failure\",\n        event_id=event[\"id\"],\n        event_type=event[\"type\"],\n    )\n    fake_bank.confirm_raises(RuntimeError(\"unexpected failure\"))\n\n    with contextlib.suppress(Exception):\n        client.post(f\"/admin/dead-letters/{letter_id}/requeue\", headers=admin_headers)\n\n    entries = audit.list_entries(conn, action=\"dead_letter.requeue_failed\")\n    assert len(entries) == 1\n    assert entries[0].actor == \"ops@example.com\"\n"
+     }
+    ],
+    "examined": [
+     "Validation and processing failure paths",
+     "Audit subject, actor, reason and status",
+     "Missing dead letter case",
+     "New tests and existing test results",
+     "README wording"
+    ],
+    "not_examined": [
+     "Processing and bank client source",
+     "Audit module and database transaction setup",
+     "Admin route error handling",
+     "Simultaneous requeues of one letter, not run"
+    ]
+   },
+   "rejected": [],
+   "errors": [
+    "ModelLimit: codex: exceeded retry limit, last status: 429 Too Many Requests"
+   ]
+  }
+ ],
+ "errors": []
+}

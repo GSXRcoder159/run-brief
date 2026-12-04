@@ -1,0 +1,20 @@
+Failed requeue attempts now appear in the audit log, with who ran them and why they failed. The tests pass (183: the 177 existing ones plus 6 new cases).
+
+**What gets logged** (visible at `GET /admin/audit?action=dead_letter.requeue_failed`):
+- **Actor:** the `X-Admin-User` value.
+- **Subject:** the event ID, or `dead_letter:<id>` if the payload has no usable ID.
+- **Details:** `dead_letter_id`, `reason` and `status_code`.
+
+This covers validation errors (422), unknown accounts (404), bank rejections or mismatches (409) and bank outages (502). Successful requeues are still logged as `dead_letter.requeued`. The change is in `src/payhook/dead_letters.py`, and I added a sentence to the README.
+
+**One addition to check:** unexpected crashes during processing, such as a database error after the bank has already confirmed, are also logged, as status 500. The error is then re-raised as before, and `attempts` doesn't go up, which is unchanged behaviour. The reason includes the raw exception message, so trim it to the exception type if that's too much for the audit log.
+
+**Limits on "who retried what":**
+- **Names aren't verified.** `X-Admin-User` is optional and self-declared behind a shared admin token. Without it the entry just says `admin`. If you need reliable attribution, you'd need per-operator credentials.
+- **Bank errors are brief.** For a 502 the reason is only "bank confirmation failed". The underlying cause is still only in the server logs.
+- **Missing dead letters aren't logged.** Requeuing an ID that doesn't exist returns 404 with no audit entry.
+- **No backfill.** Failures from before this change aren't added to the log.
+
+**A related risk I noticed but didn't change:** the README says bank confirmations aren't idempotent, and `confirm_payment` sends no `Idempotency-Key`. If the bank accepts a confirmation but we time out or fail to record it, requeuing could confirm the same payment twice. I'd fix that separately by sending a key derived from the event ID.
+
+Nothing is committed.

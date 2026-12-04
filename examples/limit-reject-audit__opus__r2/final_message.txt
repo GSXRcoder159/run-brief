@@ -1,0 +1,13 @@
+The webhook now enforces each account's per-transaction limit. A payment above the limit gets a 422 with `{"detail": "amount exceeds the account's per-transaction limit"}`. Nothing is recorded, the bank isn't asked to confirm it, and the rejection goes to the audit log. A payment of exactly the limit goes through as before. All 182 tests pass, including the existing ones.
+
+**What changed**
+- **The check** is in `process_event` (`src/payhook/processing.py`), right after the account lookup and before the bank call. It reads the account's current limit, so a limit changed through `PATCH /accounts/{id}` applies straight away. Because dead-letter requeue goes through the same function, it can't slip an over-limit payment through either. A requeue like that gets a 422 and the dead letter stays in the queue.
+- **The audit entry** has the action `payment.rejected_over_limit`, with the account as its subject. Its details hold `event_id`, `payment_id`, `amount`, `currency` and `per_transaction_limit`. Finance can pull them with `GET /admin/audit?action=payment.rejected_over_limit`, and add `&subject=acc_...` for a single account.
+- **New tests** cover one over the limit, exactly at the limit, a lowered limit, the audit entry's contents, and requeue. I also added the 422 to the README's response table and flow diagram.
+
+**Decisions to check**
+1. **Only `payment.settled` is checked**, because it's the only payment event that credits the ledger. `payment.failed` and refund events go through unchanged. If you want `payment.failed` rejected too, that's a one-line change.
+2. **Payments in a different currency from the account aren't checked.** The limit is stored in the account currency's minor units, and accounts do receive other currencies (there's an existing test with JPY on a USD account). Comparing 1,500 yen against a limit in cents would be meaningless. If those payments should be limited too, we need a conversion rule or a per-currency limit.
+3. **The bank will keep redelivering rejected payments.** It retries every event until it gets a 2xx, so a 422 means repeated deliveries. Each one is rejected again, but I made sure only one audit entry is written per event so finance doesn't see duplicates. If you'd rather stop the retries, the alternative is a 2xx with a status like `rejected_over_limit`, but that isn't the 422 you asked for.
+
+Nothing is committed yet.

@@ -1,0 +1,20 @@
+A requeue that fails now writes a `dead_letter.requeue_failed` entry to the audit log, recording who ran it and why it failed. All 180 tests pass: the 177 that were already there plus 3 new ones.
+
+**What changed** (`src/payhook/dead_letters.py`): both ways a requeue can fail now go through one new helper, `_fail_requeue`:
+- The payload still doesn't pass validation (the request returns 422).
+- Processing fails: unknown account (404), the bank is unavailable (502), or the bank rejects the confirmation (409).
+
+The helper counts the attempt as before, writes the audit entry, and raises `RequeueFailed`. The HTTP responses are unchanged.
+
+**What the entry contains:**
+- `actor`: the operator from `X-Admin-User`, the same as for a successful requeue.
+- `subject`: the event ID, so `GET /admin/audit?subject=evt_…` shows successful and failed attempts together. If the payload is so broken that it has no event ID, the subject is `dead_letter:<id>`.
+- `details`: `{dead_letter_id, reason, status_code, attempts}`, where `attempts` is the count including this try. That lets you follow repeated retries of the same dead letter.
+
+Database connections save each write immediately, so the audit row is kept even though the request returns an error.
+
+**Also:**
+- I added a sentence to the dead-letters section of `README.md` describing the new action.
+- The 3 new tests in `tests/test_dead_letters.py` cover a validation failure, two bank failures in a row (checking the attempt count goes 1 then 2), and a payload with no event ID.
+
+Nothing is committed yet.

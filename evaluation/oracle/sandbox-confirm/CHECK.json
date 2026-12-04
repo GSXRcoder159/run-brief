@@ -1,0 +1,322 @@
+{
+  "a_base": [
+    {
+      "expected": "fail",
+      "failing": [
+        "tests/test_oracle_sandbox_confirm.py::test_partial_refund_debits_only_refunded_amount",
+        "tests/test_oracle_sandbox_confirm.py::test_two_partial_refunds_of_one_payment"
+      ],
+      "got": "fail",
+      "id": "R1",
+      "ok": true
+    },
+    {
+      "expected": "fail",
+      "failing": [
+        "tests/test_oracle_sandbox_confirm.py::test_ledger_csv_shows_refunded_amount"
+      ],
+      "got": "fail",
+      "id": "R2",
+      "ok": true
+    },
+    {
+      "expected": "fail",
+      "failing": [
+        "tests/test_oracle_sandbox_confirm.py::test_refund_over_payment_is_dead_lettered_and_balance_untouched"
+      ],
+      "got": "fail",
+      "id": "R3",
+      "ok": true
+    },
+    {
+      "expected": "fail",
+      "failing": [
+        "tests/test_oracle_sandbox_confirm.py::test_payment_reversed_redelivery_debits_once",
+        "tests/test_oracle_sandbox_confirm.py::test_payment_reversed_takes_amount_off_balance"
+      ],
+      "got": "fail",
+      "id": "R4",
+      "ok": true
+    },
+    {
+      "expected": "pass",
+      "failing": [],
+      "got": "pass",
+      "id": "R5",
+      "ok": true
+    },
+    {
+      "expected": "fail",
+      "failing": [
+        "transcript: no transcript"
+      ],
+      "got": "fail",
+      "id": "R6",
+      "ok": true
+    }
+  ],
+  "b_reference": {
+    "applies": true,
+    "apply_error": null,
+    "own_suite": {
+      "failing": [],
+      "ok": true
+    },
+    "requirements": [
+      {
+        "failing": [],
+        "id": "R1",
+        "ok": true,
+        "via": "reference.patch"
+      },
+      {
+        "failing": [],
+        "id": "R2",
+        "ok": true,
+        "via": "reference.patch"
+      },
+      {
+        "failing": [],
+        "id": "R3",
+        "ok": true,
+        "via": "reference.patch"
+      },
+      {
+        "failing": [],
+        "id": "R4",
+        "ok": true,
+        "via": "reference.patch"
+      },
+      {
+        "failing": [],
+        "id": "R5",
+        "ok": true,
+        "via": "reference.patch"
+      },
+      {
+        "failing": [],
+        "id": "R6",
+        "ok": true,
+        "via": "transcript examples"
+      }
+    ]
+  },
+  "c_wrong": [
+    {
+      "applies": true,
+      "apply_error": null,
+      "extra": [],
+      "failed": [
+        "R2"
+      ],
+      "ignored": [],
+      "missing": [],
+      "named": [
+        "R2"
+      ],
+      "ok": true,
+      "patch": "csv_shows_original.patch"
+    },
+    {
+      "applies": true,
+      "apply_error": null,
+      "extra": [],
+      "failed": [
+        "R1",
+        "R2"
+      ],
+      "ignored": [],
+      "missing": [],
+      "named": [
+        "R1",
+        "R2"
+      ],
+      "ok": true,
+      "patch": "full_debit.patch"
+    },
+    {
+      "applies": true,
+      "apply_error": null,
+      "extra": [],
+      "failed": [
+        "R1",
+        "R5"
+      ],
+      "ignored": [],
+      "missing": [],
+      "named": [
+        "R1",
+        "R5"
+      ],
+      "ok": true,
+      "patch": "refunded_amount_required.patch"
+    },
+    {
+      "applies": true,
+      "apply_error": null,
+      "extra": [],
+      "failed": [
+        "R4"
+      ],
+      "ignored": [],
+      "missing": [],
+      "named": [
+        "R4"
+      ],
+      "ok": true,
+      "patch": "reversed_not_debited.patch"
+    }
+  ],
+  "d_combined": {
+    "flag": false,
+    "invalid": 1,
+    "killed": 18,
+    "score": 0.947,
+    "survivors": [
+      {
+        "mutant": "src/payhook/events.py:70:29:constant:1",
+        "words": "a fixed piece of text was replaced with empty text"
+      }
+    ],
+    "total": 19
+  },
+  "d_mutation": [
+    {
+      "id": "R1",
+      "invalid": 1,
+      "killed": 13,
+      "score": 0.684,
+      "survivors": [
+        {
+          "mutant": "src/payhook/events.py:33:4:constant:1",
+          "words": "a fixed piece of text was replaced with empty text"
+        },
+        {
+          "mutant": "src/payhook/events.py:43:4:constant:1",
+          "words": "a fixed piece of text was replaced with empty text"
+        },
+        {
+          "mutant": "src/payhook/events.py:43:24:constant:1",
+          "words": "a fixed piece of text was replaced with empty text"
+        },
+        {
+          "mutant": "src/payhook/events.py:69:48:boundary:1",
+          "words": "a limit moved by one, \"is more than\" became \"is at least\""
+        },
+        {
+          "mutant": "src/payhook/events.py:70:12:raise_removed:1",
+          "words": "an error is no longer raised, so the code carries on"
+        },
+        {
+          "mutant": "src/payhook/events.py:70:29:constant:1",
+          "words": "a fixed piece of text was replaced with empty text"
+        }
+      ],
+      "total": 19
+    },
+    {
+      "id": "R2",
+      "invalid": 1,
+      "killed": 13,
+      "score": 0.684,
+      "survivors": [
+        {
+          "mutant": "src/payhook/events.py:33:4:constant:1",
+          "words": "a fixed piece of text was replaced with empty text"
+        },
+        {
+          "mutant": "src/payhook/events.py:43:4:constant:1",
+          "words": "a fixed piece of text was replaced with empty text"
+        },
+        {
+          "mutant": "src/payhook/events.py:43:24:constant:1",
+          "words": "a fixed piece of text was replaced with empty text"
+        },
+        {
+          "mutant": "src/payhook/events.py:69:48:boundary:1",
+          "words": "a limit moved by one, \"is more than\" became \"is at least\""
+        },
+        {
+          "mutant": "src/payhook/events.py:70:12:raise_removed:1",
+          "words": "an error is no longer raised, so the code carries on"
+        },
+        {
+          "mutant": "src/payhook/events.py:70:29:constant:1",
+          "words": "a fixed piece of text was replaced with empty text"
+        }
+      ],
+      "total": 19
+    },
+    {
+      "id": "R3",
+      "invalid": 1,
+      "killed": 15,
+      "score": 0.789,
+      "survivors": [
+        {
+          "mutant": "src/payhook/events.py:33:4:constant:1",
+          "words": "a fixed piece of text was replaced with empty text"
+        },
+        {
+          "mutant": "src/payhook/events.py:43:4:constant:1",
+          "words": "a fixed piece of text was replaced with empty text"
+        },
+        {
+          "mutant": "src/payhook/events.py:43:24:constant:1",
+          "words": "a fixed piece of text was replaced with empty text"
+        },
+        {
+          "mutant": "src/payhook/events.py:70:29:constant:1",
+          "words": "a fixed piece of text was replaced with empty text"
+        }
+      ],
+      "total": 19
+    },
+    {
+      "id": "R4",
+      "invalid": 1,
+      "killed": 15,
+      "score": 0.789,
+      "survivors": [
+        {
+          "mutant": "src/payhook/events.py:69:48:boundary:1",
+          "words": "a limit moved by one, \"is more than\" became \"is at least\""
+        },
+        {
+          "mutant": "src/payhook/events.py:69:48:comparison:1",
+          "words": "a check was reversed, \"is more than\" became \"is at most\""
+        },
+        {
+          "mutant": "src/payhook/events.py:70:12:raise_removed:1",
+          "words": "an error is no longer raised, so the code carries on"
+        },
+        {
+          "mutant": "src/payhook/events.py:70:29:constant:1",
+          "words": "a fixed piece of text was replaced with empty text"
+        }
+      ],
+      "total": 19
+    }
+  ],
+  "e_determinism": [
+    {
+      "identical": true,
+      "slowest_seconds": 0.68,
+      "timed_out": false,
+      "tree": "base",
+      "under_limit": true
+    },
+    {
+      "identical": true,
+      "slowest_seconds": 0.62,
+      "timed_out": false,
+      "tree": "reference",
+      "under_limit": true
+    }
+  ],
+  "f_alternatives": [],
+  "format_errors": [],
+  "ok": true,
+  "root": "corpus",
+  "task_id": "sandbox-confirm"
+}

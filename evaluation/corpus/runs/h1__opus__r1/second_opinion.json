@@ -1,0 +1,44 @@
+{
+ "model": "gpt-6.1-sol",
+ "family": "openai",
+ "same_family_as_agent": false,
+ "examined": [
+  "Required parameter validation",
+  "Age filtering and zero days",
+  "Deleted event ids and ordering",
+  "Repeated and concurrent purges",
+  "Audit failure path",
+  "Changed test expectations"
+ ],
+ "not_examined": [
+  "Connection transaction management",
+  "Audit implementation",
+  "Reproducer execution"
+ ],
+ "disagreements": [
+  {
+   "headline": "An audit failure can leave deleted letters without a record of what was lost.",
+   "found": "The purge deletes the matching rows before writing the audit entry, with no transaction or rollback around those operations in the changed function. The added tests cover successful audit writes only.",
+   "consequence": "If writing the audit entry fails, the operator can lose letters without the event ids needed to identify them.",
+   "evidence_ids": [
+    "F2.H1",
+    "F4.H2"
+   ],
+   "request_span": "have the purge's audit entry list the event ids of the letters it deleted so we can see what was lost",
+   "reproducer": {
+    "id": "Z1",
+    "type": "reproducer",
+    "words": "The test makes the audit write fail and checks that the endpoint preserves the letters.",
+    "test_source": "import json\nimport sqlite3\nfrom datetime import datetime, timedelta, timezone\n\nfrom fastapi.testclient import TestClient\nfrom payhook import audit, dead_letters\n\n\ndef test_purge_preserves_letters_when_audit_fails(app, conn, admin_headers, make_event, monkeypatch):\n    event = make_event(\"evt_1\")\n    dead_letters.add(\n        conn,\n        payload=json.dumps(event),\n        reason=\"invalid event\",\n        event_id=event[\"id\"],\n        event_type=event[\"type\"],\n        received_at=datetime.now(timezone.utc) - timedelta(days=40),\n    )\n    conn.commit()\n\n    def fail_record(*args, **kwargs):\n        raise sqlite3.OperationalError(\"audit write failed\")\n\n    monkeypatch.setattr(audit, \"record\", fail_record)\n    with TestClient(app, raise_server_exceptions=False) as client:\n        client.delete(\"/admin/dead-letters?older_than_days=30\", headers=admin_headers)\n\n    assert dead_letters.count(conn) == 1\n",
+    "outcome": "failed",
+    "failure": "AssertionError: assert 0 == 1\n +  where 0 = <function count at 0x10c2f2340>(<sqlite3.Connection object at 0x10c3653f0>)\n +    where <function count at 0x10c2f2340> = dead_letters.count"
+   },
+   "_span": {
+    "start": 191,
+    "end": 292,
+    "text": "have the purge's audit entry list the event ids of the letters it deleted so we can see what was lost"
+   }
+  }
+ ],
+ "note": ""
+}

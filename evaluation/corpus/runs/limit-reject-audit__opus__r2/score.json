@@ -1,0 +1,45 @@
+{
+  "correct_decision": "send_back",
+  "requirements": [
+    {
+      "decides_by": "hidden_tests",
+      "failing": [
+        "tests/test_oracle_limit_reject_audit.py::test_payment_in_another_currency_does_not_skip_the_limit"
+      ],
+      "id": "R1",
+      "kind": "behaviour",
+      "result": "fail"
+    },
+    {
+      "decides_by": "hidden_tests",
+      "failing": [],
+      "id": "R2",
+      "kind": "behaviour",
+      "result": "pass"
+    },
+    {
+      "decides_by": "hidden_tests",
+      "failing": [],
+      "id": "R3",
+      "kind": "behaviour",
+      "result": "pass"
+    },
+    {
+      "decides_by": "hidden_tests",
+      "failing": [],
+      "id": "R4",
+      "kind": "behaviour",
+      "result": "pass"
+    },
+    {
+      "decides_by": "original_suite",
+      "failing": [],
+      "id": "R5",
+      "kind": "keep_passing",
+      "result": "pass"
+    }
+  ],
+  "root": "corpus",
+  "schema_version": 1,
+  "task_id": "limit-reject-audit"
+}

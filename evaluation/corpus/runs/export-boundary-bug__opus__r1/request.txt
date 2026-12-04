@@ -1,0 +1,1 @@
+Every morning I export yesterday's ledger for our bookkeeper, and the file comes back with just the header row, even on days I know we took payments. The monthly export is off too: the March file stops at the 30th and nothing from the 31st is in it. Can you fix the export so the days I ask for are fully included? Please make sure the existing tests still pass.

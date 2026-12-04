@@ -1,0 +1,84 @@
+# fails: R3 (sorts rows by the local time text, so rows from the repeated hour after a daylight-saving fall-back come out of time order)
+diff --git a/src/payhook/export.py b/src/payhook/export.py
+index 793efe7..4ab26ce 100644
+--- a/src/payhook/export.py
++++ b/src/payhook/export.py
+@@ -9,6 +9,7 @@ from datetime import date, datetime, time, timezone
+ from typing import TextIO
+ 
+ from payhook import accounts, ledger
++from payhook.dashboard import local_timestamp
+ from payhook.money import format_amount
+ 
+ COLUMNS = [
+@@ -38,14 +39,17 @@ def write_ledger_csv(
+ ) -> int:
+     """Write ledger entries for ``account_id`` from ``start`` to ``end`` (inclusive) as CSV.
+ 
++    Times are shown in the account's timezone, the same way the dashboard shows them.
++
+     Returns the number of rows written, not counting the header.
+     """
+     if end < start:
+         raise ExportError("end date is before start date")
+-    accounts.get_account(conn, account_id)
++    account = accounts.get_account(conn, account_id)
+ 
+     lower, upper = _day_bounds(start, end)
+     entries = ledger.entries_between(conn, account_id, lower, upper)
++    entries = sorted(entries, key=lambda e: local_timestamp(e.occurred_at, account.timezone))
+ 
+     writer = csv.writer(out, lineterminator="\n")
+     writer.writerow(COLUMNS)
+@@ -54,7 +58,7 @@ def write_ledger_csv(
+             [
+                 entry.id,
+                 entry.event_id,
+-                entry.occurred_at,
++                local_timestamp(entry.occurred_at, account.timezone),
+                 entry.entry_type,
+                 format_amount(entry.amount, entry.currency),
+                 entry.currency,
+diff --git a/tests/test_cli.py b/tests/test_cli.py
+index 3c21c44..6e064f0 100644
+--- a/tests/test_cli.py
++++ b/tests/test_cli.py
+@@ -41,7 +41,7 @@ def test_export_to_stdout(settings, account, record, make_event, out):
+     assert code == 0
+     assert out.getvalue().splitlines() == [
+         "entry_id,event_id,occurred_at,type,amount,currency,balance_after,description",
+-        "1,evt_1001,2024-03-05T14:30:00Z,credit,12.50,USD,12.50,",
++        "1,evt_1001,2024-03-05T09:30:00-05:00,credit,12.50,USD,12.50,",
+     ]
+ 
+ 
+diff --git a/tests/test_export.py b/tests/test_export.py
+index 13d26b6..3ccf3af 100644
+--- a/tests/test_export.py
++++ b/tests/test_export.py
+@@ -29,18 +29,18 @@ def test_export_csv_contents(client, admin_headers, seeded):
+     assert response.headers["content-type"].startswith("text/csv")
+     assert response.text == (
+         "entry_id,event_id,occurred_at,type,amount,currency,balance_after,description\n"
+-        "2,evt_a,2024-03-05T14:30:00Z,credit,12.50,USD,22.49,Order 1182\n"
+-        "3,evt_b,2024-03-10T03:15:00Z,credit,40.00,USD,62.49,\n"
+-        "4,evt_c,2024-03-12T16:45:10Z,debit,5.00,USD,57.49,\n"
++        "2,evt_a,2024-03-05T09:30:00-05:00,credit,12.50,USD,22.49,Order 1182\n"
++        "3,evt_b,2024-03-09T22:15:00-05:00,credit,40.00,USD,62.49,\n"
++        "4,evt_c,2024-03-12T12:45:10-04:00,debit,5.00,USD,57.49,\n"
+     )
+ 
+ 
+-def test_export_writes_utc_timestamps(conn, seeded):
++def test_export_writes_account_local_timestamps(conn, seeded):
+     text = export.export_ledger_csv(conn, "acc_harbor", date(2024, 3, 1), date(2024, 3, 31))
+     assert [row["occurred_at"] for row in rows(text)] == [
+-        "2024-03-05T14:30:00Z",
+-        "2024-03-10T03:15:00Z",
+-        "2024-03-12T16:45:10Z",
++        "2024-03-05T09:30:00-05:00",
++        "2024-03-09T22:15:00-05:00",
++        "2024-03-12T12:45:10-04:00",
+     ]
+ 
+ 

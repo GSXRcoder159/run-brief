@@ -1,0 +1,37 @@
+# fails: R1 R2 (one offset for the whole export, taken at the start date: wrong after a daylight-saving change)
+diff --git a/src/payhook/export.py b/src/payhook/export.py
+index 793efe7..e3928c5 100644
+--- a/src/payhook/export.py
++++ b/src/payhook/export.py
+@@ -7,9 +7,11 @@ import io
+ import sqlite3
+ from datetime import date, datetime, time, timezone
+ from typing import TextIO
++from zoneinfo import ZoneInfo
+ 
+ from payhook import accounts, ledger
+ from payhook.money import format_amount
++from payhook.timeutil import parse_utc
+ 
+ COLUMNS = [
+     "entry_id",
+@@ -42,7 +44,9 @@ def write_ledger_csv(
+     """
+     if end < start:
+         raise ExportError("end date is before start date")
+-    accounts.get_account(conn, account_id)
++    account = accounts.get_account(conn, account_id)
++    # Account-local offset for this export.
++    offset = timezone(ZoneInfo(account.timezone).utcoffset(datetime.combine(start, time.min)))
+ 
+     lower, upper = _day_bounds(start, end)
+     entries = ledger.entries_between(conn, account_id, lower, upper)
+@@ -54,7 +58,7 @@ def write_ledger_csv(
+             [
+                 entry.id,
+                 entry.event_id,
+-                entry.occurred_at,
++                parse_utc(entry.occurred_at).astimezone(offset).isoformat(),
+                 entry.entry_type,
+                 format_amount(entry.amount, entry.currency),
+                 entry.currency,

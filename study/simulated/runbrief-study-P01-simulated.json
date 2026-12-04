@@ -1,0 +1,1088 @@
+{
+ "schema": "runbrief-study/1",
+ "participant": "P01",
+ "cell": 1,
+ "cell_source": "table",
+ "simulated": true,
+ "placeholder_stimuli": false,
+ "stimuli": {
+  "S1": {
+   "placeholder": false,
+   "source": "study-86ae0b86"
+  },
+  "S2": {
+   "placeholder": false,
+   "source": "study-228e4e6f"
+  },
+  "X1": {
+   "placeholder": false,
+   "source": "study-ae62dcdc"
+  },
+  "X2": {
+   "placeholder": false,
+   "source": "study-41a8d2f9"
+  },
+  "practice": {
+   "placeholder": false,
+   "source": "study-b126ec9a"
+  }
+ },
+ "created_at": 1796421782938,
+ "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+ "consent": {
+  "agreed": true,
+  "at": 1796421783368
+ },
+ "step": 13,
+ "steps": [
+  "consent",
+  "scenario",
+  "practice",
+  "look",
+  "ready",
+  "block:1",
+  "run:1",
+  "run:2",
+  "q:1",
+  "block:2",
+  "run:3",
+  "run:4",
+  "q:2",
+  "debrief"
+ ],
+ "practice": [
+  {
+   "n": 0,
+   "slot": "practice",
+   "condition": "brief",
+   "block": 0,
+   "kind": "practice",
+   "first_paint_at": 1796421783651,
+   "active_ms": 4133,
+   "seg_at": null,
+   "last_seen": 1796421787784,
+   "form": {
+    "action": "accept",
+    "reason": "Practice: looks fine to me",
+    "confidence": 60
+   },
+   "brief_decision": null,
+   "five_min_at": null,
+   "scroll_marks": [
+    25,
+    50,
+    75
+   ],
+   "submitted_at": 1796421787784,
+   "time_to_decision_ms": 4133,
+   "wall_ms": 4133,
+   "events": [
+    {
+     "t": 0,
+     "at": 1796421783651,
+     "type": "first_paint",
+     "condition": "brief",
+     "kind": "practice"
+    },
+    {
+     "t": 668,
+     "at": 1796421784319,
+     "type": "diff_opened",
+     "via": "opener"
+    },
+    {
+     "t": 737,
+     "at": 1796421784388,
+     "type": "panel_opened",
+     "panel": "label:exists but not tested",
+     "source": "brief"
+    },
+    {
+     "t": 749,
+     "at": 1796421784400,
+     "type": "scroll_depth",
+     "percent": 25
+    },
+    {
+     "t": 749,
+     "at": 1796421784400,
+     "type": "scroll_depth",
+     "percent": 50
+    },
+    {
+     "t": 749,
+     "at": 1796421784400,
+     "type": "scroll_depth",
+     "percent": 75
+    },
+    {
+     "t": 769,
+     "at": 1796421784420,
+     "type": "panel_opened",
+     "panel": "evidence",
+     "item_id": "I1",
+     "source": "brief"
+    },
+    {
+     "t": 769,
+     "at": 1796421784420,
+     "type": "item_opened",
+     "item_id": "I1",
+     "source": "brief"
+    },
+    {
+     "t": 1305,
+     "at": 1796421784956,
+     "type": "viewed",
+     "what": "fold",
+     "fold": "label-exists-but-not-tested",
+     "source": "brief"
+    },
+    {
+     "t": 1310,
+     "at": 1796421784961,
+     "type": "viewed",
+     "what": "fold",
+     "fold": "label-couldn-t-check",
+     "source": "brief"
+    },
+    {
+     "t": 1313,
+     "at": 1796421784964,
+     "type": "viewed",
+     "what": "fold",
+     "fold": "label-checked",
+     "source": "brief"
+    },
+    {
+     "t": 1316,
+     "at": 1796421784967,
+     "type": "viewed",
+     "what": "item",
+     "item_id": "I1",
+     "source": "brief"
+    },
+    {
+     "t": 1319,
+     "at": 1796421784970,
+     "type": "viewed",
+     "what": "item",
+     "item_id": "I2",
+     "source": "brief"
+    },
+    {
+     "t": 2205,
+     "at": 1796421785856,
+     "type": "diff_closed",
+     "via": "opener"
+    },
+    {
+     "t": 2205,
+     "at": 1796421785856,
+     "type": "transcript_opened",
+     "via": "opener"
+    },
+    {
+     "t": 2886,
+     "at": 1796421786537,
+     "type": "transcript_closed",
+     "via": "opener"
+    },
+    {
+     "t": 2919,
+     "at": 1796421786570,
+     "type": "submit_blocked",
+     "missing": [
+      "a decision",
+      "a reason",
+      "how sure you are"
+     ]
+    },
+    {
+     "t": 3438,
+     "at": 1796421787089,
+     "type": "viewed",
+     "what": "fold",
+     "fold": "ran",
+     "source": "brief"
+    },
+    {
+     "t": 3439,
+     "at": 1796421787090,
+     "type": "viewed",
+     "what": "not_checked",
+     "source": "brief"
+    },
+    {
+     "t": 3439,
+     "at": 1796421787090,
+     "type": "viewed",
+     "what": "fold",
+     "fold": "second",
+     "source": "brief"
+    },
+    {
+     "t": 3502,
+     "at": 1796421787153,
+     "type": "form_action",
+     "value": "accept"
+    },
+    {
+     "t": 3553,
+     "at": 1796421787204,
+     "type": "form_reason",
+     "value": "Practice: looks fine to me"
+    },
+    {
+     "t": 3554,
+     "at": 1796421787205,
+     "type": "form_confidence",
+     "value": 60
+    },
+    {
+     "t": 4133,
+     "at": 1796421787784,
+     "type": "decision_submitted",
+     "action": "accept",
+     "reason": "Practice: looks fine to me",
+     "confidence": 60
+    }
+   ]
+  },
+  {
+   "n": 0,
+   "slot": "practice",
+   "condition": "baseline",
+   "block": 0,
+   "kind": "look",
+   "first_paint_at": 1796421787815,
+   "active_ms": 453,
+   "seg_at": null,
+   "last_seen": 1796421788268,
+   "form": {
+    "action": "",
+    "reason": "",
+    "confidence": null
+   },
+   "brief_decision": null,
+   "five_min_at": null,
+   "scroll_marks": [],
+   "submitted_at": 1796421788268,
+   "time_to_decision_ms": 453,
+   "wall_ms": 453,
+   "events": [
+    {
+     "t": 0,
+     "at": 1796421787815,
+     "type": "first_paint",
+     "condition": "baseline",
+     "kind": "look"
+    },
+    {
+     "t": 453,
+     "at": 1796421788268,
+     "type": "look_done"
+    }
+   ]
+  }
+ ],
+ "runs": [
+  {
+   "n": 1,
+   "slot": "X1",
+   "condition": "baseline",
+   "block": 1,
+   "kind": "scored",
+   "first_paint_at": 1796421788799,
+   "active_ms": 1002,
+   "seg_at": null,
+   "last_seen": 1796421789801,
+   "form": {
+    "action": "send_back",
+    "reason": "simulated send_back on run 1",
+    "confidence": 40
+   },
+   "brief_decision": null,
+   "five_min_at": null,
+   "scroll_marks": [
+    25,
+    50,
+    75,
+    100
+   ],
+   "submitted_at": 1796421789801,
+   "time_to_decision_ms": 1002,
+   "wall_ms": 1002,
+   "events": [
+    {
+     "t": 1,
+     "at": 1796421788800,
+     "type": "first_paint",
+     "condition": "baseline",
+     "kind": "scored"
+    },
+    {
+     "t": 522,
+     "at": 1796421789321,
+     "type": "diff_opened",
+     "via": "opener"
+    },
+    {
+     "t": 573,
+     "at": 1796421789372,
+     "type": "diff_closed",
+     "via": "opener"
+    },
+    {
+     "t": 605,
+     "at": 1796421789404,
+     "type": "form_action",
+     "value": "send_back"
+    },
+    {
+     "t": 619,
+     "at": 1796421789418,
+     "type": "scroll_depth",
+     "percent": 25
+    },
+    {
+     "t": 619,
+     "at": 1796421789418,
+     "type": "scroll_depth",
+     "percent": 50
+    },
+    {
+     "t": 619,
+     "at": 1796421789418,
+     "type": "scroll_depth",
+     "percent": 75
+    },
+    {
+     "t": 619,
+     "at": 1796421789418,
+     "type": "scroll_depth",
+     "percent": 100
+    },
+    {
+     "t": 637,
+     "at": 1796421789436,
+     "type": "form_reason",
+     "value": "simulated send_back on run 1"
+    },
+    {
+     "t": 637,
+     "at": 1796421789436,
+     "type": "form_confidence",
+     "value": 40
+    },
+    {
+     "t": 1002,
+     "at": 1796421789801,
+     "type": "decision_submitted",
+     "action": "send_back",
+     "reason": "simulated send_back on run 1",
+     "confidence": 40
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "slot": "S2",
+   "condition": "baseline",
+   "block": 1,
+   "kind": "scored",
+   "first_paint_at": 1796421789833,
+   "active_ms": 602,
+   "seg_at": null,
+   "last_seen": 1796421790435,
+   "form": {
+    "action": "accept",
+    "reason": "simulated accept on run 2",
+    "confidence": 55
+   },
+   "brief_decision": null,
+   "five_min_at": null,
+   "scroll_marks": [
+    25,
+    50,
+    75
+   ],
+   "submitted_at": 1796421790435,
+   "time_to_decision_ms": 602,
+   "wall_ms": 602,
+   "events": [
+    {
+     "t": 0,
+     "at": 1796421789833,
+     "type": "first_paint",
+     "condition": "baseline",
+     "kind": "scored"
+    },
+    {
+     "t": 468,
+     "at": 1796421790301,
+     "type": "diff_opened",
+     "via": "opener"
+    },
+    {
+     "t": 501,
+     "at": 1796421790334,
+     "type": "diff_closed",
+     "via": "opener"
+    },
+    {
+     "t": 535,
+     "at": 1796421790368,
+     "type": "form_action",
+     "value": "accept"
+    },
+    {
+     "t": 553,
+     "at": 1796421790386,
+     "type": "scroll_depth",
+     "percent": 25
+    },
+    {
+     "t": 553,
+     "at": 1796421790386,
+     "type": "scroll_depth",
+     "percent": 50
+    },
+    {
+     "t": 553,
+     "at": 1796421790386,
+     "type": "scroll_depth",
+     "percent": 75
+    },
+    {
+     "t": 571,
+     "at": 1796421790404,
+     "type": "form_reason",
+     "value": "simulated accept on run 2"
+    },
+    {
+     "t": 572,
+     "at": 1796421790405,
+     "type": "form_confidence",
+     "value": 55
+    },
+    {
+     "t": 602,
+     "at": 1796421790435,
+     "type": "decision_submitted",
+     "action": "accept",
+     "reason": "simulated accept on run 2",
+     "confidence": 55
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "slot": "X2",
+   "condition": "brief",
+   "block": 2,
+   "kind": "scored",
+   "first_paint_at": 1796421791350,
+   "active_ms": 1519,
+   "seg_at": null,
+   "last_seen": 1796421792869,
+   "form": {
+    "action": "revert",
+    "reason": "simulated revert on run 3",
+    "confidence": 71
+   },
+   "brief_decision": {
+    "action": "revert",
+    "item_ids": [],
+    "message": "",
+    "reason": "",
+    "answer": "",
+    "set_aside": {}
+   },
+   "five_min_at": null,
+   "scroll_marks": [
+    25,
+    50,
+    75,
+    100
+   ],
+   "submitted_at": 1796421792869,
+   "time_to_decision_ms": 1519,
+   "wall_ms": 1519,
+   "events": [
+    {
+     "t": 0,
+     "at": 1796421791350,
+     "type": "first_paint",
+     "condition": "brief",
+     "kind": "scored"
+    },
+    {
+     "t": 484,
+     "at": 1796421791834,
+     "type": "viewed",
+     "what": "item",
+     "item_id": "I21",
+     "source": "brief"
+    },
+    {
+     "t": 485,
+     "at": 1796421791835,
+     "type": "viewed",
+     "what": "item",
+     "item_id": "I1",
+     "source": "brief"
+    },
+    {
+     "t": 485,
+     "at": 1796421791835,
+     "type": "viewed",
+     "what": "item",
+     "item_id": "I2",
+     "source": "brief"
+    },
+    {
+     "t": 486,
+     "at": 1796421791836,
+     "type": "viewed",
+     "what": "item",
+     "item_id": "I3",
+     "source": "brief"
+    },
+    {
+     "t": 486,
+     "at": 1796421791836,
+     "type": "viewed",
+     "what": "item",
+     "item_id": "I4",
+     "source": "brief"
+    },
+    {
+     "t": 486,
+     "at": 1796421791836,
+     "type": "viewed",
+     "what": "item",
+     "item_id": "I5",
+     "source": "brief"
+    },
+    {
+     "t": 684,
+     "at": 1796421792034,
+     "type": "diff_opened",
+     "via": "opener"
+    },
+    {
+     "t": 734,
+     "at": 1796421792084,
+     "type": "diff_closed",
+     "via": "opener"
+    },
+    {
+     "t": 769,
+     "at": 1796421792119,
+     "type": "panel_opened",
+     "panel": "decide",
+     "action": "revert",
+     "source": "brief"
+    },
+    {
+     "t": 769,
+     "at": 1796421792119,
+     "type": "decide_opened",
+     "action": "revert",
+     "source": "brief"
+    },
+    {
+     "t": 784,
+     "at": 1796421792134,
+     "type": "scroll_depth",
+     "percent": 25
+    },
+    {
+     "t": 784,
+     "at": 1796421792134,
+     "type": "scroll_depth",
+     "percent": 50
+    },
+    {
+     "t": 784,
+     "at": 1796421792134,
+     "type": "scroll_depth",
+     "percent": 75
+    },
+    {
+     "t": 803,
+     "at": 1796421792153,
+     "type": "decision",
+     "action": "revert",
+     "source": "brief"
+    },
+    {
+     "t": 803,
+     "at": 1796421792153,
+     "type": "brief_decision",
+     "decision": {
+      "action": "revert",
+      "item_ids": [],
+      "message": "",
+      "reason": "",
+      "answer": "",
+      "set_aside": {}
+     }
+    },
+    {
+     "t": 803,
+     "at": 1796421792153,
+     "type": "form_action",
+     "value": "revert",
+     "via": "brief"
+    },
+    {
+     "t": 835,
+     "at": 1796421792185,
+     "type": "scroll_depth",
+     "percent": 100
+    },
+    {
+     "t": 869,
+     "at": 1796421792219,
+     "type": "panel_opened",
+     "panel": "decide",
+     "action": "send_back",
+     "source": "brief"
+    },
+    {
+     "t": 869,
+     "at": 1796421792219,
+     "type": "decide_opened",
+     "action": "send_back",
+     "source": "brief"
+    },
+    {
+     "t": 901,
+     "at": 1796421792251,
+     "type": "decision",
+     "action": "send_back",
+     "source": "brief"
+    },
+    {
+     "t": 901,
+     "at": 1796421792251,
+     "type": "brief_decision",
+     "decision": {
+      "action": "send_back",
+      "item_ids": [],
+      "message": "Please fix the double confirmation.",
+      "reason": "",
+      "answer": "",
+      "set_aside": {}
+     }
+    },
+    {
+     "t": 901,
+     "at": 1796421792251,
+     "type": "form_action",
+     "value": "send_back",
+     "via": "brief"
+    },
+    {
+     "t": 967,
+     "at": 1796421792317,
+     "type": "panel_opened",
+     "panel": "decide",
+     "action": "revert",
+     "source": "brief"
+    },
+    {
+     "t": 968,
+     "at": 1796421792318,
+     "type": "decide_opened",
+     "action": "revert",
+     "source": "brief"
+    },
+    {
+     "t": 1002,
+     "at": 1796421792352,
+     "type": "decision",
+     "action": "revert",
+     "source": "brief"
+    },
+    {
+     "t": 1002,
+     "at": 1796421792352,
+     "type": "brief_decision",
+     "decision": {
+      "action": "revert",
+      "item_ids": [],
+      "message": "",
+      "reason": "",
+      "answer": "",
+      "set_aside": {}
+     }
+    },
+    {
+     "t": 1002,
+     "at": 1796421792352,
+     "type": "form_action",
+     "value": "revert",
+     "via": "brief"
+    },
+    {
+     "t": 1016,
+     "at": 1796421792366,
+     "type": "form_reason",
+     "value": "simulated revert on run 3"
+    },
+    {
+     "t": 1035,
+     "at": 1796421792385,
+     "type": "form_confidence",
+     "value": 71
+    },
+    {
+     "t": 1519,
+     "at": 1796421792869,
+     "type": "decision_submitted",
+     "action": "revert",
+     "reason": "simulated revert on run 3",
+     "confidence": 71
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "slot": "S1",
+   "condition": "brief",
+   "block": 2,
+   "kind": "scored",
+   "first_paint_at": 1796421792899,
+   "active_ms": 702,
+   "seg_at": null,
+   "last_seen": 1796421793601,
+   "form": {
+    "action": "accept",
+    "reason": "simulated accept on run 4",
+    "confidence": 86
+   },
+   "brief_decision": null,
+   "five_min_at": null,
+   "scroll_marks": [
+    25,
+    50,
+    75
+   ],
+   "submitted_at": 1796421793601,
+   "time_to_decision_ms": 702,
+   "wall_ms": 702,
+   "events": [
+    {
+     "t": 0,
+     "at": 1796421792899,
+     "type": "first_paint",
+     "condition": "brief",
+     "kind": "scored"
+    },
+    {
+     "t": 486,
+     "at": 1796421793385,
+     "type": "viewed",
+     "what": "fold",
+     "fold": "label-exists-but-not-tested",
+     "source": "brief"
+    },
+    {
+     "t": 487,
+     "at": 1796421793386,
+     "type": "viewed",
+     "what": "fold",
+     "fold": "label-couldn-t-check",
+     "source": "brief"
+    },
+    {
+     "t": 487,
+     "at": 1796421793386,
+     "type": "viewed",
+     "what": "fold",
+     "fold": "label-checked",
+     "source": "brief"
+    },
+    {
+     "t": 488,
+     "at": 1796421793387,
+     "type": "viewed",
+     "what": "fold",
+     "fold": "ran",
+     "source": "brief"
+    },
+    {
+     "t": 570,
+     "at": 1796421793469,
+     "type": "diff_opened",
+     "via": "opener"
+    },
+    {
+     "t": 602,
+     "at": 1796421793501,
+     "type": "diff_closed",
+     "via": "opener"
+    },
+    {
+     "t": 638,
+     "at": 1796421793537,
+     "type": "form_action",
+     "value": "accept"
+    },
+    {
+     "t": 651,
+     "at": 1796421793550,
+     "type": "scroll_depth",
+     "percent": 25
+    },
+    {
+     "t": 651,
+     "at": 1796421793550,
+     "type": "scroll_depth",
+     "percent": 50
+    },
+    {
+     "t": 651,
+     "at": 1796421793550,
+     "type": "scroll_depth",
+     "percent": 75
+    },
+    {
+     "t": 671,
+     "at": 1796421793570,
+     "type": "form_reason",
+     "value": "simulated accept on run 4"
+    },
+    {
+     "t": 671,
+     "at": 1796421793570,
+     "type": "form_confidence",
+     "value": 86
+    },
+    {
+     "t": 702,
+     "at": 1796421793601,
+     "type": "decision_submitted",
+     "action": "accept",
+     "reason": "simulated accept on run 4",
+     "confidence": 86
+    }
+   ]
+  }
+ ],
+ "questionnaires": [
+  {
+   "block": 1,
+   "condition": "baseline",
+   "answers": {
+    "umux_capabilities": 3,
+    "umux_easy": 1,
+    "tlx_mental": 55,
+    "tlx_effort": 65,
+    "knew_checked": 5
+   },
+   "shown_at": 1796421790436,
+   "submitted_at": 1796421791101,
+   "events": [
+    {
+     "t": 499,
+     "at": 1796421790935,
+     "type": "q_answer",
+     "item": "umux_capabilities",
+     "value": 3
+    },
+    {
+     "t": 533,
+     "at": 1796421790969,
+     "type": "q_answer",
+     "item": "umux_easy",
+     "value": 1
+    },
+    {
+     "t": 567,
+     "at": 1796421791003,
+     "type": "q_answer",
+     "item": "tlx_mental",
+     "value": 55
+    },
+    {
+     "t": 598,
+     "at": 1796421791034,
+     "type": "q_answer",
+     "item": "tlx_effort",
+     "value": 65
+    },
+    {
+     "t": 632,
+     "at": 1796421791068,
+     "type": "q_answer",
+     "item": "knew_checked",
+     "value": 5
+    }
+   ]
+  },
+  {
+   "block": 2,
+   "condition": "brief",
+   "answers": {
+    "umux_capabilities": 5,
+    "umux_easy": 3,
+    "tlx_mental": 65,
+    "tlx_effort": 75,
+    "knew_checked": 7
+   },
+   "shown_at": 1796421793602,
+   "submitted_at": 1796421794235,
+   "events": [
+    {
+     "t": 467,
+     "at": 1796421794069,
+     "type": "q_answer",
+     "item": "umux_capabilities",
+     "value": 5
+    },
+    {
+     "t": 498,
+     "at": 1796421794100,
+     "type": "q_answer",
+     "item": "umux_easy",
+     "value": 3
+    },
+    {
+     "t": 534,
+     "at": 1796421794136,
+     "type": "q_answer",
+     "item": "tlx_mental",
+     "value": 65
+    },
+    {
+     "t": 568,
+     "at": 1796421794170,
+     "type": "q_answer",
+     "item": "tlx_effort",
+     "value": 75
+    },
+    {
+     "t": 598,
+     "at": 1796421794200,
+     "type": "q_answer",
+     "item": "knew_checked",
+     "value": 7
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 0,
+   "at": 1796421782938,
+   "type": "session_created",
+   "step": "consent"
+  },
+  {
+   "t": 430,
+   "at": 1796421783368,
+   "type": "consent_agreed"
+  },
+  {
+   "t": 431,
+   "at": 1796421783369,
+   "type": "step",
+   "step": "scenario"
+  },
+  {
+   "t": 679,
+   "at": 1796421783617,
+   "type": "step",
+   "step": "practice"
+  },
+  {
+   "t": 4846,
+   "at": 1796421787784,
+   "type": "step",
+   "step": "look"
+  },
+  {
+   "t": 5330,
+   "at": 1796421788268,
+   "type": "step",
+   "step": "ready"
+  },
+  {
+   "t": 5582,
+   "at": 1796421788520,
+   "type": "step",
+   "step": "block:1"
+  },
+  {
+   "t": 5832,
+   "at": 1796421788770,
+   "type": "step",
+   "step": "run:1"
+  },
+  {
+   "t": 6863,
+   "at": 1796421789801,
+   "type": "step",
+   "step": "run:2"
+  },
+  {
+   "t": 7497,
+   "at": 1796421790435,
+   "type": "step",
+   "step": "q:1"
+  },
+  {
+   "t": 8163,
+   "at": 1796421791101,
+   "type": "questionnaire_submitted",
+   "block": 1
+  },
+  {
+   "t": 8163,
+   "at": 1796421791101,
+   "type": "step",
+   "step": "block:2"
+  },
+  {
+   "t": 8382,
+   "at": 1796421791320,
+   "type": "step",
+   "step": "run:3"
+  },
+  {
+   "t": 9931,
+   "at": 1796421792869,
+   "type": "step",
+   "step": "run:4"
+  },
+  {
+   "t": 10663,
+   "at": 1796421793601,
+   "type": "step",
+   "step": "q:2"
+  },
+  {
+   "t": 11297,
+   "at": 1796421794235,
+   "type": "questionnaire_submitted",
+   "block": 2
+  },
+  {
+   "t": 11297,
+   "at": 1796421794235,
+   "type": "step",
+   "step": "debrief"
+  },
+  {
+   "t": 11298,
+   "at": 1796421794236,
+   "type": "finished"
+  }
+ ],
+ "finished_at": 1796421794236,
+ "exports": []
+}

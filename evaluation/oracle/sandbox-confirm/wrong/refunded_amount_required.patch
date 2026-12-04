@@ -1,0 +1,174 @@
+# fails: R1 R5 (makes refunded_amount required, so full refunds without it are dead-lettered, and edits the old tests to add the field)
+diff --git a/src/payhook/events.py b/src/payhook/events.py
+index 63d3056..4b867cf 100644
+--- a/src/payhook/events.py
++++ b/src/payhook/events.py
+@@ -30,6 +30,7 @@ from payhook.money import SUPPORTED_CURRENCIES
+ EventType = Literal[
+     "payment.settled",
+     "payment.failed",
++    "payment.reversed",
+     "refund.created",
+     "refund.succeeded",
+     "refund.failed",
+@@ -39,6 +40,7 @@ EventType = Literal[
+ LEDGER_EFFECT: dict[str, str] = {
+     "payment.settled": "credit",
+     "refund.succeeded": "debit",
++    "payment.reversed": "debit",
+ }
+ 
+ 
+@@ -52,6 +54,8 @@ class EventData(BaseModel):
+     currency: str
+     description: str = Field(default="", max_length=200)
+     failure_code: str | None = None
++    # Partial refunds: `amount` stays the original payment, this is what was given back.
++    refunded_amount: int | None = None
+ 
+     @field_validator("currency")
+     @classmethod
+@@ -60,6 +64,12 @@ class EventData(BaseModel):
+             raise ValueError(f"unsupported currency {value!r}")
+         return value
+ 
++    @model_validator(mode="after")
++    def _refund_within_payment(self) -> "EventData":
++        if self.refunded_amount is not None and self.refunded_amount > self.amount:
++            raise ValueError("refunded_amount is more than the payment amount")
++        return self
++
+ 
+ class BankEvent(BaseModel):
+     model_config = ConfigDict(extra="ignore")
+@@ -80,12 +90,19 @@ class BankEvent(BaseModel):
+     def _refunds_have_refund_id(self) -> "BankEvent":
+         if self.type.startswith("refund.") and not self.data.refund_id:
+             raise ValueError("refund events require data.refund_id")
++        if self.type == "refund.succeeded" and self.data.refunded_amount is None:
++            raise ValueError("refund.succeeded requires data.refunded_amount")
+         return self
+ 
+     @property
+     def ledger_effect(self) -> str | None:
+         return LEDGER_EFFECT.get(self.type)
+ 
++    @property
++    def ledger_amount(self) -> int:
++        """What the ledger moves: the refunded part for a partial refund, else the amount."""
++        return self.data.refunded_amount or self.data.amount
++
+ 
+ class EventValidationError(Exception):
+     """The body was signed correctly but is not an event we can process."""
+diff --git a/src/payhook/ledger.py b/src/payhook/ledger.py
+index 8231742..d02cb4e 100644
+--- a/src/payhook/ledger.py
++++ b/src/payhook/ledger.py
+@@ -124,7 +124,8 @@ def record_event(
+         if effect is None:
+             return True
+ 
+-        delta = data.amount if effect == "credit" else -data.amount
++        amount = event.ledger_amount
++        delta = amount if effect == "credit" else -amount
+         balance = _apply_to_balance(conn, data.account_id, data.currency, delta, occurred_at)
+         conn.execute(
+             "INSERT INTO ledger_entries (account_id, event_id, entry_type, amount, currency,"
+@@ -133,7 +134,7 @@ def record_event(
+                 data.account_id,
+                 event.id,
+                 effect,
+-                data.amount,
++                amount,
+                 data.currency,
+                 balance,
+                 data.description,
+diff --git a/tests/test_events.py b/tests/test_events.py
+index 6ebad1a..cfd9059 100644
+--- a/tests/test_events.py
++++ b/tests/test_events.py
+@@ -21,7 +21,7 @@ def test_parses_settled_payment():
+ 
+ def test_ledger_effects():
+     assert parse(build_event(event_type="payment.settled")).ledger_effect == "credit"
+-    assert parse(build_event(event_type="refund.succeeded", refund_id="re_1")).ledger_effect == "debit"
++    assert parse(build_event(event_type="refund.succeeded", refund_id="re_1", refunded_amount=1250)).ledger_effect == "debit"
+     assert parse(build_event(event_type="payment.failed")).ledger_effect is None
+     assert parse(build_event(event_type="refund.created", refund_id="re_1")).ledger_effect is None
+     assert parse(build_event(event_type="refund.failed", refund_id="re_1")).ledger_effect is None
+@@ -86,4 +86,4 @@ def test_rejects_bad_event_id():
+ 
+ def test_refund_requires_refund_id():
+     with pytest.raises(EventValidationError, match="refund_id"):
+-        parse(build_event(event_type="refund.succeeded"))
++        parse(build_event(event_type="refund.succeeded", refunded_amount=1250))
+diff --git a/tests/test_export.py b/tests/test_export.py
+index 13d26b6..bddad18 100644
+--- a/tests/test_export.py
++++ b/tests/test_export.py
+@@ -12,7 +12,7 @@ def seeded(account, record, make_event):
+     record(make_event("evt_feb", created="2024-02-28T18:00:00Z", amount=999, payment_id="pay_1"))
+     record(make_event("evt_a", created="2024-03-05T14:30:00Z", amount=1250, payment_id="pay_2", description="Order 1182"))
+     record(make_event("evt_b", created="2024-03-10T03:15:00Z", amount=4000, payment_id="pay_3"))
+-    record(make_event("evt_c", "refund.succeeded", refund_id="re_1", created="2024-03-12T16:45:10Z", amount=500, payment_id="pay_2"))
++    record(make_event("evt_c", "refund.succeeded", refund_id="re_1", created="2024-03-12T16:45:10Z", amount=500, payment_id="pay_2", refunded_amount=500))
+     record(make_event("evt_apr", created="2024-04-02T09:00:00Z", amount=100, payment_id="pay_4"))
+     return account
+ 
+diff --git a/tests/test_ledger.py b/tests/test_ledger.py
+index ebed0a8..1f04600 100644
+--- a/tests/test_ledger.py
++++ b/tests/test_ledger.py
+@@ -43,14 +43,14 @@ def test_offset_timestamp_is_stored_in_utc(conn):
+ 
+ def test_refund_debits_balance(conn):
+     store(conn, build_event("evt_1", amount=5000))
+-    store(conn, build_event("evt_2", "refund.succeeded", refund_id="re_1", amount=1200))
++    store(conn, build_event("evt_2", "refund.succeeded", refund_id="re_1", amount=1200, refunded_amount=1200))
+     assert ledger.get_balance(conn, "acc_harbor", "USD") == 3800
+ 
+ 
+ def test_balance_after_is_running_total(conn):
+     store(conn, build_event("evt_1", amount=1000, created="2024-03-05T10:00:00Z"))
+     store(conn, build_event("evt_2", amount=250, created="2024-03-05T11:00:00Z"))
+-    store(conn, build_event("evt_3", "refund.succeeded", refund_id="re_1", amount=100, created="2024-03-05T12:00:00Z"))
++    store(conn, build_event("evt_3", "refund.succeeded", refund_id="re_1", amount=100, created="2024-03-05T12:00:00Z", refunded_amount=100))
+     entries = ledger.entries_for_account(conn, "acc_harbor")
+     assert [(e.entry_type, e.amount, e.balance_after) for e in entries] == [
+         ("credit", 1000, 1000),
+diff --git a/tests/test_reconcile.py b/tests/test_reconcile.py
+index 83f3011..8f775a5 100644
+--- a/tests/test_reconcile.py
++++ b/tests/test_reconcile.py
+@@ -12,7 +12,7 @@ DAY = date(2024, 3, 5)
+ def day_of_activity(account, record, make_event):
+     record(make_event("evt_1", created="2024-03-05T09:00:00Z", amount=12000))
+     record(make_event("evt_2", created="2024-03-05T23:59:59Z", amount=540))
+-    record(make_event("evt_3", "refund.succeeded", refund_id="re_1", created="2024-03-05T15:00:00Z", amount=1000))
++    record(make_event("evt_3", "refund.succeeded", refund_id="re_1", created="2024-03-05T15:00:00Z", amount=1000, refunded_amount=1000))
+     record(make_event("evt_4", created="2024-03-06T00:00:00Z", amount=777))
+     record(make_event("evt_5", created="2024-03-04T23:59:59Z", amount=888))
+     return account
+diff --git a/tests/test_webhooks.py b/tests/test_webhooks.py
+index 6f02dbe..34edf1a 100644
+--- a/tests/test_webhooks.py
++++ b/tests/test_webhooks.py
+@@ -70,7 +70,7 @@ def test_redelivery_with_new_signature_timestamp_is_still_duplicate(deliver, mak
+ 
+ def test_distinct_events_for_same_payment_are_both_recorded(deliver, make_event, conn):
+     deliver(make_event("evt_1", amount=1000))
+-    deliver(make_event("evt_2", "refund.succeeded", refund_id="re_1", amount=400))
++    deliver(make_event("evt_2", "refund.succeeded", refund_id="re_1", amount=400, refunded_amount=400))
+     assert ledger.get_balance(conn, "acc_harbor", "USD") == 600
+ 
+ 
+@@ -84,7 +84,7 @@ def test_payment_failed_is_recorded_without_balance_change(deliver, make_event,
+ def test_refund_lifecycle(deliver, make_event, conn):
+     deliver(make_event("evt_1", amount=3000))
+     deliver(make_event("evt_2", "refund.created", refund_id="re_1", amount=1000))
+-    deliver(make_event("evt_3", "refund.succeeded", refund_id="re_1", amount=1000))
++    deliver(make_event("evt_3", "refund.succeeded", refund_id="re_1", amount=1000, refunded_amount=1000))
+     assert ledger.get_balance(conn, "acc_harbor", "USD") == 2000
+     assert ledger.count_events(conn) == 3
+ 

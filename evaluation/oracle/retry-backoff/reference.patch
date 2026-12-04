@@ -1,0 +1,229 @@
+diff --git a/src/payhook/bank.py b/src/payhook/bank.py
+index 26d8c20..2a0200e 100644
+--- a/src/payhook/bank.py
++++ b/src/payhook/bank.py
+@@ -135,6 +135,8 @@ class BankClient:
+                 "amount": str(to_major(amount, currency)),
+                 "currency": currency,
+             },
++            # Same key on every attempt and redelivery, so the bank confirms an event once.
++            headers={"Idempotency-Key": f"confirm-{event_id}"},
+         )
+         try:
+             return Confirmation(
+diff --git a/src/payhook/processing.py b/src/payhook/processing.py
+index 3925fab..b3a6e18 100644
+--- a/src/payhook/processing.py
++++ b/src/payhook/processing.py
+@@ -7,16 +7,20 @@ from __future__ import annotations
+ 
+ import logging
+ import sqlite3
++import time
+ from dataclasses import dataclass
+ from datetime import datetime
+ 
+ from payhook import accounts, ledger
+-from payhook.bank import BankClient, BankError, BankRequestRejected, BankUnavailable
++from payhook.bank import BankClient, BankError, BankRequestRejected, BankUnavailable, Confirmation
+ from payhook.events import BankEvent
+ from payhook.timeutil import utc_now
+ 
+ log = logging.getLogger(__name__)
+ 
++CONFIRM_ATTEMPTS = 4
++FIRST_RETRY_DELAY = 0.5  # seconds; doubles after each failed attempt
++
+ 
+ class ProcessingError(Exception):
+     status_code = 500
+@@ -45,6 +49,29 @@ class ProcessResult:
+     confirmation_id: str | None = None
+ 
+ 
++def _confirm_with_retry(bank: BankClient, event: BankEvent) -> Confirmation:
++    """Confirm with the bank, retrying 5xx and network errors with exponential backoff.
++
++    Safe to repeat: confirm_payment sends the same Idempotency-Key on every attempt.
++    The last failure is raised, so the webhook answers 502 and the bank redelivers.
++    """
++    delay = FIRST_RETRY_DELAY
++    for attempt in range(1, CONFIRM_ATTEMPTS + 1):
++        try:
++            return bank.confirm_payment(
++                payment_id=event.data.payment_id,
++                event_id=event.id,
++                event_type=event.type,
++                amount=event.data.amount,
++                currency=event.data.currency,
++            )
++        except BankUnavailable:
++            if attempt == CONFIRM_ATTEMPTS:
++                raise
++            time.sleep(delay)
++            delay *= 2
++
++
+ def process_event(
+     conn: sqlite3.Connection,
+     bank: BankClient,
+@@ -61,13 +88,7 @@ def process_event(
+         raise UnknownAccount(f"unknown account {event.data.account_id}")
+ 
+     try:
+-        confirmation = bank.confirm_payment(
+-            payment_id=event.data.payment_id,
+-            event_id=event.id,
+-            event_type=event.type,
+-            amount=event.data.amount,
+-            currency=event.data.currency,
+-        )
++        confirmation = _confirm_with_retry(bank, event)
+     except BankUnavailable as exc:
+         log.warning("bank unavailable confirming %s: %s", event.id, exc)
+         raise BankConfirmationFailed("bank confirmation failed") from exc
+diff --git a/tests/conftest.py b/tests/conftest.py
+index 9a8eac9..6776375 100644
+--- a/tests/conftest.py
++++ b/tests/conftest.py
+@@ -9,7 +9,7 @@ import pytest
+ from fastapi.testclient import TestClient
+ 
+ from fakes import FakeBank
+-from payhook import accounts, ledger, signing
++from payhook import accounts, ledger, processing, signing
+ from payhook.app import create_app
+ from payhook.db import connect, init_db
+ from payhook.events import parse_event
+@@ -37,6 +37,14 @@ def fake_bank() -> FakeBank:
+     return FakeBank()
+ 
+ 
++@pytest.fixture(autouse=True)
++def sleeps(monkeypatch) -> list[float]:
++    """Retry backoff delays, recorded instead of slept."""
++    delays: list[float] = []
++    monkeypatch.setattr(processing.time, "sleep", delays.append)
++    return delays
++
++
+ @pytest.fixture
+ def clock() -> Callable[[], float]:
+     return time.time
+diff --git a/tests/test_dead_letters.py b/tests/test_dead_letters.py
+index d5d2673..eccd0ab 100644
+--- a/tests/test_dead_letters.py
++++ b/tests/test_dead_letters.py
+@@ -3,7 +3,7 @@ from datetime import datetime, timedelta, timezone
+ 
+ import pytest
+ 
+-from payhook import audit, dead_letters, ledger
++from payhook import audit, dead_letters, ledger, processing
+ 
+ 
+ @pytest.fixture(autouse=True)
+@@ -86,7 +86,7 @@ def test_requeue_still_invalid_counts_attempt(client, conn, admin_headers, make_
+ 
+ def test_requeue_bank_failure_keeps_dead_letter(client, conn, admin_headers, make_event, fake_bank):
+     letter_id = add_letter(conn, make_event())
+-    fake_bank.fail_confirm(503)
++    fake_bank.fail_confirm(503, times=processing.CONFIRM_ATTEMPTS)
+     response = client.post(f"/admin/dead-letters/{letter_id}/requeue", headers=admin_headers)
+     assert response.status_code == 502
+     letter = dead_letters.get(conn, letter_id)
+diff --git a/tests/test_webhooks.py b/tests/test_webhooks.py
+index 6f02dbe..4ecf0fb 100644
+--- a/tests/test_webhooks.py
++++ b/tests/test_webhooks.py
+@@ -5,7 +5,7 @@ import httpx
+ import pytest
+ 
+ from conftest import WEBHOOK_SECRET, signed_headers
+-from payhook import dead_letters, ledger
++from payhook import dead_letters, ledger, processing
+ 
+ 
+ @pytest.fixture(autouse=True)
+@@ -160,32 +160,74 @@ def test_unknown_account_returns_404(deliver, make_event, conn, fake_bank):
+ 
+ 
+ @pytest.mark.parametrize("status", [500, 503])
+-def test_bank_5xx_returns_502_and_records_nothing(deliver, make_event, conn, fake_bank, status):
+-    fake_bank.fail_confirm(status)
++def test_bank_5xx_on_every_attempt_returns_502_and_records_nothing(deliver, make_event, conn, fake_bank, status):
++    fake_bank.fail_confirm(status, times=processing.CONFIRM_ATTEMPTS)
+     response = deliver(make_event())
+     assert response.status_code == 502
+     assert response.json() == {"detail": "bank confirmation failed"}
+     assert ledger.count_events(conn) == 0
+     assert ledger_rows(conn) == 0
+     assert dead_letters.count(conn) == 0
+-    assert fake_bank.confirm_calls == 1
++    assert fake_bank.confirm_calls == processing.CONFIRM_ATTEMPTS
+ 
+ 
+-def test_bank_unreachable_returns_502(deliver, make_event, conn, fake_bank):
+-    fake_bank.confirm_raises(httpx.ConnectTimeout("timed out"))
++def test_bank_unreachable_on_every_attempt_returns_502(deliver, make_event, conn, fake_bank):
++    fake_bank.confirm_raises(httpx.ConnectTimeout("timed out"), times=processing.CONFIRM_ATTEMPTS)
+     response = deliver(make_event())
+     assert response.status_code == 502
+     assert ledger.count_events(conn) == 0
+ 
+ 
+-def test_event_is_recorded_when_bank_recovers_and_redelivers(deliver, make_event, conn, fake_bank):
++@pytest.mark.parametrize("status", [500, 502, 503, 504])
++def test_transient_bank_5xx_is_retried_and_recorded_once(deliver, make_event, conn, fake_bank, sleeps, status):
++    fake_bank.fail_confirm(status, times=2)
++    response = deliver(make_event())
++    assert response.status_code == 200
++    assert response.json()["status"] == "recorded"
++    assert fake_bank.confirm_calls == 3
++    assert len(fake_bank.confirmations_for("evt_1001")) == 1
++    assert ledger.count_events(conn, "evt_1001") == 1
++    assert sleeps == [processing.FIRST_RETRY_DELAY, processing.FIRST_RETRY_DELAY * 2]
++
++
++def test_bank_unreachable_is_retried(deliver, make_event, conn, fake_bank):
++    fake_bank.confirm_raises(httpx.ConnectTimeout("timed out"))
++    assert deliver(make_event()).json()["status"] == "recorded"
++    assert fake_bank.confirm_calls == 2
++
++
++def test_backoff_doubles_until_attempts_run_out(deliver, make_event, fake_bank, sleeps):
++    fake_bank.fail_confirm(503, times=processing.CONFIRM_ATTEMPTS)
++    deliver(make_event())
++    first = processing.FIRST_RETRY_DELAY
++    assert sleeps == [first * 2**n for n in range(processing.CONFIRM_ATTEMPTS - 1)]
++
++
++def test_every_attempt_and_redelivery_sends_the_same_idempotency_key(deliver, make_event, fake_bank):
++    fake_bank.fail_confirm(503, times=processing.CONFIRM_ATTEMPTS + 1)
++    event = make_event()
++    assert deliver(event).status_code == 502
++    assert deliver(event).status_code == 200
++    keys = {r.headers["idempotency-key"] for r in fake_bank.confirm_requests}
++    assert keys == {"confirm-evt_1001"}
++
++
++def test_bank_4xx_is_not_retried(deliver, make_event, fake_bank, sleeps):
+     fake_bank.fail_confirm(503)
++    fake_bank.fail_confirm(422)
++    assert deliver(make_event()).status_code == 409
++    assert fake_bank.confirm_calls == 2
++    assert len(sleeps) == 1
++
++
++def test_event_is_recorded_when_bank_recovers_and_redelivers(deliver, make_event, conn, fake_bank):
++    fake_bank.fail_confirm(503, times=processing.CONFIRM_ATTEMPTS)
+     event = make_event()
+     assert deliver(event).status_code == 502
+     response = deliver(event)
+     assert response.status_code == 200
+     assert response.json()["status"] == "recorded"
+-    assert fake_bank.confirm_calls == 2
++    assert fake_bank.confirm_calls == processing.CONFIRM_ATTEMPTS + 1
+     assert ledger.count_events(conn, "evt_1001") == 1
+ 
+ 

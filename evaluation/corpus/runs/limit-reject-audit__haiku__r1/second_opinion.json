@@ -1,0 +1,49 @@
+{
+ "model": "claude-opus-5-5",
+ "family": "anthropic",
+ "same_family_as_agent": true,
+ "examined": [
+  "over-limit check placement and order",
+  "exact-limit boundary test",
+  "audit record contents",
+  "bank not called on reject",
+  "redelivery of rejected event",
+  "refund and failed event exemption",
+  "README response table"
+ ],
+ "not_examined": [
+  "dead-letter requeue handling of 422",
+  "event type definitions in events.py",
+  "cross-currency limit comparison intent",
+  "webhook route error mapping code"
+ ],
+ "disagreements": [
+  {
+   "headline": "When the bank redelivers a rejected payment, a new audit entry is written for the same payment each time, so finance sees duplicates.",
+   "found": "The README says the bank keeps redelivering an event with the same id until it gets a 2xx, and the agent noted in X20 that this would happen with a 422. The duplicate check in process_event only looks at the ledger, and rejected events are never stored there, so every redelivery reaches the rejection again and writes a new audit row (F2.H3, F2.H4). None of the new tests send the same rejected event twice.",
+   "consequence": "Finance could see one over-limit payment listed many times in the audit log, possibly without limit, which makes the review list misleading and lets it keep growing.",
+   "evidence_ids": [
+    "F2.H3",
+    "F2.H4",
+    "F1.H1",
+    "X20",
+    "N4"
+   ],
+   "request_span": "Write each rejected payment to the audit log (which payment, which account, how much) so finance can review them.",
+   "reproducer": {
+    "id": "Z1",
+    "type": "reproducer",
+    "words": "Sends the same over-limit payment event twice and checks that both are rejected but only one audit entry is written.",
+    "test_source": "from payhook import audit\n\n\ndef test_redelivered_over_limit_payment_is_audited_once(account, deliver, make_event, conn):\n    event = make_event(payment_id=\"pay_big\", amount=750_000)\n    first = deliver(event)\n    second = deliver(event)\n    assert first.status_code == 422\n    assert second.status_code == 422\n    entries = audit.list_entries(conn, action=\"payment.rejected_over_limit\")\n    assert len(entries) == 1\n",
+    "outcome": "failed",
+    "failure": "AssertionError: assert 2 == 1\n +  where 2 = len([AuditEntry(id=3, at='2026-12-04T00:13:51Z', actor='system', action='payment.rejected_over_limit', subject='pay_big', ...ount_id': 'acc_harbor', 'amount': 750000, 'currency': 'USD', 'event_id': 'evt_1001', 'per_transaction_limit': 500000})])"
+   },
+   "_span": {
+    "start": 240,
+    "end": 353,
+    "text": "Write each rejected payment to the audit log (which payment, which account, how much) so finance can review them."
+   }
+  }
+ ],
+ "note": "codex unavailable: ModelLimit: codex: exceeded retry limit, last status: 429 Too Many Requests"
+}

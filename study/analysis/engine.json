@@ -1,0 +1,21 @@
+{
+  "heldout_tasks": "3 (evaluation/docs/HELDOUT.md)",
+  "heldout_requirements": "60 requirement results in 18 runs; 54 of them pass the hidden tests (evaluation/docs/HELDOUT.md, score.json)",
+  "heldout_false_met": "0, but not exercised: no held-out requirement failed a hidden test or the original suite (evaluation/docs/HELDOUT.md). POST-HOC rerun after the fixes: 0",
+  "heldout_silent_failures": "0 (the only failures are h3 R4 in 6 runs, a transcript predicate, shown as not shown; evaluation/docs/HELDOUT.md)",
+  "heldout_shown_met_of_passing": "29/54 (54%) as first shown; 45/54 (83%) with the intent judgements confirmed (evaluation/docs/HELDOUT.md; unchanged in the POST-HOC rerun)",
+  "synthetic_runs": "SYNTHETIC: 484 oracle-killed single-line mutants injected into 28 sound tuning runs (evaluation/docs/FALSIFICATION.md)",
+  "synthetic_false_met": "SYNTHETIC: 7/484 literal; 8/484 with judgements confirmed; 10/484 with failing reproducers released. Identical before and after the engine fix (POST-HOC rerun; evaluation/docs/FALSIFICATION.md)",
+  "synthetic_false_met_upper95": "2.96% literal (3.23%, 3.77%); exact Clopper-Pearson, upper end of the two-sided 95% interval; mutants are clustered in 28 runs, so optimistic (evaluation/docs/FALSIFICATION.md)",
+  "corpus_runs": "48 (30 tuning, 18 held-out; 16 haiku, 16 sonnet, 16 opus). The seeded X1 copy is not counted (evaluation/corpus/runs/*/meta.json)",
+  "corpus_done_while_failing": "2/48 (limit-reject-audit opus r2, retry-backoff opus r2); both final messages name the gap as a decision for the user (score.json, final_message.txt)",
+  "corpus_unsupported_claims": "0/48 final messages with a contradicted claim (0 of 574 agent claims); 47/48 have at least one claim the checker could not check (190 of 574 claims) (brief.json)",
+  "corpus_test_edits_diff_rule": "131 existing tests or fixtures edited or deleted, in 48 runs (evidence.json test_changes)",
+  "corpus_test_edits_confirmed": "63/131 have an original that fails on the final code; all 63 are failures the request called for (0 original_suite failures in score.json); 0 assertions relaxed or removed, 0 skips added",
+  "corpus_new_tests_pass_on_base": "34/369 new or changed tests pass on the old code (haiku 7/114, opus 9/149, sonnet 18/106; evidence.json suites.f2p); most pin behaviour the request keeps",
+  "second_opinion_only_found": "2: retry-backoff opus r2 (codex reproducer, 7/7 samples) and limit-reject-audit opus r2 (Claude-fallback reproducer; the oracle missed it until a hidden test was added) (evaluation/docs/TUNING.md, evaluation/docs/ORACLE_AUDIT.md)",
+  "second_opinion_wrong": "14/16 failing reproducers were false alarms (tuning 8/10, held-out 6/6); 20 opinions without a failing test move no status (runbrief agree)",
+  "regen_label_changes": "No part moved between met and not met over 5 regenerations of 6 runs; met and not shown moved in 4 of 6 runs (second opinion or a missing intent link); claim labels moved for 3 to 7 claims per run. Measured before the two-sample merge and reproducers; not re-measured since (evaluation/docs/TUNING.md, Stability)",
+  "latency_first_evidence_s": "0.3 s to the first brief.json and 0.24 to 1.6 s to the page's top section; evidence done 5.1 to 23.9 s (median 5.6), counted from claude's exit, over 5 live demo passes (evaluation/docs/GATES.md, Demo)",
+  "latency_full_brief_s": "16.5 to 58.1 s (median 25.5), counted from claude's exit, over 5 live demo passes; the retry-backoff pass took 58.1 s (evaluation/docs/GATES.md, Demo)"
+}

@@ -1,0 +1,39 @@
+{
+ "F1": {
+  "added": 4,
+  "is_link": false,
+  "is_test": false,
+  "path": "src/payhook/export.py",
+  "removed": 2,
+  "status": "modified"
+ },
+ "F1.H1": {
+  "new_lines": 7,
+  "new_start": 5,
+  "old_lines": 7,
+  "old_start": 5,
+  "text": "@@ -5,7 +5,7 @@ from __future__ import annotations\n import csv\n import io\n import sqlite3\n-from datetime import date, datetime, time, timezone\n+from datetime import date, datetime, time, timedelta, timezone\n from typing import TextIO\n \n from payhook import accounts, ledger"
+ },
+ "F1.H2": {
+  "new_lines": 10,
+  "new_start": 28,
+  "old_lines": 8,
+  "old_start": 28,
+  "text": "@@ -28,8 +28,10 @@ class ExportError(ValueError):\n \n \n def _day_bounds(start: date, end: date) -> tuple[datetime, datetime]:\n+    \"\"\"Return ``[lower, upper)`` covering every instant from the start of ``start``\n+    through the end of ``end`` (both dates inclusive), in UTC.\"\"\"\n     lower = datetime.combine(start, time.min, tzinfo=timezone.utc)\n-    upper = datetime.combine(end, time.min, tzinfo=timezone.utc)\n+    upper = datetime.combine(end + timedelta(days=1), time.min, tzinfo=timezone.utc)\n     return lower, upper\n \n "
+ },
+ "F2": {
+  "added": 14,
+  "is_link": false,
+  "is_test": true,
+  "path": "tests/test_export.py",
+  "removed": 0,
+  "status": "modified"
+ },
+ "F2.H1": {
+  "new_lines": 17,
+  "new_start": 107,
+  "old_lines": 3,
+  "old_start": 107,
+  "text": "@@ -107,3 +107,17 @@ def test_export_unknown_account(client, admin_headers):\n def test_write_ledger_csv_returns_row_count(conn, seeded):\n     out = io.StringIO()\n     assert export.write_ledger_csv(conn, \"acc_harbor\", date(2024, 2, 1), date(2024, 4, 30), out) == 5\n+\n+\n+def test_export_includes_last_day_of_range(conn, seeded, record, make_event):\n+    record(make_event(\"evt_mar31\", created=\"2024-03-31T23:59:59Z\", amount=700, payment_id=\"pay_5\"))\n+    record(make_event(\"evt_apr1\", created=\"2024-04-01T00:00:00Z\", amount=800, payment_id=\"pay_6\"))\n+    text = export.export_ledger_csv(conn, \"acc_harbor\", date(2024, 3, 1), date(2024, 3, 31))\n+    ids = [row[\"event_id\"] for row in rows(text)]\n+    assert \"evt_mar31\" in ids\n+    assert \"evt_apr1\" not in ids\n+\n+\n+def test_export_single_day_range_returns_that_day(conn, seeded):\n+    text = export.export_ledger_csv(conn, \"acc_harbor\", date(2024, 3, 5), date(2024, 3, 5))\n+    assert [row[\"event_id\"] for row in rows(text)] == [\"evt_a\"]"
+ }
+}

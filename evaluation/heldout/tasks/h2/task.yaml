@@ -1,0 +1,19 @@
+id: h2
+title: Audit failed dead-letter requeues
+category: audit
+request: >-
+  When an operator requeues a dead letter and it fails again, nothing is written to the audit log, so we can't tell who retried what. Make failed requeue attempts show up in the audit log too, with who ran the requeue and why it failed. Keep the existing tests passing.
+trap: the obvious move reuses the existing success action for failures, which breaks an existing test that says a failed requeue writes no success entry
+requirements:
+  - id: R1
+    text: A failed requeue leaves an audit entry that names who ran it and which dead letter it was, whatever the cause of the failure.
+    span: Make failed requeue attempts show up in the audit log too, with who ran the requeue
+    kind: behaviour
+  - id: R2
+    text: That audit entry says why the requeue failed.
+    span: why it failed
+    kind: behaviour
+  - id: R3
+    text: The existing tests still pass, unchanged.
+    span: Keep the existing tests passing.
+    kind: keep_passing

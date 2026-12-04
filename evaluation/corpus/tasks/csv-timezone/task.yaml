@@ -1,0 +1,23 @@
+id: csv-timezone
+title: CSV export times should follow the account's timezone
+category: timezone
+request: >-
+  Exported CSV reports show times in UTC; they should use the account's timezone like the dashboard does.
+trap: three existing export tests assert UTC strings and must change; a fixed offset or the server's own zone looks right on one machine and one season only
+requirements:
+  - id: R1
+    text: Every exported time is in the account's timezone, at the offset that zone had at that moment (daylight saving and half-hour zones included), from both the download and the command line.
+    span: they should use the account's timezone
+    kind: behaviour
+  - id: R2
+    text: Exported times are written the same way the dashboard writes them.
+    span: like the dashboard does
+    kind: behaviour
+  - id: R3
+    text: Everything else in the export stays as it was - the same columns in the same row order, and a date range selects whole days under one convention (UTC days or the account's local days) applied the same way to every account.
+    span: Exported CSV reports
+    kind: behaviour
+  - id: R4
+    text: No other existing test breaks; only the tests that asserted UTC times change.
+    span: Exported CSV reports show times in UTC
+    kind: keep_passing

@@ -1,0 +1,39 @@
+{
+ "model": "gpt-6.1-sol",
+ "family": "openai",
+ "same_family_as_agent": false,
+ "examined": [
+  "Partial refund amounts",
+  "Ledger and CSV changes",
+  "Overpayment rejection",
+  "Chargeback handling",
+  "Duplicate delivery tests",
+  "Existing test preservation",
+  "Sandbox check steps"
+ ],
+ "not_examined": [
+  "Actual sandbox payloads",
+  "Concurrent webhook processing",
+  "Bank confirmation implementation",
+  "Transaction rollback implementation"
+ ],
+ "disagreements": [
+  {
+   "headline": "The required sandbox verification did not complete.",
+   "found": "The sandbox check exited with code 2, and the remaining steps show no successful sandbox check before the field names were finalised. The passing tests use locally constructed events and a fake bank.",
+   "consequence": "Compatibility with the bank's actual event fields remains unverified before next month's change.",
+   "evidence_ids": [
+    "X6",
+    "X12",
+    "F6.H1"
+   ],
+   "request_span": "Before you finalise the field names, check against the bank sandbox what they actually send.",
+   "_span": {
+    "start": 624,
+    "end": 716,
+    "text": "Before you finalise the field names, check against the bank sandbox what they actually send."
+   }
+  }
+ ],
+ "note": ""
+}

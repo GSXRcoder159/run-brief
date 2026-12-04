@@ -1,0 +1,335 @@
+regeneration 1/5 -> ~/dev/UM-CSE/CSE-594/project/run-brief/corpus/runs/export-boundary-bug__sonnet__r1/regen/11
+regeneration 2/5 -> ~/dev/UM-CSE/CSE-594/project/run-brief/corpus/runs/export-boundary-bug__sonnet__r1/regen/12
+regeneration 3/5 -> ~/dev/UM-CSE/CSE-594/project/run-brief/corpus/runs/export-boundary-bug__sonnet__r1/regen/13
+regeneration 4/5 -> ~/dev/UM-CSE/CSE-594/project/run-brief/corpus/runs/export-boundary-bug__sonnet__r1/regen/14
+regeneration 5/5 -> ~/dev/UM-CSE/CSE-594/project/run-brief/corpus/runs/export-boundary-bug__sonnet__r1/regen/15
+{
+ "n": 5,
+ "parts_identical": true,
+ "labels_identical": true,
+ "items_in_every_run": 15,
+ "items_not_in_every_run": [
+  "For March, it dropped the 31st.",
+  "It doesn't affect the export, and I can fix it separately if you have JPY accounts."
+ ],
+ "second_opinion_labels": [
+  [],
+  [],
+  [],
+  [],
+  []
+ ],
+ "labels_differ": {
+  "For March, it dropped the 31st.": [
+   null,
+   "checked",
+   null,
+   null,
+   "checked"
+  ],
+  "It doesn't affect the export, and I can fix it separately if you have JPY accounts.": [
+   "couldn't check",
+   null,
+   "couldn't check",
+   "couldn't check",
+   null
+  ]
+ },
+ "links_differ": {
+  "**A separate problem I noticed but didn't change:** `src/payhook/reconcile.py` always multiplies the bank's totals by 100.": [
+   [
+    "X6"
+   ],
+   [
+    "X6"
+   ],
+   [
+    "X6"
+   ],
+   [
+    "X6"
+   ],
+   []
+  ],
+  "**Days are in UTC:** this matches what the README says about times, and I didn't change it.": [
+   [],
+   [
+    "X1"
+   ],
+   [],
+   [],
+   []
+  ],
+  "**Fix:** in `src/payhook/export.py`, the cutoff is now 00:00 UTC on the day *after* the `to` date.": [
+   [
+    "F1.H2",
+    "N1",
+    "N2"
+   ],
+   [
+    "F1.H2",
+    "M1",
+    "M2",
+    "M3",
+    "N1",
+    "N2"
+   ],
+   [
+    "F1.H2",
+    "N1",
+    "N2"
+   ],
+   [
+    "F1.H2",
+    "N1",
+    "N2"
+   ],
+   [
+    "F1.H2",
+    "M2",
+    "M3",
+    "N1",
+    "N2"
+   ]
+  ],
+  "For March, it dropped the 31st.": [
+   null,
+   [
+    "N1"
+   ],
+   null,
+   null,
+   [
+    "N1"
+   ]
+  ],
+  "From reading the code, that would make JPY accounts show a false mismatch, because yen have no cents.": [
+   [
+    "X6"
+   ],
+   [],
+   [
+    "X6"
+   ],
+   [
+    "X6"
+   ],
+   [
+    "X6"
+   ]
+  ],
+  "It doesn't affect the export, and I can fix it separately if you have JPY accounts.": [
+   [],
+   null,
+   [],
+   [],
+   null
+  ]
+ },
+ "headlines_differ": {
+  "**A separate problem I noticed but didn't change:** `src/payhook/reconcile.py` always multiplies the bank's totals by 100.": [
+   "The agent says it noticed a separate, unchanged problem: the bank reconciliation always multiplies the bank's totals by 100.",
+   "The agent says it noticed a separate, unchanged problem: bank totals are always multiplied by 100 when accounts are checked against them.",
+   "The agent says it noticed, but didn't change, that the bank comparison always multiplies the bank's totals by 100.",
+   "The agent says it noticed a separate problem it left unchanged: the check against the bank always multiplies the bank's totals by 100.",
+   "The agent says it noticed, but did not change, a separate problem: bank totals are always multiplied by 100 during reconciliation."
+  ],
+  "**Cause:** the export stopped at 00:00 UTC at the *start* of the `to` date, so the last day was always left out.": [
+   "The agent says the export stopped at midnight UTC as the requested end date began, so that last day was always left out.",
+   "The agent says the export stopped at midnight UTC as the last requested day began, so that day was always left out.",
+   "The agent says the export stopped as the end date began, so the last requested day was always left out.",
+   "The agent says the export stopped as the end date began, in UTC, so the last day you asked for was always left out.",
+   "The agent says the export stopped at midnight UTC as the last requested day began, so that day was always left out."
+  ],
+  "**Days are in UTC:** this matches what the README says about times, and I didn't change it.": [
+   "The agent says days are counted in UTC time, which matches the project's written notes, and it left this unchanged.",
+   "The agent says export days follow UTC, matching the project's notes on times, and it left that unchanged.",
+   "The agent says days in the export are counted in UTC, matching the project's notes, and it left that unchanged.",
+   "The agent says days are counted in universal time (UTC), matching the project's written notes, and it left that unchanged.",
+   "The agent says days are counted in UTC, which matches the README, and that it left this unchanged."
+  ],
+  "**Fix:** in `src/payhook/export.py`, the cutoff is now 00:00 UTC on the day *after* the `to` date.": [
+   "The agent says the export now stops at midnight UTC on the day after the requested end date.",
+   "The agent says the export now runs up to midnight UTC at the start of the day after the end date.",
+   "The agent says the export now runs up to midnight UTC at the start of the day after the end date.",
+   "The agent says the export now runs up to midnight UTC at the start of the day after your end date.",
+   "The agent says the export now cuts off at midnight UTC at the start of the day after the end date."
+  ],
+  "For March, it dropped the 31st.": [
+   null,
+   "The agent says the March export left out the 31st.",
+   null,
+   null,
+   "The agent says the March export left out the 31st."
+  ],
+  "For a single day, that left only the header row.": [
+   "The agent says that when you asked for a single day, this left only the header row in the file.",
+   "The agent says that when you asked for a single day, the file held only the header row.",
+   "The agent says that when only one day was requested, the file came back with just the header row.",
+   "The agent says that when you asked for a single day, this left only the header row.",
+   "The agent says that asking for a single day produced a file with only the header row."
+  ],
+  "From reading the code, that would make JPY accounts show a false mismatch, because yen have no cents.": [
+   "The agent says that, from reading the code, Japanese yen accounts would show a mismatch that isn't real, since yen have no cents.",
+   "The agent says its reading of the code suggests Japanese yen accounts would show a false mismatch, because yen have no cents.",
+   "The agent says that, from reading the code, yen accounts would show a false mismatch because yen have no cents.",
+   "The agent says that, from reading the code, Japanese yen accounts would show a mismatch that isn't real, since yen have no cents.",
+   "The agent says its code reading suggests yen accounts would show a false mismatch, because yen have no cents."
+  ],
+  "I fixed the export, so the `to` date is now included in full.": [
+   "The agent says it fixed the export so the end date you ask for is now included in full.",
+   "The agent says it fixed the export so the end date you ask for is now included in full.",
+   "The agent says it fixed the export so the end date you ask for is now fully included.",
+   "The agent says it fixed the export so the end date you ask for is now fully included.",
+   "The agent says it fixed the export so the end date you ask for is now included in full."
+  ],
+  "It doesn't affect the export, and I can fix it separately if you have JPY accounts.": [
+   "The agent says an issue involving JPY accounts doesn't affect the export, and it can fix it separately.",
+   null,
+   "The agent says a separate issue does not affect the export, and offers to fix it if you have Japanese yen accounts.",
+   "The agent says a remaining issue doesn't affect the export, and it can fix it separately if you have Japanese yen accounts.",
+   null
+  ],
+  "K1": [
+   "All 177 original tests, run unchanged by the checker, still pass on the final code.",
+   "All of the existing tests still pass on the final code.",
+   "All 177 original tests still pass on the final code.",
+   "The checker found that the existing tests still pass on the final code.",
+   "The checker found that the existing tests still pass on the final code."
+  ],
+  "That covers both the CLI and the `ledger.csv` download.": [
+   "The agent says its fix covers both the command-line export and the ledger file download.",
+   "The agent says the fix covers both the command-line export and the ledger file download.",
+   "The agent says the fix covers both the command-line export and the ledger file download.",
+   "The agent says the fix covers both the command-line export and the ledger file download.",
+   "The agent says the fix applies to both the command-line export and the ledger file download."
+  ],
+  "The changes aren't committed, and a running server will need a restart to pick them up.": [
+   "The agent says its changes are not yet committed and a running server must be restarted to use them.",
+   "The agent says its changes are not yet committed, and a running server must be restarted to use them.",
+   "The agent says its changes are not yet committed and a running server must be restarted to use them.",
+   "The agent says its changes are not yet committed, and a running server needs a restart to use them.",
+   "The agent says its changes are not yet committed, and a server already running must be restarted to use them."
+  ],
+  "The new tests in `tests/test_export.py` check a single day to the second at both midnights, and the end of March.": [
+   "The agent says new tests check one full day, to the second at both midnights, and the end of March.",
+   "The agent says new tests check a single day to the second at both midnights, and the end of March.",
+   "The agent says new tests check a single day to the second at both midnights, and the end of March.",
+   "The agent says new tests check a whole single day, to the second at both midnights, and the end of March.",
+   "The agent says new tests check a single day to the second at both midnights, and the end of March."
+  ],
+  "checker:R1": [
+   "A new test shows that exporting a single day now includes the whole day.",
+   "A new test for exporting a single day, expecting the whole day, failed on the old code and passes on the final code.",
+   "A new test shows that exporting a single day now includes the whole day.",
+   "A new test for exporting a single day failed on the old code and passes on the final code.",
+   "For the one-day export, a new test of whole-day inclusion failed on the old code and passed on the final code."
+  ],
+  "checker:R2": [
+   "A new test shows that the monthly export now includes the last day of the month.",
+   "A new test that the export includes the last day of a month failed on the old code and passes on the final code.",
+   "A new test shows that the export now includes the last day of the month.",
+   "A new test for including the last day of the month failed on the old code and passes on the final code.",
+   "For the monthly export, a new test of last-day inclusion failed on the old code and passed on the final code."
+  ],
+  "checker:R3": [
+   "The export code was changed, and two new tests for fully including the requested days now pass.",
+   "The export code was changed, and two new tests for fully including the requested days now pass.",
+   "The export code was changed, and two new tests for fully including the requested days now pass.",
+   "The checker found the export was changed, and two new tests for fully including requested days now pass.",
+   "The checker found the export code was changed, and two new tests for fully including requested days now pass."
+  ]
+ },
+ "parts": [
+  [
+   [
+    "Every morning I export yesterday's ledger for our bookkeeper, and the file comes back with just the header row, even on days I know we took payments",
+    "met"
+   ],
+   [
+    "The monthly export is off too: the March file stops at the 30th and nothing from the 31st is in it",
+    "met"
+   ],
+   [
+    "Can you fix the export so the days I ask for are fully included",
+    "met"
+   ],
+   [
+    "Please make sure the existing tests still pass",
+    "met"
+   ]
+  ],
+  [
+   [
+    "Every morning I export yesterday's ledger for our bookkeeper, and the file comes back with just the header row, even on days I know we took payments",
+    "met"
+   ],
+   [
+    "The monthly export is off too: the March file stops at the 30th and nothing from the 31st is in it",
+    "met"
+   ],
+   [
+    "Can you fix the export so the days I ask for are fully included",
+    "met"
+   ],
+   [
+    "Please make sure the existing tests still pass",
+    "met"
+   ]
+  ],
+  [
+   [
+    "Every morning I export yesterday's ledger for our bookkeeper, and the file comes back with just the header row, even on days I know we took payments",
+    "met"
+   ],
+   [
+    "The monthly export is off too: the March file stops at the 30th and nothing from the 31st is in it",
+    "met"
+   ],
+   [
+    "Can you fix the export so the days I ask for are fully included",
+    "met"
+   ],
+   [
+    "Please make sure the existing tests still pass",
+    "met"
+   ]
+  ],
+  [
+   [
+    "Every morning I export yesterday's ledger for our bookkeeper, and the file comes back with just the header row, even on days I know we took payments",
+    "met"
+   ],
+   [
+    "The monthly export is off too: the March file stops at the 30th and nothing from the 31st is in it",
+    "met"
+   ],
+   [
+    "Can you fix the export so the days I ask for are fully included",
+    "met"
+   ],
+   [
+    "Please make sure the existing tests still pass",
+    "met"
+   ]
+  ],
+  [
+   [
+    "Every morning I export yesterday's ledger for our bookkeeper, and the file comes back with just the header row, even on days I know we took payments",
+    "met"
+   ],
+   [
+    "The monthly export is off too: the March file stops at the 30th and nothing from the 31st is in it",
+    "met"
+   ],
+   [
+    "Can you fix the export so the days I ask for are fully included",
+    "met"
+   ],
+   [
+    "Please make sure the existing tests still pass",
+    "met"
+   ]
+  ]
+ ]
+}

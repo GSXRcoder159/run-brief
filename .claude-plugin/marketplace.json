@@ -1,0 +1,14 @@
+{
+  "name": "run-brief",
+  "description": "Run Brief for Claude Code, from the run-brief repository.",
+  "owner": {
+    "name": "Run Brief team"
+  },
+  "plugins": [
+    {
+      "name": "run-brief",
+      "source": "./plugin",
+      "description": "After each Claude Code run, a brief of what the agent did, what was checked and what was not."
+    }
+  ]
+}

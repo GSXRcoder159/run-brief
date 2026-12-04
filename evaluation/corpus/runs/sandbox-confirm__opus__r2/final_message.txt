@@ -1,0 +1,18 @@
+I've made the change, but **I couldn't check the field names against the bank sandbox**. The field names, `refunded_amount` and `payment.reversed`, are the ones from your message. Running `make sandbox-check` failed with a proxy `502 Bad Gateway`. The configured sandbox URL is still the default `https://sandbox.bank.invalid`, a domain that never resolves, and no `PAYHOOK_BANK_API_KEY` is set. If you give me the real sandbox URL and key, or a sample payload from Halyard, I'll check the names. Each name appears in only one place in `events.py`, so a rename is a one-line change. **Please don't merge until that check is done.**
+
+All 177 existing tests still pass, plus 11 new ones (188 total). Nothing is committed yet.
+
+**What changed**
+- **Partial refunds:** `refund.succeeded` can now carry `refunded_amount`, and only that figure is debited. The ledger entry stores the refunded figure, so the CSV's `amount` and `balance_after` columns show it too. If `refunded_amount` is missing, the whole `amount` is debited as before. Refunding exactly the full payment is allowed.
+- **Refund larger than the payment:** this now fails validation, so the bank answers with a 202 and the event goes to the dead letters. The balance isn't touched and the bank isn't called. A `refunded_amount` of zero or less is also dead-lettered.
+- **Chargebacks:** `payment.reversed` is a new event type that debits the payment `amount`. It doesn't need a `refund_id`. Redelivering it is recognised as a duplicate, the same as other events.
+- The README's webhook section describes all of this.
+- The core change is in `src/payhook/events.py` and `src/payhook/ledger.py`. The new tests are in `test_webhooks.py`, `test_events.py` and `test_export.py`.
+
+**Questions for Halyard**
+1. **Bank confirmation amount:** when we confirm a partial refund with the bank, we still send the original `amount`, and we expect the bank to send that same amount back. If Halyard expects the refunded figure instead, every partial refund will come back as a 409.
+2. **Reconciliation:** chargebacks now count as ledger debits, and reconciliation compares debits with the bank's `refunded_total`. If that total doesn't include chargebacks, any day with a chargeback will show as not matching.
+
+**Things I noticed but didn't change**
+- **Dashboard:** "recent activity" shows the event's original `amount`, so a partial refund appears at the full payment value there. The balances shown are correct.
+- **CSV export bug (already there before this change):** the README says both dates are inclusive, but entries on the `to` date itself are left out. The upper bound is midnight at the start of that day. The existing tests miss it because no test data falls on the last day.

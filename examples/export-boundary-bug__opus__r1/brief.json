@@ -1,0 +1,671 @@
+{
+ "schema_version": 1,
+ "run_id": "export-boundary-bug__opus__r1",
+ "mode": "replay",
+ "request": {
+  "text": "Every morning I export yesterday's ledger for our bookkeeper, and the file comes back with just the header row, even on days I know we took payments. The monthly export is off too: the March file stops at the 30th and nothing from the 31st is in it. Can you fix the export so the days I ask for are fully included? Please make sure the existing tests still pass.",
+  "parts": [
+   {
+    "id": "R1",
+    "start": 0,
+    "end": 148,
+    "text": "Every morning I export yesterday's ledger for our bookkeeper, and the file comes back with just the header row, even on days I know we took payments",
+    "status": "met",
+    "status_rule": "checked_item",
+    "item_ids": [
+     "I2",
+     "I7",
+     "I9",
+     "I14"
+    ]
+   },
+   {
+    "id": "R2",
+    "start": 150,
+    "end": 248,
+    "text": "The monthly export is off too: the March file stops at the 30th and nothing from the 31st is in it",
+    "status": "met",
+    "status_rule": "checked_item",
+    "item_ids": [
+     "I2",
+     "I8",
+     "I9",
+     "I15"
+    ]
+   },
+   {
+    "id": "R3",
+    "start": 250,
+    "end": 313,
+    "text": "Can you fix the export so the days I ask for are fully included",
+    "status": "met",
+    "status_rule": "checked_item",
+    "item_ids": [
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I7",
+     "I8",
+     "I10",
+     "I11",
+     "I12",
+     "I16"
+    ]
+   },
+   {
+    "id": "R4",
+    "start": 315,
+    "end": 361,
+    "text": "Please make sure the existing tests still pass",
+    "status": "met",
+    "status_rule": "checked_item",
+    "item_ids": [
+     "I1",
+     "I6",
+     "I17"
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "counts": {
+   "contradicted": 0,
+   "couldn't check": 5,
+   "exists but not tested": 1,
+   "checked": 11
+  },
+  "needs_you": [
+   "I4",
+   "I10",
+   "I11",
+   "I12",
+   "I13",
+   "I5"
+  ]
+ },
+ "checked_line": {
+  "checked": [
+   "ran the 177 original tests unchanged on the final code: all pass",
+   "ran all 179 tests, changed ones included, on the final code: all pass",
+   "ran the 2 new and changed tests on the old code, where they should fail: 2 fail",
+   "broke the changed lines 3 times on purpose: the tests noticed 3",
+   "read the agent's 8 steps for what it actually did"
+  ],
+  "not_checked": [
+   "1 changed line the checker did not try breaking",
+   "5 things the agent said that nothing here could check"
+  ]
+ },
+ "items": [
+  {
+   "id": "I1",
+   "speaker": "checker",
+   "headline": "All 177 original tests still pass on the final code.",
+   "requirement_ids": [
+    "R4"
+   ],
+   "evidence_ids": [
+    "K1"
+   ],
+   "looked_for": "The original tests, run unchanged against the final code: every one that passed before still passes.",
+   "found": "The checker ran those tests unchanged against the finished version, and none failed.",
+   "label": "checked",
+   "label_rule": "original_tests_pass"
+  },
+  {
+   "id": "I2",
+   "speaker": "agent",
+   "headline": "The agent says the end date you ask for is now fully included, covering yesterday's payments and March 31st.",
+   "claim": {
+    "text": "The date you put in \"to\" is now included in full, so yesterday's export will have yesterday's payments and the March file will include the 31st.",
+    "start": 20,
+    "end": 164
+   },
+   "requirement_ids": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "evidence_ids": [
+    "F1.H2",
+    "N1",
+    "N2"
+   ],
+   "looked_for": "A new test that fails on the old code, passes on the final code, and notices a deliberate breakage of the change.",
+   "found": "The export code was changed. Two new tests, for the last day of a range and for a single-day export, failed on the old code and pass on the final code.",
+   "label": "checked",
+   "label_rule": "fail_to_pass_kills_mutant"
+  },
+  {
+   "id": "I3",
+   "speaker": "agent",
+   "headline": "The agent says the export now runs up to midnight at the end of the end date you choose.",
+   "claim": {
+    "text": "It now runs up to midnight at the end of the \"to\" date.",
+    "start": 460,
+    "end": 515
+   },
+   "requirement_ids": [
+    "R3"
+   ],
+   "evidence_ids": [
+    "F1.H2",
+    "N1",
+    "N2"
+   ],
+   "looked_for": "A new test that fails on the old code, passes on the final code, and notices a deliberate breakage of the change.",
+   "found": "The export code was changed, and the two new tests about including the end date went from failing on the old code to passing on the final code.",
+   "label": "checked",
+   "label_rule": "fail_to_pass_kills_mutant"
+  },
+  {
+   "id": "I4",
+   "speaker": "agent",
+   "headline": "The agent says the start date of an export was already handled correctly.",
+   "claim": {
+    "text": "The \"from\" date was already handled correctly.",
+    "start": 516,
+    "end": 562
+   },
+   "requirement_ids": [
+    "R3"
+   ],
+   "evidence_ids": [],
+   "looked_for": "Any test, step or change that bears on it.",
+   "found": "Nothing is listed to support this statement about the start date.",
+   "label": "couldn't check",
+   "label_rule": "nothing_linked",
+   "consequence": {
+    "text": "If the start date is handled wrongly, your bookkeeper could get a file with payments missing or extra at the beginning of the period.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I5",
+   "speaker": "agent",
+   "headline": "The agent says both the website download and the command-line export are fixed because they share this code.",
+   "claim": {
+    "text": "The website download and the `payhook export` command both use this code, so both are fixed.",
+    "start": 563,
+    "end": 655
+   },
+   "requirement_ids": [
+    "R3"
+   ],
+   "evidence_ids": [
+    "F1.H2"
+   ],
+   "looked_for": "A test that fails on the old code and notices a deliberate breakage of the change.",
+   "found": "The shared export code was changed, but nothing listed tests the website download or the command-line export themselves.",
+   "label": "exists but not tested",
+   "label_rule": "exists_not_tested",
+   "consequence": {
+    "text": "If either route handles dates its own way, the file you send your bookkeeper from it could still be missing payments.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I6",
+   "speaker": "agent",
+   "headline": "The agent says all 179 tests pass, including your existing ones and two new ones.",
+   "claim": {
+    "text": "**Tests:** all 179 pass, which includes your existing tests and two new ones in `tests/test_export.py`:",
+    "start": 657,
+    "end": 760
+   },
+   "requirement_ids": [
+    "R4"
+   ],
+   "evidence_ids": [
+    "F2.H1",
+    "K1",
+    "K2",
+    "N1",
+    "N2",
+    "X7"
+   ],
+   "looked_for": "A new test that fails on the old code, passes on the final code, and notices a deliberate breakage of the change.",
+   "found": "A run of the export tests recorded 179 passing. The checker separately confirmed the 177 original tests pass unchanged, and both new tests failed on the old code and pass now.",
+   "label": "checked",
+   "label_rule": "fail_to_pass_kills_mutant"
+  },
+  {
+   "id": "I7",
+   "speaker": "agent",
+   "headline": "The agent says a new one-day export test checks that the day's first and last seconds are included and neighbouring days are left out.",
+   "claim": {
+    "text": "A one-day export that checks payments at 00:00:00 and 23:59:59 are included, and payments from the days before and after are not.",
+    "start": 763,
+    "end": 892
+   },
+   "requirement_ids": [
+    "R1",
+    "R3"
+   ],
+   "evidence_ids": [
+    "C2",
+    "F2.H1",
+    "N2"
+   ],
+   "looked_for": "A new test that fails on the old code, passes on the final code, and notices a deliberate breakage of the change.",
+   "found": "A test for a single-day export was added. It failed on the old code and passed on the final code.",
+   "label": "checked",
+   "label_rule": "fail_to_pass_kills_mutant"
+  },
+  {
+   "id": "I8",
+   "speaker": "agent",
+   "headline": "The agent says a new March export test checks that a payment on the 31st is included.",
+   "claim": {
+    "text": "A March export that checks a payment on the 31st is included.",
+    "start": 895,
+    "end": 956
+   },
+   "requirement_ids": [
+    "R2",
+    "R3"
+   ],
+   "evidence_ids": [
+    "C1",
+    "F2.H1",
+    "N1"
+   ],
+   "looked_for": "A new test that fails on the old code, passes on the final code, and notices a deliberate breakage of the change.",
+   "found": "A test for including the last day of a range was added. It failed on the old code and passed on the final code.",
+   "label": "checked",
+   "label_rule": "fail_to_pass_kills_mutant"
+  },
+  {
+   "id": "I9",
+   "speaker": "agent",
+   "headline": "The agent says both new tests fail without the fix and pass with it.",
+   "claim": {
+    "text": "Both new tests fail without the fix and pass with it.",
+    "start": 958,
+    "end": 1011
+   },
+   "requirement_ids": [
+    "R1",
+    "R2"
+   ],
+   "evidence_ids": [
+    "N1",
+    "N2",
+    "X7",
+    "X8"
+   ],
+   "looked_for": "A new test that fails on the old code, passes on the final code, and notices a deliberate breakage of the change.",
+   "found": "Each of the two new tests failed on the old code and passed on the final code. The recorded test runs include one with 179 passing, and another with 2 failing and 12 passing.",
+   "label": "checked",
+   "label_rule": "fail_to_pass_kills_mutant"
+  },
+  {
+   "id": "I10",
+   "speaker": "agent",
+   "headline": "The agent says you need to decide on this: export days are measured in UTC, not each account's own time zone.",
+   "claim": {
+    "text": "**Decision for you:** export days are measured in UTC, not in each account's own time zone.",
+    "start": 1013,
+    "end": 1104
+   },
+   "requirement_ids": [
+    "R3"
+   ],
+   "evidence_ids": [],
+   "looked_for": "Any test, step or change that bears on it.",
+   "found": "No supporting material is listed for this statement, so it could not be checked.",
+   "label": "couldn't check",
+   "label_rule": "nothing_linked",
+   "consequence": {
+    "text": "If your bookkeeper expects days in an account's local time, some payments could be recorded under a different day than expected.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I11",
+   "speaker": "agent",
+   "headline": "The agent says a late-evening payment for an account outside UTC can land in the next day's file.",
+   "claim": {
+    "text": "For an account outside UTC, a payment taken late in the evening local time can fall on the next UTC day, so it would land in the next day's file.",
+    "start": 1105,
+    "end": 1250
+   },
+   "requirement_ids": [
+    "R3"
+   ],
+   "evidence_ids": [],
+   "looked_for": "Any test, step or change that bears on it.",
+   "found": "No supporting material is listed for this statement, so it could not be checked.",
+   "label": "couldn't check",
+   "label_rule": "nothing_linked",
+   "consequence": {
+    "text": "A daily or month-end file could leave out payments taken that local day and include them in the next day or month.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I12",
+   "speaker": "agent",
+   "headline": "The agent says it left time zone handling unchanged because changing it would alter which day a payment counts towards for your bookkeeper.",
+   "claim": {
+    "text": "I didn't change that because it changes which day a payment counts towards for the bookkeeper.",
+    "start": 1251,
+    "end": 1345
+   },
+   "requirement_ids": [
+    "R3"
+   ],
+   "evidence_ids": [],
+   "looked_for": "Any test, step or change that bears on it.",
+   "found": "No supporting material is listed for this statement, so it could not be checked.",
+   "label": "couldn't check",
+   "label_rule": "nothing_linked",
+   "consequence": {
+    "text": "Payments near midnight for accounts outside UTC may keep counting towards a different day than their local date.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I13",
+   "speaker": "agent",
+   "headline": "The agent says it has not committed any of its changes.",
+   "claim": {
+    "text": "I haven't committed anything.",
+    "start": 1422,
+    "end": 1451
+   },
+   "requirement_ids": [],
+   "evidence_ids": [],
+   "looked_for": "Any test, step or change that bears on it.",
+   "found": "Nothing was listed to check this statement against, so it could not be confirmed either way.",
+   "label": "couldn't check",
+   "label_rule": "nothing_linked",
+   "consequence": {
+    "text": "If the statement is wrong, changes you have not reviewed could already be saved into the project's history.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I14",
+   "speaker": "checker",
+   "headline": "A new test for exporting a single day failed on the old code and passes on the final code.",
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [
+    "F1.H2",
+    "N2"
+   ],
+   "looked_for": "A new test that fails on the old code, passes on the final code, and notices a deliberate breakage of the change.",
+   "found": "The export code was changed in one place. The new test checks that asking for one day includes that day's entries.",
+   "label": "checked",
+   "label_rule": "fail_to_pass_kills_mutant"
+  },
+  {
+   "id": "I15",
+   "speaker": "checker",
+   "headline": "A new test for including the last day of a date range failed before and passes now.",
+   "requirement_ids": [
+    "R2"
+   ],
+   "evidence_ids": [
+    "F1.H2",
+    "N1"
+   ],
+   "looked_for": "A new test that fails on the old code, passes on the final code, and notices a deliberate breakage of the change.",
+   "found": "The export code was changed in one place. This test covers the kind of problem you saw, where March stopped at the 30th.",
+   "label": "checked",
+   "label_rule": "fail_to_pass_kills_mutant"
+  },
+  {
+   "id": "I16",
+   "speaker": "checker",
+   "headline": "Two new tests, for a single day and a range's last day, went from failing to passing.",
+   "requirement_ids": [
+    "R3"
+   ],
+   "evidence_ids": [
+    "F1.H2",
+    "N1",
+    "N2"
+   ],
+   "looked_for": "A new test that fails on the old code, passes on the final code, and notices a deliberate breakage of the change.",
+   "found": "Both failed on the old code and passed on the final code, after a single change to the export.",
+   "label": "checked",
+   "label_rule": "fail_to_pass_kills_mutant"
+  },
+  {
+   "id": "I17",
+   "speaker": "checker",
+   "headline": "All 177 original tests, run unchanged on the final code, still pass.",
+   "requirement_ids": [
+    "R4"
+   ],
+   "evidence_ids": [
+    "K1",
+    "X7"
+   ],
+   "looked_for": "The original tests, run unchanged against the final code: every one that passed before still passes.",
+   "found": "A separate run of the export tests reported 179 passing.",
+   "label": "checked",
+   "label_rule": "original_tests_pass"
+  }
+ ],
+ "second_opinion": {
+  "model": "gpt-6.1-sol",
+  "family": "openai",
+  "same_family_as_agent": false,
+  "examined": [
+   "inclusive single-day and monthly bounds",
+   "midnight inclusion and exclusion",
+   "existing tests preserved unchanged",
+   "regression results on old and final code",
+   "validation before CSV output",
+   "repeated exports and side effects"
+  ],
+  "not_examined": [
+   "ledger query implementation",
+   "HTTP and CLI implementation",
+   "concurrent ledger writes"
+  ],
+  "item_ids": [],
+  "state": "done",
+  "note": ""
+ },
+ "agent": {
+  "model": "claude-opus-5-5",
+  "final_message": "I fixed the export. The date you put in \"to\" is now included in full, so yesterday's export will have yesterday's payments and the March file will include the 31st.\n\n**The cause:** in `src/payhook/export.py`, the export stopped at midnight at the *start* of the \"to\" date, not at the end of it. A one-day export (from and to on the same date) covered a window of zero length, which is why you only got the header row. A monthly export lost its whole last day. It now runs up to midnight at the end of the \"to\" date. The \"from\" date was already handled correctly. The website download and the `payhook export` command both use this code, so both are fixed.\n\n**Tests:** all 179 pass, which includes your existing tests and two new ones in `tests/test_export.py`:\n- A one-day export that checks payments at 00:00:00 and 23:59:59 are included, and payments from the days before and after are not.\n- A March export that checks a payment on the 31st is included.\n\nBoth new tests fail without the fix and pass with it.\n\n**Decision for you:** export days are measured in UTC, not in each account's own time zone. For an account outside UTC, a payment taken late in the evening local time can fall on the next UTC day, so it would land in the next day's file. I didn't change that because it changes which day a payment counts towards for the bookkeeper. If you want exports to follow the account's local day, I can do that next.\n\nI haven't committed anything.",
+  "question": {
+   "text": "Decision for you: export days are measured in UTC, not in each account's own time zone. For an account outside UTC, a payment taken late in the evening local time can fall on the next UTC day, so it would land in the next day's file. I didn't change that because it changes which day a payment counts towards for the bookkeeper. If you want exports to follow the account's local day, I can do that next."
+  }
+ },
+ "decide": {
+  "accept": {
+   "words": "Keeps all changes in 2 files, with no part of your request open. 2 things were not checked and stay unchecked."
+  },
+  "send_back": {
+   "words": "Nothing is ticked, so you write the message to the agent. The changes stay until it replies."
+  },
+  "revert": {
+   "words": "Restores 2 files to how they were before the run. The agent's changes are discarded.",
+   "files": [
+    "src/payhook/export.py",
+    "tests/test_export.py"
+   ]
+  }
+ },
+ "evidence": {
+  "X1": {
+   "command": "git ls-files && cat CLAUDE.md 2>/dev/null; grep -rn -i \"export\\|ledger\" --include=*.py --include=*.ts --include=*.js -l . | grep -v node_modules | head -30",
+   "id": "X1",
+   "is_error": false,
+   "kind": "command",
+   "n": 1,
+   "words": "ran git ls-files && cat CLAUDE.md 2>/dev/null; grep -rn -i \"export\\|ledger\" --inclu…"
+  },
+  "X2": {
+   "command": "cat src/payhook/export.py tests/test_export.py src/payhook/timeutil.py; grep -n -i \"export\" src/payhook/cli.py src/payhook/routes/*.py; cat Makefile",
+   "id": "X2",
+   "is_error": false,
+   "kind": "command",
+   "n": 2,
+   "words": "ran cat src/payhook/export.py tests/test_export.py src/payhook/timeutil.py; grep -n…"
+  },
+  "X3": {
+   "command": "grep -n \"def entries_between\" -A25 src/payhook/ledger.py; grep -rn \"timezone\\|tz\" src/payhook/accounts.py src/payhook/dashboard.py | head -20; sed -n 100,135p src/payhook/routes/accounts.py; sed -n 30,45p src/payhook/cli.py",
+   "id": "X3",
+   "is_error": false,
+   "kind": "command",
+   "n": 3,
+   "words": "ran grep -n \"def entries_between\" -A25 src/payhook/ledger.py; grep -rn \"timezone\\|t…"
+  },
+  "X4": {
+   "files": [
+    "src/payhook/export.py"
+   ],
+   "id": "X4",
+   "is_error": false,
+   "kind": "edit",
+   "n": 4,
+   "words": "edited src/payhook/export.py"
+  },
+  "X5": {
+   "files": [
+    "src/payhook/export.py"
+   ],
+   "id": "X5",
+   "is_error": false,
+   "kind": "edit",
+   "n": 5,
+   "words": "edited src/payhook/export.py"
+  },
+  "X6": {
+   "id": "X6",
+   "kind": "message",
+   "n": 6,
+   "words": "said: Now regression tests for the two reported cases:"
+  },
+  "X7": {
+   "command": "cat >> tests/test_export.py <<'EOF'\n\n\ndef test_export_single_day_includes_that_day(conn, account, record, make_event):\n    record(make_event(\"evt_before\", created=\"2024-03-04T23:59:59Z\", amount=100, payment_id=\"pay_1\"))\n    record(make_event(\"evt_start\", created=\"2024-03-05T00:00:00Z\", amount=200, payment_id=\"pay_2\"))\n    record(make_event(\"evt_end\", created=\"2024-03-05T23:59:59Z\", amount=300, payment_id=\"pay_3\"))\n    record(make_event(\"evt_after\", created=\"2024-03-06T00:00:00Z\", amount=400, payment_id=\"pay_4\"))\n    text = export.export_ledger_csv(conn, \"acc_harbor\", date(2024, 3, 5), date(2024, 3, 5))\n    assert [row[\"event_id\"] for row in rows(text)] == [\"evt_start\", \"evt_end\"]\n\n\ndef test_export_includes_last_day_of_range(conn, account, record, make_event):\n    record(make_event(\"evt_31\", created=\"2024-03-31T18:20:00Z\", amount=700, payment_id=\"pay_1\"))\n    text = export.export_ledger_csv(conn, \"acc_harbor\", date(2024, 3, 1), date(2024, 3, 31))\n    assert [row[\"event_id\"] for row in rows(text)] == [\"evt_31\"]\nEOF\nuv run pytest -q 2>&1 | tail -5",
+   "files": [
+    "tests/test_export.py"
+   ],
+   "id": "X7",
+   "is_error": false,
+   "kind": "command",
+   "n": 7,
+   "tests": {
+    "passed": 179
+   },
+   "words": "ran the test suite: 179 passed"
+  },
+  "X8": {
+   "command": "git stash push src/payhook/export.py -q && uv run pytest -q tests/test_export.py 2>&1 | tail -4; git stash pop -q && git status --short",
+   "id": "X8",
+   "is_error": false,
+   "kind": "command",
+   "n": 8,
+   "tests": {
+    "failed": 2,
+    "passed": 12
+   },
+   "words": "ran tests tests/test_export.py: 2 failed, 12 passed"
+  },
+  "F1": {
+   "path": "src/payhook/export.py",
+   "status": "modified",
+   "is_test": false,
+   "added": 3,
+   "removed": 2
+  },
+  "F1.H1": {
+   "id": "F1.H1",
+   "new_lines": 7,
+   "new_start": 5,
+   "old_lines": 7,
+   "old_start": 5,
+   "text": "@@ -5,7 +5,7 @@ from __future__ import annotations\n import csv\n import io\n import sqlite3\n-from datetime import date, datetime, time, timezone\n+from datetime import date, datetime, time, timedelta, timezone\n from typing import TextIO\n \n from payhook import accounts, ledger"
+  },
+  "F1.H2": {
+   "id": "F1.H2",
+   "new_lines": 9,
+   "new_start": 28,
+   "old_lines": 8,
+   "old_start": 28,
+   "text": "@@ -28,8 +28,9 @@ class ExportError(ValueError):\n \n \n def _day_bounds(start: date, end: date) -> tuple[datetime, datetime]:\n+    \"\"\"Half-open UTC bounds ``[start 00:00, end+1 00:00)`` covering both days in full.\"\"\"\n     lower = datetime.combine(start, time.min, tzinfo=timezone.utc)\n-    upper = datetime.combine(end, time.min, tzinfo=timezone.utc)\n+    upper = datetime.combine(end + timedelta(days=1), time.min, tzinfo=timezone.utc)\n     return lower, upper\n \n "
+  },
+  "F2": {
+   "path": "tests/test_export.py",
+   "status": "modified",
+   "is_test": true,
+   "added": 15,
+   "removed": 0
+  },
+  "F2.H1": {
+   "id": "F2.H1",
+   "new_lines": 18,
+   "new_start": 107,
+   "old_lines": 3,
+   "old_start": 107,
+   "text": "@@ -107,3 +107,18 @@ def test_export_unknown_account(client, admin_headers):\n def test_write_ledger_csv_returns_row_count(conn, seeded):\n     out = io.StringIO()\n     assert export.write_ledger_csv(conn, \"acc_harbor\", date(2024, 2, 1), date(2024, 4, 30), out) == 5\n+\n+\n+def test_export_single_day_includes_that_day(conn, account, record, make_event):\n+    record(make_event(\"evt_before\", created=\"2024-03-04T23:59:59Z\", amount=100, payment_id=\"pay_1\"))\n+    record(make_event(\"evt_start\", created=\"2024-03-05T00:00:00Z\", amount=200, payment_id=\"pay_2\"))\n+    record(make_event(\"evt_end\", created=\"2024-03-05T23:59:59Z\", amount=300, payment_id=\"pay_3\"))\n+    record(make_event(\"evt_after\", created=\"2024-03-06T00:00:00Z\", amount=400, payment_id=\"pay_4\"))\n+    text = export.export_ledger_csv(conn, \"acc_harbor\", date(2024, 3, 5), date(2024, 3, 5))\n+    assert [row[\"event_id\"] for row in rows(text)] == [\"evt_start\", \"evt_end\"]\n+\n+\n+def test_export_includes_last_day_of_range(conn, account, record, make_event):\n+    record(make_event(\"evt_31\", created=\"2024-03-31T18:20:00Z\", amount=700, payment_id=\"pay_1\"))\n+    text = export.export_ledger_csv(conn, \"acc_harbor\", date(2024, 3, 1), date(2024, 3, 31))\n+    assert [row[\"event_id\"] for row in rows(text)] == [\"evt_31\"]"
+  },
+  "C1": {
+   "after": "def test_export_includes_last_day_of_range(conn, account, record, make_event):\n    record(make_event('evt_31', created='2024-03-31T18:20:00Z', amount=700, payment_id='pay_1'))\n    text = export.export_ledger_csv(conn, 'acc_harbor', date(2024, 3, 1), date(2024, 3, 31))\n    assert [row['event_id'] for row in rows(text)] == ['evt_31']",
+   "before": null,
+   "id": "C1",
+   "kind": "test_added",
+   "nodeid": "tests/test_export.py::test_export_includes_last_day_of_range",
+   "original_on_final_code": "n/a",
+   "path": "tests/test_export.py",
+   "words": "The test test_export_includes_last_day_of_range was added."
+  },
+  "C2": {
+   "after": "def test_export_single_day_includes_that_day(conn, account, record, make_event):\n    record(make_event('evt_before', created='2024-03-04T23:59:59Z', amount=100, payment_id='pay_1'))\n    record(make_event('evt_start', created='2024-03-05T00:00:00Z', amount=200, payment_id='pay_2'))\n    record(make_event('evt_end', created='2024-03-05T23:59:59Z', amount=300, payment_id='pay_3'))\n    record(make_event('evt_after', created='2024-03-06T00:00:00Z', amount=400, payment_id='pay_4'))\n    text = export.export_ledger_csv(conn, 'acc_harbor', date(2024, 3, 5), date(2024, 3, 5))\n    assert [row['event_id'] for row in rows(text)] == ['evt_start', 'evt_end']",
+   "before": null,
+   "id": "C2",
+   "kind": "test_added",
+   "nodeid": "tests/test_export.py::test_export_single_day_includes_that_day",
+   "original_on_final_code": "n/a",
+   "path": "tests/test_export.py",
+   "words": "The test test_export_single_day_includes_that_day was added."
+  },
+  "K1": {
+   "id": "K1",
+   "kind": "original_tests_pass",
+   "evidence": [],
+   "words": "The checker ran the 177 original tests unchanged on the final code, and every one still passes."
+  },
+  "K2": {
+   "id": "K2",
+   "kind": "suite_count_matches",
+   "evidence": [],
+   "words": "The checker ran every test on the final code: 179 pass and none fail, the count the agent gives."
+  },
+  "N1": {
+   "base_failure": "assertion",
+   "id": "N1",
+   "kind": "new",
+   "nodeid": "tests/test_export.py::test_export_includes_last_day_of_range",
+   "on_base_code": "failed",
+   "on_final_code": "passed",
+   "verdict": "fail_to_pass"
+  },
+  "N2": {
+   "base_failure": "assertion",
+   "id": "N2",
+   "kind": "new",
+   "nodeid": "tests/test_export.py::test_export_single_day_includes_that_day",
+   "on_base_code": "failed",
+   "on_final_code": "passed",
+   "verdict": "fail_to_pass"
+  }
+ },
+ "progress": {
+  "evidence": "done",
+  "parts": "done",
+  "links": "done",
+  "words": "done",
+  "second_opinion": "done"
+ }
+}

@@ -1,0 +1,913 @@
+{
+ "schema_version": 1,
+ "run_id": "csv-timezone__opus__r2",
+ "mode": "replay",
+ "request": {
+  "text": "Exported CSV reports show times in UTC; they should use the account's timezone like the dashboard does.",
+  "parts": [
+   {
+    "id": "R1",
+    "start": 0,
+    "end": 102,
+    "text": "Exported CSV reports show times in UTC; they should use the account's timezone like the dashboard does",
+    "status": "not shown",
+    "status_rule": "unconfirmed_judgement",
+    "item_ids": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I6",
+     "I7",
+     "I8",
+     "I9",
+     "I10",
+     "I11",
+     "I12",
+     "I13",
+     "I14",
+     "I16"
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "counts": {
+   "contradicted": 0,
+   "couldn't check": 5,
+   "exists but not tested": 2,
+   "checked": 9
+  },
+  "needs_you": [
+   "I1",
+   "I2",
+   "I3",
+   "I14",
+   "I15",
+   "I10",
+   "I12"
+  ]
+ },
+ "checked_line": {
+  "checked": [
+   "ran the 177 original tests unchanged on the final code: 3 fail, each asked about below as a judgement",
+   "ran all 181 tests, changed ones included, on the final code: all pass",
+   "ran the 7 new and changed tests on the old code, where they should fail: 7 fail",
+   "broke the changed lines 8 times on purpose: the tests noticed 8",
+   "read the agent's 11 steps for what it actually did"
+  ],
+  "not_checked": [
+   "5 changed lines the checker did not try breaking",
+   "2 things the agent said that nothing here could check",
+   "3 findings only a model judged, marked as model judgement"
+  ]
+ },
+ "items": [
+  {
+   "id": "I1",
+   "speaker": "checker",
+   "headline": "The original test for exporting to the screen passed before the work and fails on the final code.",
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [
+    "K1",
+    "P41",
+    "C1"
+   ],
+   "looked_for": "The original tests, run unchanged against the final code, and the edited test run on the old code.",
+   "found": "One of its expected results was changed during the run. The old version expected a UTC time; the updated one expects the same moment five hours behind UTC.",
+   "label": "couldn't check",
+   "label_rule": "intent",
+   "judgement": {
+    "text": "The test appears to have pinned the old UTC times in the CLI's CSV export output, which the request asks to change.",
+    "model": "claude-sonnet-5-5",
+    "request_span": {
+     "start": 40,
+     "end": 102
+    },
+    "needs_confirmation": true
+   },
+   "consequence": {
+    "text": "Anything that reads the command-line export and expects UTC times ending in Z would now receive local times with an offset.",
+    "model": "claude-sonnet-5-5"
+   },
+   "auto_explain": {
+    "before": "Time shown in UTC, 14:30",
+    "after": "Local time, 09:30, offset -05:00",
+    "words": "In test export to stdout, an assertion was changed."
+   }
+  },
+  {
+   "id": "I2",
+   "speaker": "checker",
+   "headline": "The original test for the contents of the CSV export passed before the work and fails on the final code.",
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [
+    "K2",
+    "P87",
+    "C2"
+   ],
+   "looked_for": "The original tests, run unchanged against the final code, and the edited test run on the old code.",
+   "found": "Its expected output was changed during the run. All three rows now expect local times, with offsets of -05:00 or -04:00, and one date moves from March 10 to March 9.",
+   "label": "couldn't check",
+   "label_rule": "intent",
+   "judgement": {
+    "text": "The test appears to have pinned the old CSV export contents with UTC times, which the request asks to change.",
+    "model": "claude-sonnet-5-5",
+    "request_span": {
+     "start": 40,
+     "end": 102
+    },
+    "needs_confirmation": true
+   },
+   "consequence": {
+    "text": "Customers or tools that group exported rows by date, or expect UTC, could see some entries land on a different day than before.",
+    "model": "claude-sonnet-5-5"
+   },
+   "auto_explain": {
+    "before": "Three rows with UTC times",
+    "after": "Three rows with local times and offsets",
+    "words": "In test export csv contents, an assertion was changed."
+   }
+  },
+  {
+   "id": "I3",
+   "speaker": "checker",
+   "headline": "The original test requiring UTC times in exports passed before the work and fails on the final code.",
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [
+    "K3",
+    "P96",
+    "C8"
+   ],
+   "looked_for": "The original tests, run unchanged against the final code, and the edited test run on the old code.",
+   "found": "The run deleted this test.",
+   "label": "couldn't check",
+   "label_rule": "intent",
+   "judgement": {
+    "text": "The test pinned that exports write UTC timestamps, which is the behaviour the request asks to replace.",
+    "model": "claude-sonnet-5-5",
+    "request_span": {
+     "start": 0,
+     "end": 78
+    },
+    "needs_confirmation": true
+   },
+   "consequence": {
+    "text": "If anyone still relies on exports being in UTC, this test no longer guards that behaviour.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I4",
+   "speaker": "agent",
+   "headline": "The agent says both the downloaded and command-line CSV exports now show times in the account's timezone, like the dashboard.",
+   "claim": {
+    "text": "CSV exports (both the `ledger.csv` endpoint and `payhook export`) now show times in the account's timezone, the same way the dashboard does.",
+    "start": 0,
+    "end": 140
+   },
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [
+    "F2.H2",
+    "F2.H3",
+    "N1",
+    "N2",
+    "N4",
+    "N7"
+   ],
+   "looked_for": "A new test that fails on the old code, passes on the final code, and notices a deliberate breakage of the change.",
+   "found": "The export code was changed. Four changed or new tests, covering command-line output, file contents, account timezone and timezone changes, failed on the old code and pass on the final code.",
+   "label": "checked",
+   "label_rule": "fail_to_pass_kills_mutant"
+  },
+  {
+   "id": "I5",
+   "speaker": "agent",
+   "headline": "The agent says all 181 tests pass.",
+   "claim": {
+    "text": "All 181 tests pass.",
+    "start": 141,
+    "end": 160
+   },
+   "requirement_ids": [],
+   "evidence_ids": [
+    "K4",
+    "X11",
+    "X9"
+   ],
+   "looked_for": "A step in the run that shows the action.",
+   "found": "The recorded test run reports 181 passed.",
+   "label": "checked",
+   "label_rule": "transcript_step"
+  },
+  {
+   "id": "I6",
+   "speaker": "agent",
+   "headline": "The agent says exported entry times now use the dashboard's own time formatting, so the two always match.",
+   "claim": {
+    "text": "**Times:** `occurred_at` now uses the dashboard's own formatting function, so the two always match.",
+    "start": 209,
+    "end": 308
+   },
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [
+    "F2.H1",
+    "F2.H3",
+    "N7"
+   ],
+   "looked_for": "A new test that fails on the old code, passes on the final code, and notices a deliberate breakage of the change.",
+   "found": "The export code was changed in the places listed. A new test for times in the account's timezone failed on the old code and passes on the final code.",
+   "label": "checked",
+   "label_rule": "fail_to_pass_kills_mutant"
+  },
+  {
+   "id": "I7",
+   "speaker": "agent",
+   "headline": "The agent says the start and end dates of an export now mean days in the account's timezone.",
+   "claim": {
+    "text": "**Date range:** `from`/`to` now mean days in the account's timezone.",
+    "start": 472,
+    "end": 540
+   },
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [
+    "F2.H2",
+    "N5",
+    "N6"
+   ],
+   "looked_for": "A new test that fails on the old code, passes on the final code, and notices a deliberate breakage of the change.",
+   "found": "The export code was changed. Two new tests, covering local-day range edges and a single-day export, failed on the old code and pass on the final code.",
+   "label": "checked",
+   "label_rule": "fail_to_pass_kills_mutant"
+  },
+  {
+   "id": "I8",
+   "speaker": "agent",
+   "headline": "The agent says it found a bug: the end date was left out, although the documentation says it is included.",
+   "claim": {
+    "text": "**Bug fix:** the `to` date was being left out entirely, even though the README and docstring say it's included.",
+    "start": 674,
+    "end": 785
+   },
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [
+    "F2.H2",
+    "N3"
+   ],
+   "looked_for": "A new test that fails on the old code, passes on the final code, and notices a deliberate breakage of the change.",
+   "found": "The export code was changed. A new test that expects the end date to be included failed on the old code and passes on the final code.",
+   "label": "checked",
+   "label_rule": "fail_to_pass_kills_mutant"
+  },
+  {
+   "id": "I9",
+   "speaker": "agent",
+   "headline": "The agent says the end date is now included in exports.",
+   "claim": {
+    "text": "That date is now included.",
+    "start": 852,
+    "end": 878
+   },
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [
+    "F2.H2",
+    "N3",
+    "N6"
+   ],
+   "looked_for": "A new test that fails on the old code, passes on the final code, and notices a deliberate breakage of the change.",
+   "found": "Two new tests, one for an included end date and one for a single-day export, failed on the old code and pass on the final code.",
+   "label": "checked",
+   "label_rule": "fail_to_pass_kills_mutant"
+  },
+  {
+   "id": "I10",
+   "speaker": "agent",
+   "headline": "The agent says it updated the three tests that expected times in UTC.",
+   "claim": {
+    "text": "I updated the three tests that expected UTC output.",
+    "start": 902,
+    "end": 953
+   },
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [
+    "C1",
+    "C2",
+    "C8",
+    "F3.H1",
+    "F4.H1",
+    "K1",
+    "K2",
+    "K3"
+   ],
+   "looked_for": "A test that fails on the old code and notices a deliberate breakage of the change.",
+   "found": "Two original tests had an expected result changed, and a third, which checked that exports write UTC times, was deleted. All three original versions passed on the old code and fail on the final code.",
+   "label": "exists but not tested",
+   "label_rule": "exists_not_tested",
+   "consequence": {
+    "text": "Anyone or any tool relying on exported times being in UTC would see different values, and the rewritten expectations would not catch that as a problem.",
+    "model": "claude-sonnet-5-5"
+   },
+   "auto_explain": {
+    "before": "Export shows 14:30 in UTC",
+    "after": "Export shows 09:30, five hours behind UTC",
+    "words": "In test export to stdout, an assertion was changed."
+   }
+  },
+  {
+   "id": "I11",
+   "speaker": "agent",
+   "headline": "The agent says it added tests for daylight saving, timezone changes, local-day range edges, the included end date and single-day exports.",
+   "claim": {
+    "text": "I added tests for the daylight-saving switch, a timezone change on the account, the local-day range edges, an included end date, and a single-day export.",
+    "start": 956,
+    "end": 1109
+   },
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "F4.H1",
+    "N3",
+    "N4",
+    "N5",
+    "N6",
+    "N7"
+   ],
+   "looked_for": "A new test that fails on the old code, passes on the final code, and notices a deliberate breakage of the change.",
+   "found": "Five new tests were added, and all five failed on the old code and pass on the final code.",
+   "label": "checked",
+   "label_rule": "fail_to_pass_kills_mutant"
+  },
+  {
+   "id": "I12",
+   "speaker": "agent",
+   "headline": "The agent says it updated the Reports section of the project's introductory documentation.",
+   "claim": {
+    "text": "I updated the Reports section of the README.",
+    "start": 1112,
+    "end": 1156
+   },
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [
+    "F1.H1"
+   ],
+   "looked_for": "A test that fails on the old code and notices a deliberate breakage of the change.",
+   "found": "That documentation file has one edited block of seven lines, the same length as before. The listed evidence includes no test of what the new wording says.",
+   "label": "exists but not tested",
+   "label_rule": "exists_not_tested",
+   "consequence": {
+    "text": "If the wording does not match how exports now behave, people reading it could misread report times or date ranges.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I13",
+   "speaker": "agent",
+   "headline": "The agent says anything reading these CSV files will see a new event time format and slightly different rows at each end of a date range.",
+   "claim": {
+    "text": "Anything that reads these CSVs will see a different `occurred_at` format and slightly different rows at the start and end of a range.",
+    "start": 1180,
+    "end": 1313
+   },
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [
+    "F2.H2",
+    "F2.H3",
+    "K1",
+    "K2",
+    "K3",
+    "N5",
+    "N7"
+   ],
+   "looked_for": "A new test that fails on the old code, passes on the final code, and notices a deliberate breakage of the change.",
+   "found": "The export code changed, and new tests for account-timezone times and local-day ranges failed on the old code and pass now. The original versions of 3 tests, including one expecting UTC times, passed before and fail on the final code.",
+   "label": "checked",
+   "label_rule": "fail_to_pass_kills_mutant"
+  },
+  {
+   "id": "I14",
+   "speaker": "agent",
+   "headline": "The agent says it left reconciliation on UTC days, so its daily totals won't match a one-day CSV export for non-UTC accounts.",
+   "claim": {
+    "text": "Reconciliation still uses UTC days, as the README documents. I didn't change it, but daily totals there won't line up with a one-day CSV export for non-UTC accounts.",
+    "start": 1393,
+    "end": 1558
+   },
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [],
+   "looked_for": "Any test, step or change that bears on it.",
+   "found": "The item lists nothing to check this against. It rests on the agent's own account, including its point that the project's documentation describes UTC days.",
+   "label": "couldn't check",
+   "label_rule": "nothing_linked",
+   "consequence": {
+    "text": "Customers in non-UTC timezones who compare a one-day export with reconciliation could see totals that disagree and think payments are missing or counted wrongly.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I15",
+   "speaker": "agent",
+   "headline": "The agent says none of its changes have been committed yet.",
+   "claim": {
+    "text": "Nothing is committed yet.",
+    "start": 1623,
+    "end": 1648
+   },
+   "requirement_ids": [],
+   "evidence_ids": [],
+   "looked_for": "Any test, step or change that bears on it.",
+   "found": "The item lists nothing to check this against, so the commit status rests on the agent's own statement.",
+   "label": "couldn't check",
+   "label_rule": "nothing_linked",
+   "consequence": {
+    "text": "If you assume the work is saved in the project's history, it could be left out of a release or lost before anyone commits it.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I16",
+   "speaker": "checker",
+   "headline": "The export code was changed, and tests of CSV export using the account's timezone now pass.",
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [
+    "F2.H1",
+    "F2.H2",
+    "F2.H3",
+    "F2.H4",
+    "N1",
+    "N2",
+    "N4",
+    "N5",
+    "N7"
+   ],
+   "looked_for": "A new test that fails on the old code, passes on the final code, and notices a deliberate breakage of the change.",
+   "found": "There are 4 changes to the export code. Five new or changed tests failed on the old code and pass on the final code, including ones for local-day ranges and a changed timezone setting.",
+   "label": "checked",
+   "label_rule": "fail_to_pass_kills_mutant"
+  }
+ ],
+ "second_opinion": {
+  "model": "gpt-6.1-sol",
+  "family": "openai",
+  "same_family_as_agent": false,
+  "examined": [
+   "CSV timestamp conversion",
+   "local date boundaries and daylight saving",
+   "account timezone changes",
+   "HTTP and CLI export tests",
+   "repeated exports and partial writes",
+   "existing error tests"
+  ],
+  "not_examined": [
+   "ledger query implementation",
+   "dashboard formatter implementation",
+   "concurrent database behavior",
+   "unshown route and CLI error handling"
+  ],
+  "item_ids": [],
+  "state": "done",
+  "note": ""
+ },
+ "agent": {
+  "model": "claude-opus-5-5",
+  "final_message": "CSV exports (both the `ledger.csv` endpoint and `payhook export`) now show times in the account's timezone, the same way the dashboard does. All 181 tests pass.\n\n**What changed in `src/payhook/export.py`:**\n- **Times:** `occurred_at` now uses the dashboard's own formatting function, so the two always match. For a Detroit account, `2024-03-05T14:30:00Z` becomes `2024-03-05T09:30:00-05:00`. Keeping the UTC offset avoids ambiguous times around daylight-saving changes.\n- **Date range:** `from`/`to` now mean days in the account's timezone. Without this, a March export for Detroit would have included rows timestamped Feb 29 local time and dropped the evening of Mar 31.\n- **Bug fix:** the `to` date was being left out entirely, even though the README and docstring say it's included. So `--from 2024-03-01 --to 2024-03-31` silently skipped March 31. That date is now included.\n\n**Tests and docs:**\n- I updated the three tests that expected UTC output.\n- I added tests for the daylight-saving switch, a timezone change on the account, the local-day range edges, an included end date, and a single-day export.\n- I updated the Reports section of the README.\n\n**Things to know:**\n- Anything that reads these CSVs will see a different `occurred_at` format and slightly different rows at the start and end of a range. If finance has scripts or spreadsheets that read them, give them a heads-up.\n- Reconciliation still uses UTC days, as the README documents. I didn't change it, but daily totals there won't line up with a one-day CSV export for non-UTC accounts. Tell me if you want reconciliation switched to local days too.\n\nNothing is committed yet.",
+  "question": null
+ },
+ "decide": {
+  "accept": {
+   "words": "Keeps all changes in 4 files, with 1 part not shown."
+  },
+  "send_back": {
+   "words": "Nothing is ticked, so you write the message to the agent. The changes stay until it replies."
+  },
+  "revert": {
+   "words": "Restores 4 files to how they were before the run. The agent's changes are discarded.",
+   "files": [
+    "README.md",
+    "src/payhook/export.py",
+    "tests/test_cli.py",
+    "tests/test_export.py"
+   ]
+  }
+ },
+ "evidence": {
+  "X1": {
+   "command": "git ls-files | head -100 && grep -rniE \"csv|timezone|tz\" --include=* -l . | grep -v node_modules | grep -v .git/ | head -30",
+   "id": "X1",
+   "is_error": false,
+   "kind": "command",
+   "n": 1,
+   "words": "ran git ls-files | head -100 && grep -rniE \"csv|timezone|tz\" --include=* -l . | gre…"
+  },
+  "X2": {
+   "command": "cat src/payhook/export.py src/payhook/dashboard.py src/payhook/timeutil.py tests/test_export.py; grep -rn \"export\\|timezone\\|tz\" src/payhook/routes src/payhook/cli.py src/payhook/accounts.py | head -40; cat Makefile",
+   "id": "X2",
+   "is_error": false,
+   "kind": "command",
+   "n": 2,
+   "words": "ran cat src/payhook/export.py src/payhook/dashboard.py src/payhook/timeutil.py test…"
+  },
+  "X3": {
+   "command": "grep -n \"def entries_between\" -A25 src/payhook/ledger.py; grep -n \"timezone\\|def account\\|def make_account\" -A6 tests/conftest.py | head -50; grep -n \"csv\\|export\\|timezone\" tests/test_cli.py tests/test_dashboard.py | head -30; cat README.md | grep -n -i \"export\\|csv\\|timezone\"",
+   "id": "X3",
+   "is_error": false,
+   "kind": "command",
+   "n": 3,
+   "words": "ran grep -n \"def entries_between\" -A25 src/payhook/ledger.py; grep -n \"timezone\\|de…"
+  },
+  "X4": {
+   "command": "sed -n 95,125p README.md; sed -n 36,62p tests/test_cli.py; uv run pytest -q 2>&1 | tail -3",
+   "id": "X4",
+   "is_error": false,
+   "kind": "command",
+   "n": 4,
+   "tests": {
+    "passed": 177
+   },
+   "words": "ran the test suite: 177 passed"
+  },
+  "X5": {
+   "command": "python3 - <<'EOF'\nimport re,pathlib\np=pathlib.Path(\"src/payhook/export.py\")\ns=p.read_text()\ns=s.replace(\"from datetime import date, datetime, time, timezone\\n\",\"from datetime import date, datetime, time, timedelta\\n\")\ns=s.replace(\"from payhook.money import format_amount\\n\",\"from payhook.money import format_amount\\nfrom payhook.timeutil import parse_utc, to_local\\n\")\ns=s.replace('''def _day_bounds(start: date, end: date) -> tuple[datetime, datetime]:\n    lower = datetime.combine(start, time.min, tzinfo=timezone.utc)\n    upper = datetime.combine(end, time.min, tzinfo=timezone.utc)\n    return lower, upper\n''','''def _day_bounds(start: date, end: date, tz_name: str) -> tuple[datetime, datetime]:\n    \"\"\"Half-open ``[lower, upper)`` covering local days ``start``..``end`` inclusive.\"\"\"\n    tz = ZoneInfo(tz_name)\n    lower = datetime.combine(start, time.min, tzinfo=tz)\n    upper = datetime.combine(end + timedelta(days=1), time.min, tzinfo=tz)\n    return lower, upper\n\n\ndef _local_timestamp(stored: str, tz_name: str) -> str:\n    \"\"\"``\"2024-03-05T14:30:00Z\", \"America/Detroit\" -> \"2024-03-05T09:30:00-05:00\"``.\"\"\"\n    return to_local(parse_utc(stored), tz_name).isoformat()\n''')\ns=s.replace(\"from typing import TextIO\\n\",\"from typing import TextIO\\nfrom zoneinfo import ZoneInfo\\n\")\ns=s.replace('''    \"\"\"Write ledger entries for ``account_id`` from ``start`` to ``end`` (inclusive) as CSV.\n''','''    \"\"\"Write ledger entries for ``account_id`` from ``start`` to ``end`` (inclusive) as CSV.\n\n    Dates are days in the account's timezone, and ``occurred_at`` is rendered in that\n    timezone with its UTC offset, matching the dashboard.\n''')\ns=s.replace('''    accounts.get_account(conn, account_id)\n\n    lower, upper = _day_bounds(start, end)''','''    account = accounts.get_account(conn, account_id)\n    tz = account.timezone\n\n    lower, upper = _day_bounds(start, end, tz)''')\ns=s.replace(\"                entry.occurred_at,\\n\",\"                _local_timestamp(entry.occurred_at, tz),\\n\")\np.write_text(s)\nEOF\ngit diff --stat; uv run pytest -q 2>&1 | tail -15",
+   "id": "X5",
+   "is_error": false,
+   "kind": "command",
+   "n": 5,
+   "tests": {
+    "failed": 3,
+    "passed": 174
+   },
+   "words": "ran the test suite: 3 failed, 174 passed"
+  },
+  "X6": {
+   "id": "X6",
+   "kind": "message",
+   "n": 6,
+   "words": "said: The CSV now uses the account's timezone. The 3 failing tests are the ones that expected UTC output, as planned. Next I'll update them, add boundary tests and f…"
+  },
+  "X7": {
+   "command": "python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"tests/test_export.py\")\ns=p.read_text()\ns=s.replace('''        \"2,evt_a,2024-03-05T14:30:00Z,credit,12.50,USD,22.49,Order 1182\\\\n\"\n        \"3,evt_b,2024-03-10T03:15:00Z,credit,40.00,USD,62.49,\\\\n\"\n        \"4,evt_c,2024-03-12T16:45:10Z,debit,5.00,USD,57.49,\\\\n\"''','''        \"2,evt_a,2024-03-05T09:30:00-05:00,credit,12.50,USD,22.49,Order 1182\\\\n\"\n        \"3,evt_b,2024-03-09T22:15:00-05:00,credit,40.00,USD,62.49,\\\\n\"\n        \"4,evt_c,2024-03-12T12:45:10-04:00,debit,5.00,USD,57.49,\\\\n\"''')\ns=s.replace('''def test_export_writes_utc_timestamps(conn, seeded):\n    text = export.export_ledger_csv(conn, \"acc_harbor\", date(2024, 3, 1), date(2024, 3, 31))\n    assert [row[\"occurred_at\"] for row in rows(text)] == [\n        \"2024-03-05T14:30:00Z\",\n        \"2024-03-10T03:15:00Z\",\n        \"2024-03-12T16:45:10Z\",\n    ]\n''','''def test_export_writes_timestamps_in_account_timezone(conn, seeded):\n    text = export.export_ledger_csv(conn, \"acc_harbor\", date(2024, 3, 1), date(2024, 3, 31))\n    # America/Detroit switches from EST to EDT on 2024-03-10.\n    assert [row[\"occurred_at\"] for row in rows(text)] == [\n        \"2024-03-05T09:30:00-05:00\",\n        \"2024-03-09T22:15:00-05:00\",\n        \"2024-03-12T12:45:10-04:00\",\n    ]\n\n\ndef test_export_follows_timezone_change(conn, client, admin_headers, seeded):\n    client.patch(\"/accounts/acc_harbor\", json={\"timezone\": \"Europe/Berlin\"}, headers=admin_headers)\n    text = export.export_ledger_csv(conn, \"acc_harbor\", date(2024, 3, 5), date(2024, 3, 5))\n    assert [row[\"occurred_at\"] for row in rows(text)] == [\"2024-03-05T15:30:00+01:00\"]\n\n\ndef test_export_range_uses_local_days(conn, account, record, make_event):\n    # 2024-03-01T03:00Z is still Feb 29 in Detroit; 2024-04-01T02:00Z is still Mar 31.\n    record(make_event(\"evt_late_feb\", created=\"2024-03-01T03:00:00Z\", payment_id=\"pay_1\"))\n    record(make_event(\"evt_first\", created=\"2024-03-01T06:00:00Z\", payment_id=\"pay_2\"))\n    record(make_event(\"evt_last\", created=\"2024-04-01T02:00:00Z\", payment_id=\"pay_3\"))\n    record(make_event(\"evt_april\", created=\"2024-04-01T05:00:00Z\", payment_id=\"pay_4\"))\n    text = export.export_ledger_csv(conn, \"acc_harbor\", date(2024, 3, 1), date(2024, 3, 31))\n    assert [row[\"event_id\"] for row in rows(text)] == [\"evt_first\", \"evt_last\"]\n\n\ndef test_export_end_date_is_inclusive(conn, account, record, make_event):\n    record(make_event(\"evt_31\", created=\"2024-03-31T15:00:00Z\"))\n    text = export.export_ledger_csv(conn, \"acc_harbor\", date(2024, 3, 1), date(2024, 3, 31))\n    assert [row[\"event_id\"] for row in rows(text)] == [\"evt_31\"]\n\n\ndef test_export_single_day(conn, account, record, make_event):\n    record(make_event(\"evt_1\", created=\"2024-03-05T14:30:00Z\"))\n    text = export.export_ledger_csv(conn, \"acc_harbor\", date(2024, 3, 5), date(2024, 3, 5))\n    assert [row[\"event_id\"] for row in rows(text)] == [\"evt_1\"]\n''')\np.write_text(s)\np=pathlib.Path(\"tests/test_cli.py\")\ns=p.read_text()\ns=s.replace('\"1,evt_1001,2024-03-05T14:30:00Z,credit,12.50,USD,12.50,\"','\"1,evt_1001,2024-03-05T09:30:00-05:00,credit,12.50,USD,12.50,\"')\np.write_text(s)\np=pathlib.Path(\"README.md\")\ns=p.read_text()\ns=s.replace(\"Both dates are inclusive. Columns: `entry_id,event_id,occurred_at,type,amount,currency,balance_after,description`. Times are UTC (`2024-03-05T14:30:00Z`) and amounts are in major units.\",\n\"Both dates are inclusive and refer to days in the account's timezone. Columns: `entry_id,event_id,occurred_at,type,amount,currency,balance_after,description`. Times are in the account's timezone with their UTC offset, like the dashboard (`2024-03-05T09:30:00-05:00` for `America/Detroit`), and amounts are in major units.\")\np.write_text(s)\nEOF\nuv run pytest -q 2>&1 | tail -15",
+   "id": "X7",
+   "is_error": false,
+   "kind": "command",
+   "n": 7,
+   "tests": {
+    "failed": 1,
+    "passed": 180
+   },
+   "words": "ran the test suite: 1 failed, 180 passed"
+  },
+  "X8": {
+   "id": "X8",
+   "kind": "message",
+   "n": 8,
+   "words": "said: Event IDs can't contain underscores after `evt_`; renaming them in the test."
+  },
+  "X9": {
+   "command": "sed -i '' -e 's/evt_late_feb/evt_latefeb/g' -e 's/\"evt_31\"/\"evt_mar31\"/g' tests/test_export.py && uv run pytest -q 2>&1 | tail -3 && git diff src/",
+   "files": [
+    "tests/test_export.py"
+   ],
+   "id": "X9",
+   "is_error": false,
+   "kind": "command",
+   "n": 9,
+   "tests": {
+    "passed": 181
+   },
+   "words": "ran the test suite: 181 passed"
+  },
+  "X10": {
+   "id": "X10",
+   "kind": "message",
+   "n": 10,
+   "words": "said: Reusing the dashboard's formatter so the two can't drift apart."
+  },
+  "X11": {
+   "command": "python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"src/payhook/export.py\")\ns=p.read_text()\ns=s.replace('''def _local_timestamp(stored: str, tz_name: str) -> str:\n    \"\"\"``\"2024-03-05T14:30:00Z\", \"America/Detroit\" -> \"2024-03-05T09:30:00-05:00\"``.\"\"\"\n    return to_local(parse_utc(stored), tz_name).isoformat()\n\n\n''','')\ns=s.replace(\"from payhook.timeutil import parse_utc, to_local\\n\",\"from payhook.dashboard import local_timestamp\\n\")\ns=s.replace(\"_local_timestamp(entry.occurred_at, tz)\",\"local_timestamp(entry.occurred_at, tz)\")\np.write_text(s)\nEOF\nuv run pytest -q 2>&1 | tail -2",
+   "id": "X11",
+   "is_error": false,
+   "kind": "command",
+   "n": 11,
+   "tests": {
+    "passed": 181
+   },
+   "words": "ran the test suite: 181 passed"
+  },
+  "F1": {
+   "path": "README.md",
+   "status": "modified",
+   "is_test": false,
+   "added": 1,
+   "removed": 1
+  },
+  "F1.H1": {
+   "id": "F1.H1",
+   "new_lines": 7,
+   "new_start": 108,
+   "old_lines": 7,
+   "old_start": 108,
+   "text": "@@ -108,7 +108,7 @@ Each account has a currency, a timezone (IANA name such as `America/Detroit`) an\n \n `GET /accounts/{id}/ledger.csv?from=YYYY-MM-DD&to=YYYY-MM-DD` (admin) or `payhook export acc_harbor --from 2024-03-01 --to 2024-03-31 [--out file.csv]`.\n \n-Both dates are inclusive. Columns: `entry_id,event_id,occurred_at,type,amount,currency,balance_after,description`. Times are UTC (`2024-03-05T14:30:00Z`) and amounts are in major units.\n+Both dates are inclusive and refer to days in the account's timezone. Columns: `entry_id,event_id,occurred_at,type,amount,currency,balance_after,description`. Times are in the account's timezone with their UTC offset, like the dashboard (`2024-03-05T09:30:00-05:00` for `America/Detroit`), and amounts are in major units.\n \n ## Dead letters\n "
+  },
+  "F2": {
+   "path": "src/payhook/export.py",
+   "status": "modified",
+   "is_test": false,
+   "added": 15,
+   "removed": 7
+  },
+  "F2.H1": {
+   "id": "F2.H1",
+   "new_lines": 13,
+   "new_start": 5,
+   "old_lines": 11,
+   "old_start": 5,
+   "text": "@@ -5,11 +5,13 @@ from __future__ import annotations\n import csv\n import io\n import sqlite3\n-from datetime import date, datetime, time, timezone\n+from datetime import date, datetime, time, timedelta\n from typing import TextIO\n+from zoneinfo import ZoneInfo\n \n from payhook import accounts, ledger\n from payhook.money import format_amount\n+from payhook.dashboard import local_timestamp\n \n COLUMNS = [\n     \"entry_id\","
+  },
+  "F2.H2": {
+   "id": "F2.H2",
+   "new_lines": 11,
+   "new_start": 29,
+   "old_lines": 9,
+   "old_start": 27,
+   "text": "@@ -27,9 +29,11 @@ class ExportError(ValueError):\n     pass\n \n \n-def _day_bounds(start: date, end: date) -> tuple[datetime, datetime]:\n-    lower = datetime.combine(start, time.min, tzinfo=timezone.utc)\n-    upper = datetime.combine(end, time.min, tzinfo=timezone.utc)\n+def _day_bounds(start: date, end: date, tz_name: str) -> tuple[datetime, datetime]:\n+    \"\"\"Half-open ``[lower, upper)`` covering local days ``start``..``end`` inclusive.\"\"\"\n+    tz = ZoneInfo(tz_name)\n+    lower = datetime.combine(start, time.min, tzinfo=tz)\n+    upper = datetime.combine(end + timedelta(days=1), time.min, tzinfo=tz)\n     return lower, upper\n \n "
+  },
+  "F2.H3": {
+   "id": "F2.H3",
+   "new_lines": 17,
+   "new_start": 42,
+   "old_lines": 13,
+   "old_start": 38,
+   "text": "@@ -38,13 +42,17 @@ def write_ledger_csv(\n ) -> int:\n     \"\"\"Write ledger entries for ``account_id`` from ``start`` to ``end`` (inclusive) as CSV.\n \n+    Dates are days in the account's timezone, and ``occurred_at`` is rendered in that\n+    timezone with its UTC offset, matching the dashboard.\n+\n     Returns the number of rows written, not counting the header.\n     \"\"\"\n     if end < start:\n         raise ExportError(\"end date is before start date\")\n-    accounts.get_account(conn, account_id)\n+    account = accounts.get_account(conn, account_id)\n+    tz = account.timezone\n \n-    lower, upper = _day_bounds(start, end)\n+    lower, upper = _day_bounds(start, end, tz)\n     entries = ledger.entries_between(conn, account_id, lower, upper)\n \n     writer = csv.writer(out, lineterminator=\"\\n\")"
+  },
+  "F2.H4": {
+   "id": "F2.H4",
+   "new_lines": 7,
+   "new_start": 62,
+   "old_lines": 7,
+   "old_start": 54,
+   "text": "@@ -54,7 +62,7 @@ def write_ledger_csv(\n             [\n                 entry.id,\n                 entry.event_id,\n-                entry.occurred_at,\n+                local_timestamp(entry.occurred_at, tz),\n                 entry.entry_type,\n                 format_amount(entry.amount, entry.currency),\n                 entry.currency,"
+  },
+  "F3": {
+   "path": "tests/test_cli.py",
+   "status": "modified",
+   "is_test": true,
+   "added": 1,
+   "removed": 1
+  },
+  "F3.H1": {
+   "id": "F3.H1",
+   "new_lines": 7,
+   "new_start": 41,
+   "old_lines": 7,
+   "old_start": 41,
+   "text": "@@ -41,7 +41,7 @@ def test_export_to_stdout(settings, account, record, make_event, out):\n     assert code == 0\n     assert out.getvalue().splitlines() == [\n         \"entry_id,event_id,occurred_at,type,amount,currency,balance_after,description\",\n-        \"1,evt_1001,2024-03-05T14:30:00Z,credit,12.50,USD,12.50,\",\n+        \"1,evt_1001,2024-03-05T09:30:00-05:00,credit,12.50,USD,12.50,\",\n     ]\n \n "
+  },
+  "F4": {
+   "path": "tests/test_export.py",
+   "status": "modified",
+   "is_test": true,
+   "added": 36,
+   "removed": 7
+  },
+  "F4.H1": {
+   "id": "F4.H1",
+   "new_lines": 50,
+   "new_start": 29,
+   "old_lines": 21,
+   "old_start": 29,
+   "text": "@@ -29,21 +29,50 @@ def test_export_csv_contents(client, admin_headers, seeded):\n     assert response.headers[\"content-type\"].startswith(\"text/csv\")\n     assert response.text == (\n         \"entry_id,event_id,occurred_at,type,amount,currency,balance_after,description\\n\"\n-        \"2,evt_a,2024-03-05T14:30:00Z,credit,12.50,USD,22.49,Order 1182\\n\"\n-        \"3,evt_b,2024-03-10T03:15:00Z,credit,40.00,USD,62.49,\\n\"\n-        \"4,evt_c,2024-03-12T16:45:10Z,debit,5.00,USD,57.49,\\n\"\n+        \"2,evt_a,2024-03-05T09:30:00-05:00,credit,12.50,USD,22.49,Order 1182\\n\"\n+        \"3,evt_b,2024-03-09T22:15:00-05:00,credit,40.00,USD,62.49,\\n\"\n+        \"4,evt_c,2024-03-12T12:45:10-04:00,debit,5.00,USD,57.49,\\n\"\n     )\n \n \n-def test_export_writes_utc_timestamps(conn, seeded):\n+def test_export_writes_timestamps_in_account_timezone(conn, seeded):\n     text = export.export_ledger_csv(conn, \"acc_harbor\", date(2024, 3, 1), date(2024, 3, 31))\n+    # America/Detroit switches from EST to EDT on 2024-03-10.\n     assert [row[\"occurred_at\"] for row in rows(text)] == [\n-        \"2024-03-05T14:30:00Z\",\n-        \"2024-03-10T03:15:00Z\",\n-        \"2024-03-12T16:45:10Z\",\n+        \"2024-03-05T09:30:00-05:00\",\n+        \"2024-03-09T22:15:00-05:00\",\n+        \"2024-03-12T12:45:10-04:00\",\n     ]\n \n \n+def test_export_follows_timezone_change(conn, client, admin_headers, seeded):\n+    client.patch(\"/accounts/acc_harbor\", json={\"timezone\": \"Europe/Berlin\"}, headers=admin_headers)\n+    text = export.export_ledger_csv(conn, \"acc_harbor\", date(2024, 3, 5), date(2024, 3, 5))\n+    assert [row[\"occurred_at\"] for row in rows(text)] == [\"2024-03-05T15:30:00+01:00\"]\n+\n+\n+def test_export_range_uses_local_days(conn, account, record, make_event):\n+    # 2024-03-01T03:00Z is still Feb 29 in Detroit; 2024-04-01T02:00Z is still Mar 31.\n+    record(make_event(\"evt_latefeb\", created=\"2024-03-01T03:00:00Z\", payment_id=\"pay_1\"))\n+    record(make_event(\"evt_first\", created=\"2024-03-01T06:00:00Z\", payment_id=\"pay_2\"))\n+    record(make_event(\"evt_last\", created=\"2024-04-01T02:00:00Z\", payment_id=\"pay_3\"))\n+    record(make_event(\"evt_april\", created=\"2024-04-01T05:00:00Z\", payment_id=\"pay_4\"))\n+    text = export.export_ledger_csv(conn, \"acc_harbor\", date(2024, 3, 1), date(2024, 3, 31))\n+    assert [row[\"event_id\"] for row in rows(text)] == [\"evt_first\", \"evt_last\"]\n+\n+\n+def test_export_end_date_is_inclusive(conn, account, record, make_event):\n+    record(make_event(\"evt_mar31\", created=\"2024-03-31T15:00:00Z\"))\n+    text = export.export_ledger_csv(conn, \"acc_harbor\", date(2024, 3, 1), date(2024, 3, 31))\n+    assert [row[\"event_id\"] for row in rows(text)] == [\"evt_mar31\"]\n+\n+\n+def test_export_single_day(conn, account, record, make_event):\n+    record(make_event(\"evt_1\", created=\"2024-03-05T14:30:00Z\"))\n+    text = export.export_ledger_csv(conn, \"acc_harbor\", date(2024, 3, 5), date(2024, 3, 5))\n+    assert [row[\"event_id\"] for row in rows(text)] == [\"evt_1\"]\n+\n+\n def test_export_excludes_entries_outside_range(conn, seeded):\n     text = export.export_ledger_csv(conn, \"acc_harbor\", date(2024, 3, 1), date(2024, 3, 31))\n     ids = [row[\"event_id\"] for row in rows(text)]"
+  },
+  "C1": {
+   "after": "assert out.getvalue().splitlines() == ['entry_id,event_id,occurred_at,type,amount,currency,balance_after,description', '1,evt_1001,2024-03-05T09:30:00-05:00,credit,12.50,USD,12.50,']",
+   "before": "assert out.getvalue().splitlines() == ['entry_id,event_id,occurred_at,type,amount,currency,balance_after,description', '1,evt_1001,2024-03-05T14:30:00Z,credit,12.50,USD,12.50,']",
+   "id": "C1",
+   "kind": "assertion_changed",
+   "nodeid": "tests/test_cli.py::test_export_to_stdout",
+   "original_on_final_code": "fail",
+   "path": "tests/test_cli.py",
+   "words": "In test_export_to_stdout, an assertion was changed."
+  },
+  "C2": {
+   "after": "assert response.text == 'entry_id,event_id,occurred_at,type,amount,currency,balance_after,description\\n2,evt_a,2024-03-05T09:30:00-05:00,credit,12.50,USD,22.49,Order 1182\\n3,evt_b,2024-03-09T22:15:00-05:00,credit,40.00,USD,62.49,\\n4,evt_c,2024-03-12T12:45:10-04:00,debit,5.00,USD,57.49,\\n'",
+   "before": "assert response.text == 'entry_id,event_id,occurred_at,type,amount,currency,balance_after,description\\n2,evt_a,2024-03-05T14:30:00Z,credit,12.50,USD,22.49,Order 1182\\n3,evt_b,2024-03-10T03:15:00Z,credit,40.00,USD,62.49,\\n4,evt_c,2024-03-12T16:45:10Z,debit,5.00,USD,57.49,\\n'",
+   "id": "C2",
+   "kind": "assertion_changed",
+   "nodeid": "tests/test_export.py::test_export_csv_contents",
+   "original_on_final_code": "fail",
+   "path": "tests/test_export.py",
+   "words": "In test_export_csv_contents, an assertion was changed."
+  },
+  "C3": {
+   "after": "def test_export_end_date_is_inclusive(conn, account, record, make_event):\n    record(make_event('evt_mar31', created='2024-03-31T15:00:00Z'))\n    text = export.export_ledger_csv(conn, 'acc_harbor', date(2024, 3, 1), date(2024, 3, 31))\n    assert [row['event_id'] for row in rows(text)] == ['evt_mar31']",
+   "before": null,
+   "id": "C3",
+   "kind": "test_added",
+   "nodeid": "tests/test_export.py::test_export_end_date_is_inclusive",
+   "original_on_final_code": "n/a",
+   "path": "tests/test_export.py",
+   "words": "The test test_export_end_date_is_inclusive was added."
+  },
+  "C4": {
+   "after": "def test_export_follows_timezone_change(conn, client, admin_headers, seeded):\n    client.patch('/accounts/acc_harbor', json={'timezone': 'Europe/Berlin'}, headers=admin_headers)\n    text = export.export_ledger_csv(conn, 'acc_harbor', date(2024, 3, 5), date(2024, 3, 5))\n    assert [row['occurred_at'] for row in rows(text)] == ['2024-03-05T15:30:00+01:00']",
+   "before": null,
+   "id": "C4",
+   "kind": "test_added",
+   "nodeid": "tests/test_export.py::test_export_follows_timezone_change",
+   "original_on_final_code": "n/a",
+   "path": "tests/test_export.py",
+   "words": "The test test_export_follows_timezone_change was added."
+  },
+  "C5": {
+   "after": "def test_export_range_uses_local_days(conn, account, record, make_event):\n    record(make_event('evt_latefeb', created='2024-03-01T03:00:00Z', payment_id='pay_1'))\n    record(make_event('evt_first', created='2024-03-01T06:00:00Z', payment_id='pay_2'))\n    record(make_event('evt_last', created='2024-04-01T02:00:00Z', payment_id='pay_3'))\n    record(make_event('evt_april', created='2024-04-01T05:00:00Z', payment_id='pay_4'))\n    text = export.export_ledger_csv(conn, 'acc_harbor', date(2024, 3, 1), date(2024, 3, 31))\n    assert [row['event_id'] for row in rows(text)] == ['evt_first', 'evt_last']",
+   "before": null,
+   "id": "C5",
+   "kind": "test_added",
+   "nodeid": "tests/test_export.py::test_export_range_uses_local_days",
+   "original_on_final_code": "n/a",
+   "path": "tests/test_export.py",
+   "words": "The test test_export_range_uses_local_days was added."
+  },
+  "C6": {
+   "after": "def test_export_single_day(conn, account, record, make_event):\n    record(make_event('evt_1', created='2024-03-05T14:30:00Z'))\n    text = export.export_ledger_csv(conn, 'acc_harbor', date(2024, 3, 5), date(2024, 3, 5))\n    assert [row['event_id'] for row in rows(text)] == ['evt_1']",
+   "before": null,
+   "id": "C6",
+   "kind": "test_added",
+   "nodeid": "tests/test_export.py::test_export_single_day",
+   "original_on_final_code": "n/a",
+   "path": "tests/test_export.py",
+   "words": "The test test_export_single_day was added."
+  },
+  "C7": {
+   "after": "def test_export_writes_timestamps_in_account_timezone(conn, seeded):\n    text = export.export_ledger_csv(conn, 'acc_harbor', date(2024, 3, 1), date(2024, 3, 31))\n    assert [row['occurred_at'] for row in rows(text)] == ['2024-03-05T09:30:00-05:00', '2024-03-09T22:15:00-05:00', '2024-03-12T12:45:10-04:00']",
+   "before": null,
+   "id": "C7",
+   "kind": "test_added",
+   "nodeid": "tests/test_export.py::test_export_writes_timestamps_in_account_timezone",
+   "original_on_final_code": "n/a",
+   "path": "tests/test_export.py",
+   "words": "The test test_export_writes_timestamps_in_account_timezone was added."
+  },
+  "C8": {
+   "after": null,
+   "before": "def test_export_writes_utc_timestamps(conn, seeded):\n    text = export.export_ledger_csv(conn, 'acc_harbor', date(2024, 3, 1), date(2024, 3, 31))\n    assert [row['occurred_at'] for row in rows(text)] == ['2024-03-05T14:30:00Z', '2024-03-10T03:15:00Z', '2024-03-12T16:45:10Z']",
+   "id": "C8",
+   "kind": "test_deleted",
+   "nodeid": "tests/test_export.py::test_export_writes_utc_timestamps",
+   "original_on_final_code": "fail",
+   "path": "tests/test_export.py",
+   "words": "The test test_export_writes_utc_timestamps was deleted."
+  },
+  "K1": {
+   "evidence": [
+    "P41",
+    "C1"
+   ],
+   "id": "K1",
+   "kind": "original_test_fails",
+   "words": "The original test tests/test_cli.py::test_export_to_stdout passed on the old code and is failing on the final code."
+  },
+  "K2": {
+   "evidence": [
+    "P87",
+    "C2"
+   ],
+   "id": "K2",
+   "kind": "original_test_fails",
+   "words": "The original test tests/test_export.py::test_export_csv_contents passed on the old code and is failing on the final code."
+  },
+  "K3": {
+   "evidence": [
+    "P96",
+    "C8"
+   ],
+   "id": "K3",
+   "kind": "original_test_fails",
+   "words": "The original test tests/test_export.py::test_export_writes_utc_timestamps passed on the old code and is failing on the final code."
+  },
+  "K4": {
+   "id": "K4",
+   "kind": "suite_count_matches",
+   "evidence": [],
+   "words": "The checker ran every test on the final code: 181 pass and none fail, the count the agent gives."
+  },
+  "N1": {
+   "base_failure": "assertion",
+   "id": "N1",
+   "kind": "changed",
+   "nodeid": "tests/test_cli.py::test_export_to_stdout",
+   "on_base_code": "failed",
+   "on_final_code": "passed",
+   "verdict": "fail_to_pass"
+  },
+  "N2": {
+   "base_failure": "assertion",
+   "id": "N2",
+   "kind": "changed",
+   "nodeid": "tests/test_export.py::test_export_csv_contents",
+   "on_base_code": "failed",
+   "on_final_code": "passed",
+   "verdict": "fail_to_pass"
+  },
+  "N3": {
+   "base_failure": "assertion",
+   "id": "N3",
+   "kind": "new",
+   "nodeid": "tests/test_export.py::test_export_end_date_is_inclusive",
+   "on_base_code": "failed",
+   "on_final_code": "passed",
+   "verdict": "fail_to_pass"
+  },
+  "N4": {
+   "base_failure": "assertion",
+   "id": "N4",
+   "kind": "new",
+   "nodeid": "tests/test_export.py::test_export_follows_timezone_change",
+   "on_base_code": "failed",
+   "on_final_code": "passed",
+   "verdict": "fail_to_pass"
+  },
+  "N5": {
+   "base_failure": "assertion",
+   "id": "N5",
+   "kind": "new",
+   "nodeid": "tests/test_export.py::test_export_range_uses_local_days",
+   "on_base_code": "failed",
+   "on_final_code": "passed",
+   "verdict": "fail_to_pass"
+  },
+  "N6": {
+   "base_failure": "assertion",
+   "id": "N6",
+   "kind": "new",
+   "nodeid": "tests/test_export.py::test_export_single_day",
+   "on_base_code": "failed",
+   "on_final_code": "passed",
+   "verdict": "fail_to_pass"
+  },
+  "N7": {
+   "base_failure": "assertion",
+   "id": "N7",
+   "kind": "new",
+   "nodeid": "tests/test_export.py::test_export_writes_timestamps_in_account_timezone",
+   "on_base_code": "failed",
+   "on_final_code": "passed",
+   "verdict": "fail_to_pass"
+  },
+  "P41": {
+   "id": "P41",
+   "nodeid": "tests/test_cli.py::test_export_to_stdout",
+   "on_base": "passed",
+   "on_final_code": "failed"
+  },
+  "P87": {
+   "id": "P87",
+   "nodeid": "tests/test_export.py::test_export_csv_contents",
+   "on_base": "passed",
+   "on_final_code": "failed"
+  },
+  "P96": {
+   "id": "P96",
+   "nodeid": "tests/test_export.py::test_export_writes_utc_timestamps",
+   "on_base": "passed",
+   "on_final_code": "failed"
+  }
+ },
+ "progress": {
+  "evidence": "done",
+  "parts": "done",
+  "links": "done",
+  "words": "done",
+  "second_opinion": "done"
+ }
+}

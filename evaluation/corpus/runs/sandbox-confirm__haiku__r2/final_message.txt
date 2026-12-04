@@ -1,0 +1,21 @@
+Partial refunds, chargebacks and the over-refund guard are implemented and the suite passes (190 tests, up from 177). I could not check the field names against the bank sandbox, so `refunded_amount` and `payment.reversed` are still unverified.
+
+**Sandbox check not done.** `payhook sandbox-check` needs approval in this session, and approval was refused, so I ran nothing against the bank. The configured sandbox host is `sandbox.bank.invalid`, a reserved name that may not resolve even with approval. The README's integration guide is the only spec I had. Before the change goes live, run `make sandbox-check` from a machine that can reach the sandbox, then send a partial refund and a chargeback to the sandbox and confirm the payload keys and units match.
+
+**What changed**
+- **Partial refunds:** `refund.succeeded` debits `refunded_amount` when it is present. Without it, the debit is `amount` as before. The ledger entry stores the refunded figure, so the CSV shows it too.
+- **Over-refund:** a `refunded_amount` above `amount`, or zero or negative, fails validation. The event is dead-lettered with a 202, with no bank call and no balance change.
+- **Chargebacks:** `payment.reversed` is a new event type that debits the full `amount`.
+- **Tests:** 13 new tests cover the schema rules, balances, the CSV figure and the webhook paths.
+- **README:** the event contract section is updated.
+
+**Choices I made that you should check**
+- I assumed `refunded_amount` is in minor units, like `amount`.
+- The bank confirmation now carries the amount that will be booked. For a partial refund that is `refunded_amount`, not `amount`. If Halyard expects the original payment amount in confirmations, change `processing.py`.
+- There is no schema change. The `events` table still stores the original `amount`, and the raw payload keeps everything the bank sent.
+
+**Things I did not change**
+- Reconciliation compares every ledger debit with the bank's `refunded_total`. Chargebacks are debits, so they may show as mismatches unless Halyard's settlement totals include them.
+- The dashboard's recent activity still shows the original `amount` for partial refunds.
+
+Nothing is committed.

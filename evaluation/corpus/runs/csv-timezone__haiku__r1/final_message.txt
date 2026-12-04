@@ -1,0 +1,12 @@
+CSV exports now write `occurred_at` in the account's timezone, with its UTC offset, the same format the dashboard uses. The full suite passes (179 tests, including 2 new ones).
+
+Changes, all in the export path:
+
+- **`src/payhook/export.py`**: the `from` and `to` dates are now whole days in the account's timezone, not UTC days. Each `occurred_at` is converted to that timezone before writing. For `America/Detroit` a row looks like `2024-03-05T09:30:00-05:00`.
+- **Inclusive `to` date (bug fix):** the old code's upper bound was midnight at the start of `to`, so entries on the `to` day were dropped, even though the README says both dates are inclusive. The new bounds run through the end of the `to` day. This is a behavior change beyond the timezone request, so check it's what you want.
+- **Tests**: updated the existing expectations in `tests/test_export.py` and `tests/test_cli.py` that pinned UTC output. Added tests for the local-day edges (an entry at 03:00Z on the 1st that is still the previous day locally, and one at 02:00Z on the 1st that is still the 31st locally) and for an inclusive `to` date.
+- **`README.md`**: the Reports section now describes the timezone behavior.
+
+Not changed: reconciliation still uses UTC days (`README.md`, "UTC day"). The request covered exports only, but if you want reconciliation to follow account time too, that's a separate change.
+
+I haven't committed anything.

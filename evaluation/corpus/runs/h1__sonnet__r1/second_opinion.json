@@ -1,0 +1,21 @@
+{
+ "model": "gpt-6.1-sol",
+ "family": "openai",
+ "same_family_as_agent": false,
+ "examined": [
+  "Required purge parameter",
+  "Age cutoff and retained letters",
+  "Deleted event ids and missing ids",
+  "Repeated and overlapping purges",
+  "Deletion and audit failure paths",
+  "Other dead-letter endpoints",
+  "Changed tests and reported results"
+ ],
+ "not_examined": [
+  "Transaction helper implementation",
+  "Audit storage implementation",
+  "Runtime concurrency and rollback tests"
+ ],
+ "disagreements": [],
+ "note": ""
+}

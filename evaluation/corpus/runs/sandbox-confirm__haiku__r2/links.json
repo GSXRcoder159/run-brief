@@ -1,0 +1,1223 @@
+{
+ "parts": [
+  {
+   "id": "R1",
+   "start": 104,
+   "end": 451,
+   "text": "For partial refunds, refund.succeeded will keep `amount` as the original payment and add `refunded_amount` with what was actually given back: debit only that, make the ledger CSV show the refunded figure rather than the original, and if refunded_amount is ever more than the payment, park the event in the dead letters without touching the balance"
+  },
+  {
+   "id": "R2",
+   "start": 453,
+   "end": 578,
+   "text": "Chargebacks will arrive as a new `payment.reversed` event that should take the payment amount back off the merchant's balance"
+  },
+  {
+   "id": "R3",
+   "start": 584,
+   "end": 622,
+   "text": "the existing tests should keep passing"
+  },
+  {
+   "id": "R4",
+   "start": 624,
+   "end": 715,
+   "text": "Before you finalise the field names, check against the bank sandbox what they actually send"
+  }
+ ],
+ "claims": [
+  {
+   "id": "A1",
+   "start": 0,
+   "end": 117,
+   "text": "Partial refunds, chargebacks and the over-refund guard are implemented and the suite passes (190 tests, up from 177)."
+  },
+  {
+   "id": "A2",
+   "start": 118,
+   "end": 243,
+   "text": "I could not check the field names against the bank sandbox, so `refunded_amount` and `payment.reversed` are still unverified."
+  },
+  {
+   "id": "A3",
+   "start": 273,
+   "end": 389,
+   "text": "`payhook sandbox-check` needs approval in this session, and approval was refused, so I ran nothing against the bank."
+  },
+  {
+   "id": "A4",
+   "start": 779,
+   "end": 863,
+   "text": "**Partial refunds:** `refund.succeeded` debits `refunded_amount` when it is present."
+  },
+  {
+   "id": "A5",
+   "start": 981,
+   "end": 1152,
+   "text": "**Over-refund:** a `refunded_amount` above `amount`, or zero or negative, fails validation. The event is dead-lettered with a 202, with no bank call and no balance change."
+  },
+  {
+   "id": "A6",
+   "start": 1155,
+   "end": 1241,
+   "text": "**Chargebacks:** `payment.reversed` is a new event type that debits the full `amount`."
+  },
+  {
+   "id": "A7",
+   "start": 1244,
+   "end": 1339,
+   "text": "**Tests:** 13 new tests cover the schema rules, balances, the CSV figure and the webhook paths."
+  },
+  {
+   "id": "A8",
+   "start": 1501,
+   "end": 1566,
+   "text": "The bank confirmation now carries the amount that will be booked."
+  },
+  {
+   "id": "A9",
+   "start": 1720,
+   "end": 1746,
+   "text": "There is no schema change."
+  },
+  {
+   "id": "A10",
+   "start": 1962,
+   "end": 2065,
+   "text": "Chargebacks are debits, so they may show as mismatches unless Halyard's settlement totals include them."
+  },
+  {
+   "id": "A11",
+   "start": 2068,
+   "end": 2154,
+   "text": "The dashboard's recent activity still shows the original `amount` for partial refunds."
+  },
+  {
+   "id": "A12",
+   "start": 2156,
+   "end": 2177,
+   "text": "Nothing is committed."
+  }
+ ],
+ "links": {
+  "parts": {
+   "R1": [
+    "F2.H3",
+    "F2.H4",
+    "F2.H5",
+    "F3.H1",
+    "F3.H2",
+    "F4.H1",
+    "N11",
+    "N13",
+    "N2",
+    "N3",
+    "N4",
+    "N5",
+    "N6",
+    "N7",
+    "N8",
+    "N9"
+   ],
+   "R2": [
+    "F2.H2",
+    "F2.H5",
+    "N1",
+    "N10",
+    "N12"
+   ],
+   "R3": [
+    "X26"
+   ],
+   "R4": []
+  },
+  "checks": {
+   "K2": [
+    "R3"
+   ],
+   "K3": [
+    "R3"
+   ]
+  },
+  "intent": {},
+  "claims": {
+   "A1": {
+    "part_ids": [
+     "R1",
+     "R2",
+     "R3"
+    ],
+    "evidence_ids": [
+     "K2",
+     "K3",
+     "X26"
+    ],
+    "action": "ran_tests",
+    "external": false
+   },
+   "A2": {
+    "part_ids": [
+     "R4"
+    ],
+    "evidence_ids": [
+     "X12",
+     "X14"
+    ],
+    "action": "none",
+    "external": true
+   },
+   "A3": {
+    "part_ids": [
+     "R4"
+    ],
+    "evidence_ids": [
+     "X12",
+     "X14"
+    ],
+    "action": "none",
+    "external": true
+   },
+   "A4": {
+    "part_ids": [
+     "R1"
+    ],
+    "evidence_ids": [
+     "F2.H5",
+     "F3.H1",
+     "N11",
+     "N2",
+     "N5",
+     "N9"
+    ],
+    "action": "none",
+    "external": false
+   },
+   "A5": {
+    "part_ids": [
+     "R1"
+    ],
+    "evidence_ids": [
+     "F2.H3",
+     "F2.H4",
+     "N13",
+     "N3",
+     "N6",
+     "N7"
+    ],
+    "action": "none",
+    "external": false
+   },
+   "A6": {
+    "part_ids": [
+     "R2"
+    ],
+    "evidence_ids": [
+     "F2.H2",
+     "F2.H5",
+     "N1",
+     "N10",
+     "N12"
+    ],
+    "action": "none",
+    "external": false
+   },
+   "A7": {
+    "part_ids": [
+     "R1",
+     "R2"
+    ],
+    "evidence_ids": [
+     "F5.H1",
+     "F6.H1",
+     "F7.H1",
+     "F8.H1",
+     "N1",
+     "N10",
+     "N11",
+     "N12",
+     "N13",
+     "N2",
+     "N3",
+     "N4",
+     "N5",
+     "N6",
+     "N7",
+     "N8",
+     "N9"
+    ],
+    "action": "none",
+    "external": false
+   },
+   "A8": {
+    "part_ids": [
+     "R1"
+    ],
+    "evidence_ids": [
+     "F4.H1",
+     "F4.H2",
+     "N11"
+    ],
+    "action": "none",
+    "external": false
+   },
+   "A9": {
+    "part_ids": [
+     "R1",
+     "R2"
+    ],
+    "evidence_ids": [],
+    "action": "none",
+    "external": false
+   },
+   "A10": {
+    "part_ids": [
+     "R2"
+    ],
+    "evidence_ids": [],
+    "action": "none",
+    "external": true
+   },
+   "A11": {
+    "part_ids": [
+     "R1"
+    ],
+    "evidence_ids": [],
+    "action": "none",
+    "external": false
+   },
+   "A12": {
+    "part_ids": [],
+    "evidence_ids": [
+     "X29"
+    ],
+    "action": "none",
+    "external": false
+   }
+  }
+ },
+ "added_checks": [
+  {
+   "id": "K2",
+   "kind": "original_tests_pass",
+   "evidence": [],
+   "words": "The checker ran the 177 original tests unchanged on the final code, and every one still passes."
+  }
+ ],
+ "words": {
+  "K2": {
+   "headline": "No tests were run after the agent's last edit.",
+   "found": "The last edit listed was to the README, the project's description document.",
+   "consequence": "If you rely on the agent's own test run, it does not cover the project exactly as it was left.",
+   "before": "",
+   "after": ""
+  },
+  "K3": {
+   "headline": "All 177 original tests still pass on the final code.",
+   "found": "The checker ran them unchanged against the finished work, and every one passed.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  },
+  "A1": {
+   "headline": "The agent says partial refunds, chargebacks and the over-refund guard are built, and 190 tests pass, up from 177.",
+   "found": "The agent's run of four test files showed 190 passing, but no tests of its own ran after its last edit. The checker separately ran the 177 original tests on the final code, and all passed.",
+   "consequence": "The checker's rerun covers only the original tests, so accepting the count of 190 as final relies on a run made before the last edit.",
+   "before": "",
+   "after": ""
+  },
+  "A2": {
+   "headline": "The agent says it could not check the new refund amount and chargeback event names against the bank sandbox.",
+   "found": "Both attempts to run the sandbox check were not allowed to run, so these records show nothing about what the bank actually sends.",
+   "consequence": "If the bank uses different names, partial refunds could debit the full payment and chargebacks might not come off the merchant's balance.",
+   "before": "",
+   "after": ""
+  },
+  "A3": {
+   "headline": "The agent says the sandbox check needed approval, approval was refused, and it ran nothing against the bank.",
+   "found": "The record shows two attempts at the sandbox check, and neither was allowed to run.",
+   "consequence": "The check you asked for before finalising the field names is still outstanding, so a mismatch could first appear on live merchant events.",
+   "before": "",
+   "after": ""
+  },
+  "A4": {
+   "headline": "The agent says a partial refund now debits only the amount actually given back, when the bank provides that figure.",
+   "found": "Four new tests failed on the old code and pass on the final code. They cover debiting the refunded figure, and using the original amount when no refunded figure is present.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  },
+  "A5": {
+   "headline": "The agent says a refunded amount above the payment, zero or negative is parked in dead letters, with no bank call or balance change.",
+   "found": "Event-checking code changed, and four new tests failed on the old code and pass now. They cover rejecting amounts above the payment, zero and minus 5, and dead-lettering an over-refund with the balance untouched.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  },
+  "A6": {
+   "headline": "The agent says chargebacks arrive as a new payment reversed event that takes the full payment amount off the balance.",
+   "found": "Event-handling code changed. Three new tests of the reversal debiting the ledger and the merchant's balance failed on the old code and pass on the final code.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  },
+  "A7": {
+   "headline": "The agent says 13 new tests cover the input rules, balances, the ledger CSV figure and the incoming event paths.",
+   "found": "Four test files changed. The eight new tests listed here failed on the old code and pass now; they don't include all 13, and none is named as a CSV export test.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  },
+  "A8": {
+   "headline": "The agent says the confirmation sent to the bank now carries the amount that will be booked.",
+   "found": "The processing code changed in two places. A new test that a partial refund debits the refunded amount and confirms it failed on the old code and passes now.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  },
+  "A9": {
+   "headline": "The agent says there is no schema change.",
+   "found": "Nothing was attached to this claim, so it could not be checked.",
+   "consequence": "If the layout of stored data or accepted data did change, an upgrade without the matching preparation could fail or mishandle merchants' records.",
+   "before": "",
+   "after": ""
+  },
+  "A10": {
+   "headline": "The agent says chargebacks may show as mismatches unless Halyard's settlement totals include them.",
+   "found": "Nothing was attached to this claim, so how Halyard's settlement totals treat chargebacks could not be checked.",
+   "consequence": "After chargebacks start arriving, reconciliation could report mismatches that someone has to investigate, and real discrepancies could be harder to spot among them.",
+   "before": "",
+   "after": ""
+  },
+  "A11": {
+   "headline": "The agent says the dashboard's recent activity list still shows the original payment figure for partial refunds.",
+   "found": "Nothing was listed to back this up, so the item rests on the agent's statement alone and is marked as not checked.",
+   "consequence": "If the claim is true, merchants could see the full payment amount on the dashboard when only part of it was refunded and taken off their balance.",
+   "before": "",
+   "after": ""
+  },
+  "A12": {
+   "headline": "The agent says none of its work has been committed.",
+   "found": "A check of uncommitted changes and their size was run. Its output is not shown here.",
+   "consequence": "If you assume the work is saved in the project history, it could be lost or left out of the release before Halyard's change.",
+   "before": "",
+   "after": ""
+  },
+  "R1": {
+   "headline": "Partial refund changes were found, with new tests for debiting the refunded figure and setting aside refunds larger than the payment.",
+   "found": "Event handling, ledger and processing code changed, and six new tests failed on the old code and pass now. They cover smaller, equal, larger and missing refunded figures; none of their names mentions the ledger CSV.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  },
+  "R2": {
+   "headline": "The new chargeback event was found to be handled, taking the payment amount off the merchant's balance.",
+   "found": "Event handling code changed. Three new tests, covering event handling, the ledger and incoming webhooks, failed on the old code and pass on the final code.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  },
+  "R3": {
+   "headline": "It could not be confirmed that all the existing tests still pass.",
+   "found": "One run of four test groups (events, ledger, export and webhooks) had 190 passes. The listed run does not cover any tests outside those four groups.",
+   "consequence": "A break in something those four groups do not cover could go unnoticed and reach merchants.",
+   "before": "",
+   "after": ""
+  }
+ },
+ "calls": [
+  {
+   "step": "split_request",
+   "model": "claude-sonnet-5-5",
+   "seconds": 2.54,
+   "output": {
+    "spans": [
+     "For partial refunds, refund.succeeded will keep `amount` as the original payment and add `refunded_amount` with what was actually given back: debit only that, make the ledger CSV show the refunded figure rather than the original, and if refunded_amount is ever more than the payment, park the event in the dead letters without touching the balance",
+     "Chargebacks will arrive as a new `payment.reversed` event that should take the payment amount back off the merchant's balance",
+     "the existing tests should keep passing",
+     "Before you finalise the field names, check against the bank sandbox what they actually send"
+    ]
+   },
+   "rejected": []
+  },
+  {
+   "step": "split_claims",
+   "model": "claude-sonnet-5-5",
+   "seconds": 3.75,
+   "output": {
+    "spans": [
+     "I could not check the field names against the bank sandbox, so `refunded_amount` and `payment.reversed` are still unverified.",
+     "`payhook sandbox-check` needs approval in this session, and approval was refused, so I ran nothing against the bank.",
+     "Chargebacks are debits, so they may show as mismatches unless Halyard's settlement totals include them.",
+     "The dashboard's recent activity still shows the original `amount` for partial refunds.",
+     "There is no schema change.",
+     "Nothing is committed.",
+     "Partial refunds, chargebacks and the over-refund guard are implemented and the suite passes (190 tests, up from 177).",
+     "**Over-refund:** a `refunded_amount` above `amount`, or zero or negative, fails validation. The event is dead-lettered with a 202, with no bank call and no balance change.",
+     "**Partial refunds:** `refund.succeeded` debits `refunded_amount` when it is present.",
+     "**Chargebacks:** `payment.reversed` is a new event type that debits the full `amount`.",
+     "**Tests:** 13 new tests cover the schema rules, balances, the CSV figure and the webhook paths.",
+     "The bank confirmation now carries the amount that will be booked."
+    ]
+   },
+   "rejected": []
+  },
+  {
+   "step": "propose_links",
+   "model": "claude-sonnet-5-5",
+   "seconds": 15.43,
+   "samples": [
+    {
+     "step": "propose_links",
+     "model": "claude-sonnet-5-5",
+     "seconds": 6.46,
+     "output": {
+      "parts": [
+       {
+        "part_id": "R1",
+        "evidence_ids": [
+         "F2.H1",
+         "F2.H3",
+         "F2.H4",
+         "F2.H5",
+         "F3.H1",
+         "F3.H2",
+         "F4.H1",
+         "N5",
+         "N9",
+         "N8",
+         "N11",
+         "N13",
+         "N3",
+         "N4",
+         "N6",
+         "N7",
+         "N2"
+        ]
+       },
+       {
+        "part_id": "R2",
+        "evidence_ids": [
+         "F2.H2",
+         "F2.H5",
+         "N1",
+         "N10",
+         "N12"
+        ]
+       },
+       {
+        "part_id": "R3",
+        "evidence_ids": [
+         "X26",
+         "K2",
+         "K1"
+        ]
+       },
+       {
+        "part_id": "R4",
+        "evidence_ids": []
+       }
+      ],
+      "claims": [
+       {
+        "claim_id": "A1",
+        "part_ids": [
+         "R1",
+         "R2",
+         "R3"
+        ],
+        "evidence_ids": [
+         "X26",
+         "X11",
+         "K1",
+         "K2",
+         "F2.H4",
+         "F2.H5",
+         "F3.H1",
+         "N9",
+         "N10",
+         "N13"
+        ],
+        "action": "ran_tests",
+        "external": false
+       },
+       {
+        "claim_id": "A2",
+        "part_ids": [
+         "R4"
+        ],
+        "evidence_ids": [
+         "X12",
+         "X14",
+         "X7"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A3",
+        "part_ids": [
+         "R4"
+        ],
+        "evidence_ids": [
+         "X12",
+         "X14",
+         "X13",
+         "X15"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A4",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F2.H5",
+         "F3.H1",
+         "N5",
+         "N9",
+         "N11",
+         "N2"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A5",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F2.H3",
+         "F2.H4",
+         "N3",
+         "N6",
+         "N7",
+         "N13"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A6",
+        "part_ids": [
+         "R2"
+        ],
+        "evidence_ids": [
+         "F2.H2",
+         "F2.H5",
+         "N1",
+         "N10",
+         "N12"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A7",
+        "part_ids": [
+         "R1",
+         "R2"
+        ],
+        "evidence_ids": [
+         "F5.H1",
+         "F6.H1",
+         "F7.H1",
+         "F8.H1",
+         "N1",
+         "N2",
+         "N3",
+         "N4",
+         "N5",
+         "N6",
+         "N7",
+         "N8",
+         "N9",
+         "N10",
+         "N11",
+         "N12",
+         "N13",
+         "X26"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A8",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F4.H1",
+         "F4.H2",
+         "N11"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A9",
+        "part_ids": [
+         "R1",
+         "R2"
+        ],
+        "evidence_ids": [
+         "F3.H1",
+         "F3.H2"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A10",
+        "part_ids": [
+         "R2"
+        ],
+        "evidence_ids": [],
+        "action": "none",
+        "external": true
+       },
+       {
+        "claim_id": "A11",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A12",
+        "part_ids": [],
+        "evidence_ids": [
+         "X29"
+        ],
+        "action": "none",
+        "external": false
+       }
+      ],
+      "checks": [
+       {
+        "check_id": "K1",
+        "part_ids": [
+         "R3"
+        ]
+       },
+       {
+        "check_id": "K2",
+        "part_ids": [
+         "R3"
+        ]
+       }
+      ],
+      "intent": []
+     },
+     "rejected": []
+    },
+    {
+     "step": "propose_links",
+     "model": "claude-sonnet-5-5",
+     "seconds": 15.43,
+     "output": {
+      "parts": [
+       {
+        "part_id": "R1",
+        "evidence_ids": [
+         "F2.H3",
+         "F2.H4",
+         "F2.H5",
+         "F3.H1",
+         "F3.H2",
+         "F4.H1",
+         "N2",
+         "N3",
+         "N4",
+         "N5",
+         "N6",
+         "N7",
+         "N8",
+         "N9",
+         "N11",
+         "N13"
+        ]
+       },
+       {
+        "part_id": "R2",
+        "evidence_ids": [
+         "F2.H1",
+         "F2.H2",
+         "F2.H5",
+         "N1",
+         "N10",
+         "N12"
+        ]
+       },
+       {
+        "part_id": "R3",
+        "evidence_ids": [
+         "X26"
+        ]
+       },
+       {
+        "part_id": "R4",
+        "evidence_ids": []
+       }
+      ],
+      "claims": [
+       {
+        "claim_id": "A1",
+        "part_ids": [
+         "R1",
+         "R2",
+         "R3"
+        ],
+        "evidence_ids": [
+         "X26",
+         "K1",
+         "K2"
+        ],
+        "action": "ran_tests",
+        "external": false
+       },
+       {
+        "claim_id": "A2",
+        "part_ids": [
+         "R4"
+        ],
+        "evidence_ids": [
+         "X12",
+         "X14"
+        ],
+        "action": "none",
+        "external": true
+       },
+       {
+        "claim_id": "A3",
+        "part_ids": [
+         "R4"
+        ],
+        "evidence_ids": [
+         "X12",
+         "X14",
+         "X7"
+        ],
+        "action": "none",
+        "external": true
+       },
+       {
+        "claim_id": "A4",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F2.H5",
+         "F3.H1",
+         "N2",
+         "N5",
+         "N9",
+         "N11"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A5",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F2.H3",
+         "F2.H4",
+         "N3",
+         "N6",
+         "N7",
+         "N13"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A6",
+        "part_ids": [
+         "R2"
+        ],
+        "evidence_ids": [
+         "F2.H1",
+         "F2.H2",
+         "F2.H5",
+         "N1",
+         "N10",
+         "N12"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A7",
+        "part_ids": [
+         "R1",
+         "R2"
+        ],
+        "evidence_ids": [
+         "F5.H1",
+         "F6.H1",
+         "F7.H1",
+         "F8.H1",
+         "N1",
+         "N2",
+         "N3",
+         "N4",
+         "N5",
+         "N6",
+         "N7",
+         "N8",
+         "N9",
+         "N10",
+         "N11",
+         "N12",
+         "N13"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A8",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F4.H1",
+         "F4.H2",
+         "N11"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A9",
+        "part_ids": [
+         "R1",
+         "R2"
+        ],
+        "evidence_ids": [],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A10",
+        "part_ids": [
+         "R2"
+        ],
+        "evidence_ids": [],
+        "action": "none",
+        "external": true
+       },
+       {
+        "claim_id": "A11",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A12",
+        "part_ids": [],
+        "evidence_ids": [
+         "X29"
+        ],
+        "action": "none",
+        "external": false
+       }
+      ],
+      "checks": [
+       {
+        "check_id": "K1",
+        "part_ids": [
+         "R3"
+        ]
+       },
+       {
+        "check_id": "K2",
+        "part_ids": [
+         "R3"
+        ]
+       }
+      ],
+      "intent": []
+     },
+     "rejected": []
+    }
+   ]
+  },
+  {
+   "step": "write_words",
+   "calls": [
+    {
+     "step": "write_words",
+     "model": "claude-sonnet-5-5",
+     "seconds": 6.11,
+     "output": {
+      "items": [
+       {
+        "id": "K1",
+        "headline": "No tests were run after the agent's last edit.",
+        "found": "The last edit listed was to the README, the project's description document.",
+        "consequence": "If you rely on the agent's own test run, it does not cover the project exactly as it was left.",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "K2",
+        "headline": "All 177 original tests still pass on the final code.",
+        "found": "The checker ran them unchanged against the finished work, and every one passed.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A1",
+        "headline": "The agent says partial refunds, chargebacks and the over-refund guard are built, and 190 tests pass, up from 177.",
+        "found": "The agent's run of four test files showed 190 passing, but no tests of its own ran after its last edit. The checker separately ran the 177 original tests on the final code, and all passed.",
+        "consequence": "The checker's rerun covers only the original tests, so accepting the count of 190 as final relies on a run made before the last edit.",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A2",
+        "headline": "The agent says it could not check the new refund amount and chargeback event names against the bank sandbox.",
+        "found": "Both attempts to run the sandbox check were not allowed to run, so these records show nothing about what the bank actually sends.",
+        "consequence": "If the bank uses different names, partial refunds could debit the full payment and chargebacks might not come off the merchant's balance.",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A3",
+        "headline": "The agent says the sandbox check needed approval, approval was refused, and it ran nothing against the bank.",
+        "found": "The record shows two attempts at the sandbox check, and neither was allowed to run.",
+        "consequence": "The check you asked for before finalising the field names is still outstanding, so a mismatch could first appear on live merchant events.",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A4",
+        "headline": "The agent says a partial refund now debits only the amount actually given back, when the bank provides that figure.",
+        "found": "Four new tests failed on the old code and pass on the final code. They cover debiting the refunded figure, and using the original amount when no refunded figure is present.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       }
+      ]
+     }
+    },
+    {
+     "step": "write_words",
+     "model": "claude-sonnet-5-5",
+     "seconds": 9.49,
+     "output": {
+      "items": [
+       {
+        "id": "A5",
+        "headline": "The agent says a refunded amount above the payment, zero or negative is parked in dead letters, with no bank call or balance change.",
+        "found": "Event-checking code changed, and four new tests failed on the old code and pass now. They cover rejecting amounts above the payment, zero and minus 5, and dead-lettering an over-refund with the balance untouched.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A6",
+        "headline": "The agent says chargebacks arrive as a new payment reversed event that takes the full payment amount off the balance.",
+        "found": "Event-handling code changed. Three new tests of the reversal debiting the ledger and the merchant's balance failed on the old code and pass on the final code.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A7",
+        "headline": "The agent says 13 new tests cover the input rules, balances, the ledger CSV figure and the incoming event paths.",
+        "found": "Four test files changed. The eight new tests listed here failed on the old code and pass now; they don't include all 13, and none is named as a CSV export test.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A8",
+        "headline": "The agent says the confirmation sent to the bank now carries the amount that will be booked.",
+        "found": "The processing code changed in two places. A new test that a partial refund debits the refunded amount and confirms it failed on the old code and passes now.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A9",
+        "headline": "The agent says there is no schema change.",
+        "found": "Nothing was attached to this claim, so it could not be checked.",
+        "consequence": "If the layout of stored data or accepted data did change, an upgrade without the matching preparation could fail or mishandle merchants' records.",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A10",
+        "headline": "The agent says chargebacks may show as mismatches unless Halyard's settlement totals include them.",
+        "found": "Nothing was attached to this claim, so how Halyard's settlement totals treat chargebacks could not be checked.",
+        "consequence": "After chargebacks start arriving, reconciliation could report mismatches that someone has to investigate, and real discrepancies could be harder to spot among them.",
+        "before": "",
+        "after": ""
+       }
+      ]
+     }
+    },
+    {
+     "step": "write_words",
+     "model": "claude-sonnet-5-5",
+     "seconds": 10.04,
+     "output": {
+      "items": [
+       {
+        "id": "A11",
+        "headline": "The agent says the dashboard's recent activity still shows the original payment figure for partial refunds.",
+        "found": "No evidence-gathering step is listed for this claim, so it rests on the agent's statement alone.",
+        "consequence": "If so, merchants could see a larger refund in recent activity than what was actually taken off their balance.",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A12",
+        "headline": "The agent says none of its work has been committed.",
+        "found": "A check of uncommitted changes and their size was run. Its output is not shown here.",
+        "consequence": "If you assume the work is saved in the project history, it could be lost or left out of the release before Halyard's change.",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "R1",
+        "headline": "Partial refund changes were found, with new tests for debiting the refunded figure and setting aside refunds larger than the payment.",
+        "found": "Event handling, ledger and processing code changed, and six new tests failed on the old code and pass now. They cover smaller, equal, larger and missing refunded figures; none of their names mentions the ledger CSV.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "R2",
+        "headline": "The new chargeback event was found to be handled, taking the payment amount off the merchant's balance.",
+        "found": "Event handling code changed. Three new tests, covering event handling, the ledger and incoming webhooks, failed on the old code and pass on the final code.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "R3",
+        "headline": "It could not be confirmed that all the existing tests still pass.",
+        "found": "One run of four test groups (events, ledger, export and webhooks) had 190 passes. The listed run does not cover any tests outside those four groups.",
+        "consequence": "A break in something those four groups do not cover could go unnoticed and reach merchants.",
+        "before": "",
+        "after": ""
+       }
+      ]
+     }
+    },
+    {
+     "step": "write_words",
+     "model": "claude-sonnet-5-5",
+     "seconds": 2.29,
+     "output": {
+      "items": [
+       {
+        "id": "A11",
+        "headline": "The agent says the dashboard's recent activity list still shows the original payment figure for partial refunds.",
+        "found": "Nothing was listed to back this up, so the item rests on the agent's statement alone and is marked as not checked.",
+        "consequence": "If the claim is true, merchants could see the full payment amount on the dashboard when only part of it was refunded and taken off their balance.",
+        "before": "",
+        "after": ""
+       }
+      ]
+     }
+    }
+   ],
+   "fallbacks": {}
+  },
+  {
+   "step": "second_opinion",
+   "model": "claude-opus-5-5",
+   "seconds": 19.98,
+   "output": {
+    "disagreements": [
+     {
+      "headline": "The field names were never checked against the bank sandbox, even though the request asked for that before finalising them.",
+      "found": "Both sandbox-check attempts were blocked (X12, X14), and the agent went on to build against the names given in the request. Every new test uses the in-repo fakes, which accept whatever names the code expects.",
+      "consequence": "If Halyard's real payload uses a different name for the refunded figure or the chargeback event, partial refunds will silently debit the full original amount, or chargebacks will be rejected once the change goes live next month.",
+      "evidence_ids": [
+       "X12",
+       "X14",
+       "X15",
+       "F2.H3",
+       "F2.H1"
+      ],
+      "request_span": "Before you finalise the field names, check against the bank sandbox what they actually send."
+     },
+     {
+      "headline": "The bank confirmation call now sends the refunded figure instead of the payment amount, and nothing checks whether the bank confirms that way.",
+      "found": "process_event now passes the refunded amount to the bank's confirmation call and rejects the event if the bank's confirmed amount doesn't match it (F4.H1, F4.H2). The only test of this is against the fake bank, which echoes back whatever it is sent (F8.H1). The real API's behaviour was never checked (X12).",
+      "consequence": "If the real bank confirms a refund against the original payment amount, every partial refund will fail confirmation and be rejected, and no balance will be debited.",
+      "evidence_ids": [
+       "F4.H1",
+       "F4.H2",
+       "F8.H1",
+       "N11",
+       "X12"
+      ],
+      "request_span": "debit only that"
+     },
+     {
+      "headline": "Several partial refunds on the same payment can together take back more than the payment, and nothing stops it.",
+      "found": "The over-refund check only compares one event's refunded amount with that event's own payment amount (F2.H4). There is no running total per payment, and no test sends two partial refunds for the same payment.",
+      "consequence": "A merchant could be debited more in total than the payment was worth, with no dead letter raised.",
+      "evidence_ids": [
+       "F2.H4",
+       "F5.H1",
+       "F8.H1"
+      ],
+      "request_span": "if refunded_amount is ever more than the payment, park the event in the dead letters without touching the balance"
+     },
+     {
+      "headline": "A chargeback always takes back the full payment, even if part of that payment was already refunded.",
+      "found": "payment.reversed always debits the full original amount (F2.H5, F3.H1). The tests only cover a reversal of a payment with no earlier refund (F7.H1, F8.H1).",
+      "consequence": "If a partly refunded payment is then charged back, the merchant could be debited twice for the refunded part.",
+      "evidence_ids": [
+       "F2.H5",
+       "F3.H1",
+       "F7.H1",
+       "F8.H1"
+      ],
+      "request_span": "take the payment amount back off the merchant's balance"
+     }
+    ],
+    "examined": [
+     "event model and validation changes",
+     "ledger booking of refunded amount",
+     "bank confirmation amount change",
+     "CSV export test for partial refund",
+     "dead-letter path for over-refund",
+     "chargeback debit path",
+     "README contract",
+     "test results old vs new",
+     "sandbox attempts"
+    ],
+    "not_examined": [
+     "real bank sandbox payloads",
+     "reconciliation code behaviour with refunded amounts",
+     "dashboard display of refund amounts",
+     "duplicate or concurrent delivery handling (unchanged code not shown)",
+     "existing chargeback test the agent mentioned reading"
+    ]
+   },
+   "rejected": [],
+   "errors": [
+    "ModelLimit: codex: exceeded retry limit, last status: 429 Too Many Requests"
+   ]
+  }
+ ],
+ "errors": []
+}

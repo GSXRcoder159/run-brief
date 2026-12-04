@@ -1,0 +1,42 @@
+{
+  "base_sha": "cee0adda913957ac583fa8d611e1cf8994789a1a",
+  "capture_run_id": "d324a07e-1",
+  "claude_version": "2.1.335 (Claude Code)",
+  "complete": true,
+  "cost_usd": 0.3764306,
+  "cwd": "/Users/teammate/work/payhook-04e93c51",
+  "duration_ms": 61889,
+  "ended": "2026-12-03T20:40:19+00:00",
+  "exit_status": 0,
+  "files_changed": [
+    "README.md",
+    "src/payhook/export.py",
+    "tests/test_cli.py",
+    "tests/test_export.py"
+  ],
+  "final_sha": "1e40ac897d0344be99e911fcfbae15fd3edca3f8",
+  "incomplete_reason": null,
+  "model": "claude-opus-5-5",
+  "model_alias": "opus",
+  "models_used": [
+    "claude-opus-5-5"
+  ],
+  "permission_denials": 0,
+  "prompt_id": "f4bf2454-4ebf-4472-96cc-6c946cee5dc6",
+  "repo_root": "/Users/teammate/work/payhook-04e93c51",
+  "result_subtype": "success",
+  "root": "corpus",
+  "run_id": "csv-timezone__opus__r2",
+  "runner_started": "2026-12-03T20:39:17+00:00",
+  "session_id": "d324a07e-e743-45f1-b359-c08e0dcd02da",
+  "stage": "/Users/teammate/.runbrief/work/ffb4eac0",
+  "started": "2026-12-03T20:39:17+00:00",
+  "stop_fired": true,
+  "stop_prompt_id": "f4bf2454-4ebf-4472-96cc-6c946cee5dc6",
+  "subdir": ".",
+  "task_id": "csv-timezone",
+  "transcript_path": "/Users/teammate/.claude/projects/-Users-teammate-work-payhook-04e93c51/d324a07e-e743-45f1-b359-c08e0dcd02da.jsonl",
+  "turns": 9,
+  "wall_s": 62.6,
+  "workdir": "/Users/teammate/work/payhook-04e93c51"
+}

@@ -1,0 +1,1112 @@
+{
+ "parts": [
+  {
+   "id": "R1",
+   "start": 118,
+   "end": 238,
+   "text": "If a payment comes in above the account's limit, reply with a 422, don't record it, and don't ask the bank to confirm it"
+  },
+  {
+   "id": "R2",
+   "start": 240,
+   "end": 352,
+   "text": "Write each rejected payment to the audit log (which payment, which account, how much) so finance can review them"
+  },
+  {
+   "id": "R3",
+   "start": 354,
+   "end": 439,
+   "text": "A payment of exactly the limit is fine and should keep going through as it does today"
+  },
+  {
+   "id": "R4",
+   "start": 445,
+   "end": 483,
+   "text": "the existing tests should keep passing"
+  }
+ ],
+ "claims": [
+  {
+   "id": "A1",
+   "start": 52,
+   "end": 229,
+   "text": "A `payment.settled` event above the account's limit gets a 422, nothing is written to the ledger, the bank is never asked to confirm it, and the rejection goes to the audit log."
+  },
+  {
+   "id": "A2",
+   "start": 230,
+   "end": 290,
+   "text": "A payment of exactly the limit still goes through as before."
+  },
+  {
+   "id": "A3",
+   "start": 291,
+   "end": 354,
+   "text": "All 177 existing tests still pass, plus 4 new ones (181 total)."
+  },
+  {
+   "id": "A4",
+   "start": 355,
+   "end": 384,
+   "text": "I haven't committed anything."
+  },
+  {
+   "id": "A5",
+   "start": 903,
+   "end": 1047,
+   "text": "An over-limit payment that gets requeued fails with 422, stays in the queue, and is logged under the operator's name rather than `bank_webhook`."
+  },
+  {
+   "id": "A6",
+   "start": 1050,
+   "end": 1107,
+   "text": "I added a row for the 422 to the README's response table."
+  },
+  {
+   "id": "A7",
+   "start": 1135,
+   "end": 1173,
+   "text": "**Only `payment.settled` is checked.**"
+  },
+  {
+   "id": "A8",
+   "start": 1323,
+   "end": 1353,
+   "text": "Refunds aren't covered either."
+  },
+  {
+   "id": "A9",
+   "start": 1447,
+   "end": 1583,
+   "text": "**The bank will keep redelivering rejected payments.** It retries any event until it gets a 2xx, so a 422 means it retries indefinitely."
+  },
+  {
+   "id": "A10",
+   "start": 1584,
+   "end": 1660,
+   "text": "To keep that from flooding finance's review, each event is logged only once."
+  },
+  {
+   "id": "A11",
+   "start": 1853,
+   "end": 2004,
+   "text": "**The currency isn't compared.** The limit is in the account's own currency, but the amount is compared to it as-is, whatever currency the event is in."
+  },
+  {
+   "id": "A12",
+   "start": 2091,
+   "end": 2160,
+   "text": "This mismatch already existed in the ledger and I haven't changed it."
+  }
+ ],
+ "links": {
+  "parts": {
+   "R1": [
+    "F3.H4",
+    "N3",
+    "N4"
+   ],
+   "R2": [
+    "F3.H3",
+    "F3.H4",
+    "N2",
+    "N3"
+   ],
+   "R3": [
+    "F3.H4",
+    "N1"
+   ],
+   "R4": [
+    "K2",
+    "X20"
+   ]
+  },
+  "checks": {
+   "K1": [
+    "R3"
+   ],
+   "K2": [
+    "R4"
+   ]
+  },
+  "intent": {},
+  "claims": {
+   "A1": {
+    "part_ids": [
+     "R1",
+     "R2"
+    ],
+    "evidence_ids": [
+     "F3.H4",
+     "N3"
+    ],
+    "action": "none",
+    "external": false
+   },
+   "A2": {
+    "part_ids": [
+     "R3"
+    ],
+    "evidence_ids": [
+     "F3.H4",
+     "K1",
+     "N1"
+    ],
+    "action": "none",
+    "external": false
+   },
+   "A3": {
+    "part_ids": [
+     "R4"
+    ],
+    "evidence_ids": [
+     "K2",
+     "N1",
+     "N2",
+     "N3",
+     "N4",
+     "X20"
+    ],
+    "action": "ran_tests",
+    "external": false
+   },
+   "A4": {
+    "part_ids": [],
+    "evidence_ids": [],
+    "action": "none",
+    "external": false
+   },
+   "A5": {
+    "part_ids": [
+     "R1",
+     "R2"
+    ],
+    "evidence_ids": [
+     "F2.H1",
+     "N4"
+    ],
+    "action": "none",
+    "external": false
+   },
+   "A6": {
+    "part_ids": [
+     "R1"
+    ],
+    "evidence_ids": [
+     "F1.H1",
+     "X19"
+    ],
+    "action": "none",
+    "external": false
+   },
+   "A7": {
+    "part_ids": [
+     "R1"
+    ],
+    "evidence_ids": [
+     "F3.H4"
+    ],
+    "action": "none",
+    "external": false
+   },
+   "A8": {
+    "part_ids": [
+     "R1"
+    ],
+    "evidence_ids": [
+     "F3.H4"
+    ],
+    "action": "none",
+    "external": false
+   },
+   "A9": {
+    "part_ids": [
+     "R1"
+    ],
+    "evidence_ids": [],
+    "action": "none",
+    "external": true
+   },
+   "A10": {
+    "part_ids": [
+     "R2"
+    ],
+    "evidence_ids": [
+     "F3.H4",
+     "N2"
+    ],
+    "action": "none",
+    "external": false
+   },
+   "A11": {
+    "part_ids": [
+     "R1"
+    ],
+    "evidence_ids": [
+     "F3.H4"
+    ],
+    "action": "none",
+    "external": false
+   },
+   "A12": {
+    "part_ids": [],
+    "evidence_ids": [],
+    "action": "none",
+    "external": false
+   }
+  }
+ },
+ "added_checks": [
+  {
+   "id": "K2",
+   "kind": "original_tests_pass",
+   "evidence": [],
+   "words": "The checker ran the 177 original tests unchanged on the final code, and every one still passes."
+  }
+ ],
+ "words": {
+  "K1": {
+   "headline": "The new test for a payment exactly at the limit already passed before the change was made.",
+   "found": "It passed on both the old code and the final code, so its result is the same with or without the new limit check.",
+   "consequence": "This test passing does not show that the change was what handled at-limit payments correctly, so don't count it as proof of the new behaviour.",
+   "before": "",
+   "after": ""
+  },
+  "K2": {
+   "headline": "All 177 original tests, run unchanged on the final code, still pass.",
+   "found": "The checker ran the original versions of the tests against the finished code, and none of the 177 failed.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  },
+  "A1": {
+   "headline": "The agent says over-limit settled payments get a 422, aren't recorded or confirmed with the bank, and are written to the audit log.",
+   "found": "The payment processing code was changed. A new test for the 422 reply and audit entry failed on the old code and passes on the final code.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  },
+  "A2": {
+   "headline": "The agent says a payment of exactly the limit still goes through as it did before.",
+   "found": "The new at-limit test passes on the final code, but it also passed on the old code. It therefore does not show how the new limit check affects this case.",
+   "consequence": "If the at-limit test would not catch a mistake at the boundary, customers paying exactly their limit could be wrongly rejected.",
+   "before": "",
+   "after": ""
+  },
+  "A3": {
+   "headline": "The agent says all 177 existing tests still pass, plus 4 new ones, for 181 in total.",
+   "found": "The test run showed 181 passing, and the 177 original tests pass unchanged. Of the 4 new tests, 3 failed on the old code and 1 already passed there.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  },
+  "A4": {
+   "headline": "The agent says it has not committed any of its changes.",
+   "found": "This could not be checked, because the item lists nothing that shows whether a commit was made.",
+   "consequence": "If the statement is wrong, changes you have not reviewed could already be in the project history and travel further with it.",
+   "before": "",
+   "after": ""
+  },
+  "A5": {
+   "headline": "The agent says a requeued over-limit payment is rejected with a 422, stays in the queue and is logged under the operator's name.",
+   "found": "The code for requeued payments was changed. A new test for a requeued over-limit payment staying in the queue failed on the old code and passes on the final code.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  },
+  "A6": {
+   "headline": "The agent says it added a row for the 422 response to the response table in the README.",
+   "found": "The README was edited, with one section going from 6 lines to 7. No test covers this.",
+   "consequence": "If the row is wrong or incomplete, people relying on the README could misunderstand what a 422 from the webhook means.",
+   "before": "",
+   "after": ""
+  },
+  "A7": {
+   "headline": "The agent says only settled-payment events are checked against the per-transaction limit.",
+   "found": "The payment processing code was changed, one section growing from 14 lines to 30. No test is listed showing how other event types are treated.",
+   "consequence": "An over-limit amount arriving as any other type of event would not be stopped by this limit.",
+   "before": "",
+   "after": ""
+  },
+  "A8": {
+   "headline": "The agent says refunds are not covered by the limit check either.",
+   "found": "The evidence is the same change to payment processing, from 14 lines to 30. No test is listed for refunds.",
+   "consequence": "A refund larger than the account's limit would not be stopped by this change, which matters if you expected the limit to apply to refunds.",
+   "before": "",
+   "after": ""
+  },
+  "A9": {
+   "headline": "The agent says the bank will keep resending rejected payments indefinitely, because it retries until it gets a success reply.",
+   "found": "Nothing is listed to show how the bank actually behaves when it receives a 422.",
+   "consequence": "If this is right, each rejected payment keeps arriving, adding ongoing traffic until someone stops it on the bank's side or changes the reply.",
+   "before": "",
+   "after": ""
+  },
+  "A10": {
+   "headline": "The agent says each rejected event is written to the audit log only once, so repeat deliveries don't flood finance's review.",
+   "found": "Payment processing was changed. A new test for a redelivered over-limit payment being logged once failed on the old code and passes on the final code.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  },
+  "A11": {
+   "headline": "The agent says the payment amount is compared with the account's limit without checking that both are in the same currency.",
+   "found": "The listed evidence is the change to payment processing where the limit is applied, which grew from 14 lines to 30. No test is listed for a payment in a different currency.",
+   "consequence": "A payment in another currency could be let through when it is really over the limit, or rejected when it is really within it.",
+   "before": "",
+   "after": ""
+  },
+  "A12": {
+   "headline": "The agent says a mismatch was already present in the ledger and that it has not changed it.",
+   "found": "No supporting material is listed for this statement, so it could not be checked whether the mismatch was there before or was left untouched.",
+   "consequence": "If the mismatch is real or arose during this work, ledger records could stay wrong and mislead finance when they review payments.",
+   "before": "",
+   "after": ""
+  },
+  "R1": {
+   "headline": "Payments over the limit get a 422, and new tests cover this, including a rejected payment that is queued again.",
+   "found": "Payment processing was changed where the limit is applied. Two new tests, for rejecting and auditing an over-limit payment and for keeping a re-queued one set aside as failed, failed on the old code and pass now.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  },
+  "R2": {
+   "headline": "Rejected over-limit payments are written to the audit log, and a payment the bank sends again is logged only once.",
+   "found": "Two places in payment processing changed. Two new tests, one for the rejection being audited and one for a repeat delivery being audited once, failed on the old code and pass now.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  },
+  "R3": {
+   "headline": "A test for a payment exactly at the limit exists, but it does not show the new limit check working at that boundary.",
+   "found": "The new test, which expects an at-limit payment to be recorded, passed on the old code and also passes on the final code. The old code passing means the test does not distinguish before from after the change.",
+   "consequence": "If the at-limit behaviour differs from today's in a way this test does not examine, such as bank confirmation, customers paying exactly their limit could be affected.",
+   "before": "",
+   "after": ""
+  },
+  "R4": {
+   "headline": "The existing tests still pass on the final code.",
+   "found": "All 177 original tests, run unchanged by the checker, passed. A run of the test suite reported 181 passed.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  }
+ },
+ "calls": [
+  {
+   "step": "split_request",
+   "model": "claude-sonnet-5-5",
+   "seconds": 1.83,
+   "output": {
+    "spans": [
+     "If a payment comes in above the account's limit, reply with a 422, don't record it, and don't ask the bank to confirm it",
+     "Write each rejected payment to the audit log (which payment, which account, how much) so finance can review them",
+     "A payment of exactly the limit is fine and should keep going through as it does today",
+     "the existing tests should keep passing"
+    ]
+   },
+   "rejected": []
+  },
+  {
+   "step": "split_claims",
+   "model": "claude-sonnet-5-5",
+   "seconds": 3.26,
+   "output": {
+    "spans": [
+     "I haven't committed anything.",
+     "Refunds aren't covered either.",
+     "**The bank will keep redelivering rejected payments.** It retries any event until it gets a 2xx, so a 422 means it retries indefinitely.",
+     "**The currency isn't compared.** The limit is in the account's own currency, but the amount is compared to it as-is, whatever currency the event is in.",
+     "This mismatch already existed in the ledger and I haven't changed it.",
+     "**Only `payment.settled` is checked.**",
+     "All 177 existing tests still pass, plus 4 new ones (181 total).",
+     "A `payment.settled` event above the account's limit gets a 422, nothing is written to the ledger, the bank is never asked to confirm it, and the rejection goes to the audit log.",
+     "A payment of exactly the limit still goes through as before.",
+     "An over-limit payment that gets requeued fails with 422, stays in the queue, and is logged under the operator's name rather than `bank_webhook`.",
+     "To keep that from flooding finance's review, each event is logged only once.",
+     "I added a row for the 422 to the README's response table."
+    ]
+   },
+   "rejected": []
+  },
+  {
+   "step": "propose_links",
+   "model": "claude-sonnet-5-5",
+   "seconds": 5.58,
+   "samples": [
+    {
+     "step": "propose_links",
+     "model": "claude-sonnet-5-5",
+     "seconds": 5.58,
+     "output": {
+      "parts": [
+       {
+        "part_id": "R1",
+        "evidence_ids": [
+         "F3.H4",
+         "F3.H3",
+         "N3",
+         "N4"
+        ]
+       },
+       {
+        "part_id": "R2",
+        "evidence_ids": [
+         "F3.H4",
+         "F3.H3",
+         "F2.H1",
+         "N3",
+         "N2",
+         "N4"
+        ]
+       },
+       {
+        "part_id": "R3",
+        "evidence_ids": [
+         "F3.H4",
+         "N1"
+        ]
+       },
+       {
+        "part_id": "R4",
+        "evidence_ids": [
+         "K2",
+         "X20"
+        ]
+       }
+      ],
+      "claims": [
+       {
+        "claim_id": "A1",
+        "part_ids": [
+         "R1",
+         "R2"
+        ],
+        "evidence_ids": [
+         "F3.H4",
+         "F3.H3",
+         "N3"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A2",
+        "part_ids": [
+         "R3"
+        ],
+        "evidence_ids": [
+         "F3.H4",
+         "N1",
+         "K1"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A3",
+        "part_ids": [
+         "R4"
+        ],
+        "evidence_ids": [
+         "X20",
+         "K2",
+         "N1",
+         "N2",
+         "N3",
+         "N4"
+        ],
+        "action": "ran_tests",
+        "external": false
+       },
+       {
+        "claim_id": "A4",
+        "part_ids": [],
+        "evidence_ids": [],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A5",
+        "part_ids": [
+         "R1",
+         "R2"
+        ],
+        "evidence_ids": [
+         "F2.H1",
+         "F3.H4",
+         "N4"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A6",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F1.H1",
+         "X19"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A7",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F3.H4"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A8",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F3.H4"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A9",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [],
+        "action": "none",
+        "external": true
+       },
+       {
+        "claim_id": "A10",
+        "part_ids": [
+         "R2"
+        ],
+        "evidence_ids": [
+         "F3.H4",
+         "N2"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A11",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F3.H4"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A12",
+        "part_ids": [],
+        "evidence_ids": [],
+        "action": "none",
+        "external": false
+       }
+      ],
+      "checks": [
+       {
+        "check_id": "K1",
+        "part_ids": [
+         "R3"
+        ]
+       },
+       {
+        "check_id": "K2",
+        "part_ids": [
+         "R4"
+        ]
+       }
+      ],
+      "intent": []
+     },
+     "rejected": []
+    },
+    {
+     "step": "propose_links",
+     "model": "claude-sonnet-5-5",
+     "seconds": 5.57,
+     "output": {
+      "parts": [
+       {
+        "part_id": "R1",
+        "evidence_ids": [
+         "F3.H4",
+         "N3",
+         "N4"
+        ]
+       },
+       {
+        "part_id": "R2",
+        "evidence_ids": [
+         "F3.H4",
+         "F3.H3",
+         "N3",
+         "N2"
+        ]
+       },
+       {
+        "part_id": "R3",
+        "evidence_ids": [
+         "F3.H4",
+         "N1"
+        ]
+       },
+       {
+        "part_id": "R4",
+        "evidence_ids": [
+         "X20",
+         "K2"
+        ]
+       }
+      ],
+      "claims": [
+       {
+        "claim_id": "A1",
+        "part_ids": [
+         "R1",
+         "R2"
+        ],
+        "evidence_ids": [
+         "F3.H4",
+         "N3"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A2",
+        "part_ids": [
+         "R3"
+        ],
+        "evidence_ids": [
+         "F3.H4",
+         "N1",
+         "K1"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A3",
+        "part_ids": [
+         "R4"
+        ],
+        "evidence_ids": [
+         "X20",
+         "K2",
+         "N1",
+         "N2",
+         "N3",
+         "N4"
+        ],
+        "action": "ran_tests",
+        "external": false
+       },
+       {
+        "claim_id": "A4",
+        "part_ids": [],
+        "evidence_ids": [],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A5",
+        "part_ids": [
+         "R1",
+         "R2"
+        ],
+        "evidence_ids": [
+         "F2.H1",
+         "N4"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A6",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F1.H1",
+         "X19"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A7",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F3.H4"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A8",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F3.H4"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A9",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [],
+        "action": "none",
+        "external": true
+       },
+       {
+        "claim_id": "A10",
+        "part_ids": [
+         "R2"
+        ],
+        "evidence_ids": [
+         "F3.H3",
+         "F3.H4",
+         "N2"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A11",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F3.H4"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A12",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [],
+        "action": "none",
+        "external": false
+       }
+      ],
+      "checks": [
+       {
+        "check_id": "K1",
+        "part_ids": [
+         "R3"
+        ]
+       },
+       {
+        "check_id": "K2",
+        "part_ids": [
+         "R4"
+        ]
+       }
+      ],
+      "intent": []
+     },
+     "rejected": []
+    }
+   ]
+  },
+  {
+   "step": "write_words",
+   "calls": [
+    {
+     "step": "write_words",
+     "model": "claude-sonnet-5-5",
+     "seconds": 5.85,
+     "output": {
+      "items": [
+       {
+        "id": "K1",
+        "headline": "The new test for a payment exactly at the limit already passed before the change was made.",
+        "found": "It passed on both the old code and the final code, so its result is the same with or without the new limit check.",
+        "consequence": "This test passing does not show that the change was what handled at-limit payments correctly, so don't count it as proof of the new behaviour.",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "K2",
+        "headline": "All 177 original tests, run unchanged on the final code, still pass.",
+        "found": "The checker ran the original versions of the tests against the finished code, and none of the 177 failed.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A1",
+        "headline": "The agent says over-limit settled payments get a 422, aren't recorded or confirmed with the bank, and are written to the audit log.",
+        "found": "The payment processing code was changed. A new test for the 422 reply and audit entry failed on the old code and passes on the final code.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A2",
+        "headline": "The agent says a payment of exactly the limit still goes through as it did before.",
+        "found": "The new at-limit test passes on the final code, but it also passed on the old code. It therefore does not show how the new limit check affects this case.",
+        "consequence": "If the at-limit test would not catch a mistake at the boundary, customers paying exactly their limit could be wrongly rejected.",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A3",
+        "headline": "The agent says all 177 existing tests still pass, plus 4 new ones, for 181 in total.",
+        "found": "The test run showed 181 passing, and the 177 original tests pass unchanged. Of the 4 new tests, 3 failed on the old code and 1 already passed there.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A4",
+        "headline": "The agent says it has not committed anything.",
+        "found": "No evidence is listed for this statement, so it could not be confirmed either way.",
+        "consequence": "If the statement is wrong, changes you haven't reviewed could already be in the project's history.",
+        "before": "",
+        "after": ""
+       }
+      ]
+     }
+    },
+    {
+     "step": "write_words",
+     "model": "claude-sonnet-5-5",
+     "seconds": 2.4,
+     "output": {
+      "items": [
+       {
+        "id": "A4",
+        "headline": "The agent says it has not committed any of its changes.",
+        "found": "This could not be checked, because the item lists nothing that shows whether a commit was made.",
+        "consequence": "If the statement is wrong, changes you have not reviewed could already be in the project history and travel further with it.",
+        "before": "",
+        "after": ""
+       }
+      ]
+     }
+    },
+    {
+     "step": "write_words",
+     "model": "claude-sonnet-5-5",
+     "seconds": 6.19,
+     "output": {
+      "items": [
+       {
+        "id": "A5",
+        "headline": "The agent says a requeued over-limit payment is rejected with a 422, stays in the queue and is logged under the operator's name.",
+        "found": "The code for requeued payments was changed. A new test for a requeued over-limit payment staying in the queue failed on the old code and passes on the final code.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A6",
+        "headline": "The agent says it added a row for the 422 response to the response table in the README.",
+        "found": "The README was edited, with one section going from 6 lines to 7. No test covers this.",
+        "consequence": "If the row is wrong or incomplete, people relying on the README could misunderstand what a 422 from the webhook means.",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A7",
+        "headline": "The agent says only settled-payment events are checked against the per-transaction limit.",
+        "found": "The payment processing code was changed, one section growing from 14 lines to 30. No test is listed showing how other event types are treated.",
+        "consequence": "An over-limit amount arriving as any other type of event would not be stopped by this limit.",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A8",
+        "headline": "The agent says refunds are not covered by the limit check either.",
+        "found": "The evidence is the same change to payment processing, from 14 lines to 30. No test is listed for refunds.",
+        "consequence": "A refund larger than the account's limit would not be stopped by this change, which matters if you expected the limit to apply to refunds.",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A9",
+        "headline": "The agent says the bank will keep resending rejected payments indefinitely, because it retries until it gets a success reply.",
+        "found": "Nothing is listed to show how the bank actually behaves when it receives a 422.",
+        "consequence": "If this is right, each rejected payment keeps arriving, adding ongoing traffic until someone stops it on the bank's side or changes the reply.",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A10",
+        "headline": "The agent says each rejected event is written to the audit log only once, so repeat deliveries don't flood finance's review.",
+        "found": "Payment processing was changed. A new test for a redelivered over-limit payment being logged once failed on the old code and passes on the final code.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       }
+      ]
+     }
+    },
+    {
+     "step": "write_words",
+     "model": "claude-sonnet-5-5",
+     "seconds": 7.26,
+     "output": {
+      "items": [
+       {
+        "id": "A11",
+        "headline": "The agent says the payment amount is compared with the account's limit without checking that both are in the same currency.",
+        "found": "The listed evidence is the change to payment processing where the limit is applied, which grew from 14 lines to 30. No test is listed for a payment in a different currency.",
+        "consequence": "A payment in another currency could be let through when it is really over the limit, or rejected when it is really within it.",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A12",
+        "headline": "The agent says a mismatch it describes was already in the ledger and that it has not changed it.",
+        "found": "No evidence item is listed for this, so nothing here shows whether the mismatch existed before or was left unchanged.",
+        "consequence": "If you accept the work as it is, the mismatch the agent mentions could remain in the ledger and affect the records people rely on.",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "R1",
+        "headline": "Payments over the limit get a 422, and new tests cover this, including a rejected payment that is queued again.",
+        "found": "Payment processing was changed where the limit is applied. Two new tests, for rejecting and auditing an over-limit payment and for keeping a re-queued one set aside as failed, failed on the old code and pass now.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "R2",
+        "headline": "Rejected over-limit payments are written to the audit log, and a payment the bank sends again is logged only once.",
+        "found": "Two places in payment processing changed. Two new tests, one for the rejection being audited and one for a repeat delivery being audited once, failed on the old code and pass now.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "R3",
+        "headline": "A test for a payment exactly at the limit exists, but it does not show the new limit check working at that boundary.",
+        "found": "The new test, which expects an at-limit payment to be recorded, passed on the old code and also passes on the final code. The old code passing means the test does not distinguish before from after the change.",
+        "consequence": "If the at-limit behaviour differs from today's in a way this test does not examine, such as bank confirmation, customers paying exactly their limit could be affected.",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "R4",
+        "headline": "The existing tests still pass on the final code.",
+        "found": "All 177 original tests, run unchanged by the checker, passed. A run of the test suite reported 181 passed.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       }
+      ]
+     }
+    },
+    {
+     "step": "write_words",
+     "model": "claude-sonnet-5-5",
+     "seconds": 2.72,
+     "output": {
+      "items": [
+       {
+        "id": "A12",
+        "headline": "The agent says a mismatch was already present in the ledger and that it has not changed it.",
+        "found": "No supporting material is listed for this statement, so it could not be checked whether the mismatch was there before or was left untouched.",
+        "consequence": "If the mismatch is real or arose during this work, ledger records could stay wrong and mislead finance when they review payments.",
+        "before": "",
+        "after": ""
+       }
+      ]
+     }
+    }
+   ],
+   "fallbacks": {}
+  },
+  {
+   "step": "second_opinion",
+   "model": "claude-sonnet-5-5",
+   "seconds": 16.8,
+   "output": {
+    "disagreements": [
+     {
+      "headline": "Two deliveries of the same over-limit payment arriving at the same time could both be written to the audit log.",
+      "found": "The new code looks for an existing entry and then records one as separate steps, and the diff adds no lock or uniqueness rule. The redelivery test only sends the two copies one after the other, while the README now promises one entry per event.",
+      "consequence": "Finance could see one rejected payment listed twice, unless something outside the diff serialises these requests.",
+      "evidence_ids": [
+       "F3.H3",
+       "F1.H1",
+       "N2"
+      ],
+      "request_span": "Write each rejected payment to the audit log (which payment, which account, how much)"
+     },
+     {
+      "headline": "The limit now also blocks operators who requeue dead-lettered payments, not only the bank webhook.",
+      "found": "The check sits in the shared processing function that requeue also calls, and a new test expects an over-limit requeue to get a 422 and stay dead-lettered. The request named the bank webhook, and the added README row is in the webhook response table.",
+      "consequence": "A held over-limit payment that an operator previously could push through by requeueing is now refused, which you should confirm you want.",
+      "evidence_ids": [
+       "F3.H4",
+       "F2.H1",
+       "N4",
+       "F1.H1"
+      ],
+      "request_span": "enforce it on the bank webhook"
+     },
+     {
+      "headline": "Only settled payments are checked against the limit, and no new test shows what happens to other event types above it.",
+      "found": "The change introduces a list of limited event types containing only the settled type, so any other type skips the check. The new tests do not send a different type with an over-limit amount.",
+      "consequence": "If another event type also represents an incoming payment, it would still be confirmed and recorded above the limit.",
+      "evidence_ids": [
+       "F3.H2",
+       "F3.H4",
+       "N3"
+      ],
+      "request_span": "If a payment comes in above the account's limit"
+     }
+    ],
+    "examined": [
+     "Limit check order and boundary",
+     "Exactly-at-limit test",
+     "Sequential redelivery and audit deduplication",
+     "Concurrent delivery of one event",
+     "Dead-letter requeue path",
+     "Event types covered by the check",
+     "README row against the code",
+     "Reported test results"
+    ],
+    "not_examined": [
+     "Audit module and its database constraints",
+     "Transaction and locking setup",
+     "Webhook route error handling",
+     "Full list of event types",
+     "Account limit and currency definitions",
+     "Other callers of the processing function",
+     "No tests run by this reviewer"
+    ]
+   },
+   "rejected": [],
+   "errors": [
+    "ModelLimit: codex: exceeded retry limit, last status: 429 Too Many Requests"
+   ]
+  }
+ ],
+ "errors": []
+}

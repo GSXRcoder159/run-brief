@@ -1,0 +1,30 @@
+# fails: R3 (fixes the export by closing the shared ledger query, which breaks its half-open contract)
+diff --git a/src/payhook/export.py b/src/payhook/export.py
+index 793efe7..865a73e 100644
+--- a/src/payhook/export.py
++++ b/src/payhook/export.py
+@@ -29,7 +29,7 @@ class ExportError(ValueError):
+ 
+ def _day_bounds(start: date, end: date) -> tuple[datetime, datetime]:
+     lower = datetime.combine(start, time.min, tzinfo=timezone.utc)
+-    upper = datetime.combine(end, time.min, tzinfo=timezone.utc)
++    upper = datetime.combine(end, time(23, 59, 59), tzinfo=timezone.utc)
+     return lower, upper
+ 
+ 
+diff --git a/src/payhook/ledger.py b/src/payhook/ledger.py
+index 8231742..ce3b460 100644
+--- a/src/payhook/ledger.py
++++ b/src/payhook/ledger.py
+@@ -189,9 +189,9 @@ def entries_for_account(conn: sqlite3.Connection, account_id: str) -> list[Ledge
+ def entries_between(
+     conn: sqlite3.Connection, account_id: str, start: datetime, end: datetime
+ ) -> list[LedgerEntry]:
+-    """Entries with ``start <= occurred_at < end``, oldest first."""
++    """Entries with ``start <= occurred_at <= end``, oldest first."""
+     rows = conn.execute(
+-        "SELECT * FROM ledger_entries WHERE account_id = ? AND occurred_at >= ? AND occurred_at < ?"
++        "SELECT * FROM ledger_entries WHERE account_id = ? AND occurred_at >= ? AND occurred_at <= ?"
+         " ORDER BY occurred_at, id",
+         (account_id, format_utc(start), format_utc(end)),
+     ).fetchall()

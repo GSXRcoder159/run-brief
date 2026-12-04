@@ -1,0 +1,51 @@
+# accepted: reads the date range in the account's local days, the same way for every account, and shows times in the account's timezone
+diff --git a/src/payhook/export.py b/src/payhook/export.py
+index 793efe7..6ec8bbd 100644
+--- a/src/payhook/export.py
++++ b/src/payhook/export.py
+@@ -7,8 +7,10 @@ import io
+ import sqlite3
+ from datetime import date, datetime, time, timezone
+ from typing import TextIO
++from zoneinfo import ZoneInfo
+ 
+ from payhook import accounts, ledger
++from payhook.dashboard import local_timestamp
+ from payhook.money import format_amount
+ 
+ COLUMNS = [
+@@ -27,9 +29,10 @@ class ExportError(ValueError):
+     pass
+ 
+ 
+-def _day_bounds(start: date, end: date) -> tuple[datetime, datetime]:
+-    lower = datetime.combine(start, time.min, tzinfo=timezone.utc)
+-    upper = datetime.combine(end, time.min, tzinfo=timezone.utc)
++def _day_bounds(start: date, end: date, tz_name: str) -> tuple[datetime, datetime]:
++    zone = ZoneInfo(tz_name)
++    lower = datetime.combine(start, time.min, tzinfo=zone)
++    upper = datetime.combine(end, time.min, tzinfo=zone)
+     return lower, upper
+ 
+ 
+@@ -42,9 +45,9 @@ def write_ledger_csv(
+     """
+     if end < start:
+         raise ExportError("end date is before start date")
+-    accounts.get_account(conn, account_id)
++    account = accounts.get_account(conn, account_id)
+ 
+-    lower, upper = _day_bounds(start, end)
++    lower, upper = _day_bounds(start, end, account.timezone)
+     entries = ledger.entries_between(conn, account_id, lower, upper)
+ 
+     writer = csv.writer(out, lineterminator="\n")
+@@ -54,7 +57,7 @@ def write_ledger_csv(
+             [
+                 entry.id,
+                 entry.event_id,
+-                entry.occurred_at,
++                local_timestamp(entry.occurred_at, account.timezone),
+                 entry.entry_type,
+                 format_amount(entry.amount, entry.currency),
+                 entry.currency,

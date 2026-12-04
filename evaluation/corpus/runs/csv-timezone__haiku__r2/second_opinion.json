@@ -1,0 +1,21 @@
+{
+ "model": "gpt-6.1-sol",
+ "family": "openai",
+ "same_family_as_agent": false,
+ "examined": [
+  "Timestamp conversion and UTC offsets",
+  "Inclusive local date boundaries",
+  "Daylight saving transition coverage",
+  "HTTP and CLI export expectations",
+  "Repeated exports and partial writes",
+  "Supplied error-path tests"
+ ],
+ "not_examined": [
+  "Dashboard timestamp helper implementation",
+  "Ledger range query implementation",
+  "Account timezone validation",
+  "Unprovided route and CLI implementations"
+ ],
+ "disagreements": [],
+ "note": ""
+}

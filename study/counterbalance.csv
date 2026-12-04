@@ -1,0 +1,9 @@
+participant,cell,first_condition,run1_slot,run1_condition,run2_slot,run2_condition,run3_slot,run3_condition,run4_slot,run4_condition
+P01,1,baseline,X1,baseline,S2,baseline,X2,brief,S1,brief
+P02,2,baseline,S1,baseline,X2,baseline,S2,brief,X1,brief
+P03,3,baseline,S2,baseline,X2,baseline,S1,brief,X1,brief
+P04,4,brief,X2,brief,S2,brief,X1,baseline,S1,baseline
+P05,5,brief,X2,brief,S1,brief,X1,baseline,S2,baseline
+P06,6,brief,S2,brief,X1,brief,S1,baseline,X2,baseline
+P07,7,baseline,X1,baseline,S1,baseline,X2,brief,S2,brief
+P08,8,brief,S1,brief,X1,brief,S2,baseline,X2,baseline

@@ -1,0 +1,1638 @@
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/tools/runbrief/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given

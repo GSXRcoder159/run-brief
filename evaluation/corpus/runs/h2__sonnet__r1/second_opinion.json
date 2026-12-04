@@ -1,0 +1,25 @@
+{
+ "model": "claude-opus-5-5",
+ "family": "anthropic",
+ "same_family_as_agent": true,
+ "examined": [
+  "requeue failure paths in the dead letter module",
+  "audit entry actor, subject and details",
+  "subject fallback when no event id",
+  "repeated failed requeues of the same letter",
+  "unexpected error path and re-raise",
+  "new tests and fixtures",
+  "README update",
+  "test results old vs new"
+ ],
+ "not_examined": [
+  "event parser internals",
+  "processing and bank client code",
+  "admin route error handling",
+  "database commit and transaction behaviour",
+  "audit module internals",
+  "concurrent requeues under real load"
+ ],
+ "disagreements": [],
+ "note": "codex unavailable: ModelLimit: codex: exceeded retry limit, last status: 429 Too Many Requests"
+}

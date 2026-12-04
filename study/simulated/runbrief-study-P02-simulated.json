@@ -1,0 +1,889 @@
+{
+ "schema": "runbrief-study/1",
+ "participant": "P02",
+ "cell": 2,
+ "cell_source": "table",
+ "simulated": true,
+ "placeholder_stimuli": false,
+ "stimuli": {
+  "S1": {
+   "placeholder": false,
+   "source": "study-86ae0b86"
+  },
+  "S2": {
+   "placeholder": false,
+   "source": "study-228e4e6f"
+  },
+  "X1": {
+   "placeholder": false,
+   "source": "study-ae62dcdc"
+  },
+  "X2": {
+   "placeholder": false,
+   "source": "study-41a8d2f9"
+  },
+  "practice": {
+   "placeholder": false,
+   "source": "study-b126ec9a"
+  }
+ },
+ "created_at": 1796421782981,
+ "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+ "consent": {
+  "agreed": true,
+  "at": 1796421783063
+ },
+ "step": 13,
+ "steps": [
+  "consent",
+  "scenario",
+  "practice",
+  "look",
+  "ready",
+  "block:1",
+  "run:1",
+  "run:2",
+  "q:1",
+  "block:2",
+  "run:3",
+  "run:4",
+  "q:2",
+  "debrief"
+ ],
+ "practice": [
+  {
+   "n": 0,
+   "slot": "practice",
+   "condition": "brief",
+   "block": 0,
+   "kind": "practice",
+   "first_paint_at": 1796421783129,
+   "active_ms": 200,
+   "seg_at": null,
+   "last_seen": 1796421783329,
+   "form": {
+    "action": "accept",
+    "reason": "Practice: looks fine to me",
+    "confidence": 60
+   },
+   "brief_decision": null,
+   "five_min_at": null,
+   "scroll_marks": [
+    25,
+    50,
+    75
+   ],
+   "submitted_at": 1796421783329,
+   "time_to_decision_ms": 200,
+   "wall_ms": 200,
+   "events": [
+    {
+     "t": 0,
+     "at": 1796421783129,
+     "type": "first_paint",
+     "condition": "brief",
+     "kind": "practice"
+    },
+    {
+     "t": 116,
+     "at": 1796421783245,
+     "type": "form_action",
+     "value": "accept"
+    },
+    {
+     "t": 131,
+     "at": 1796421783260,
+     "type": "scroll_depth",
+     "percent": 25
+    },
+    {
+     "t": 131,
+     "at": 1796421783260,
+     "type": "scroll_depth",
+     "percent": 50
+    },
+    {
+     "t": 131,
+     "at": 1796421783260,
+     "type": "scroll_depth",
+     "percent": 75
+    },
+    {
+     "t": 169,
+     "at": 1796421783298,
+     "type": "form_reason",
+     "value": "Practice: looks fine to me"
+    },
+    {
+     "t": 170,
+     "at": 1796421783299,
+     "type": "form_confidence",
+     "value": 60
+    },
+    {
+     "t": 200,
+     "at": 1796421783329,
+     "type": "decision_submitted",
+     "action": "accept",
+     "reason": "Practice: looks fine to me",
+     "confidence": 60
+    }
+   ]
+  },
+  {
+   "n": 0,
+   "slot": "practice",
+   "condition": "baseline",
+   "block": 0,
+   "kind": "look",
+   "first_paint_at": 1796421783361,
+   "active_ms": 119,
+   "seg_at": null,
+   "last_seen": 1796421783480,
+   "form": {
+    "action": "",
+    "reason": "",
+    "confidence": null
+   },
+   "brief_decision": null,
+   "five_min_at": null,
+   "scroll_marks": [],
+   "submitted_at": 1796421783480,
+   "time_to_decision_ms": 119,
+   "wall_ms": 119,
+   "events": [
+    {
+     "t": 0,
+     "at": 1796421783361,
+     "type": "first_paint",
+     "condition": "baseline",
+     "kind": "look"
+    },
+    {
+     "t": 119,
+     "at": 1796421783480,
+     "type": "look_done"
+    }
+   ]
+  }
+ ],
+ "runs": [
+  {
+   "n": 1,
+   "slot": "S1",
+   "condition": "baseline",
+   "block": 1,
+   "kind": "scored",
+   "first_paint_at": 1796421783576,
+   "active_ms": 370,
+   "seg_at": null,
+   "last_seen": 1796421783946,
+   "form": {
+    "action": "accept",
+    "reason": "simulated accept on run 1",
+    "confidence": 40
+   },
+   "brief_decision": null,
+   "five_min_at": null,
+   "scroll_marks": [
+    25,
+    50,
+    75
+   ],
+   "submitted_at": 1796421783946,
+   "time_to_decision_ms": 370,
+   "wall_ms": 370,
+   "events": [
+    {
+     "t": 0,
+     "at": 1796421783576,
+     "type": "first_paint",
+     "condition": "baseline",
+     "kind": "scored"
+    },
+    {
+     "t": 221,
+     "at": 1796421783797,
+     "type": "diff_opened",
+     "via": "opener"
+    },
+    {
+     "t": 273,
+     "at": 1796421783849,
+     "type": "diff_closed",
+     "via": "opener"
+    },
+    {
+     "t": 303,
+     "at": 1796421783879,
+     "type": "form_action",
+     "value": "accept"
+    },
+    {
+     "t": 317,
+     "at": 1796421783893,
+     "type": "scroll_depth",
+     "percent": 25
+    },
+    {
+     "t": 317,
+     "at": 1796421783893,
+     "type": "scroll_depth",
+     "percent": 50
+    },
+    {
+     "t": 317,
+     "at": 1796421783893,
+     "type": "scroll_depth",
+     "percent": 75
+    },
+    {
+     "t": 339,
+     "at": 1796421783915,
+     "type": "form_reason",
+     "value": "simulated accept on run 1"
+    },
+    {
+     "t": 340,
+     "at": 1796421783916,
+     "type": "form_confidence",
+     "value": 40
+    },
+    {
+     "t": 370,
+     "at": 1796421783946,
+     "type": "decision_submitted",
+     "action": "accept",
+     "reason": "simulated accept on run 1",
+     "confidence": 40
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "slot": "X2",
+   "condition": "baseline",
+   "block": 1,
+   "kind": "scored",
+   "first_paint_at": 1796421783978,
+   "active_ms": 370,
+   "seg_at": null,
+   "last_seen": 1796421784348,
+   "form": {
+    "action": "send_back",
+    "reason": "simulated send_back on run 2",
+    "confidence": 55
+   },
+   "brief_decision": null,
+   "five_min_at": null,
+   "scroll_marks": [
+    25,
+    50,
+    75,
+    100
+   ],
+   "submitted_at": 1796421784348,
+   "time_to_decision_ms": 370,
+   "wall_ms": 370,
+   "events": [
+    {
+     "t": 1,
+     "at": 1796421783979,
+     "type": "first_paint",
+     "condition": "baseline",
+     "kind": "scored"
+    },
+    {
+     "t": 219,
+     "at": 1796421784197,
+     "type": "diff_opened",
+     "via": "opener"
+    },
+    {
+     "t": 267,
+     "at": 1796421784245,
+     "type": "diff_closed",
+     "via": "opener"
+    },
+    {
+     "t": 300,
+     "at": 1796421784278,
+     "type": "form_action",
+     "value": "send_back"
+    },
+    {
+     "t": 315,
+     "at": 1796421784293,
+     "type": "scroll_depth",
+     "percent": 25
+    },
+    {
+     "t": 315,
+     "at": 1796421784293,
+     "type": "scroll_depth",
+     "percent": 50
+    },
+    {
+     "t": 315,
+     "at": 1796421784293,
+     "type": "scroll_depth",
+     "percent": 75
+    },
+    {
+     "t": 315,
+     "at": 1796421784293,
+     "type": "scroll_depth",
+     "percent": 100
+    },
+    {
+     "t": 337,
+     "at": 1796421784315,
+     "type": "form_reason",
+     "value": "simulated send_back on run 2"
+    },
+    {
+     "t": 338,
+     "at": 1796421784316,
+     "type": "form_confidence",
+     "value": 55
+    },
+    {
+     "t": 370,
+     "at": 1796421784348,
+     "type": "decision_submitted",
+     "action": "send_back",
+     "reason": "simulated send_back on run 2",
+     "confidence": 55
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "slot": "S2",
+   "condition": "brief",
+   "block": 2,
+   "kind": "scored",
+   "first_paint_at": 1796421784628,
+   "active_ms": 401,
+   "seg_at": null,
+   "last_seen": 1796421785029,
+   "form": {
+    "action": "accept",
+    "reason": "simulated accept on run 3",
+    "confidence": 71
+   },
+   "brief_decision": null,
+   "five_min_at": null,
+   "scroll_marks": [
+    25,
+    50,
+    75
+   ],
+   "submitted_at": 1796421785029,
+   "time_to_decision_ms": 401,
+   "wall_ms": 401,
+   "events": [
+    {
+     "t": 0,
+     "at": 1796421784628,
+     "type": "first_paint",
+     "condition": "brief",
+     "kind": "scored"
+    },
+    {
+     "t": 235,
+     "at": 1796421784863,
+     "type": "diff_opened",
+     "via": "opener"
+    },
+    {
+     "t": 284,
+     "at": 1796421784912,
+     "type": "diff_closed",
+     "via": "opener"
+    },
+    {
+     "t": 317,
+     "at": 1796421784945,
+     "type": "form_action",
+     "value": "accept"
+    },
+    {
+     "t": 332,
+     "at": 1796421784960,
+     "type": "scroll_depth",
+     "percent": 25
+    },
+    {
+     "t": 332,
+     "at": 1796421784960,
+     "type": "scroll_depth",
+     "percent": 50
+    },
+    {
+     "t": 332,
+     "at": 1796421784960,
+     "type": "scroll_depth",
+     "percent": 75
+    },
+    {
+     "t": 369,
+     "at": 1796421784997,
+     "type": "form_reason",
+     "value": "simulated accept on run 3"
+    },
+    {
+     "t": 370,
+     "at": 1796421784998,
+     "type": "form_confidence",
+     "value": 71
+    },
+    {
+     "t": 401,
+     "at": 1796421785029,
+     "type": "decision_submitted",
+     "action": "accept",
+     "reason": "simulated accept on run 3",
+     "confidence": 71
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "slot": "X1",
+   "condition": "brief",
+   "block": 2,
+   "kind": "scored",
+   "first_paint_at": 1796421785060,
+   "active_ms": 619,
+   "seg_at": null,
+   "last_seen": 1796421785679,
+   "form": {
+    "action": "revert",
+    "reason": "simulated revert on run 4",
+    "confidence": 86
+   },
+   "brief_decision": {
+    "action": "revert",
+    "item_ids": [],
+    "message": "",
+    "reason": "",
+    "answer": "",
+    "set_aside": {}
+   },
+   "five_min_at": null,
+   "scroll_marks": [
+    25,
+    50,
+    75,
+    100
+   ],
+   "submitted_at": 1796421785679,
+   "time_to_decision_ms": 619,
+   "wall_ms": 619,
+   "events": [
+    {
+     "t": 0,
+     "at": 1796421785060,
+     "type": "first_paint",
+     "condition": "brief",
+     "kind": "scored"
+    },
+    {
+     "t": 219,
+     "at": 1796421785279,
+     "type": "diff_opened",
+     "via": "opener"
+    },
+    {
+     "t": 268,
+     "at": 1796421785328,
+     "type": "diff_closed",
+     "via": "opener"
+    },
+    {
+     "t": 302,
+     "at": 1796421785362,
+     "type": "panel_opened",
+     "panel": "decide",
+     "action": "revert",
+     "source": "brief"
+    },
+    {
+     "t": 302,
+     "at": 1796421785362,
+     "type": "decide_opened",
+     "action": "revert",
+     "source": "brief"
+    },
+    {
+     "t": 318,
+     "at": 1796421785378,
+     "type": "scroll_depth",
+     "percent": 25
+    },
+    {
+     "t": 318,
+     "at": 1796421785378,
+     "type": "scroll_depth",
+     "percent": 50
+    },
+    {
+     "t": 318,
+     "at": 1796421785378,
+     "type": "scroll_depth",
+     "percent": 75
+    },
+    {
+     "t": 338,
+     "at": 1796421785398,
+     "type": "decision",
+     "action": "revert",
+     "source": "brief"
+    },
+    {
+     "t": 338,
+     "at": 1796421785398,
+     "type": "brief_decision",
+     "decision": {
+      "action": "revert",
+      "item_ids": [],
+      "message": "",
+      "reason": "",
+      "answer": "",
+      "set_aside": {}
+     }
+    },
+    {
+     "t": 338,
+     "at": 1796421785398,
+     "type": "form_action",
+     "value": "revert",
+     "via": "brief"
+    },
+    {
+     "t": 369,
+     "at": 1796421785429,
+     "type": "scroll_depth",
+     "percent": 100
+    },
+    {
+     "t": 403,
+     "at": 1796421785463,
+     "type": "panel_opened",
+     "panel": "decide",
+     "action": "send_back",
+     "source": "brief"
+    },
+    {
+     "t": 403,
+     "at": 1796421785463,
+     "type": "decide_opened",
+     "action": "send_back",
+     "source": "brief"
+    },
+    {
+     "t": 436,
+     "at": 1796421785496,
+     "type": "decision",
+     "action": "send_back",
+     "source": "brief"
+    },
+    {
+     "t": 436,
+     "at": 1796421785496,
+     "type": "brief_decision",
+     "decision": {
+      "action": "send_back",
+      "item_ids": [],
+      "message": "Please fix the double confirmation.",
+      "reason": "",
+      "answer": "",
+      "set_aside": {}
+     }
+    },
+    {
+     "t": 436,
+     "at": 1796421785496,
+     "type": "form_action",
+     "value": "send_back",
+     "via": "brief"
+    },
+    {
+     "t": 502,
+     "at": 1796421785562,
+     "type": "panel_opened",
+     "panel": "decide",
+     "action": "revert",
+     "source": "brief"
+    },
+    {
+     "t": 503,
+     "at": 1796421785563,
+     "type": "decide_opened",
+     "action": "revert",
+     "source": "brief"
+    },
+    {
+     "t": 536,
+     "at": 1796421785596,
+     "type": "decision",
+     "action": "revert",
+     "source": "brief"
+    },
+    {
+     "t": 536,
+     "at": 1796421785596,
+     "type": "brief_decision",
+     "decision": {
+      "action": "revert",
+      "item_ids": [],
+      "message": "",
+      "reason": "",
+      "answer": "",
+      "set_aside": {}
+     }
+    },
+    {
+     "t": 536,
+     "at": 1796421785596,
+     "type": "form_action",
+     "value": "revert",
+     "via": "brief"
+    },
+    {
+     "t": 550,
+     "at": 1796421785610,
+     "type": "form_reason",
+     "value": "simulated revert on run 4"
+    },
+    {
+     "t": 586,
+     "at": 1796421785646,
+     "type": "form_confidence",
+     "value": 86
+    },
+    {
+     "t": 619,
+     "at": 1796421785679,
+     "type": "decision_submitted",
+     "action": "revert",
+     "reason": "simulated revert on run 4",
+     "confidence": 86
+    }
+   ]
+  }
+ ],
+ "questionnaires": [
+  {
+   "block": 1,
+   "condition": "baseline",
+   "answers": {
+    "umux_capabilities": 4,
+    "umux_easy": 1,
+    "tlx_mental": 55,
+    "tlx_effort": 65,
+    "knew_checked": 5
+   },
+   "shown_at": 1796421784349,
+   "submitted_at": 1796421784563,
+   "events": [
+    {
+     "t": 46,
+     "at": 1796421784395,
+     "type": "q_answer",
+     "item": "umux_capabilities",
+     "value": 4
+    },
+    {
+     "t": 81,
+     "at": 1796421784430,
+     "type": "q_answer",
+     "item": "umux_easy",
+     "value": 1
+    },
+    {
+     "t": 116,
+     "at": 1796421784465,
+     "type": "q_answer",
+     "item": "tlx_mental",
+     "value": 55
+    },
+    {
+     "t": 146,
+     "at": 1796421784495,
+     "type": "q_answer",
+     "item": "tlx_effort",
+     "value": 65
+    },
+    {
+     "t": 179,
+     "at": 1796421784528,
+     "type": "q_answer",
+     "item": "knew_checked",
+     "value": 5
+    }
+   ]
+  },
+  {
+   "block": 2,
+   "condition": "brief",
+   "answers": {
+    "umux_capabilities": 6,
+    "umux_easy": 3,
+    "tlx_mental": 65,
+    "tlx_effort": 75,
+    "knew_checked": 7
+   },
+   "shown_at": 1796421785680,
+   "submitted_at": 1796421785879,
+   "events": [
+    {
+     "t": 33,
+     "at": 1796421785713,
+     "type": "q_answer",
+     "item": "umux_capabilities",
+     "value": 6
+    },
+    {
+     "t": 65,
+     "at": 1796421785745,
+     "type": "q_answer",
+     "item": "umux_easy",
+     "value": 3
+    },
+    {
+     "t": 99,
+     "at": 1796421785779,
+     "type": "q_answer",
+     "item": "tlx_mental",
+     "value": 65
+    },
+    {
+     "t": 132,
+     "at": 1796421785812,
+     "type": "q_answer",
+     "item": "tlx_effort",
+     "value": 75
+    },
+    {
+     "t": 168,
+     "at": 1796421785848,
+     "type": "q_answer",
+     "item": "knew_checked",
+     "value": 7
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 0,
+   "at": 1796421782981,
+   "type": "session_created",
+   "step": "consent"
+  },
+  {
+   "t": 82,
+   "at": 1796421783063,
+   "type": "consent_agreed"
+  },
+  {
+   "t": 82,
+   "at": 1796421783063,
+   "type": "step",
+   "step": "scenario"
+  },
+  {
+   "t": 114,
+   "at": 1796421783095,
+   "type": "step",
+   "step": "practice"
+  },
+  {
+   "t": 348,
+   "at": 1796421783329,
+   "type": "step",
+   "step": "look"
+  },
+  {
+   "t": 499,
+   "at": 1796421783480,
+   "type": "step",
+   "step": "ready"
+  },
+  {
+   "t": 531,
+   "at": 1796421783512,
+   "type": "step",
+   "step": "block:1"
+  },
+  {
+   "t": 563,
+   "at": 1796421783544,
+   "type": "step",
+   "step": "run:1"
+  },
+  {
+   "t": 965,
+   "at": 1796421783946,
+   "type": "step",
+   "step": "run:2"
+  },
+  {
+   "t": 1367,
+   "at": 1796421784348,
+   "type": "step",
+   "step": "q:1"
+  },
+  {
+   "t": 1582,
+   "at": 1796421784563,
+   "type": "questionnaire_submitted",
+   "block": 1
+  },
+  {
+   "t": 1582,
+   "at": 1796421784563,
+   "type": "step",
+   "step": "block:2"
+  },
+  {
+   "t": 1614,
+   "at": 1796421784595,
+   "type": "step",
+   "step": "run:3"
+  },
+  {
+   "t": 2048,
+   "at": 1796421785029,
+   "type": "step",
+   "step": "run:4"
+  },
+  {
+   "t": 2698,
+   "at": 1796421785679,
+   "type": "step",
+   "step": "q:2"
+  },
+  {
+   "t": 2898,
+   "at": 1796421785879,
+   "type": "questionnaire_submitted",
+   "block": 2
+  },
+  {
+   "t": 2898,
+   "at": 1796421785879,
+   "type": "step",
+   "step": "debrief"
+  },
+  {
+   "t": 2899,
+   "at": 1796421785880,
+   "type": "finished"
+  }
+ ],
+ "finished_at": 1796421785880,
+ "exports": []
+}

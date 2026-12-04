@@ -1,0 +1,45 @@
+{
+ "model": "claude-opus-5-5",
+ "family": "anthropic",
+ "same_family_as_agent": true,
+ "examined": [
+  "day bounds change",
+  "single day export",
+  "last day of month",
+  "new tests",
+  "existing export tests",
+  "account timezone setting"
+ ],
+ "not_examined": [
+  "ledger range query",
+  "export web route code",
+  "command line export code",
+  "timeutil and reconcile code"
+ ],
+ "disagreements": [
+  {
+   "headline": "Days are still cut at midnight UTC rather than in the account's own time zone, so evening sales can land in the wrong day's export.",
+   "found": "The new bounds run from midnight UTC on the first day to midnight UTC after the last day. The accounts the tests set up are in America/Detroit, and the new tests only check times right at UTC midnight.",
+   "consequence": "A sale made late in the evening local time on the day being exported is missing from that morning's file and appears in the next day's file, so the bookkeeper's daily totals don't match the till.",
+   "evidence_ids": [
+    "F1.H2",
+    "F2.H1"
+   ],
+   "request_span": "Can you fix the export so the days I ask for are fully included?",
+   "reproducer": {
+    "id": "Z1",
+    "type": "reproducer",
+    "words": "Records a payment at 11:30 pm Detroit time on 5 March (04:30 UTC on 6 March) and checks that exporting 5 March includes it.",
+    "test_source": "import csv\nimport io\nfrom datetime import date\n\nfrom payhook import export\n\n\ndef _rows(text):\n    return list(csv.DictReader(io.StringIO(text)))\n\n\ndef test_single_day_export_uses_account_local_day(conn, account, record, make_event):\n    # account timezone is America/Detroit (UTC-5 on 2024-03-05)\n    record(make_event(\"evt_late_local\", created=\"2024-03-06T04:30:00Z\", payment_id=\"pay_1\"))\n    text = export.export_ledger_csv(conn, \"acc_harbor\", date(2024, 3, 5), date(2024, 3, 5))\n    ids = [row[\"event_id\"] for row in _rows(text)]\n    assert ids == [\"evt_late_local\"]\n",
+    "outcome": "error",
+    "failure": "payhook.events.EventValidationError: id: String should match pattern '^evt_[A-Za-z0-9]+$'"
+   },
+   "_span": {
+    "start": 250,
+    "end": 314,
+    "text": "Can you fix the export so the days I ask for are fully included?"
+   }
+  }
+ ],
+ "note": "codex unavailable: ModelLimit: codex: exceeded retry limit, last status: 429 Too Many Requests"
+}

@@ -1,0 +1,46 @@
+# fails: R1 R2 R4 (counts every entry on the account, not the day's)
+diff --git a/src/payhook/cli.py b/src/payhook/cli.py
+index ebae08f..dbc5876 100644
+--- a/src/payhook/cli.py
++++ b/src/payhook/cli.py
+@@ -140,7 +140,8 @@ def _reconcile(conn, settings: Settings, transport, args, out: TextIO, err: Text
+         print(
+             f"{result.account_id} {result.day.isoformat()} {result.currency} {state}"
+             f" credits ledger={result.ledger_credits} bank={result.bank_credits}"
+-            f" debits ledger={result.ledger_debits} bank={result.bank_debits}",
++            f" debits ledger={result.ledger_debits} bank={result.bank_debits}"
++            f" entries ledger={result.ledger_entries} bank={result.bank_count}",
+             file=out,
+         )
+     return 1 if mismatched else 0
+diff --git a/src/payhook/reconcile.py b/src/payhook/reconcile.py
+index 828ac65..3026ac2 100644
+--- a/src/payhook/reconcile.py
++++ b/src/payhook/reconcile.py
+@@ -6,7 +6,7 @@ import sqlite3
+ from dataclasses import asdict, dataclass
+ from datetime import date, datetime, time, timedelta, timezone
+ 
+-from payhook import accounts
++from payhook import accounts, ledger
+ from payhook.bank import BankClient
+ from payhook.timeutil import format_utc
+ 
+@@ -20,6 +20,8 @@ class AccountReconciliation:
+     ledger_debits: int
+     bank_credits: int
+     bank_debits: int
++    ledger_entries: int
++    bank_count: int
+ 
+     @property
+     def credit_difference(self) -> int:
+@@ -72,6 +74,8 @@ def reconcile_account(
+         ledger_debits=debits,
+         bank_credits=int(summary.settled_total * 100),
+         bank_debits=int(summary.refunded_total * 100),
++        ledger_entries=len(ledger.entries_for_account(conn, account.id)),
++        bank_count=summary.count,
+     )
+ 
+ 

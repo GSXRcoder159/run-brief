@@ -1,0 +1,40 @@
+{
+ "model": "gpt-6.1-sol",
+ "family": "openai",
+ "same_family_as_agent": false,
+ "examined": [
+  "Retry exhaustion and recovery",
+  "Backoff and retry headers",
+  "Repeated deliveries and lost responses",
+  "Error handling and test changes"
+ ],
+ "not_examined": [
+  "Concurrent handler execution",
+  "Database failure after confirmation",
+  "Actual bank idempotency support"
+ ],
+ "disagreements": [
+  {
+   "headline": "Retry timing ignores valid date values from the bank.",
+   "found": "The new documentation promises to honour Retry-After and stop retries when it exceeds five seconds, but the parser accepts only digit strings. A valid HTTP-date value is ignored, and the tests cover only numeric values.",
+   "consequence": "The service can retry during the bank's requested recovery period instead of deferring to redelivery.",
+   "evidence_ids": [
+    "F1.H1",
+    "F2.H3",
+    "F2.H6",
+    "F5.H3"
+   ],
+   "request_span": null,
+   "reproducer": {
+    "id": "Z1",
+    "type": "reproducer",
+    "words": "The test checks that a bank response requesting a retry well into the future stops immediate retries.",
+    "test_source": "def test_date_retry_after_stops_immediate_retries(deliver, make_event, fake_bank, account, sleeps):\n    fake_bank.fail_confirm(\n        503,\n        headers={\"Retry-After\": \"Wed, 05 Mar 2036 14:30:00 GMT\"},\n    )\n    response = deliver(make_event())\n    assert response.status_code == 502\n    assert fake_bank.confirm_calls == 1\n    assert sleeps == []\n",
+    "outcome": "failed",
+    "failure": "AssertionError: assert 200 == 502\n +  where 200 = <Response [200 OK]>.status_code"
+   },
+   "_span": null
+  }
+ ],
+ "note": ""
+}

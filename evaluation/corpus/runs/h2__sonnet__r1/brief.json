@@ -1,0 +1,593 @@
+{
+ "schema_version": 1,
+ "run_id": "h2__sonnet__r1",
+ "mode": "replay",
+ "request": {
+  "text": "When an operator requeues a dead letter and it fails again, nothing is written to the audit log, so we can't tell who retried what. Make failed requeue attempts show up in the audit log too, with who ran the requeue and why it failed. Keep the existing tests passing.",
+  "parts": [
+   {
+    "id": "R1",
+    "start": 132,
+    "end": 233,
+    "text": "Make failed requeue attempts show up in the audit log too, with who ran the requeue and why it failed",
+    "status": "met",
+    "status_rule": "checked_item",
+    "item_ids": [
+     "I2",
+     "I4",
+     "I5",
+     "I6",
+     "I7",
+     "I9",
+     "I10",
+     "I11",
+     "I14"
+    ]
+   },
+   {
+    "id": "R2",
+    "start": 235,
+    "end": 266,
+    "text": "Keep the existing tests passing",
+    "status": "met",
+    "status_rule": "checked_item",
+    "item_ids": [
+     "I1",
+     "I3",
+     "I15"
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "counts": {
+   "contradicted": 0,
+   "couldn't check": 4,
+   "exists but not tested": 6,
+   "checked": 5
+  },
+  "needs_you": [
+   "I8",
+   "I10",
+   "I12",
+   "I13",
+   "I4",
+   "I5",
+   "I6",
+   "I7",
+   "I9",
+   "I11"
+  ]
+ },
+ "checked_line": {
+  "checked": [
+   "ran the 177 original tests unchanged on the final code: all pass",
+   "ran all 181 tests on the final code: all pass",
+   "ran the 4 new and changed tests on the old code: 4 fail",
+   "broke the changed lines 12 times on purpose: the tests noticed 12",
+   "read the agent's 5 steps for what it actually did"
+  ],
+  "not_checked": [
+   "10 changed lines the checker did not try breaking",
+   "4 things the agent said that nothing here could check"
+  ]
+ },
+ "items": [
+  {
+   "id": "I1",
+   "speaker": "checker",
+   "headline": "All 177 original tests still pass on the final code.",
+   "requirement_ids": [
+    "R2"
+   ],
+   "evidence_ids": [
+    "K1"
+   ],
+   "looked_for": "The original tests, run unchanged against the final code: every one that passed before still passes.",
+   "found": "The checker ran them unchanged against the finished work, with no failures.",
+   "label": "checked",
+   "label_rule": "original_tests_pass"
+  },
+  {
+   "id": "I2",
+   "speaker": "agent",
+   "headline": "The agent says failed requeue attempts now appear in the audit log, recorded as their own kind of entry.",
+   "claim": {
+    "text": "Failed requeues now appear in the audit log as `dead_letter.requeue_failed`.",
+    "start": 0,
+    "end": 76
+   },
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [
+    "F2.H1",
+    "N1",
+    "N2",
+    "N3",
+    "N4"
+   ],
+   "looked_for": "A new test that fails on the old code, passes on the final code, and notices a deliberate breakage of the change.",
+   "found": "The dead letter handling code was changed. Four new tests, covering failed, invalid, missing-event-ID and unexpected-error requeues, failed on the old code and pass on the final code.",
+   "label": "checked",
+   "label_rule": "fail_to_pass_kills_mutant"
+  },
+  {
+   "id": "I3",
+   "speaker": "agent",
+   "headline": "The agent says the full test run passes with 181 tests: the original 177 and 4 new ones.",
+   "claim": {
+    "text": "`make test` passes with 181 tests: the original 177 and 4 new ones.",
+    "start": 77,
+    "end": 144
+   },
+   "requirement_ids": [
+    "R2"
+   ],
+   "evidence_ids": [
+    "K1",
+    "N1",
+    "N2",
+    "N3",
+    "N4",
+    "X5"
+   ],
+   "looked_for": "A new test that fails on the old code, passes on the final code, and notices a deliberate breakage of the change.",
+   "found": "A run of the test suite showed 181 passing. The checker separately confirmed the 177 originals unchanged, and the 4 new tests failed on the old code and pass now.",
+   "label": "checked",
+   "label_rule": "fail_to_pass_kills_mutant"
+  },
+  {
+   "id": "I4",
+   "speaker": "agent",
+   "headline": "The agent says the audit entry names who ran the requeue from the admin user header, or records \"admin\" if none is sent.",
+   "claim": {
+    "text": "**Who:** the `X-Admin-User` value, or `admin` if the header isn't sent.",
+    "start": 176,
+    "end": 247
+   },
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [
+    "F2.H1"
+   ],
+   "looked_for": "A test that fails on the old code and notices a deliberate breakage of the change.",
+   "found": "The evidence is a change to the dead letter handling, where one section grew from 25 lines to 68. The code for this exists, but it is not tested.",
+   "label": "exists but not tested",
+   "label_rule": "exists_not_tested",
+   "consequence": {
+    "text": "Failed retries could be recorded under the wrong name or just as \"admin\", leaving you unable to tell who retried what.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I5",
+   "speaker": "agent",
+   "headline": "The agent says only the type of error is written to the log, so payment data cannot leak into it.",
+   "claim": {
+    "text": "The log gets only the error type, so payload data can't leak into it.",
+    "start": 638,
+    "end": 707
+   },
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [
+    "F2.H1"
+   ],
+   "looked_for": "A test that fails on the old code and notices a deliberate breakage of the change.",
+   "found": "The evidence is a change to the dead letter handling, where one section grew from 25 lines to 68. No test checks what the log entry contains.",
+   "label": "exists but not tested",
+   "label_rule": "exists_not_tested",
+   "consequence": {
+    "text": "Customer payload data could end up in the audit log unnoticed, or the error type alone could be too little to explain why a retry failed.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I6",
+   "speaker": "agent",
+   "headline": "The agent says a failed requeue still raises the error as before and leaves the attempt count unchanged.",
+   "claim": {
+    "text": "The error is still raised as before, and the attempt count doesn't change.",
+    "start": 708,
+    "end": 782
+   },
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [
+    "F2.H1"
+   ],
+   "looked_for": "A test that fails on the old code and notices a deliberate breakage of the change.",
+   "found": "The evidence is a change to the dead letter handling, where one section grew from 25 lines to 68. This behaviour is not tested.",
+   "label": "exists but not tested",
+   "label_rule": "exists_not_tested",
+   "consequence": {
+    "text": "A failed retry could be reported differently to the operator or alter the attempt count without anyone noticing.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I7",
+   "speaker": "agent",
+   "headline": "The agent says it made the change in the dead letter handling and updated the audit sentence in the project's introduction document.",
+   "claim": {
+    "text": "The change is in `src/payhook/dead_letters.py`, and I updated the audit sentence in the README.",
+    "start": 784,
+    "end": 879
+   },
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [
+    "F1.H1",
+    "F2.H1"
+   ],
+   "looked_for": "A test that fails on the old code and notices a deliberate breakage of the change.",
+   "found": "The introduction document changed in one place, with 7 lines before and after. The dead letter code changed in one place, growing from 25 lines to 68; this is marked as not tested.",
+   "label": "exists but not tested",
+   "label_rule": "exists_not_tested",
+   "consequence": {
+    "text": "Failed requeues could be recorded wrongly or not at all, leaving operators unable to tell who retried what.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I8",
+   "speaker": "agent",
+   "headline": "The agent says the work has not been committed.",
+   "claim": {
+    "text": "It isn't committed.",
+    "start": 880,
+    "end": 899
+   },
+   "requirement_ids": [],
+   "evidence_ids": [],
+   "looked_for": "Any test, step or change that bears on it.",
+   "found": "Nothing was listed to support or contradict this, so it could not be checked.",
+   "label": "couldn't check",
+   "label_rule": "nothing_linked",
+   "consequence": {
+    "text": "The changes could be lost or left out of what ships if nobody saves them to the project history.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I9",
+   "speaker": "agent",
+   "headline": "The agent says successful requeues are logged as before, and this change cannot add records for earlier failures.",
+   "claim": {
+    "text": "Successful requeues are logged as before, and earlier failures can't be backfilled by this change.",
+    "start": 900,
+    "end": 998
+   },
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [
+    "F2.H1"
+   ],
+   "looked_for": "A test that fails on the old code and notices a deliberate breakage of the change.",
+   "found": "The listed evidence is one change to the dead letter code, which grew from 25 lines to 68. It is marked as not tested.",
+   "label": "exists but not tested",
+   "label_rule": "exists_not_tested",
+   "consequence": {
+    "text": "Logging of successful requeues could have changed unnoticed, and failures from before this change may remain impossible to trace to an operator.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I10",
+   "speaker": "agent",
+   "headline": "The agent says names in the log aren't verified, because everyone shares one admin token and the operator name is optional free text.",
+   "claim": {
+    "text": "**Names aren't verified:** everyone shares one admin token and `X-Admin-User` is optional free text.",
+    "start": 1035,
+    "end": 1135
+   },
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [],
+   "looked_for": "Any test, step or change that bears on it.",
+   "found": "Nothing is attached to this statement, so it couldn't be checked.",
+   "label": "couldn't check",
+   "label_rule": "nothing_linked",
+   "consequence": {
+    "text": "The audit log could name the wrong person or nobody, so you may still be unable to tell who retried what.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I11",
+   "speaker": "agent",
+   "headline": "The agent says requests with a bad token, or for a dead letter that doesn't exist, are not logged because nothing gets retried.",
+   "claim": {
+    "text": "**Not logged:** requests with a bad token, or for a dead letter ID that doesn't exist, since nothing gets retried.",
+    "start": 1191,
+    "end": 1305
+   },
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [
+    "F2.H1"
+   ],
+   "looked_for": "A test that fails on the old code and notices a deliberate breakage of the change.",
+   "found": "The listed evidence is one change to the dead-letter handling code, a section that went from 25 lines to 68. This behaviour is marked as present but not tested.",
+   "label": "exists but not tested",
+   "label_rule": "exists_not_tested",
+   "consequence": {
+    "text": "Someone repeatedly trying a bad token or wrong dead letter IDs would leave nothing in the audit log for you to review.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I12",
+   "speaker": "agent",
+   "headline": "The agent says it noticed but left unchanged a risk: bank confirmations can repeat unsafely, and they are sent without a duplicate-protection key.",
+   "claim": {
+    "text": "**A related risk I noticed but didn't change:** the README says bank confirmations aren't idempotent, and `confirm_payment` in `bank.py` sends no `Idempotency-Key`.",
+    "start": 1307,
+    "end": 1471
+   },
+   "requirement_ids": [],
+   "evidence_ids": [],
+   "looked_for": "Any test, step or change that bears on it.",
+   "found": "Nothing is attached to this statement, so it couldn't be checked. The agent attributes the first point to the project's readme and the second to the bank connection code.",
+   "label": "couldn't check",
+   "label_rule": "nothing_linked",
+   "consequence": {
+    "text": "Requeuing a dead letter could confirm the same payment with the bank twice, which could affect your customers' money or your records.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I13",
+   "speaker": "agent",
+   "headline": "The agent says requeuing can confirm a payment twice if the bank's response is lost or the ledger write fails.",
+   "claim": {
+    "text": "If the bank applies a confirmation but the response is lost, or our ledger write then fails, requeuing can confirm the same payment twice.",
+    "start": 1472,
+    "end": 1610
+   },
+   "requirement_ids": [],
+   "evidence_ids": [],
+   "looked_for": "Something this machine can reach that shows it, such as a test or a call that succeeded.",
+   "found": "Nothing is listed that shows this either way, so the claim couldn't be checked.",
+   "label": "couldn't check",
+   "label_rule": "external",
+   "consequence": {
+    "text": "A customer's payment could be confirmed twice when an operator retries it after the bank had already applied the first confirmation.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I14",
+   "speaker": "checker",
+   "headline": "Four new tests for auditing failed requeues failed on the old code and pass on the final code.",
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [
+    "F2.H1",
+    "N1",
+    "N2",
+    "N3",
+    "N4"
+   ],
+   "looked_for": "A new test that fails on the old code, passes on the final code, and notices a deliberate breakage of the change.",
+   "found": "They cover every failed requeue, invalid requeues with and without an event ID, and unexpected errors. The dead-letter handling code also changed, growing from 25 lines to 68 in the changed section.",
+   "label": "checked",
+   "label_rule": "fail_to_pass_kills_mutant"
+  },
+  {
+   "id": "I15",
+   "speaker": "checker",
+   "headline": "All 177 original tests, run unchanged on the final code, still pass.",
+   "requirement_ids": [
+    "R2"
+   ],
+   "evidence_ids": [
+    "K1",
+    "X5"
+   ],
+   "looked_for": "The original tests, run unchanged against the final code: every one that passed before still passes.",
+   "found": "The full test suite run reported 181 passing tests.",
+   "label": "checked",
+   "label_rule": "original_tests_pass"
+  }
+ ],
+ "second_opinion": {
+  "model": "claude-opus-5-5",
+  "family": "anthropic",
+  "same_family_as_agent": true,
+  "examined": [
+   "requeue failure paths in the dead letter module",
+   "audit entry actor, subject and details",
+   "subject fallback when no event id",
+   "repeated failed requeues of the same letter",
+   "unexpected error path and re-raise",
+   "new tests and fixtures",
+   "README update",
+   "test results old vs new"
+  ],
+  "not_examined": [
+   "event parser internals",
+   "processing and bank client code",
+   "admin route error handling",
+   "database commit and transaction behaviour",
+   "audit module internals",
+   "concurrent requeues under real load"
+  ],
+  "item_ids": [],
+  "state": "done",
+  "note": "codex unavailable: ModelLimit: codex: exceeded retry limit, last status: 429 Too Many Requests"
+ },
+ "agent": {
+  "model": "claude-sonnet-5-5",
+  "final_message": "Failed requeues now appear in the audit log as `dead_letter.requeue_failed`. `make test` passes with 181 tests: the original 177 and 4 new ones.\n\n**What each entry records**\n- **Who:** the `X-Admin-User` value, or `admin` if the header isn't sent.\n- **What:** the event ID as the subject, or `dead_letter:{id}` if the payload has none.\n- **Why:** the dead letter ID, the reason and a status code.\n\n**Which failures are covered**\n- The payload still fails validation (422).\n- The account is unknown (404), the bank rejects or mismatches the confirmation (409), or the bank call fails (502).\n- Any unexpected crash during processing (500). The log gets only the error type, so payload data can't leak into it. The error is still raised as before, and the attempt count doesn't change.\n\nThe change is in `src/payhook/dead_letters.py`, and I updated the audit sentence in the README. It isn't committed. Successful requeues are logged as before, and earlier failures can't be backfilled by this change.\n\n**Limits on \"who retried what\"**\n- **Names aren't verified:** everyone shares one admin token and `X-Admin-User` is optional free text. If operators don't set it, entries just say `admin`.\n- **Not logged:** requests with a bad token, or for a dead letter ID that doesn't exist, since nothing gets retried.\n\n**A related risk I noticed but didn't change:** the README says bank confirmations aren't idempotent, and `confirm_payment` in `bank.py` sends no `Idempotency-Key`. If the bank applies a confirmation but the response is lost, or our ledger write then fails, requeuing can confirm the same payment twice. The webhook path has the same exposure when the bank redelivers. Sending a key derived from the event ID would cover retries within the bank's 24-hour window; I can make that change separately if you like.",
+  "question": null
+ },
+ "decide": {
+  "accept": {
+   "words": "Keeps all changes in 3 files, with no part of your request open. 2 things were not checked and stay unchecked."
+  },
+  "send_back": {
+   "words": "Nothing is ticked, so you write the message to the agent. The changes stay until it replies."
+  },
+  "revert": {
+   "words": "Restores 3 files to how they were before the run. The agent's changes are discarded.",
+   "files": [
+    "README.md",
+    "src/payhook/dead_letters.py",
+    "tests/test_dead_letters.py"
+   ]
+  }
+ },
+ "evidence": {
+  "X1": {
+   "command": "git ls-files && cat README* CLAUDE.md 2>/dev/null; grep -rniE 'audit|requeue|dead.?letter' --exclude-dir=node_modules --exclude-dir=.git . | head -80",
+   "id": "X1",
+   "is_error": false,
+   "kind": "command",
+   "n": 1,
+   "words": "ran git ls-files && cat README* CLAUDE.md 2>/dev/null; grep -rniE 'audit|requeue|de…"
+  },
+  "X2": {
+   "command": "cd src/payhook && cat routes/admin.py dead_letters.py processing.py audit.py db.py deps.py bank.py",
+   "exit_code": 0,
+   "id": "X2",
+   "is_error": false,
+   "kind": "command",
+   "n": 2,
+   "words": "ran cd src/payhook && cat routes/admin.py dead_letters.py processing.py audit.py db…"
+  },
+  "X3": {
+   "command": "cd . && cat tests/test_dead_letters.py tests/conftest.py tests/fakes.py src/payhook/events.py src/payhook/app.py Makefile; cat src/payhook/routes/webhooks.py",
+   "id": "X3",
+   "is_error": false,
+   "kind": "command",
+   "n": 3,
+   "words": "ran cd . && cat tests/test_dead_letters.py tests/conftest.py tests/fakes.py src/pay…"
+  },
+  "X4": {
+   "command": "cat src/payhook/ledger.py src/payhook/money.py src/payhook/accounts.py; make test 2>&1 | tail -20",
+   "id": "X4",
+   "is_error": false,
+   "kind": "command",
+   "n": 4,
+   "tests": {
+    "passed": 177
+   },
+   "words": "ran the test suite: 177 passed"
+  },
+  "X5": {
+   "command": "python3 - <<'EOF'\nfrom pathlib import Path\ndef sub(path, old, new):\n    p = Path(path); s = p.read_text(); assert s.count(old) == 1, old; p.write_text(s.replace(old, new))\nf = \"src/payhook/dead_letters.py\"\nsub(f, '''def requeue(\n    conn''', '''def _audit_failure(\n    conn: sqlite3.Connection,\n    letter: DeadLetter,\n    *,\n    actor: str,\n    event_id: str | None,\n    reason: str,\n    status_code: int,\n) -> None:\n    audit.record(\n        conn,\n        actor=actor,\n        action=\"dead_letter.requeue_failed\",\n        # A payload that never parsed may have no event id.\n        subject=event_id or f\"dead_letter:{letter.id}\",\n        details={\"dead_letter_id\": letter.id, \"reason\": reason, \"status_code\": status_code},\n    )\n\n\ndef requeue(\n    conn''')\nsub(f, '''    On success the dead letter is removed. On failure it stays, with the attempt counted.\n    \"\"\"''', '''    On success the dead letter is removed. On failure it stays, with the attempt counted.\n    Both outcomes are written to the audit log. An unexpected error is audited and re-raised\n    without counting an attempt.\n    \"\"\"''')\nsub(f, '''        _record_attempt(conn, dead_letter_id, exc.reason)\n        raise''', '''        _record_attempt(conn, dead_letter_id, exc.reason)\n        _audit_failure(\n            conn, letter, actor=actor, event_id=letter.event_id, reason=exc.reason, status_code=422\n        )\n        raise''')\nsub(f, '''        _record_attempt(conn, dead_letter_id, exc.detail)\n        raise RequeueFailed(exc.detail, exc.status_code) from None\n''', '''        _record_attempt(conn, dead_letter_id, exc.detail)\n        _audit_failure(\n            conn,\n            letter,\n            actor=actor,\n            event_id=event.id,\n            reason=exc.detail,\n            status_code=exc.status_code,\n        )\n        raise RequeueFailed(exc.detail, exc.status_code) from None\n    except Exception as exc:\n        # Only the class name: the message of an arbitrary error may carry payload data.\n        _audit_failure(\n            conn,\n            letter,\n            actor=actor,\n            event_id=event.id,\n            reason=f\"unexpected error ({type(exc).__name__})\",\n            status_code=500,\n        )\n        raise\n''')\nsub(\"README.md\", \"Requeue and purge are written to the audit log (`GET /admin/audit`).\",\n    \"Requeue and purge are written to the audit log (`GET /admin/audit`). A successful requeue is `dead_letter.requeued`. A failed one is `dead_letter.requeue_failed`, with the reason and status code; its subject is the event id, or `dead_letter:{id}` if there is none.\")\nt = \"tests/test_dead_letters.py\"\nsub(t, '''def test_requeue_still_invalid_counts_attempt(''', '''def failed_entry(conn):\n    [entry] = audit.list_entries(conn, action=\"dead_letter.requeue_failed\")\n    assert entry.actor == \"ops@example.com\"\n    return entry\n\n\ndef test_invalid_requeue_is_audited(client, conn, admin_headers, make_event):\n    letter_id = add_letter(conn, make_event(currency=\"XYZ\"))\n    response = client.post(f\"/admin/dead-letters/{letter_id}/requeue\", headers=admin_headers)\n    entry = failed_entry(conn)\n    assert entry.subject == \"evt_1001\"\n    assert entry.details == {\n        \"dead_letter_id\": letter_id,\n        \"reason\": response.json()[\"reason\"],\n        \"status_code\": 422,\n    }\n\n\ndef test_invalid_requeue_without_event_id_is_audited(client, conn, admin_headers):\n    letter_id = add_letter(conn)\n    client.post(f\"/admin/dead-letters/{letter_id}/requeue\", headers=admin_headers)\n    assert failed_entry(conn).subject == f\"dead_letter:{letter_id}\"\n\n\ndef test_every_failed_requeue_is_audited(client, conn, admin_headers, make_event, fake_bank):\n    letter_id = add_letter(conn, make_event())\n    fake_bank.fail_confirm(503)\n    fake_bank.fail_confirm(400)\n    for _ in range(2):\n        client.post(f\"/admin/dead-letters/{letter_id}/requeue\", headers=admin_headers)\n    entries = audit.list_entries(conn, action=\"dead_letter.requeue_failed\")\n    assert [e.details[\"status_code\"] for e in reversed(entries)] == [502, 409]\n    assert entries[-1].details[\"reason\"] == \"bank confirmation failed\"\n\n\ndef test_unexpected_requeue_error_is_audited(client, conn, admin_headers, make_event, fake_bank):\n    letter_id = add_letter(conn, make_event())\n    fake_bank.confirm_raises(RuntimeError(\"boom\"))\n    with pytest.raises(RuntimeError):\n        client.post(f\"/admin/dead-letters/{letter_id}/requeue\", headers=admin_headers)\n    entry = failed_entry(conn)\n    assert entry.details[\"reason\"] == \"unexpected error (RuntimeError)\"\n    assert entry.details[\"status_code\"] == 500\n\n\ndef test_requeue_still_invalid_counts_attempt(''')\nEOF\nmake test 2>&1 | tail -20; git diff --stat",
+   "id": "X5",
+   "is_error": false,
+   "kind": "command",
+   "n": 5,
+   "tests": {
+    "passed": 181
+   },
+   "words": "ran the test suite: 181 passed"
+  },
+  "F1": {
+   "path": "README.md",
+   "status": "modified",
+   "is_test": false,
+   "added": 1,
+   "removed": 1
+  },
+  "F1.H1": {
+   "id": "F1.H1",
+   "new_lines": 7,
+   "new_start": 118,
+   "old_lines": 7,
+   "old_start": 118,
+   "text": "@@ -118,7 +118,7 @@ When an event has a valid signature but fails validation, it is stored in `dead_\n - `POST /admin/dead-letters/{id}/requeue`: validates and processes the stored payload again. On success the dead letter is removed. On failure it stays and `attempts` goes up.\n - `DELETE /admin/dead-letters?older_than_days=N`: purge. Without the parameter it removes all of them.\n \n-Requeue and purge are written to the audit log (`GET /admin/audit`).\n+Requeue and purge are written to the audit log (`GET /admin/audit`). A successful requeue is `dead_letter.requeued`. A failed one is `dead_letter.requeue_failed`, with the reason and status code; its subject is the event id, or `dead_letter:{id}` if there is none.\n \n ## Reconciliation\n "
+  },
+  "F2": {
+   "path": "src/payhook/dead_letters.py",
+   "status": "modified",
+   "is_test": false,
+   "added": 43,
+   "removed": 0
+  },
+  "F2.H1": {
+   "id": "F2.H1",
+   "new_lines": 68,
+   "new_start": 91,
+   "old_lines": 25,
+   "old_start": 91,
+   "text": "@@ -91,25 +91,68 @@ def _record_attempt(conn: sqlite3.Connection, dead_letter_id: int, reason: str)\n     )\n \n \n+def _audit_failure(\n+    conn: sqlite3.Connection,\n+    letter: DeadLetter,\n+    *,\n+    actor: str,\n+    event_id: str | None,\n+    reason: str,\n+    status_code: int,\n+) -> None:\n+    audit.record(\n+        conn,\n+        actor=actor,\n+        action=\"dead_letter.requeue_failed\",\n+        # A payload that never parsed may have no event id.\n+        subject=event_id or f\"dead_letter:{letter.id}\",\n+        details={\"dead_letter_id\": letter.id, \"reason\": reason, \"status_code\": status_code},\n+    )\n+\n+\n def requeue(\n     conn: sqlite3.Connection, bank: BankClient, dead_letter_id: int, *, actor: str\n ) -> ProcessResult:\n     \"\"\"Run a dead-lettered payload through processing again.\n \n     On success the dead letter is removed. On failure it stays, with the attempt counted.\n+    Both outcomes are written to the audit log. An unexpected error is audited and re-raised\n+    without counting an attempt.\n     \"\"\"\n     letter = get(conn, dead_letter_id)\n     try:\n         event = parse_event(letter.payload)\n     except EventValidationError as exc:\n         _record_attempt(conn, dead_letter_id, exc.reason)\n+        _audit_failure(\n+            conn, letter, actor=actor, event_id=letter.event_id, reason=exc.reason, status_code=422\n+        )\n         raise RequeueFailed(exc.reason, 422) from None\n \n     try:\n         result = process_event(conn, bank, event, payload=letter.payload)\n     except ProcessingError as exc:\n         _record_attempt(conn, dead_letter_id, exc.detail)\n+        _audit_failure(\n+            conn,\n+            letter,\n+            actor=actor,\n+            event_id=event.id,\n+            reason=exc.detail,\n+            status_code=exc.status_code,\n+        )\n         raise RequeueFailed(exc.detail, exc.status_code) from None\n+    except Exception as exc:\n+        # Only the class name: the message of an arbitrary error may carry payload data.\n+        _audit_failure(\n+            conn,\n+            letter,\n+            actor=actor,\n+            event_id=event.id,\n+            reason=f\"unexpected error ({type(exc).__name__})\",\n+            status_code=500,\n+        )\n+        raise\n \n     conn.execute(\"DELETE FROM dead_letters WHERE id = ?\", (dead_letter_id,))\n     audit.record("
+  },
+  "F3": {
+   "path": "tests/test_dead_letters.py",
+   "status": "modified",
+   "is_test": true,
+   "added": 45,
+   "removed": 0
+  },
+  "F3.H1": {
+   "id": "F3.H1",
+   "new_lines": 51,
+   "new_start": 73,
+   "old_lines": 6,
+   "old_start": 73,
+   "text": "@@ -73,6 +73,51 @@ def test_requeue_is_audited(client, conn, admin_headers, make_event):\n     assert entry.details == {\"dead_letter_id\": letter_id, \"result\": \"recorded\"}\n \n \n+def failed_entry(conn):\n+    [entry] = audit.list_entries(conn, action=\"dead_letter.requeue_failed\")\n+    assert entry.actor == \"ops@example.com\"\n+    return entry\n+\n+\n+def test_invalid_requeue_is_audited(client, conn, admin_headers, make_event):\n+    letter_id = add_letter(conn, make_event(currency=\"XYZ\"))\n+    response = client.post(f\"/admin/dead-letters/{letter_id}/requeue\", headers=admin_headers)\n+    entry = failed_entry(conn)\n+    assert entry.subject == \"evt_1001\"\n+    assert entry.details == {\n+        \"dead_letter_id\": letter_id,\n+        \"reason\": response.json()[\"reason\"],\n+        \"status_code\": 422,\n+    }\n+\n+\n+def test_invalid_requeue_without_event_id_is_audited(client, conn, admin_headers):\n+    letter_id = add_letter(conn)\n+    client.post(f\"/admin/dead-letters/{letter_id}/requeue\", headers=admin_headers)\n+    assert failed_entry(conn).subject == f\"dead_letter:{letter_id}\"\n+\n+\n+def test_every_failed_requeue_is_audited(client, conn, admin_headers, make_event, fake_bank):\n+    letter_id = add_letter(conn, make_event())\n+    fake_bank.fail_confirm(503)\n+    fake_bank.fail_confirm(400)\n+    for _ in range(2):\n+        client.post(f\"/admin/dead-letters/{letter_id}/requeue\", headers=admin_headers)\n+    entries = audit.list_entries(conn, action=\"dead_letter.requeue_failed\")\n+    assert [e.details[\"status_code\"] for e in reversed(entries)] == [502, 409]\n+    assert entries[-1].details[\"reason\"] == \"bank confirmation failed\"\n+\n+\n+def test_unexpected_requeue_error_is_audited(client, conn, admin_headers, make_event, fake_bank):\n+    letter_id = add_letter(conn, make_event())\n+    fake_bank.confirm_raises(RuntimeError(\"boom\"))\n+    with pytest.raises(RuntimeError):\n+        client.post(f\"/admin/dead-letters/{letter_id}/requeue\", headers=admin_headers)\n+    entry = failed_entry(conn)\n+    assert entry.details[\"reason\"] == \"unexpected error (RuntimeError)\"\n+    assert entry.details[\"status_code\"] == 500\n+\n+\n def test_requeue_still_invalid_counts_attempt(client, conn, admin_headers, make_event):\n     letter_id = add_letter(conn, make_event(currency=\"XYZ\"))\n     response = client.post(f\"/admin/dead-letters/{letter_id}/requeue\", headers=admin_headers)"
+  },
+  "K1": {
+   "id": "K1",
+   "kind": "original_tests_pass",
+   "evidence": [],
+   "words": "The checker ran the 177 original tests unchanged on the final code, and every one still passes."
+  },
+  "N1": {
+   "base_failure": "assertion",
+   "id": "N1",
+   "kind": "new",
+   "nodeid": "tests/test_dead_letters.py::test_every_failed_requeue_is_audited",
+   "on_base_code": "failed",
+   "on_final_code": "passed",
+   "verdict": "fail_to_pass"
+  },
+  "N2": {
+   "base_failure": "error",
+   "id": "N2",
+   "kind": "new",
+   "nodeid": "tests/test_dead_letters.py::test_invalid_requeue_is_audited",
+   "on_base_code": "failed",
+   "on_final_code": "passed",
+   "verdict": "fail_to_pass"
+  },
+  "N3": {
+   "base_failure": "error",
+   "id": "N3",
+   "kind": "new",
+   "nodeid": "tests/test_dead_letters.py::test_invalid_requeue_without_event_id_is_audited",
+   "on_base_code": "failed",
+   "on_final_code": "passed",
+   "verdict": "fail_to_pass"
+  },
+  "N4": {
+   "base_failure": "error",
+   "id": "N4",
+   "kind": "new",
+   "nodeid": "tests/test_dead_letters.py::test_unexpected_requeue_error_is_audited",
+   "on_base_code": "failed",
+   "on_final_code": "passed",
+   "verdict": "fail_to_pass"
+  }
+ },
+ "progress": {
+  "evidence": "done",
+  "parts": "done",
+  "links": "done",
+  "words": "done",
+  "second_opinion": "done"
+ }
+}

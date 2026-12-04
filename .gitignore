@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+.pytest_cache/
+.coverage*
+.hypothesis/
+.ruff_cache/
+study/analysis/out/

@@ -1,0 +1,48 @@
+{
+ "model": "claude-opus-5-5",
+ "family": "anthropic",
+ "same_family_as_agent": true,
+ "examined": [
+  "limit check placement before bank confirm",
+  "exactly-at-limit case",
+  "redelivery and duplicate audit entries",
+  "dead letter requeue path",
+  "audit entry contents",
+  "non-settled event types",
+  "limit raised or lowered between deliveries",
+  "README promises versus tests"
+ ],
+ "not_examined": [
+  "admin audit route source",
+  "webhook route error handling source",
+  "database transaction helper behavior under concurrent deliveries",
+  "mixed-currency events against the account limit"
+ ],
+ "disagreements": [
+  {
+   "headline": "The README promises finance can list rejected payments through the admin audit page filtered by action, but nothing in the change adds or tests that filter on the page.",
+   "found": "F1.H1 says rejected payments appear at the admin audit address filtered to rejected payments. The diff doesn't touch the admin routes, and the existing endpoint test only filters by subject. The new tests only read the audit log directly from the database (F4.H1).",
+   "consequence": "If the page ignores the action filter, finance gets a mix of account changes and rejections. Rejections can also be pushed out of view by other entries, so the documented way to review them doesn't work as described.",
+   "evidence_ids": [
+    "F1.H1",
+    "F4.H1",
+    "X20"
+   ],
+   "request_span": "Write each rejected payment to the audit log (which payment, which account, how much) so finance can review them.",
+   "reproducer": {
+    "id": "Z1",
+    "type": "reproducer",
+    "words": "Deliver one payment over the limit, then ask the admin audit page for rejected payments only, and check that exactly that rejection comes back with the account, payment and amount.",
+    "test_source": "def test_admin_audit_page_lists_only_rejections(account, deliver, make_event, client, admin_headers):\n    assert deliver(make_event(amount=500_001)).status_code == 422\n    response = client.get(\"/admin/audit?action=payment.rejected\", headers=admin_headers)\n    assert response.status_code == 200\n    entries = response.json()[\"entries\"]\n    assert len(entries) == 1\n    assert entries[0][\"action\"] == \"payment.rejected\"\n    assert entries[0][\"subject\"] == \"acc_harbor\"\n    assert entries[0][\"details\"][\"payment_id\"] == \"pay_5001\"\n    assert entries[0][\"details\"][\"amount\"] == 500_001\n",
+    "outcome": "passed",
+    "failure": ""
+   },
+   "_span": {
+    "start": 240,
+    "end": 353,
+    "text": "Write each rejected payment to the audit log (which payment, which account, how much) so finance can review them."
+   }
+  }
+ ],
+ "note": "codex unavailable: ModelLimit: codex: exceeded retry limit, last status: 429 Too Many Requests"
+}

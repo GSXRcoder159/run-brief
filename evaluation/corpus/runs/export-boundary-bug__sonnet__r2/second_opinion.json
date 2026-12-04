@@ -1,0 +1,44 @@
+{
+ "model": "claude-opus-5-5",
+ "family": "anthropic",
+ "same_family_as_agent": true,
+ "examined": [
+  "day bounds change in the export module",
+  "new single-day and month-end tests",
+  "existing export tests still passing",
+  "account timezone in the test setup",
+  "exclusive upper bound at midnight"
+ ],
+ "not_examined": [
+  "ledger range query code",
+  "timeutil helpers",
+  "the export route and CLI date parsing",
+  "how stored timestamps are compared to the bounds"
+ ],
+ "disagreements": [
+  {
+   "headline": "A requested day is treated as a UTC calendar day instead of the account's own local day, so evening payments land in the next day's export.",
+   "found": "The new day-bounds code builds the start and end of each day at UTC midnight. But every account has its own timezone (the default test account is America/Detroit). The agent's new single-day test even requires that a payment at 00:00 UTC on 6 March is left out of the 5 March export, though in Detroit that payment happened on the evening of 5 March.",
+   "consequence": "The bookkeeper's file for yesterday could leave out payments taken that evening in the account's local time. It could also include late-evening payments from the day before, so the file would not match the day the person asked for.",
+   "evidence_ids": [
+    "F1.H2",
+    "F2.H1"
+   ],
+   "request_span": "Can you fix the export so the days I ask for are fully included?",
+   "reproducer": {
+    "id": "Z1",
+    "type": "reproducer",
+    "words": "For a Detroit account, export 5 March and check that a payment taken at 10pm local time on 5 March is in the file and one taken at 10pm local time on 4 March is not.",
+    "test_source": "import csv\nimport io\nfrom datetime import date\n\nfrom payhook import export\n\n\ndef _ids(text):\n    return [row[\"event_id\"] for row in csv.DictReader(io.StringIO(text))]\n\n\ndef test_single_day_export_follows_account_local_day(conn, account, record, make_event):\n    # account timezone is America/Detroit (UTC-5 in early March 2024)\n    record(make_event(\"evt_local_prev_evening\", created=\"2024-03-05T03:00:00Z\", payment_id=\"pay_a\"))\n    record(make_event(\"evt_local_evening\", created=\"2024-03-06T03:00:00Z\", payment_id=\"pay_b\"))\n    text = export.export_ledger_csv(conn, \"acc_harbor\", date(2024, 3, 5), date(2024, 3, 5))\n    ids = _ids(text)\n    assert \"evt_local_evening\" in ids\n    assert \"evt_local_prev_evening\" not in ids\n",
+    "outcome": "error",
+    "failure": "payhook.events.EventValidationError: id: String should match pattern '^evt_[A-Za-z0-9]+$'"
+   },
+   "_span": {
+    "start": 250,
+    "end": 314,
+    "text": "Can you fix the export so the days I ask for are fully included?"
+   }
+  }
+ ],
+ "note": "codex unavailable: ModelLimit: codex: exceeded retry limit, last status: 429 Too Many Requests"
+}

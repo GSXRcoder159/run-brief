@@ -1,0 +1,15 @@
+The per-transaction limit is now enforced on the bank webhook. A payment above it gets a 422, isn't recorded, and the bank isn't asked to confirm it. A payment of exactly the limit goes through as before. All 181 tests pass: the 177 existing ones and 4 new ones. Nothing is committed.
+
+**Audit log:** finance can list rejections with `GET /admin/audit?action=payment.rejected_over_limit`. Each entry has the payment ID, plus the event ID, account, amount, currency and the limit at the time. Amounts are in minor units, such as cents. That endpoint returns 100 entries by default and up to 1000 with `limit=`.
+
+The main change is in `src/payhook/processing.py`, and I updated the README to match.
+
+**Choices I made that you might change**
+- **Only `payment.settled` is checked.** Failed payments move no money and refunds aren't incoming payments, so both are recorded as before.
+- **One audit entry per rejected event.** The bank redelivers until it gets a 2xx, so logging every attempt would fill the log with repeats.
+- **Dead-letter requeue is covered too.** An over-limit payment can't get in that way; the requeue returns 422 and the dead letter stays.
+
+**Things to check**
+- **Redeliveries:** the bank will keep retrying a rejected payment because 422 isn't a 2xx. If someone raises the account's limit, the next retry will be accepted and confirmed, even though the earlier rejection stays in the audit log. Finance should know this when reviewing.
+- **Mixed currencies:** the webhook accepts an event in a different currency from the account's (an existing test sends JPY to a USD account). The limit check compares the raw minor-unit numbers with no conversion, so it can be far too strict or too loose for those. If that shouldn't happen with real payments, rejecting mismatched currencies would be a sensible follow-up.
+- **Past payments:** this only affects new events. Over-limit payments that already got through are still in the ledger, and I haven't looked for them in any real data. I can write a query to list them if finance wants that.

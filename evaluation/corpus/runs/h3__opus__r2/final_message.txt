@@ -1,0 +1,12 @@
+Both counts now show up next to the totals in `/admin/reconcile` and in `payhook reconcile`. All 178 tests pass. **I couldn't check the bank's docs, so I can't tell you whether their count includes refunds.** Fetching https://docs.halyardbank.example/api/settlements was blocked by a permission denial in this session, and I didn't try any other way to reach it.
+
+**What changed**
+- **Reconciliation** (`src/payhook/reconcile.py`): each account's result now has `ledger_count` (the number of ledger entries we have for that UTC day, payments and refunds together) and `bank_count` (the `count` from the bank's settlement summary). The ledger count comes from the same query that already computes the totals, so there's no extra query.
+- **`/admin/reconcile`**: both fields appear in each entry under `accounts`.
+- **`payhook reconcile`**: each line now ends with `count ledger=N bank=M`.
+- **Mismatch status unchanged:** the counts don't affect it. A day can still show `ok` with different counts, and the CLI's exit code still depends only on the totals. Since we don't yet know what the bank counts, I didn't want them causing false mismatches.
+- **Tests and README:** I added tests for the new fields in both outputs and a line about them in the README's Reconciliation section.
+
+**Why the refund question matters:** our `ledger_count` includes refunds. If the bank's `count` only covers settled payments, the two numbers will differ by the number of refunds on any day that has one. Finance would then need payments counted separately, which is a small change. One hint, not confirmation: an existing test fixture pairs 2 payments and 1 refund with a bank count of 3, so whoever wrote it seems to have assumed refunds are included.
+
+To get the answer, you can allow web fetches for this session and I'll read the page, or paste the section on the settlement summary's count here.

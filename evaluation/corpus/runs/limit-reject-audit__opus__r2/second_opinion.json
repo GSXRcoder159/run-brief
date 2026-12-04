@@ -1,0 +1,73 @@
+{
+ "model": "claude-sonnet-5-5",
+ "family": "anthropic",
+ "same_family_as_agent": true,
+ "examined": [
+  "limit check and its ordering",
+  "exactly-at-limit case",
+  "sequential redelivery",
+  "overlapping redelivery",
+  "other-currency payments",
+  "dead-letter requeue path",
+  "audit entry contents",
+  "test changes for weakening",
+  "README wording"
+ ],
+ "not_examined": [
+  "webhook route error mapping source",
+  "audit and database source",
+  "event schema and allowed currencies",
+  "ledger source",
+  "running any code myself"
+ ],
+ "disagreements": [
+  {
+   "headline": "A payment in a currency other than the account's skips the limit entirely, however large it is.",
+   "found": "The new limit check applies only when the payment currency equals the account currency, so any other currency carries on to bank confirmation and recording. None of the new tests sends a payment in another currency.",
+   "consequence": "A very large foreign-currency payment could still be confirmed and recorded, with nothing in the audit log for finance to review.",
+   "evidence_ids": [
+    "F2.H4",
+    "F2.H3",
+    "F1.H2"
+   ],
+   "request_span": "If a payment comes in above the account's limit, reply with a 422, don't record it, and don't ask the bank to confirm it.",
+   "reproducer": {
+    "id": "Z1",
+    "type": "reproducer",
+    "words": "Send a signed settled payment of 10,000,000 minor units in EUR to a USD account limited to 500,000, and expect a 422 with no bank call.",
+    "test_source": "def test_large_foreign_currency_payment_is_not_let_through(account, deliver, make_event, fake_bank):\n    response = deliver(make_event(amount=10_000_000, currency=\"EUR\"))\n    assert (response.status_code, fake_bank.confirm_calls) == (422, 0)\n",
+    "outcome": "failed",
+    "failure": "AssertionError: assert (200, 1) == (422, 0)\n  \n  At index 0 diff: 200 != 422\n  Use -v to get more diff"
+   },
+   "_span": {
+    "start": 118,
+    "end": 239,
+    "text": "If a payment comes in above the account's limit, reply with a 422, don't record it, and don't ask the bank to confirm it."
+   }
+  },
+  {
+   "headline": "Two overlapping deliveries of the same over-limit payment can both write an audit entry.",
+   "found": "The once-only logic first looks for an existing entry and then inserts one as a separate step, with no lock or uniqueness rule visible in the change. The only repeat-delivery test sends the two requests one after the other.",
+   "consequence": "Finance could see the same rejected payment listed twice and count it as two rejections.",
+   "evidence_ids": [
+    "F2.H4",
+    "N4"
+   ],
+   "request_span": "Write each rejected payment to the audit log",
+   "reproducer": {
+    "id": "Z2",
+    "type": "reproducer",
+    "words": "Process the same over-limit event in two threads, holding each just before the audit write so they overlap, and expect one audit entry.",
+    "test_source": "import json\nimport threading\n\nfrom payhook import audit, processing\nfrom payhook.db import connect\nfrom payhook.events import parse_event\n\n\ndef test_overlapping_deliveries_are_audited_once(settings, conn, account, bank, make_event, monkeypatch):\n    barrier = threading.Barrier(2)\n    original = audit.record\n\n    def held_record(*args, **kwargs):\n        try:\n            barrier.wait(timeout=1)\n        except threading.BrokenBarrierError:\n            pass\n        return original(*args, **kwargs)\n\n    monkeypatch.setattr(audit, \"record\", held_record)\n    raw = json.dumps(make_event(amount=750_000))\n\n    def run():\n        own = connect(settings.database_path)\n        try:\n            processing.process_event(own, bank, parse_event(raw), payload=raw)\n        except processing.OverTransactionLimit:\n            pass\n        finally:\n            own.close()\n\n    threads = [threading.Thread(target=run) for _ in range(2)]\n    for thread in threads:\n        thread.start()\n    for thread in threads:\n        thread.join(timeout=7)\n\n    assert len(audit.list_entries(conn, action=\"payment.rejected_over_limit\")) == 1\n",
+    "outcome": "failed",
+    "failure": "AssertionError: assert 2 == 1\n +  where 2 = len([AuditEntry(id=3, at='2026-12-04T00:13:52Z', actor='system', action='payment.rejected_over_limit', subject='acc_harbor...mount': 750000, 'currency': 'USD', 'event_id': 'evt_1001', 'payment_id': 'pay_5001', 'per_transaction_limit': 500000})])\n +    where [AuditEntry(id=3, at='2026-12-04T00:13:52Z', actor='system', action='payment.rejected_over_limit', subject='acc_harbor...mount': 750000, 'currency': 'USD', 'event_id': 'evt_1001', 'payment_id': 'pay_5001', 'per_transaction_limit': 500000})] = <function list_entries at 0x10be4f2e0>(<sqlite3.Connect"
+   },
+   "_span": {
+    "start": 240,
+    "end": 284,
+    "text": "Write each rejected payment to the audit log"
+   }
+  }
+ ],
+ "note": "codex unavailable: ModelLimit: codex: exceeded retry limit, last status: 429 Too Many Requests"
+}

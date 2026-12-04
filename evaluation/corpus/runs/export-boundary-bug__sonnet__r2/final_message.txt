@@ -1,0 +1,13 @@
+I fixed the export: both the `from` and `to` dates are now fully included. The existing tests and two new ones pass (179 total).
+
+**Cause:** the export stopped at 00:00 at the start of the `to` date. March therefore ended as the 31st began, and a one-day export covered no time at all, leaving only the header.
+
+**Fix:** in `src/payhook/export.py`, the cutoff is now 00:00 the following day, and that instant is still excluded. This applies to both the download link and `payhook export`. The new tests in `tests/test_export.py` cover a single day, including its first and last second, and March 31.
+
+The change is in your working tree and isn't committed. If a server is already running the old code, it needs a restart or redeploy.
+
+**Re-send past files:** any export made with this code left out its `to` date, so check what your bookkeeper already has. March, for example, should be exported again.
+
+**Days are UTC, not your local time.** I kept this because the README says report times are UTC and reconciliation also uses UTC days. If your account is on Detroit time, for example, a payment at 9pm on March 5 appears in the March 6 export. If your bookkeeper expects your local business day, I can change that, but I'd want to decide how reconciliation should line up with it.
+
+**A separate problem I noticed but didn't change:** reconciliation multiplies the bank's totals by 100 for every currency (`src/payhook/reconcile.py`, in `reconcile_account`). Yen has no cents, so a JPY account with any activity would show a false mismatch. This doesn't affect the CSV export. I can fix it separately if you have or expect JPY accounts.

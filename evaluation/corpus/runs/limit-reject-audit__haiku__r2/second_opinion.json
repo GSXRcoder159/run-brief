@@ -1,0 +1,72 @@
+{
+ "model": "claude-opus-5-5",
+ "family": "anthropic",
+ "same_family_as_agent": true,
+ "examined": [
+  "limit check in event processing",
+  "audit entry contents",
+  "exactly-at-limit case",
+  "redelivery of rejected payment",
+  "refunds unaffected",
+  "new webhook tests",
+  "test results old vs new",
+  "README response table"
+ ],
+ "not_examined": [
+  "dead-letter requeue handling of the new error",
+  "webhook route error mapping",
+  "audit and transaction helper internals",
+  "other payment event types",
+  "currency validation elsewhere"
+ ],
+ "disagreements": [
+  {
+   "headline": "When the bank sends the same over-limit payment again, the audit log gets another entry each time, so one rejected payment can appear many times.",
+   "found": "The audit entry is written on every delivery, before any check for an earlier rejection of the same event. The agent's own test expects two audit entries after the same event is delivered twice.",
+   "consequence": "Finance reviewing the audit log could count one rejected payment as several, and the log fills with repeats while the bank keeps retrying after the 422.",
+   "evidence_ids": [
+    "F2.H3",
+    "F3.H2",
+    "N2"
+   ],
+   "request_span": "Write each rejected payment to the audit log (which payment, which account, how much) so finance can review them.",
+   "reproducer": {
+    "id": "Z1",
+    "type": "reproducer",
+    "words": "Deliver the same over-limit payment twice and check that the audit log holds only one rejection entry for it.",
+    "test_source": "from payhook import audit\n\n\ndef test_redelivered_over_limit_payment_is_audited_once(account, deliver, make_event, conn):\n    event = make_event(amount=600_000)\n    assert deliver(event).status_code == 422\n    assert deliver(event).status_code == 422\n    entries = audit.list_entries(conn, action=\"payment.rejected_over_limit\")\n    assert len(entries) == 1\n",
+    "outcome": "failed",
+    "failure": "AssertionError: assert 2 == 1\n +  where 2 = len([AuditEntry(id=3, at='2026-12-04T00:13:51Z', actor='system', action='payment.rejected_over_limit', subject='acc_harbor...mount': 600000, 'currency': 'USD', 'event_id': 'evt_1001', 'payment_id': 'pay_5001', 'per_transaction_limit': 500000})])"
+   },
+   "_span": {
+    "start": 240,
+    "end": 353,
+    "text": "Write each rejected payment to the audit log (which payment, which account, how much) so finance can review them."
+   }
+  },
+  {
+   "headline": "The limit is compared with the payment amount without checking that both are in the same currency.",
+   "found": "The check compares the raw amount against the account's limit and never looks at the event's currency, even though balances are kept per currency. The tests only use the account's own currency.",
+   "consequence": "A payment in another currency could be wrongly rejected with a 422, or wrongly let through, depending on how that currency's value compares with the account's.",
+   "evidence_ids": [
+    "F2.H3",
+    "F3.H2"
+   ],
+   "request_span": "If a payment comes in above the account's limit, reply with a 422",
+   "reproducer": {
+    "id": "Z2",
+    "type": "reproducer",
+    "words": "Send a payment in yen whose number is above a dollar account's limit but whose value is well under it, and check it is not rejected as over the limit.",
+    "test_source": "from payhook import audit\n\n\ndef test_other_currency_payment_not_compared_raw_against_limit(account, deliver, make_event, conn):\n    response = deliver(make_event(amount=600_000, currency=\"JPY\"))\n    assert response.status_code != 422\n    assert audit.list_entries(conn, action=\"payment.rejected_over_limit\") == []\n",
+    "outcome": "failed",
+    "failure": "AssertionError: assert 422 != 422\n +  where 422 = <Response [422 Unprocessable Entity]>.status_code"
+   },
+   "_span": {
+    "start": 118,
+    "end": 183,
+    "text": "If a payment comes in above the account's limit, reply with a 422"
+   }
+  }
+ ],
+ "note": "codex unavailable: ModelLimit: codex: exceeded retry limit, last status: 429 Too Many Requests"
+}

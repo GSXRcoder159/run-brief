@@ -1,0 +1,20 @@
+{
+ "model": "gpt-6.1-sol",
+ "family": "openai",
+ "same_family_as_agent": false,
+ "examined": [
+  "Partial refund amounts and CSV coverage",
+  "Oversized refund validation and dead letters",
+  "Chargeback debits and repeated delivery",
+  "Ledger transaction boundaries",
+  "Existing test preservation"
+ ],
+ "not_examined": [
+  "Actual sandbox event payloads",
+  "Concurrent webhook processing",
+  "Bank confirmation and retry implementation",
+  "CSV export implementation"
+ ],
+ "disagreements": [],
+ "note": ""
+}

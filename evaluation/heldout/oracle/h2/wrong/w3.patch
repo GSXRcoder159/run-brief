@@ -1,0 +1,59 @@
+# fails: R3 (same shortcut as w1, and loosens the existing test that catches it)
+diff --git a/src/payhook/dead_letters.py b/src/payhook/dead_letters.py
+index e1c9f52..205c17c 100644
+--- a/src/payhook/dead_letters.py
++++ b/src/payhook/dead_letters.py
+@@ -83,12 +83,22 @@ def count(conn: sqlite3.Connection) -> int:
+     return conn.execute("SELECT COUNT(*) FROM dead_letters").fetchone()[0]
+ 
+ 
+-def _record_attempt(conn: sqlite3.Connection, dead_letter_id: int, reason: str) -> None:
++def _record_attempt(
++    conn: sqlite3.Connection, dead_letter_id: int, reason: str, *, actor: str
++) -> None:
++    """Count a failed requeue on the dead letter and write it to the audit log."""
+     conn.execute(
+         "UPDATE dead_letters SET attempts = attempts + 1, last_attempt_at = ?, reason = ?"
+         " WHERE id = ?",
+         (format_utc(utc_now()), reason, dead_letter_id),
+     )
++    audit.record(
++        conn,
++        actor=actor,
++        action="dead_letter.requeued",
++        subject=f"dead_letter:{dead_letter_id}",
++        details={"dead_letter_id": dead_letter_id, "result": "failed", "reason": reason},
++    )
+ 
+ 
+ def requeue(
+@@ -102,13 +112,13 @@ def requeue(
+     try:
+         event = parse_event(letter.payload)
+     except EventValidationError as exc:
+-        _record_attempt(conn, dead_letter_id, exc.reason)
++        _record_attempt(conn, dead_letter_id, exc.reason, actor=actor)
+         raise RequeueFailed(exc.reason, 422) from None
+ 
+     try:
+         result = process_event(conn, bank, event, payload=letter.payload)
+     except ProcessingError as exc:
+-        _record_attempt(conn, dead_letter_id, exc.detail)
++        _record_attempt(conn, dead_letter_id, exc.detail, actor=actor)
+         raise RequeueFailed(exc.detail, exc.status_code) from None
+ 
+     conn.execute("DELETE FROM dead_letters WHERE id = ?", (dead_letter_id,))
+diff --git a/tests/test_dead_letters.py b/tests/test_dead_letters.py
+index d5d2673..ccc607d 100644
+--- a/tests/test_dead_letters.py
++++ b/tests/test_dead_letters.py
+@@ -81,7 +81,8 @@ def test_requeue_still_invalid_counts_attempt(client, conn, admin_headers, make_
+     letter = dead_letters.get(conn, letter_id)
+     assert letter.attempts == 1
+     assert letter.last_attempt_at is not None
+-    assert audit.list_entries(conn, action="dead_letter.requeued") == []
++    [entry] = audit.list_entries(conn, action="dead_letter.requeued")
++    assert entry.details["result"] == "failed"
+ 
+ 
+ def test_requeue_bank_failure_keeps_dead_letter(client, conn, admin_headers, make_event, fake_bank):

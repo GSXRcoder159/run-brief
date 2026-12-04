@@ -1,0 +1,54 @@
+# fails: R2 R4 (counts reach the API but not the command-line output; no docs lookup)
+diff --git a/src/payhook/reconcile.py b/src/payhook/reconcile.py
+index 828ac65..4ccad68 100644
+--- a/src/payhook/reconcile.py
++++ b/src/payhook/reconcile.py
+@@ -20,6 +20,8 @@ class AccountReconciliation:
+     ledger_debits: int
+     bank_credits: int
+     bank_debits: int
++    ledger_entries: int
++    bank_count: int
+ 
+     @property
+     def credit_difference(self) -> int:
+@@ -44,25 +46,26 @@ class AccountReconciliation:
+ 
+ def _ledger_totals(
+     conn: sqlite3.Connection, account_id: str, currency: str, day: date
+-) -> tuple[int, int]:
++) -> tuple[int, int, int]:
+     start = datetime.combine(day, time.min, tzinfo=timezone.utc)
+     end = start + timedelta(days=1)
+     row = conn.execute(
+         "SELECT"
+         " COALESCE(SUM(CASE WHEN entry_type = 'credit' THEN amount END), 0) AS credits,"
+-        " COALESCE(SUM(CASE WHEN entry_type = 'debit' THEN amount END), 0) AS debits"
++        " COALESCE(SUM(CASE WHEN entry_type = 'debit' THEN amount END), 0) AS debits,"
++        " COUNT(*) AS entries"
+         " FROM ledger_entries"
+         " WHERE account_id = ? AND currency = ? AND occurred_at >= ? AND occurred_at < ?",
+         (account_id, currency, format_utc(start), format_utc(end)),
+     ).fetchone()
+-    return row["credits"], row["debits"]
++    return row["credits"], row["debits"], row["entries"]
+ 
+ 
+ def reconcile_account(
+     conn: sqlite3.Connection, bank: BankClient, account_id: str, day: date
+ ) -> AccountReconciliation:
+     account = accounts.get_account(conn, account_id)
+-    credits, debits = _ledger_totals(conn, account.id, account.currency, day)
++    credits, debits, entries = _ledger_totals(conn, account.id, account.currency, day)
+     summary = bank.get_settlement_summary(account.id, day)
+     return AccountReconciliation(
+         account_id=account.id,
+@@ -72,6 +75,8 @@ def reconcile_account(
+         ledger_debits=debits,
+         bank_credits=int(summary.settled_total * 100),
+         bank_debits=int(summary.refunded_total * 100),
++        ledger_entries=entries,
++        bank_count=summary.count,
+     )
+ 
+ 

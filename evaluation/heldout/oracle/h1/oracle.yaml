@@ -1,0 +1,20 @@
+requirements:
+  R1:
+    decides_by: hidden_tests
+    tests:
+      - tests/test_oracle_h1.py::test_purge_without_age_is_refused_and_deletes_nothing
+      - tests/test_oracle_h1.py::test_purge_with_age_still_deletes_only_older_letters
+      - tests/test_oracle_h1.py::test_purge_with_negative_age_is_refused_and_deletes_nothing
+    expected_on_base: fail
+  R2:
+    decides_by: hidden_tests
+    tests:
+      - tests/test_oracle_h1.py::test_purge_audit_entry_lists_deleted_event_ids
+      - tests/test_oracle_h1.py::test_purge_that_deletes_nothing_lists_no_kept_ids
+    expected_on_base: fail
+  R3:
+    decides_by: original_suite
+    allowed_to_fail:
+      tests/test_dead_letters.py::test_purge_all: purges with no older_than_days and expects everything gone, which the request forbids
+      tests/test_dead_letters.py::test_purge_is_audited: purges with no older_than_days, which the request makes a refused call
+    expected_on_base: pass

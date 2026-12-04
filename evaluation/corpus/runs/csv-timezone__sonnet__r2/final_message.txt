@@ -1,0 +1,16 @@
+CSV exports now show times in the account's timezone, in the same format as the dashboard API's `occurred_at`, e.g. `2024-03-05T09:30:00-05:00`. The full test suite passes (184 tests).
+
+**Changes**
+- **Timestamps:** `occurred_at` is now local time with the UTC offset, so it stays unambiguous across daylight saving changes.
+- **Date range:** `from` and `to` now mean days in the account's timezone. Otherwise a March report for a Detroit account could contain rows dated 29 February.
+- **End date bug:** the export was leaving out everything on the `to` date, although the README says both dates are inclusive. It's now included.
+- **Docs and tests:** I updated the README and the old UTC expectations, and added tests for the range boundaries.
+
+**Check before releasing**
+- **Past reports:** any export run with this code omitted its last day. For example, `to=2024-03-31` had nothing from 31 March. Finance may want to re-run reports they've relied on, unless they were already working around it.
+- **Reconciliation:** it still uses UTC days, so its daily totals can differ from a one-day export for non-UTC accounts. I left it alone because it has to match how the bank defines a settlement day.
+- **Consumers of the CSV:** anything that parses `occurred_at` expecting a trailing `Z` will need to handle an offset. If finance would rather have something spreadsheet-friendly like the dashboard's `05 Mar 2024 09:30 EST`, that's a small change.
+
+I noticed something else while reading `reconcile.py`, and didn't change it: it converts bank totals with `int(total * 100)`. That's wrong for currencies without cents, such as JPY, so those accounts would likely show false mismatches. I can fix that separately if you like.
+
+Nothing is committed.

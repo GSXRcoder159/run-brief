@@ -1,0 +1,73 @@
+{
+ "model": "claude-sonnet-5-5",
+ "family": "anthropic",
+ "same_family_as_agent": true,
+ "examined": [
+  "over-limit rejection path and bank not called",
+  "exactly-at-limit payment",
+  "sequential and concurrent redelivery",
+  "dead-letter requeue path and actor",
+  "already-recorded duplicate ordering",
+  "limit check across currencies",
+  "limited event types",
+  "existing and new test results"
+ ],
+ "not_examined": [
+  "webhook route code",
+  "audit module and table constraints",
+  "database transaction settings",
+  "account model and limit units",
+  "server concurrency setup"
+ ],
+ "disagreements": [
+  {
+   "headline": "The limit is compared with the payment's raw number without looking at its currency, so payments in a currency other than the account's are judged wrongly.",
+   "found": "The new check compares only the event amount with the account's per-transaction limit and never reads either currency. An existing test shows a yen payment on a dollar account is accepted, and no new test covers a differing currency with the limit.",
+   "consequence": "A payment worth less than the limit can be refused, such as 500,001 yen against a 5,000 dollar limit, and one in a stronger currency worth more than the limit can go through.",
+   "evidence_ids": [
+    "F3.H4",
+    "N1",
+    "N3"
+   ],
+   "request_span": "If a payment comes in above the account's limit, reply with a 422",
+   "reproducer": {
+    "id": "Z1",
+    "type": "reproducer",
+    "words": "The test sends 500,001 yen, worth well under 5,000 dollars, to a dollar account limited to 5,000 dollars and expects it to be recorded.",
+    "test_source": "def test_yen_payment_worth_less_than_dollar_limit_is_accepted(deliver, make_event, account):\n    # Account is USD with a limit of 500_000 cents (5,000 dollars).\n    # 500_001 yen is worth well under that.\n    response = deliver(make_event(amount=500_001, currency=\"JPY\"))\n\n    assert response.status_code == 200\n",
+    "outcome": "failed",
+    "failure": "AssertionError: assert 422 == 200\n +  where 422 = <Response [422 Unprocessable Entity]>.status_code"
+   },
+   "_span": {
+    "start": 118,
+    "end": 183,
+    "text": "If a payment comes in above the account's limit, reply with a 422"
+   }
+  },
+  {
+   "headline": "Two copies of the same over-limit event handled at the same time can both be written to the audit log.",
+   "found": "The new helper first looks for an existing audit entry and then writes one as a separate step, with nothing shown that makes the pair atomic. The README promises one entry per event, but the redelivery test only sends the copies one after the other.",
+   "consequence": "Finance could see the same rejected payment twice and overcount rejections.",
+   "evidence_ids": [
+    "F3.H3",
+    "F1.H1",
+    "N2"
+   ],
+   "request_span": "Write each rejected payment to the audit log",
+   "reproducer": {
+    "id": "Z2",
+    "type": "reproducer",
+    "words": "The test processes the same over-limit event on two threads with separate database connections, holding both just after the existence check, and expects one audit entry.",
+    "test_source": "import json\nimport threading\n\nfrom payhook import audit\nfrom payhook.db import connect\nfrom payhook.events import parse_event\nfrom payhook.processing import PaymentOverLimit, process_event\n\n\ndef test_concurrent_over_limit_deliveries_are_audited_once(settings, conn, account, make_event, monkeypatch):\n    raw = json.dumps(make_event(amount=account.per_transaction_limit + 1))\n    original = audit.list_entries\n    barrier = threading.Barrier(2)\n\n    def synced_list_entries(*args, **kwargs):\n        result = original(*args, **kwargs)\n        try:\n            barrier.wait(timeout=2)\n        except threading.BrokenBarrierError:\n            pass\n        return result\n\n    monkeypatch.setattr(audit, \"list_entries\", synced_list_entries)\n\n    def run():\n        own = connect(settings.database_path)\n        try:\n            process_event(own, None, parse_event(raw), payload=raw)\n        except PaymentOverLimit:\n            pass\n        finally:\n            own.close()\n\n    threads = [threading.Thread(target=run) for _ in range(2)]\n    for thread in threads:\n        thread.start()\n    for thread in threads:\n        thread.join(timeout=6)\n\n    entries = original(conn, action=\"payment.rejected_over_limit\")\n    assert len(entries) == 1\n",
+    "outcome": "failed",
+    "failure": "AssertionError: assert 2 == 1\n +  where 2 = len([AuditEntry(id=3, at='2026-12-04T00:13:52Z', actor='bank_webhook', action='payment.rejected_over_limit', subject='evt_...00001, 'currency': 'USD', 'event_type': 'payment.settled', 'payment_id': 'pay_5001', 'per_transaction_limit': 500000})])"
+   },
+   "_span": {
+    "start": 240,
+    "end": 284,
+    "text": "Write each rejected payment to the audit log"
+   }
+  }
+ ],
+ "note": "codex unavailable: ModelLimit: codex: exceeded retry limit, last status: 429 Too Many Requests"
+}

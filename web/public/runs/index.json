@@ -1,0 +1,16 @@
+{
+ "runs": [
+  {
+   "id": "run-a",
+   "fixture": true
+  },
+  {
+   "id": "run-b",
+   "fixture": true
+  },
+  {
+   "id": "run-c",
+   "fixture": true
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+  "base_sha": "cee0adda913957ac583fa8d611e1cf8994789a1a",
+  "capture_run_id": "d033520d-1",
+  "claude_version": "2.1.335 (Claude Code)",
+  "complete": true,
+  "cost_usd": 0.015402885,
+  "cwd": "/Users/teammate/work/payhook-6bf89831",
+  "duration_ms": 44187,
+  "ended": "2026-12-03T20:51:21+00:00",
+  "exit_status": 0,
+  "files_changed": [
+    "README.md",
+    "src/payhook/cli.py",
+    "src/payhook/reconcile.py",
+    "tests/test_cli.py",
+    "tests/test_reconcile.py"
+  ],
+  "final_sha": "68baee884f141e2231a0e749ecbab2b31d456494",
+  "incomplete_reason": null,
+  "model": "claude-haiku-5-5",
+  "model_alias": "haiku",
+  "models_used": [
+    "claude-haiku-5-5"
+  ],
+  "permission_denials": 1,
+  "prompt_id": "b92cc3b7-ff7d-4dc7-af70-0ccaf5e8e74c",
+  "repo_root": "/Users/teammate/work/payhook-6bf89831",
+  "result_subtype": "success",
+  "root": "heldout",
+  "run_id": "h3__haiku__r2",
+  "runner_started": "2026-12-03T20:50:36+00:00",
+  "session_id": "d033520d-8c1f-48f7-be2f-d2d1a880b80a",
+  "stage": "/Users/teammate/.runbrief/work/67ad980b",
+  "started": "2026-12-03T20:50:37+00:00",
+  "stop_fired": true,
+  "stop_prompt_id": "b92cc3b7-ff7d-4dc7-af70-0ccaf5e8e74c",
+  "subdir": ".",
+  "task_id": "h3",
+  "transcript_path": "/Users/teammate/.claude/projects/-Users-teammate-work-payhook-6bf89831/d033520d-8c1f-48f7-be2f-d2d1a880b80a.jsonl",
+  "turns": 20,
+  "wall_s": 44.8,
+  "workdir": "/Users/teammate/work/payhook-6bf89831"
+}

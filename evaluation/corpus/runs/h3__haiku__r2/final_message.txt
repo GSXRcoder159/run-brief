@@ -1,0 +1,16 @@
+Reconcile now shows the bank's count and the ledger entry count for each account, in both the `/admin/reconcile` response and the `payhook reconcile` output. All 178 tests pass. I could not check whether the bank's count includes refunds.
+
+**Docs check: not done.** The settlements page at `docs.halyardbank.example` returned a 502 from the sandbox proxy, and the WebFetch permission was never granted, so I could not read it. You'll need to check it yourself, or allow the host and I'll re-check.
+
+**What changed**
+- `src/payhook/reconcile.py`: each account result now has `ledger_entry_count` (count of `ledger_entries` for the UTC day, credits and debits together) and `bank_count` (the `count` from the settlement summary). Matching is unchanged; the count is informational only.
+- `src/payhook/cli.py`: each line ends with `entries ledger=N bank=M`.
+- `README.md`: the reconciliation section describes the two new fields.
+- Tests: assertions added to the reconcile, endpoint, and CLI tests, plus one new test confirming the count does not affect `matched`.
+
+**Things to keep in mind when reading the numbers**
+- Refunds create ledger entries. A `refund.succeeded` event writes a debit entry, so the ledger count includes refunds. If the bank's `count` excludes them, every refund day will show a count gap even when nothing is missing.
+- `payment.failed`, `refund.created`, and similar events create no ledger entry, so `ledger_entry_count` will not reflect them. A missed one of those types will not show up as a count gap.
+- If the bank omits `count`, `bank.py` silently reads it as `0`, which would show as a false gap. I left that as is because the code already does it.
+
+I did not add a count difference or fold the count into `matched`, since you asked to show the counts. Adding a `count_difference` field would be a small follow-up if finance wants it flagged.

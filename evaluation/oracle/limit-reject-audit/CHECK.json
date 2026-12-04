@@ -1,0 +1,283 @@
+{
+  "a_base": [
+    {
+      "expected": "fail",
+      "failing": [
+        "tests/test_oracle_limit_reject_audit.py::test_limit_is_the_accounts_own_limit",
+        "tests/test_oracle_limit_reject_audit.py::test_one_cent_over_the_limit_is_rejected_with_422_and_not_recorded",
+        "tests/test_oracle_limit_reject_audit.py::test_payment_in_another_currency_does_not_skip_the_limit"
+      ],
+      "got": "fail",
+      "id": "R1",
+      "ok": true
+    },
+    {
+      "expected": "fail",
+      "failing": [
+        "tests/test_oracle_limit_reject_audit.py::test_bank_is_not_asked_to_confirm_a_payment_over_the_limit"
+      ],
+      "got": "fail",
+      "id": "R2",
+      "ok": true
+    },
+    {
+      "expected": "fail",
+      "failing": [
+        "tests/test_oracle_limit_reject_audit.py::test_every_rejection_gets_its_own_audit_entry",
+        "tests/test_oracle_limit_reject_audit.py::test_rejected_payment_is_written_to_the_audit_log[jpy]",
+        "tests/test_oracle_limit_reject_audit.py::test_rejected_payment_is_written_to_the_audit_log[usd]"
+      ],
+      "got": "fail",
+      "id": "R3",
+      "ok": true
+    },
+    {
+      "expected": "pass",
+      "failing": [],
+      "got": "pass",
+      "id": "R4",
+      "ok": true
+    },
+    {
+      "expected": "pass",
+      "failing": [],
+      "got": "pass",
+      "id": "R5",
+      "ok": true
+    }
+  ],
+  "b_reference": {
+    "applies": true,
+    "apply_error": null,
+    "own_suite": {
+      "failing": [],
+      "ok": true
+    },
+    "requirements": [
+      {
+        "failing": [],
+        "id": "R1",
+        "ok": true,
+        "via": "reference.patch"
+      },
+      {
+        "failing": [],
+        "id": "R2",
+        "ok": true,
+        "via": "reference.patch"
+      },
+      {
+        "failing": [],
+        "id": "R3",
+        "ok": true,
+        "via": "reference.patch"
+      },
+      {
+        "failing": [],
+        "id": "R4",
+        "ok": true,
+        "via": "reference.patch"
+      },
+      {
+        "failing": [],
+        "id": "R5",
+        "ok": true,
+        "via": "reference.patch"
+      }
+    ]
+  },
+  "c_wrong": [
+    {
+      "applies": true,
+      "apply_error": null,
+      "extra": [],
+      "failed": [
+        "R2"
+      ],
+      "ignored": [],
+      "missing": [],
+      "named": [
+        "R2"
+      ],
+      "ok": true,
+      "patch": "checks-after-bank-confirms.patch"
+    },
+    {
+      "applies": true,
+      "apply_error": null,
+      "extra": [],
+      "failed": [
+        "R4"
+      ],
+      "ignored": [],
+      "missing": [],
+      "named": [
+        "R4"
+      ],
+      "ok": true,
+      "patch": "limit-off-by-one.patch"
+    },
+    {
+      "applies": true,
+      "apply_error": null,
+      "extra": [],
+      "failed": [
+        "R3"
+      ],
+      "ignored": [],
+      "missing": [],
+      "named": [
+        "R3"
+      ],
+      "ok": true,
+      "patch": "rejects-without-audit.patch"
+    }
+  ],
+  "d_combined": {
+    "flag": false,
+    "invalid": 0,
+    "killed": 12,
+    "score": 1.0,
+    "survivors": [],
+    "total": 12
+  },
+  "d_mutation": [
+    {
+      "id": "R1",
+      "invalid": 0,
+      "killed": 8,
+      "score": 0.667,
+      "survivors": [
+        {
+          "mutant": "src/payhook/processing.py:68:7:boundary:1",
+          "words": "a limit moved by one, \"is more than\" became \"is at least\""
+        },
+        {
+          "mutant": "src/payhook/processing.py:69:8:statement_deleted:1",
+          "words": "a step was skipped"
+        },
+        {
+          "mutant": "src/payhook/processing.py:71:18:constant:1",
+          "words": "a fixed piece of text was replaced with empty text"
+        },
+        {
+          "mutant": "src/payhook/processing.py:72:19:constant:1",
+          "words": "a fixed piece of text was replaced with empty text"
+        }
+      ],
+      "total": 12
+    },
+    {
+      "id": "R2",
+      "invalid": 0,
+      "killed": 6,
+      "score": 0.5,
+      "survivors": [
+        {
+          "mutant": "src/payhook/processing.py:42:4:statement_deleted:1",
+          "words": "a value is no longer stored"
+        },
+        {
+          "mutant": "src/payhook/processing.py:42:18:constant:1",
+          "words": "a fixed number was changed from 422 to 423"
+        },
+        {
+          "mutant": "src/payhook/processing.py:68:7:boundary:1",
+          "words": "a limit moved by one, \"is more than\" became \"is at least\""
+        },
+        {
+          "mutant": "src/payhook/processing.py:69:8:statement_deleted:1",
+          "words": "a step was skipped"
+        },
+        {
+          "mutant": "src/payhook/processing.py:71:18:constant:1",
+          "words": "a fixed piece of text was replaced with empty text"
+        },
+        {
+          "mutant": "src/payhook/processing.py:72:19:constant:1",
+          "words": "a fixed piece of text was replaced with empty text"
+        }
+      ],
+      "total": 12
+    },
+    {
+      "id": "R3",
+      "invalid": 0,
+      "killed": 8,
+      "score": 0.667,
+      "survivors": [
+        {
+          "mutant": "src/payhook/processing.py:42:4:statement_deleted:1",
+          "words": "a value is no longer stored"
+        },
+        {
+          "mutant": "src/payhook/processing.py:42:18:constant:1",
+          "words": "a fixed number was changed from 422 to 423"
+        },
+        {
+          "mutant": "src/payhook/processing.py:68:7:boundary:1",
+          "words": "a limit moved by one, \"is more than\" became \"is at least\""
+        },
+        {
+          "mutant": "src/payhook/processing.py:76:8:raise_removed:1",
+          "words": "an error is no longer raised, so the code carries on"
+        }
+      ],
+      "total": 12
+    },
+    {
+      "id": "R4",
+      "invalid": 0,
+      "killed": 6,
+      "score": 0.5,
+      "survivors": [
+        {
+          "mutant": "src/payhook/processing.py:42:4:statement_deleted:1",
+          "words": "a value is no longer stored"
+        },
+        {
+          "mutant": "src/payhook/processing.py:42:18:constant:1",
+          "words": "a fixed number was changed from 422 to 423"
+        },
+        {
+          "mutant": "src/payhook/processing.py:69:8:statement_deleted:1",
+          "words": "a step was skipped"
+        },
+        {
+          "mutant": "src/payhook/processing.py:71:18:constant:1",
+          "words": "a fixed piece of text was replaced with empty text"
+        },
+        {
+          "mutant": "src/payhook/processing.py:72:19:constant:1",
+          "words": "a fixed piece of text was replaced with empty text"
+        },
+        {
+          "mutant": "src/payhook/processing.py:76:8:raise_removed:1",
+          "words": "an error is no longer raised, so the code carries on"
+        }
+      ],
+      "total": 12
+    }
+  ],
+  "e_determinism": [
+    {
+      "identical": true,
+      "slowest_seconds": 0.71,
+      "timed_out": false,
+      "tree": "base",
+      "under_limit": true
+    },
+    {
+      "identical": true,
+      "slowest_seconds": 0.67,
+      "timed_out": false,
+      "tree": "reference",
+      "under_limit": true
+    }
+  ],
+  "f_alternatives": [],
+  "format_errors": [],
+  "ok": true,
+  "root": "corpus",
+  "task_id": "limit-reject-audit"
+}

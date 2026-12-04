@@ -1,0 +1,82 @@
+/* Study harness. Uses the page's tokens (styles.css :root); adds no colours of its own except the
+   terminal, which stands in for the participant's terminal and is dark in both themes. */
+.s-progress { display: inline-flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; }
+.s-progress progress { width: 120px; height: 6px; accent-color: var(--fg); }
+.s-banner { margin: 0; padding: 8px var(--edge); background: var(--amber-soft); color: var(--amber); border-bottom: 1px dashed var(--amber); font-weight: 600; }
+
+/* Participant pages: one thing per screen, large calm text. */
+.s-page { max-width: calc(680px + 2 * var(--edge)); padding: 40px var(--edge) 48px; font-size: 17px; line-height: 26px; display: grid; gap: 16px; align-content: start; }
+.s-page h1 { font-size: 24px; line-height: 32px; font-weight: 600; }
+.s-page h1:focus { outline: none; }
+.s-page .btn { font-size: 16px; min-height: 44px; padding: 0 18px; }
+.s-big { font-size: 20px; line-height: 30px; }
+.s-actions { margin-top: 8px; }
+.s-list { list-style: decimal; padding-left: 24px; display: grid; gap: 6px; }
+.s-label { font-weight: 600; }
+.s-check { display: flex; gap: 10px; align-items: center; cursor: pointer; font-weight: 600; }
+.s-consent { display: grid; gap: 12px; padding: 16px 20px; background: var(--bg); border: 1px solid var(--line); }
+.s-consent h1, .s-consent h2 { font-size: 18px; line-height: 26px; font-weight: 600; }
+.s-consent ul, .s-consent ol { list-style: disc; padding-left: 22px; display: grid; gap: 4px; }
+.s-missing { color: var(--red); font-weight: 600; }
+.s-start { display: grid; gap: 6px; }
+.s-start input { max-width: 240px; }
+
+/* Tutorial note above the practice run: same left edge as the brief. */
+.s-tutorial { max-width: calc(860px + 2 * var(--edge)); padding-bottom: 8px; }
+.s-tutorial ol { font-size: 16px; }
+
+/* The run frame: identical in both conditions. */
+.s-frame { max-width: calc(860px + 2 * var(--edge)); padding: 20px var(--edge) 0; display: grid; gap: 8px; }
+.s-asked-h { font-size: 13px; line-height: 18px; font-weight: 600; color: var(--muted); }
+.s-asked { font-size: 16px; line-height: 24px; overflow-wrap: anywhere; }
+.s-viewer { --pad: 12px; max-height: 60vh; overflow: auto; border: 1px solid var(--control); padding: 12px; background: var(--bg); margin-top: 4px; }
+.s-baseline { padding: 16px var(--edge) 0; max-width: calc(860px + 2 * var(--edge)); }
+.s-soft { max-width: 860px; margin: 16px var(--edge) 0; padding: 8px 12px; border-left: 3px solid var(--control); background: var(--soft); }
+.s-decide { margin-top: 24px; padding-bottom: 48px; }
+.s-decide h2 { font-size: 20px; line-height: 28px; font-weight: 600; border-top: 1px solid var(--fg); padding-top: 20px; }
+.s-decide legend { padding: 0; }
+.s-decide h2:focus { outline: none; }
+.s-decide h2:focus-visible { outline: 2px solid var(--accent); }
+.s-decide .option { font-size: 16px; }
+.s-decide .s-label { font-size: 15px; }
+.s-note { padding: 6px 10px; background: var(--amber-soft); }
+.s-next { padding-bottom: 48px; }
+.s-conf-v { font-size: 15px; }
+.s-scale { display: flex; justify-content: space-between; }
+.s-range { width: 100%; height: 28px; margin: 0; appearance: none; -webkit-appearance: none; background: transparent; cursor: pointer; }
+/* One even track (no filled part, so an unset slider shows no position), and a thumb only once set. */
+.s-range::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--line); border: 1px solid var(--control); }
+.s-range::-moz-range-track { height: 6px; border-radius: 3px; background: var(--line); border: 1px solid var(--control); }
+.s-range::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -9px; border-radius: 50%; background: var(--fg); border: 2px solid var(--bg); }
+.s-range::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--fg); border: 2px solid var(--bg); }
+.s-range.is-unset::-webkit-slider-thumb { opacity: 0; }
+.s-range.is-unset::-moz-range-thumb { opacity: 0; }
+
+
+/* Questionnaire */
+.s-qpage form { gap: 28px; }
+.s-q { display: grid; gap: 2px; }
+.s-q legend { font-size: 17px; line-height: 26px; margin-bottom: 10px; }
+.s-q-title { display: block; font-weight: 600; }
+.s-scale-row { display: grid; align-items: center; }
+.s-q-7 .s-scale-row { grid-template-columns: repeat(7, 1fr); }
+.s-q-tlx .s-scale-row { grid-template-columns: repeat(21, 1fr); background: linear-gradient(var(--control), var(--control)) center / 100% 1px no-repeat; }
+.s-opt { display: grid; justify-items: center; gap: 4px; cursor: pointer; padding: 6px 0; font-size: 15px; }
+.s-q-7 .s-opt input { width: 22px; height: 22px; }
+.s-q-tlx .s-opt input { width: 16px; height: 16px; background: var(--bg); }
+
+/* Debrief */
+.s-debrief { display: grid; gap: 16px; }
+.s-debrief li { border: 1px solid var(--line); padding: 14px 18px; background: var(--bg); display: grid; gap: 8px; }
+.s-debrief h2 { font-size: 18px; line-height: 26px; font-weight: 600; }
+.s-debrief dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 16px; font-size: 16px; line-height: 24px; }
+.s-debrief dt { color: var(--muted); }
+
+/* Facilitator */
+.s-admin { max-width: none; font-size: 15px; line-height: 22px; }
+.s-table { border-collapse: collapse; width: 100%; }
+.s-table th, .s-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.s-table thead th { font-size: 13px; color: var(--muted); font-weight: 600; }
+.s-reset { display: grid; gap: 6px; max-width: 560px; padding: 12px 16px; border: 1px solid var(--red); }
+.s-reset input { max-width: 200px; }
+.s-asked-h:focus { outline: none; }

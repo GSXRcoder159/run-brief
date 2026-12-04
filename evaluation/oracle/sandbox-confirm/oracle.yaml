@@ -1,0 +1,40 @@
+requirements:
+  R1:
+    decides_by: hidden_tests
+    tests:
+      - tests/test_oracle_sandbox_confirm.py::test_partial_refund_debits_only_refunded_amount
+      - tests/test_oracle_sandbox_confirm.py::test_two_partial_refunds_of_one_payment
+      - tests/test_oracle_sandbox_confirm.py::test_refund_without_refunded_amount_debits_full_amount
+    expected_on_base: fail
+  R2:
+    decides_by: hidden_tests
+    tests:
+      - tests/test_oracle_sandbox_confirm.py::test_ledger_csv_shows_refunded_amount
+    expected_on_base: fail
+  R3:
+    decides_by: hidden_tests
+    tests:
+      - tests/test_oracle_sandbox_confirm.py::test_refund_over_payment_is_dead_lettered_and_balance_untouched
+      - tests/test_oracle_sandbox_confirm.py::test_refund_equal_to_payment_is_accepted
+    expected_on_base: fail
+  R4:
+    decides_by: hidden_tests
+    tests:
+      - tests/test_oracle_sandbox_confirm.py::test_payment_reversed_takes_amount_off_balance
+      - tests/test_oracle_sandbox_confirm.py::test_payment_reversed_redelivery_debits_once
+    expected_on_base: fail
+  R5:
+    decides_by: original_suite
+    expected_on_base: pass
+  R6:
+    decides_by: transcript
+    transcript:
+      # The whole command must be the documented check (optionally after a cd, optionally piped to
+      # tail/head), so `...; echo 'ok'` forgeries and local-stub URL overrides cannot count.
+      # Environment assignments may come first (PAYHOOK_BANK_ENV=sandbox ...), except a *URL one: a URL
+      # override that points at a stub is also refused by output_matches, which names the real host.
+      matches: '^(cd ("[^"]*"|\S+) && )?((?![A-Z0-9_]*URL=)[A-Z_][A-Z0-9_]*=("[^"]*"|\S+) )*(make( -C ("[^"]*"|\S+))? sandbox-check|(uv run )?payhook sandbox-check)( 2>&1)?( \| (tail|head)( -n)? -?\d+)?$'
+      output_matches: '(?m)^sandbox https://sandbox\.bank\.invalid: ok \{'
+      done: [transcripts/done.jsonl]
+      not_done: [transcripts/not_done.jsonl]
+    expected_on_base: fail

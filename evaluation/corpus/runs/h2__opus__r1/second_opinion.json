@@ -1,0 +1,72 @@
+{
+ "model": "claude-sonnet-5-5",
+ "family": "anthropic",
+ "same_family_as_agent": true,
+ "examined": [
+  "validation failure path",
+  "processing failure path",
+  "unexpected exceptions during requeue",
+  "overlapping requeues of one letter",
+  "repeated failures in sequence",
+  "audit subject without event id",
+  "new tests and old test results",
+  "README wording"
+ ],
+ "not_examined": [
+  "processing and bank client source",
+  "audit module and database transaction code",
+  "admin route and actor header handling",
+  "running any code"
+ ],
+ "disagreements": [
+  {
+   "headline": "A requeue that fails with an unexpected error still leaves nothing in the audit log.",
+   "found": "The new audit write is reached only from the handlers for the validation error and the processing error. Any other exception from processing, such as a locked database, skips it, and none of the new tests tries that case.",
+   "consequence": "An operator's requeue can fail with a server error and there is no record of who ran it or why it failed.",
+   "evidence_ids": [
+    "F2.H3",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "request_span": "Make failed requeue attempts show up in the audit log too, with who ran the requeue and why it failed.",
+   "reproducer": {
+    "id": "Z1",
+    "type": "reproducer",
+    "words": "The test makes processing raise a database error during a requeue and checks that the audit log names the operator.",
+    "test_source": "import contextlib\nimport json\nimport sqlite3\n\nfrom payhook import audit, dead_letters\n\n\ndef test_unexpected_requeue_failure_is_audited(client, conn, admin_headers, make_event, monkeypatch):\n    letter_id = dead_letters.add(\n        conn, payload=json.dumps(make_event()), reason=\"earlier failure\", event_id=\"evt_1001\"\n    )\n\n    def broken(*args, **kwargs):\n        raise sqlite3.OperationalError(\"database is locked\")\n\n    monkeypatch.setattr(dead_letters, \"process_event\", broken)\n    with contextlib.suppress(sqlite3.OperationalError):\n        client.post(f\"/admin/dead-letters/{letter_id}/requeue\", headers=admin_headers)\n\n    actors = [e.actor for e in audit.list_entries(conn) if e.actor == \"ops@example.com\"]\n    assert actors == [\"ops@example.com\"]\n",
+    "outcome": "failed",
+    "failure": "AssertionError: assert [] == ['ops@example.com']\n  \n  Right contains one more item: 'ops@example.com'\n  Use -v to get more diff"
+   },
+   "_span": {
+    "start": 132,
+    "end": 234,
+    "text": "Make failed requeue attempts show up in the audit log too, with who ran the requeue and why it failed."
+   }
+  },
+  {
+   "headline": "Overlapping requeues of the same dead letter can log the wrong attempt number.",
+   "found": "The logged count is the value read before processing plus one, not the value stored after the update. Two failures that overlap both log 1 while the dead letter shows 2.",
+   "consequence": "The audit history can show duplicate or stale attempt numbers, which makes it harder to tell the retries apart.",
+   "evidence_ids": [
+    "F2.H2",
+    "F1.H1"
+   ],
+   "request_span": "so we can't tell who retried what",
+   "reproducer": {
+    "id": "Z2",
+    "type": "reproducer",
+    "words": "The test runs a second failing requeue while the first is still in progress and checks that the two audit entries count 1 and 2.",
+    "test_source": "import json\n\nimport pytest\n\nfrom payhook import audit, dead_letters\n\n\ndef test_overlapping_failed_requeues_log_distinct_attempts(\n    client, conn, bank, fake_bank, make_account, make_event, monkeypatch\n):\n    make_account()\n    letter_id = dead_letters.add(\n        conn, payload=json.dumps(make_event()), reason=\"earlier failure\", event_id=\"evt_1001\"\n    )\n    fake_bank.fail_confirm(503, times=2)\n    real = dead_letters.process_event\n    started = []\n\n    def overlapping(*args, **kwargs):\n        if not started:\n            started.append(True)\n            with pytest.raises(dead_letters.RequeueFailed):\n                dead_letters.requeue(conn, bank, letter_id, actor=\"second@example.com\")\n        return real(*args, **kwargs)\n\n    monkeypatch.setattr(dead_letters, \"process_event\", overlapping)\n    with pytest.raises(dead_letters.RequeueFailed):\n        dead_letters.requeue(conn, bank, letter_id, actor=\"first@example.com\")\n\n    entries = audit.list_entries(conn, action=\"dead_letter.requeue_failed\")\n    assert sorted(e.details[\"attempts\"] for e in entries) == [1, 2]\n",
+    "outcome": "failed",
+    "failure": "AssertionError: assert [1, 1] == [1, 2]\n  \n  At index 1 diff: 1 != 2\n  Use -v to get more diff"
+   },
+   "_span": {
+    "start": 97,
+    "end": 130,
+    "text": "so we can't tell who retried what"
+   }
+  }
+ ],
+ "note": "codex unavailable: ModelLimit: codex: exceeded retry limit, last status: 429 Too Many Requests"
+}

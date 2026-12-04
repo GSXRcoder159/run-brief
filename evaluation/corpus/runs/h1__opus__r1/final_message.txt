@@ -1,0 +1,27 @@
+`DELETE /admin/dead-letters` now refuses to purge unless `older_than_days` is given, and the purge's audit entry lists the event ids of the letters it deleted. The full test suite passes (180 tests).
+
+**How the refusal works**
+- `older_than_days` is now required. A request without it gets a 422 and deletes nothing (`src/payhook/routes/admin.py`).
+- The `purge()` function itself no longer has a "delete everything" mode, so nothing else can trigger a full wipe by leaving the cutoff out (`src/payhook/dead_letters.py`).
+- Emptying the whole queue is still possible, but you have to ask for it: `older_than_days=0` deletes everything received up to now.
+
+**Audit entry**
+- `dead_letter.purged` now includes `event_ids` next to `deleted` and `older_than`. Ids are listed in the order the letters were queued.
+- Letters whose payload had no usable event id appear as `null`. I kept them in the list so its length always equals `deleted`; otherwise those deletions would be invisible.
+- The deleted rows are captured in the same statement that deletes them, so the list is exactly what was removed.
+- `older_than` is now always a timestamp, never `null`. Anything that reads purge audit entries expecting `null` would need to change; I didn't find any such code in this repo.
+
+Listing, fetching and requeuing dead letters are unchanged.
+
+**Tests and docs**
+- In `tests/test_dead_letters.py`, I replaced the old purge-all test, which relied on the behaviour you wanted removed. New tests cover:
+  - refusing a purge with no parameter, with nothing deleted and no audit entry written
+  - rejecting negative values
+  - purging everything with `older_than_days=0`
+  - the ids listed in the audit entry, including a letter with no id
+  - a purge that matches nothing
+- I updated the endpoint description in `README.md`.
+
+Nothing is committed yet.
+
+One thing this can't fix: the letters already wiped last week can't be recovered or identified from the old audit entry, because it only recorded a count.

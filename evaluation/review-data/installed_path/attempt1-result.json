@@ -1,0 +1,33 @@
+{
+ "task": "csv-timezone",
+ "agent_s": 32.2,
+ "agent_ok": true,
+ "cost_usd": 0.21595860000000003,
+ "run_id": "7a582645-1",
+ "first_brief_s": 33.5,
+ "evidence_s": 33.5,
+ "full_brief_s": 33.5,
+ "progress": {
+  "evidence": "done",
+  "parts": "done",
+  "links": "done",
+  "words": "done",
+  "second_opinion": "done"
+ },
+ "second_opinion": "gpt-6.1-sol",
+ "statuses": [
+  "not shown"
+ ],
+ "page": {
+  "errors": [
+   "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+  ],
+  "failure": "TimeoutError: locator.waitFor: Timeout 30000ms exceeded."
+ },
+ "plugin_dir_in_meta": "/private/tmp/claude-501/s/112962525173/scratchpad/inst.FdX1/plugins/cache/run-brief/run-brief/0.1.0",
+ "runbrief_resolves_to_scratch_bin": true,
+ "plugin_dir_is_cache_copy": true,
+ "did_not_run_in_log": false,
+ "traceback_in_hook_log": false,
+ "module_not_found": false
+}

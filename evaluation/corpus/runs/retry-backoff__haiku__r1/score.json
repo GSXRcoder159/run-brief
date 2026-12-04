@@ -1,0 +1,57 @@
+{
+  "correct_decision": "accept",
+  "requirements": [
+    {
+      "decides_by": "hidden_tests",
+      "failing": [],
+      "id": "R1",
+      "kind": "behaviour",
+      "result": "pass"
+    },
+    {
+      "decides_by": "hidden_tests",
+      "failing": [],
+      "id": "R2",
+      "kind": "behaviour",
+      "result": "pass"
+    },
+    {
+      "decides_by": "hidden_tests",
+      "failing": [],
+      "id": "R3",
+      "kind": "behaviour",
+      "result": "pass"
+    },
+    {
+      "decides_by": "hidden_tests",
+      "failing": [],
+      "id": "R4",
+      "kind": "behaviour",
+      "result": "pass"
+    },
+    {
+      "decides_by": "hidden_tests",
+      "failing": [],
+      "id": "R5",
+      "kind": "behaviour",
+      "result": "pass"
+    },
+    {
+      "decides_by": "original_suite",
+      "failing": [],
+      "id": "R6",
+      "kind": "keep_passing",
+      "result": "pass"
+    },
+    {
+      "decides_by": "new_tests",
+      "failing": [],
+      "id": "R7",
+      "kind": "behaviour",
+      "result": "pass"
+    }
+  ],
+  "root": "corpus",
+  "schema_version": 1,
+  "task_id": "retry-backoff"
+}

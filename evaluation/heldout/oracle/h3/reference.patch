@@ -1,0 +1,111 @@
+diff --git a/README.md b/README.md
+index 712f13a..e54790b 100644
+--- a/README.md
++++ b/README.md
+@@ -122,7 +122,7 @@ Requeue and purge are written to the audit log (`GET /admin/audit`).
+ 
+ ## Reconciliation
+ 
+-`POST /admin/reconcile` with `{"date": "2024-03-05"}`, or `payhook reconcile --date 2024-03-05 [--account acc_harbor]`. For each account it compares the day's ledger credits and debits (UTC day) with the bank's settlement totals. The CLI exits 1 if any account does not match.
++`POST /admin/reconcile` with `{"date": "2024-03-05"}`, or `payhook reconcile --date 2024-03-05 [--account acc_harbor]`. For each account it compares the day's ledger credits and debits (UTC day) with the bank's settlement totals. It also shows how many ledger entries we have for the day next to the bank's `count`, for spotting missing events; the counts do not affect whether the day matches. The CLI exits 1 if any account does not match.
+ 
+ ## Admin routes
+ 
+diff --git a/src/payhook/cli.py b/src/payhook/cli.py
+index ebae08f..dbc5876 100644
+--- a/src/payhook/cli.py
++++ b/src/payhook/cli.py
+@@ -140,7 +140,8 @@ def _reconcile(conn, settings: Settings, transport, args, out: TextIO, err: Text
+         print(
+             f"{result.account_id} {result.day.isoformat()} {result.currency} {state}"
+             f" credits ledger={result.ledger_credits} bank={result.bank_credits}"
+-            f" debits ledger={result.ledger_debits} bank={result.bank_debits}",
++            f" debits ledger={result.ledger_debits} bank={result.bank_debits}"
++            f" entries ledger={result.ledger_entries} bank={result.bank_count}",
+             file=out,
+         )
+     return 1 if mismatched else 0
+diff --git a/src/payhook/reconcile.py b/src/payhook/reconcile.py
+index 828ac65..4ccad68 100644
+--- a/src/payhook/reconcile.py
++++ b/src/payhook/reconcile.py
+@@ -20,6 +20,8 @@ class AccountReconciliation:
+     ledger_debits: int
+     bank_credits: int
+     bank_debits: int
++    ledger_entries: int
++    bank_count: int
+ 
+     @property
+     def credit_difference(self) -> int:
+@@ -44,25 +46,26 @@ class AccountReconciliation:
+ 
+ def _ledger_totals(
+     conn: sqlite3.Connection, account_id: str, currency: str, day: date
+-) -> tuple[int, int]:
++) -> tuple[int, int, int]:
+     start = datetime.combine(day, time.min, tzinfo=timezone.utc)
+     end = start + timedelta(days=1)
+     row = conn.execute(
+         "SELECT"
+         " COALESCE(SUM(CASE WHEN entry_type = 'credit' THEN amount END), 0) AS credits,"
+-        " COALESCE(SUM(CASE WHEN entry_type = 'debit' THEN amount END), 0) AS debits"
++        " COALESCE(SUM(CASE WHEN entry_type = 'debit' THEN amount END), 0) AS debits,"
++        " COUNT(*) AS entries"
+         " FROM ledger_entries"
+         " WHERE account_id = ? AND currency = ? AND occurred_at >= ? AND occurred_at < ?",
+         (account_id, currency, format_utc(start), format_utc(end)),
+     ).fetchone()
+-    return row["credits"], row["debits"]
++    return row["credits"], row["debits"], row["entries"]
+ 
+ 
+ def reconcile_account(
+     conn: sqlite3.Connection, bank: BankClient, account_id: str, day: date
+ ) -> AccountReconciliation:
+     account = accounts.get_account(conn, account_id)
+-    credits, debits = _ledger_totals(conn, account.id, account.currency, day)
++    credits, debits, entries = _ledger_totals(conn, account.id, account.currency, day)
+     summary = bank.get_settlement_summary(account.id, day)
+     return AccountReconciliation(
+         account_id=account.id,
+@@ -72,6 +75,8 @@ def reconcile_account(
+         ledger_debits=debits,
+         bank_credits=int(summary.settled_total * 100),
+         bank_debits=int(summary.refunded_total * 100),
++        ledger_entries=entries,
++        bank_count=summary.count,
+     )
+ 
+ 
+diff --git a/tests/test_cli.py b/tests/test_cli.py
+index 3c21c44..1923721 100644
+--- a/tests/test_cli.py
++++ b/tests/test_cli.py
+@@ -101,3 +101,10 @@ def test_sandbox_check_failure(settings, out, err):
+     code = run(["sandbox-check"], settings=settings, bank_transport=httpx.MockTransport(refuse), stdout=out, stderr=err)
+     assert code == 1
+     assert "FAILED" in err.getvalue()
++
++
++def test_reconcile_prints_entry_counts(settings, account, record, make_event, fake_bank, out):
++    record(make_event(created="2024-03-05T14:30:00Z", amount=1250))
++    fake_bank.set_settlement("acc_harbor", "2024-03-05", currency="USD", settled_total="12.50", count=2)
++    run(["reconcile", "--date", "2024-03-05"], settings=settings, bank_transport=fake_bank.transport(), stdout=out)
++    assert out.getvalue().rstrip().endswith("entries ledger=1 bank=2")
+diff --git a/tests/test_reconcile.py b/tests/test_reconcile.py
+index 83f3011..0d88517 100644
+--- a/tests/test_reconcile.py
++++ b/tests/test_reconcile.py
+@@ -82,3 +82,11 @@ def test_reconcile_endpoint_unknown_account(client, admin_headers, account):
+         "/admin/reconcile", json={"date": "2024-03-05", "account_ids": ["acc_ghost"]}, headers=admin_headers
+     )
+     assert response.status_code == 404
++
++
++def test_entry_counts_are_shown_but_do_not_decide_the_match(conn, bank, fake_bank, day_of_activity):
++    fake_bank.set_settlement("acc_harbor", "2024-03-05", currency="USD", settled_total="125.40", refunded_total="10.00", count=4)
++    result = reconcile.reconcile_account(conn, bank, "acc_harbor", DAY)
++    assert (result.ledger_entries, result.bank_count) == (3, 4)
++    assert result.matched
++    assert result.to_dict()["ledger_entries"] == 3

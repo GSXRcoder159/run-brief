@@ -1,0 +1,47 @@
+{
+ "model": "claude-sonnet-5-5",
+ "family": "anthropic",
+ "same_family_as_agent": true,
+ "examined": [
+  "Validation and processing failure paths",
+  "Audit subject, actor, reason and status",
+  "Missing dead letter case",
+  "New tests and existing test results",
+  "README wording"
+ ],
+ "not_examined": [
+  "Processing and bank client source",
+  "Audit module and database transaction setup",
+  "Admin route error handling",
+  "Simultaneous requeues of one letter, not run"
+ ],
+ "disagreements": [
+  {
+   "headline": "A requeue that fails with an unexpected error still leaves nothing in the audit log.",
+   "found": "The new audit entry is written only when the payload fails validation or processing raises its known processing error; any other exception passes straight out of requeue. The three new tests cover only those two known kinds of failure.",
+   "consequence": "If a retry crashes for some other reason, you still cannot tell who ran it or why it failed, and the attempt is not counted either.",
+   "evidence_ids": [
+    "F2.H1",
+    "F3.H1",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "request_span": "Make failed requeue attempts show up in the audit log too, with who ran the requeue and why it failed.",
+   "reproducer": {
+    "id": "Z1",
+    "type": "reproducer",
+    "words": "The test makes the bank call raise an unexpected error during a requeue and checks that one failed-requeue audit entry names the operator.",
+    "test_source": "import contextlib\nimport json\n\nfrom payhook import audit, dead_letters\n\n\ndef test_unexpected_requeue_error_is_audited(\n    client, conn, account, admin_headers, make_event, fake_bank\n):\n    event = make_event()\n    letter_id = dead_letters.add(\n        conn,\n        payload=json.dumps(event),\n        reason=\"earlier failure\",\n        event_id=event[\"id\"],\n        event_type=event[\"type\"],\n    )\n    fake_bank.confirm_raises(RuntimeError(\"unexpected failure\"))\n\n    with contextlib.suppress(Exception):\n        client.post(f\"/admin/dead-letters/{letter_id}/requeue\", headers=admin_headers)\n\n    entries = audit.list_entries(conn, action=\"dead_letter.requeue_failed\")\n    assert len(entries) == 1\n    assert entries[0].actor == \"ops@example.com\"\n",
+    "outcome": "failed",
+    "failure": "AssertionError: assert 0 == 1\n +  where 0 = len([])"
+   },
+   "_span": {
+    "start": 132,
+    "end": 234,
+    "text": "Make failed requeue attempts show up in the audit log too, with who ran the requeue and why it failed."
+   }
+  }
+ ],
+ "note": "codex unavailable: ModelLimit: codex: exceeded retry limit, last status: 429 Too Many Requests"
+}

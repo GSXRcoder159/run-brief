@@ -1,0 +1,5 @@
+2026-12-04T13:43:37 snapshot: run 4f2d8822-1 base cee0adda91 in /Users/teammate/runbrief-demo/rb-installed-7qqag85c/payhook
+2026-12-04T13:43:37 UserPromptSubmit hook took 54 ms
+2026-12-04T13:44:28 finish: run 4f2d8822-1 final 85de48774b
+2026-12-04T13:44:28 Stop hook took 108 ms
+/private/tmp/claude-501/s/112962525173/scratchpad/inst.sLzS/home/runs/4f2d8822-1

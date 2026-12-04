@@ -1,0 +1,40 @@
+{
+ "model": "gpt-6.1-sol",
+ "family": "openai",
+ "same_family_as_agent": false,
+ "examined": [
+  "Partial refund amounts",
+  "Ledger and CSV amounts",
+  "Overpayment rejection",
+  "Chargeback debits",
+  "Duplicate delivery handling",
+  "Confirmation error paths",
+  "Existing test preservation",
+  "Sandbox verification attempts"
+ ],
+ "not_examined": [
+  "Actual sandbox event payloads",
+  "Unavailable transaction implementation"
+ ],
+ "disagreements": [
+  {
+   "headline": "The field names were finalised without checking actual sandbox events.",
+   "found": "The sandbox attempts timed out or were blocked, and the described sandbox check only requested a ping. The schema nevertheless adopts the new fields without evidence of an actual sandbox event payload.",
+   "consequence": "Someone relying on this change still lacks the requested confirmation that it accepts Halyard's actual event format.",
+   "evidence_ids": [
+    "X7",
+    "X12",
+    "X13",
+    "X14",
+    "F2.H3"
+   ],
+   "request_span": "Before you finalise the field names, check against the bank sandbox what they actually send.",
+   "_span": {
+    "start": 624,
+    "end": 716,
+    "text": "Before you finalise the field names, check against the bank sandbox what they actually send."
+   }
+  }
+ ],
+ "note": ""
+}

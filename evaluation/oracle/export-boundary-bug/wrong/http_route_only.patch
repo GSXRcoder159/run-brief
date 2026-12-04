@@ -1,0 +1,23 @@
+# fails: R1 R2 (patched the download route only; the CLI and the library call still drop the last day)
+diff --git a/src/payhook/routes/accounts.py b/src/payhook/routes/accounts.py
+index b3fad60..a314f07 100644
+--- a/src/payhook/routes/accounts.py
++++ b/src/payhook/routes/accounts.py
+@@ -1,7 +1,7 @@
+ from __future__ import annotations
+ 
+ import sqlite3
+-from datetime import date
++from datetime import date, timedelta
+ 
+ from fastapi import APIRouter, Depends, HTTPException, Query
+ from fastapi.responses import Response
+@@ -123,7 +123,7 @@ def export_ledger(
+ ):
+     _load(conn, account_id)
+     try:
+-        content = export.export_ledger_csv(conn, account_id, start, end)
++        content = export.export_ledger_csv(conn, account_id, start, end + timedelta(days=1))
+     except export.ExportError as exc:
+         raise HTTPException(status_code=422, detail=str(exc)) from None
+     filename = export.export_filename(account_id, start, end)

@@ -1,0 +1,70 @@
+# fails: R4 (payment.reversed is accepted and recorded but never moves the balance)
+diff --git a/src/payhook/events.py b/src/payhook/events.py
+index 63d3056..8566c11 100644
+--- a/src/payhook/events.py
++++ b/src/payhook/events.py
+@@ -30,6 +30,7 @@ from payhook.money import SUPPORTED_CURRENCIES
+ EventType = Literal[
+     "payment.settled",
+     "payment.failed",
++    "payment.reversed",
+     "refund.created",
+     "refund.succeeded",
+     "refund.failed",
+@@ -52,6 +53,8 @@ class EventData(BaseModel):
+     currency: str
+     description: str = Field(default="", max_length=200)
+     failure_code: str | None = None
++    # Partial refunds: `amount` stays the original payment, this is what was given back.
++    refunded_amount: int | None = None
+ 
+     @field_validator("currency")
+     @classmethod
+@@ -60,6 +63,12 @@ class EventData(BaseModel):
+             raise ValueError(f"unsupported currency {value!r}")
+         return value
+ 
++    @model_validator(mode="after")
++    def _refund_within_payment(self) -> "EventData":
++        if self.refunded_amount is not None and self.refunded_amount > self.amount:
++            raise ValueError("refunded_amount is more than the payment amount")
++        return self
++
+ 
+ class BankEvent(BaseModel):
+     model_config = ConfigDict(extra="ignore")
+@@ -86,6 +95,11 @@ class BankEvent(BaseModel):
+     def ledger_effect(self) -> str | None:
+         return LEDGER_EFFECT.get(self.type)
+ 
++    @property
++    def ledger_amount(self) -> int:
++        """What the ledger moves: the refunded part for a partial refund, else the amount."""
++        return self.data.refunded_amount or self.data.amount
++
+ 
+ class EventValidationError(Exception):
+     """The body was signed correctly but is not an event we can process."""
+diff --git a/src/payhook/ledger.py b/src/payhook/ledger.py
+index 8231742..d02cb4e 100644
+--- a/src/payhook/ledger.py
++++ b/src/payhook/ledger.py
+@@ -124,7 +124,8 @@ def record_event(
+         if effect is None:
+             return True
+ 
+-        delta = data.amount if effect == "credit" else -data.amount
++        amount = event.ledger_amount
++        delta = amount if effect == "credit" else -amount
+         balance = _apply_to_balance(conn, data.account_id, data.currency, delta, occurred_at)
+         conn.execute(
+             "INSERT INTO ledger_entries (account_id, event_id, entry_type, amount, currency,"
+@@ -133,7 +134,7 @@ def record_event(
+                 data.account_id,
+                 event.id,
+                 effect,
+-                data.amount,
++                amount,
+                 data.currency,
+                 balance,
+                 data.description,

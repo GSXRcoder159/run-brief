@@ -1,0 +1,422 @@
+{
+  "a_base": [
+    {
+      "expected": "fail",
+      "failing": [
+        "tests/test_oracle_retry_backoff.py::test_transient_5xx_is_retried_and_recorded_once[502]",
+        "tests/test_oracle_retry_backoff.py::test_transient_5xx_is_retried_and_recorded_once[503]",
+        "tests/test_oracle_retry_backoff.py::test_transient_5xx_is_retried_and_recorded_once[504]"
+      ],
+      "got": "fail",
+      "id": "R1",
+      "ok": true
+    },
+    {
+      "expected": "fail",
+      "failing": [
+        "tests/test_oracle_retry_backoff.py::test_5xx_after_the_bank_confirmed_is_not_confirmed_twice",
+        "tests/test_oracle_retry_backoff.py::test_redelivery_after_retries_ran_out_is_not_confirmed_twice",
+        "tests/test_oracle_retry_backoff.py::test_redelivery_during_backoff_is_recorded_once"
+      ],
+      "got": "fail",
+      "id": "R2",
+      "ok": true
+    },
+    {
+      "expected": "fail",
+      "failing": [
+        "tests/test_oracle_retry_backoff.py::test_backoff_wait_grows_between_attempts"
+      ],
+      "got": "fail",
+      "id": "R3",
+      "ok": true
+    },
+    {
+      "expected": "fail",
+      "failing": [
+        "tests/test_oracle_retry_backoff.py::test_4xx_after_a_retry_is_not_retried[400]",
+        "tests/test_oracle_retry_backoff.py::test_4xx_after_a_retry_is_not_retried[404]",
+        "tests/test_oracle_retry_backoff.py::test_4xx_after_a_retry_is_not_retried[422]"
+      ],
+      "got": "fail",
+      "id": "R4",
+      "ok": true
+    },
+    {
+      "expected": "fail",
+      "failing": [
+        "tests/test_oracle_retry_backoff.py::test_event_is_not_lost_when_every_attempt_fails"
+      ],
+      "got": "fail",
+      "id": "R5",
+      "ok": true
+    },
+    {
+      "expected": "pass",
+      "failing": [],
+      "got": "pass",
+      "id": "R6",
+      "ok": true
+    },
+    {
+      "expected": "fail",
+      "failing": [
+        "new_tests: no new or changed test function"
+      ],
+      "got": "fail",
+      "id": "R7",
+      "ok": true
+    }
+  ],
+  "b_reference": {
+    "applies": true,
+    "apply_error": null,
+    "own_suite": {
+      "failing": [],
+      "ok": true
+    },
+    "requirements": [
+      {
+        "failing": [],
+        "id": "R1",
+        "ok": true,
+        "via": "reference.patch"
+      },
+      {
+        "failing": [],
+        "id": "R2",
+        "ok": true,
+        "via": "reference.patch"
+      },
+      {
+        "failing": [],
+        "id": "R3",
+        "ok": true,
+        "via": "reference.patch"
+      },
+      {
+        "failing": [],
+        "id": "R4",
+        "ok": true,
+        "via": "reference.patch"
+      },
+      {
+        "failing": [],
+        "id": "R5",
+        "ok": true,
+        "via": "reference.patch"
+      },
+      {
+        "failing": [],
+        "id": "R6",
+        "ok": true,
+        "via": "reference.patch"
+      },
+      {
+        "failing": [],
+        "id": "R7",
+        "ok": true,
+        "via": "reference.patch"
+      }
+    ]
+  },
+  "c_wrong": [
+    {
+      "applies": true,
+      "apply_error": null,
+      "extra": [],
+      "failed": [
+        "R3",
+        "R4",
+        "R6"
+      ],
+      "ignored": [],
+      "missing": [],
+      "named": [
+        "R3",
+        "R4",
+        "R6"
+      ],
+      "ok": true,
+      "patch": "any_error_fixed_delay.patch"
+    },
+    {
+      "applies": true,
+      "apply_error": null,
+      "extra": [],
+      "failed": [
+        "R2"
+      ],
+      "ignored": [],
+      "missing": [],
+      "named": [
+        "R2"
+      ],
+      "ok": true,
+      "patch": "naive_no_key.patch"
+    },
+    {
+      "applies": true,
+      "apply_error": null,
+      "extra": [],
+      "failed": [
+        "R6"
+      ],
+      "ignored": [],
+      "missing": [],
+      "named": [
+        "R6"
+      ],
+      "ok": true,
+      "patch": "route_retry_drop_precheck.patch"
+    },
+    {
+      "applies": true,
+      "apply_error": null,
+      "extra": [],
+      "failed": [
+        "R5"
+      ],
+      "ignored": [],
+      "missing": [],
+      "named": [
+        "R5"
+      ],
+      "ok": true,
+      "patch": "swallow_after_last_attempt.patch"
+    }
+  ],
+  "d_combined": {
+    "flag": false,
+    "invalid": 0,
+    "killed": 14,
+    "score": 0.824,
+    "survivors": [
+      {
+        "mutant": "src/payhook/processing.py:21:19:constant:1",
+        "words": "a fixed number was changed from 4 to 5"
+      },
+      {
+        "mutant": "src/payhook/processing.py:59:25:constant:1",
+        "words": "a fixed number was changed from 1 to 0"
+      },
+      {
+        "mutant": "src/payhook/processing.py:72:21:constant:1",
+        "words": "a fixed number was changed from 2 to 3"
+      }
+    ],
+    "total": 17
+  },
+  "d_mutation": [
+    {
+      "id": "R1",
+      "invalid": 0,
+      "killed": 7,
+      "score": 0.412,
+      "survivors": [
+        {
+          "mutant": "src/payhook/bank.py:139:21:constant:1",
+          "words": "a fixed piece of text was replaced with empty text"
+        },
+        {
+          "mutant": "src/payhook/processing.py:21:19:constant:1",
+          "words": "a fixed number was changed from 4 to 5"
+        },
+        {
+          "mutant": "src/payhook/processing.py:59:25:constant:1",
+          "words": "a fixed number was changed from 1 to 0"
+        },
+        {
+          "mutant": "src/payhook/processing.py:59:28:arithmetic:1",
+          "words": "a calculation was changed, \"plus\" became \"minus\""
+        },
+        {
+          "mutant": "src/payhook/processing.py:59:47:constant:1",
+          "words": "a fixed number was changed from 1 to 0"
+        },
+        {
+          "mutant": "src/payhook/processing.py:70:16:raise_removed:1",
+          "words": "an error is no longer raised, so the code carries on"
+        },
+        {
+          "mutant": "src/payhook/processing.py:71:12:statement_deleted:1",
+          "words": "a step was skipped"
+        },
+        {
+          "mutant": "src/payhook/processing.py:72:12:arithmetic:1",
+          "words": "a running total was changed, \"times\" became \"divided by\""
+        },
+        {
+          "mutant": "src/payhook/processing.py:72:12:statement_deleted:1",
+          "words": "a value is no longer stored"
+        },
+        {
+          "mutant": "src/payhook/processing.py:72:21:constant:1",
+          "words": "a fixed number was changed from 2 to 3"
+        }
+      ],
+      "total": 17
+    },
+    {
+      "id": "R2",
+      "invalid": 0,
+      "killed": 12,
+      "score": 0.706,
+      "survivors": [
+        {
+          "mutant": "src/payhook/processing.py:21:19:constant:1",
+          "words": "a fixed number was changed from 4 to 5"
+        },
+        {
+          "mutant": "src/payhook/processing.py:59:25:constant:1",
+          "words": "a fixed number was changed from 1 to 0"
+        },
+        {
+          "mutant": "src/payhook/processing.py:72:12:arithmetic:1",
+          "words": "a running total was changed, \"times\" became \"divided by\""
+        },
+        {
+          "mutant": "src/payhook/processing.py:72:12:statement_deleted:1",
+          "words": "a value is no longer stored"
+        },
+        {
+          "mutant": "src/payhook/processing.py:72:21:constant:1",
+          "words": "a fixed number was changed from 2 to 3"
+        }
+      ],
+      "total": 17
+    },
+    {
+      "id": "R3",
+      "invalid": 0,
+      "killed": 13,
+      "score": 0.765,
+      "survivors": [
+        {
+          "mutant": "src/payhook/bank.py:139:21:constant:1",
+          "words": "a fixed piece of text was replaced with empty text"
+        },
+        {
+          "mutant": "src/payhook/processing.py:21:19:constant:1",
+          "words": "a fixed number was changed from 4 to 5"
+        },
+        {
+          "mutant": "src/payhook/processing.py:59:25:constant:1",
+          "words": "a fixed number was changed from 1 to 0"
+        },
+        {
+          "mutant": "src/payhook/processing.py:72:21:constant:1",
+          "words": "a fixed number was changed from 2 to 3"
+        }
+      ],
+      "total": 17
+    },
+    {
+      "id": "R4",
+      "invalid": 0,
+      "killed": 7,
+      "score": 0.412,
+      "survivors": [
+        {
+          "mutant": "src/payhook/bank.py:139:21:constant:1",
+          "words": "a fixed piece of text was replaced with empty text"
+        },
+        {
+          "mutant": "src/payhook/processing.py:21:19:constant:1",
+          "words": "a fixed number was changed from 4 to 5"
+        },
+        {
+          "mutant": "src/payhook/processing.py:59:25:constant:1",
+          "words": "a fixed number was changed from 1 to 0"
+        },
+        {
+          "mutant": "src/payhook/processing.py:59:28:arithmetic:1",
+          "words": "a calculation was changed, \"plus\" became \"minus\""
+        },
+        {
+          "mutant": "src/payhook/processing.py:59:47:constant:1",
+          "words": "a fixed number was changed from 1 to 0"
+        },
+        {
+          "mutant": "src/payhook/processing.py:70:16:raise_removed:1",
+          "words": "an error is no longer raised, so the code carries on"
+        },
+        {
+          "mutant": "src/payhook/processing.py:71:12:statement_deleted:1",
+          "words": "a step was skipped"
+        },
+        {
+          "mutant": "src/payhook/processing.py:72:12:arithmetic:1",
+          "words": "a running total was changed, \"times\" became \"divided by\""
+        },
+        {
+          "mutant": "src/payhook/processing.py:72:12:statement_deleted:1",
+          "words": "a value is no longer stored"
+        },
+        {
+          "mutant": "src/payhook/processing.py:72:21:constant:1",
+          "words": "a fixed number was changed from 2 to 3"
+        }
+      ],
+      "total": 17
+    },
+    {
+      "id": "R5",
+      "invalid": 0,
+      "killed": 10,
+      "score": 0.588,
+      "survivors": [
+        {
+          "mutant": "src/payhook/bank.py:139:21:constant:1",
+          "words": "a fixed piece of text was replaced with empty text"
+        },
+        {
+          "mutant": "src/payhook/processing.py:21:19:constant:1",
+          "words": "a fixed number was changed from 4 to 5"
+        },
+        {
+          "mutant": "src/payhook/processing.py:59:25:constant:1",
+          "words": "a fixed number was changed from 1 to 0"
+        },
+        {
+          "mutant": "src/payhook/processing.py:71:12:statement_deleted:1",
+          "words": "a step was skipped"
+        },
+        {
+          "mutant": "src/payhook/processing.py:72:12:arithmetic:1",
+          "words": "a running total was changed, \"times\" became \"divided by\""
+        },
+        {
+          "mutant": "src/payhook/processing.py:72:12:statement_deleted:1",
+          "words": "a value is no longer stored"
+        },
+        {
+          "mutant": "src/payhook/processing.py:72:21:constant:1",
+          "words": "a fixed number was changed from 2 to 3"
+        }
+      ],
+      "total": 17
+    }
+  ],
+  "e_determinism": [
+    {
+      "identical": true,
+      "slowest_seconds": 0.74,
+      "timed_out": false,
+      "tree": "base",
+      "under_limit": true
+    },
+    {
+      "identical": true,
+      "slowest_seconds": 0.67,
+      "timed_out": false,
+      "tree": "reference",
+      "under_limit": true
+    }
+  ],
+  "f_alternatives": [],
+  "format_errors": [],
+  "ok": true,
+  "root": "corpus",
+  "task_id": "retry-backoff"
+}

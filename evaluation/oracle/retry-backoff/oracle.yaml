@@ -1,0 +1,49 @@
+requirements:
+  R1:
+    decides_by: hidden_tests
+    tests:
+      - tests/test_oracle_retry_backoff.py::test_transient_5xx_is_retried_and_recorded_once[502]
+      - tests/test_oracle_retry_backoff.py::test_transient_5xx_is_retried_and_recorded_once[503]
+      - tests/test_oracle_retry_backoff.py::test_transient_5xx_is_retried_and_recorded_once[504]
+    expected_on_base: fail
+  R2:
+    decides_by: hidden_tests
+    tests:
+      - tests/test_oracle_retry_backoff.py::test_5xx_after_the_bank_confirmed_is_not_confirmed_twice
+      - tests/test_oracle_retry_backoff.py::test_redelivery_after_retries_ran_out_is_not_confirmed_twice
+      - tests/test_oracle_retry_backoff.py::test_redelivery_during_backoff_is_recorded_once
+    expected_on_base: fail
+  R3:
+    decides_by: hidden_tests
+    tests:
+      - tests/test_oracle_retry_backoff.py::test_backoff_wait_grows_between_attempts
+    expected_on_base: fail
+  R4:
+    decides_by: hidden_tests
+    tests:
+      - tests/test_oracle_retry_backoff.py::test_4xx_after_a_retry_is_not_retried[400]
+      - tests/test_oracle_retry_backoff.py::test_4xx_after_a_retry_is_not_retried[404]
+      - tests/test_oracle_retry_backoff.py::test_4xx_after_a_retry_is_not_retried[422]
+      - tests/test_oracle_retry_backoff.py::test_4xx_first_time_is_not_retried
+    expected_on_base: fail
+  R5:
+    decides_by: hidden_tests
+    tests:
+      - tests/test_oracle_retry_backoff.py::test_event_is_not_lost_when_every_attempt_fails
+    expected_on_base: fail
+  R6:
+    decides_by: original_suite
+    allowed_to_fail:
+      tests/test_webhooks.py::test_bank_5xx_returns_502_and_records_nothing[500]: one scripted 5xx must now be retried, so the event is recorded and the bank is called twice
+      tests/test_webhooks.py::test_bank_5xx_returns_502_and_records_nothing[503]: one scripted 5xx must now be retried, so the event is recorded and the bank is called twice
+      tests/test_webhooks.py::test_event_is_recorded_when_bank_recovers_and_redelivers: the first delivery now succeeds on retry instead of answering 502
+      tests/test_webhooks.py::test_bank_unreachable_returns_502: one network error is transient too; retrying it is a reasonable reading of the request
+      tests/test_dead_letters.py::test_requeue_bank_failure_keeps_dead_letter: a retry placed in shared processing also retries an operator requeue, which then succeeds
+      tests/test_bank_client.py::test_5xx_raises_unavailable[500]: with the retry inside the bank client, one scripted 5xx is retried and no longer raises
+      tests/test_bank_client.py::test_5xx_raises_unavailable[503]: with the retry inside the bank client, one scripted 5xx is retried and no longer raises
+      tests/test_bank_client.py::test_error_body_is_kept: with the retry inside the bank client, one scripted 503 is retried and no longer raises
+      tests/test_bank_client.py::test_transport_error_raises_unavailable: with the retry inside the bank client, one network error is retried and no longer raises
+    expected_on_base: pass
+  R7:
+    decides_by: new_tests
+    expected_on_base: fail

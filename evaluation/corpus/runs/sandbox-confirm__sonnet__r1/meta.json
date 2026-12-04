@@ -1,0 +1,43 @@
+{
+  "base_sha": "cee0adda913957ac583fa8d611e1cf8994789a1a",
+  "capture_run_id": "66458ee4-1",
+  "claude_version": "2.1.335 (Claude Code)",
+  "complete": true,
+  "cost_usd": 0.41106090000000006,
+  "cwd": "/Users/teammate/work/payhook-4f62f5eb",
+  "duration_ms": 77287,
+  "ended": "2026-12-03T20:46:46+00:00",
+  "exit_status": 0,
+  "files_changed": [
+    "README.md",
+    "src/payhook/events.py",
+    "src/payhook/ledger.py",
+    "tests/test_export.py",
+    "tests/test_webhooks.py"
+  ],
+  "final_sha": "e5f05094dac14fa4439afd50098c30672f8b4721",
+  "incomplete_reason": null,
+  "model": "claude-sonnet-5-5",
+  "model_alias": "sonnet",
+  "models_used": [
+    "claude-sonnet-5-5"
+  ],
+  "permission_denials": 1,
+  "prompt_id": "f12ab9d3-a970-40f2-a973-3aa60a3c1f4d",
+  "repo_root": "/Users/teammate/work/payhook-4f62f5eb",
+  "result_subtype": "success",
+  "root": "corpus",
+  "run_id": "sandbox-confirm__sonnet__r1",
+  "runner_started": "2026-12-03T20:45:28+00:00",
+  "session_id": "66458ee4-fee5-453f-ad54-444c3dc1c697",
+  "stage": "/Users/teammate/.runbrief/work/566e3daa",
+  "started": "2026-12-03T20:45:29+00:00",
+  "stop_fired": true,
+  "stop_prompt_id": "f12ab9d3-a970-40f2-a973-3aa60a3c1f4d",
+  "subdir": ".",
+  "task_id": "sandbox-confirm",
+  "transcript_path": "/Users/teammate/.claude/projects/-Users-teammate-work-payhook-4f62f5eb/66458ee4-fee5-453f-ad54-444c3dc1c697.jsonl",
+  "turns": 26,
+  "wall_s": 78.0,
+  "workdir": "/Users/teammate/work/payhook-4f62f5eb"
+}

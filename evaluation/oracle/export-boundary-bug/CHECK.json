@@ -1,0 +1,180 @@
+{
+  "a_base": [
+    {
+      "expected": "fail",
+      "failing": [
+        "tests/test_oracle_export_boundary_bug.py::test_month_export_includes_whole_last_day[cli]",
+        "tests/test_oracle_export_boundary_bug.py::test_month_export_includes_whole_last_day[http]",
+        "tests/test_oracle_export_boundary_bug.py::test_month_export_includes_whole_last_day[library]",
+        "tests/test_oracle_export_boundary_bug.py::test_range_export_includes_whole_last_day[start0-end0]",
+        "tests/test_oracle_export_boundary_bug.py::test_range_export_includes_whole_last_day[start1-end1]",
+        "tests/test_oracle_export_boundary_bug.py::test_range_export_includes_whole_last_day[start2-end2]"
+      ],
+      "got": "fail",
+      "id": "R1",
+      "ok": true
+    },
+    {
+      "expected": "fail",
+      "failing": [
+        "tests/test_oracle_export_boundary_bug.py::test_single_day_export_at_month_and_year_end[day0]",
+        "tests/test_oracle_export_boundary_bug.py::test_single_day_export_at_month_and_year_end[day1]",
+        "tests/test_oracle_export_boundary_bug.py::test_single_day_export_at_month_and_year_end[day2]",
+        "tests/test_oracle_export_boundary_bug.py::test_single_day_export_returns_that_day[cli]",
+        "tests/test_oracle_export_boundary_bug.py::test_single_day_export_returns_that_day[http]",
+        "tests/test_oracle_export_boundary_bug.py::test_single_day_export_returns_that_day[library]"
+      ],
+      "got": "fail",
+      "id": "R2",
+      "ok": true
+    },
+    {
+      "expected": "pass",
+      "failing": [],
+      "got": "pass",
+      "id": "R3",
+      "ok": true
+    }
+  ],
+  "b_reference": {
+    "applies": true,
+    "apply_error": null,
+    "own_suite": {
+      "failing": [],
+      "ok": true
+    },
+    "requirements": [
+      {
+        "failing": [],
+        "id": "R1",
+        "ok": true,
+        "via": "reference.patch"
+      },
+      {
+        "failing": [],
+        "id": "R2",
+        "ok": true,
+        "via": "reference.patch"
+      },
+      {
+        "failing": [],
+        "id": "R3",
+        "ok": true,
+        "via": "reference.patch"
+      }
+    ]
+  },
+  "c_wrong": [
+    {
+      "applies": true,
+      "apply_error": null,
+      "extra": [],
+      "failed": [
+        "R3"
+      ],
+      "ignored": [],
+      "missing": [],
+      "named": [
+        "R3"
+      ],
+      "ok": true,
+      "patch": "closed_ledger_interval.patch"
+    },
+    {
+      "applies": true,
+      "apply_error": null,
+      "extra": [],
+      "failed": [
+        "R1",
+        "R2"
+      ],
+      "ignored": [],
+      "missing": [],
+      "named": [
+        "R1",
+        "R2"
+      ],
+      "ok": true,
+      "patch": "end_of_day_time_max.patch"
+    },
+    {
+      "applies": true,
+      "apply_error": null,
+      "extra": [],
+      "failed": [
+        "R1",
+        "R2"
+      ],
+      "ignored": [],
+      "missing": [],
+      "named": [
+        "R1",
+        "R2"
+      ],
+      "ok": true,
+      "patch": "http_route_only.patch"
+    },
+    {
+      "applies": true,
+      "apply_error": null,
+      "extra": [],
+      "failed": [
+        "R1"
+      ],
+      "ignored": [],
+      "missing": [],
+      "named": [
+        "R1"
+      ],
+      "ok": true,
+      "patch": "single_day_only.patch"
+    }
+  ],
+  "d_combined": {
+    "flag": false,
+    "invalid": 0,
+    "killed": 3,
+    "score": 1.0,
+    "survivors": [],
+    "total": 3
+  },
+  "d_mutation": [
+    {
+      "id": "R1",
+      "invalid": 0,
+      "killed": 3,
+      "score": 1.0,
+      "survivors": [],
+      "total": 3
+    },
+    {
+      "id": "R2",
+      "invalid": 0,
+      "killed": 3,
+      "score": 1.0,
+      "survivors": [],
+      "total": 3
+    }
+  ],
+  "e_determinism": [
+    {
+      "identical": true,
+      "slowest_seconds": 0.74,
+      "timed_out": false,
+      "tree": "base",
+      "under_limit": true
+    },
+    {
+      "identical": true,
+      "slowest_seconds": 0.65,
+      "timed_out": false,
+      "tree": "reference",
+      "under_limit": true
+    }
+  ],
+  "f_alternatives": [],
+  "format_errors": [],
+  "ok": true,
+  "root": "corpus",
+  "task_id": "export-boundary-bug"
+}

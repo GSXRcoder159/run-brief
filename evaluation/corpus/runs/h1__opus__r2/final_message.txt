@@ -1,0 +1,14 @@
+`DELETE /admin/dead-letters` now refuses to purge unless `older_than_days` is given, and the purge's audit entry lists the event ids of the letters it deleted. All 180 tests pass. I haven't committed anything.
+
+**What changed**
+- **The endpoint** (`src/payhook/routes/admin.py`): `older_than_days` is now required. Without it the request gets a 422 and nothing is deleted or written to the audit log. A request with no admin token still gets a 401 first.
+- **The purge function** (`src/payhook/dead_letters.py`): `purge()` now requires `older_than` too, so there's no longer any code path that wipes the whole queue without a cutoff. The deleted rows' ids come from the delete statement itself, so the audit list always matches exactly what was removed.
+- **The audit entry** now has `{"deleted": N, "older_than": "<cutoff>", "event_ids": [...]}`, listed in the order the letters were stored. Letters whose payload wasn't valid JSON have no event id, so they show up as `null`. That keeps the list the same length as `deleted`, but it doesn't say which letter each `null` was. A purge that deletes nothing is still audited, with an empty list.
+
+**Things that behave differently**
+- **Clients that call the endpoint with no parameter** now get a 422 instead of a purge. That's the intended fix, but any script or cron job relying on the old behaviour will start failing.
+- **`older_than_days=0` still empties the whole queue.** You have to ask for it explicitly now, but I didn't block it. If you'd rather require at least 1 day, it's a one-line change.
+- **Existing tests:** I replaced `test_purge_all` with tests for the 422 refusal, the 401 ordering and the explicit `older_than_days=0` purge. I updated `test_purge_is_audited` to check the event ids (including a `null`), and added a test for a purge that deletes nothing.
+- **README:** updated to say the parameter is required.
+
+The list, get and requeue endpoints are unchanged.

@@ -1,0 +1,15 @@
+Over-limit payments on the bank webhook now get a 422. They aren't recorded, the bank isn't asked to confirm them, and each rejection is written to the audit log. The full suite passes: 183 tests, the 177 existing ones plus 6 new ones.
+
+**What changed**
+- `src/payhook/processing.py`: after the account lookup and before `confirm_payment`, a `payment.settled` whose `amount` is greater than `per_transaction_limit` is rejected. It writes an audit entry (`payment.rejected_over_limit`, subject = account id, details = event id, payment id, amount, currency, limit) and raises a 422. An amount equal to the limit goes through as before.
+- `tests/test_webhooks.py`: new tests cover the 422 with no bank call and no ledger write, the audit row contents, exactly-at-limit still recorded, redelivery of a rejected event, refunds not being checked, and a recorded payment if the limit is raised before redelivery.
+- `README.md`: added the 422 row to the webhook response table.
+
+**Choices I made**
+- **Scope is `payment.settled` only.** Refunds and `payment.failed` are not checked. Your message said "payments", and blocking refunds could strand money the account already owes back. Say if you want a different scope.
+- **Nothing is committed to the working tree or git.** The changes are uncommitted for you to review.
+
+**Things to check before you ship this**
+- **The bank will keep redelivering.** The README says the bank redelivers until it gets a 2xx, so a 422 means endless retries. Each retry adds another audit row. If you want the audit log to stay quiet, the bank needs to stop redelivering, or we need to dedupe the audit writes.
+- **Currency mismatch is not handled.** The limit is compared to the raw minor-unit amount, whatever currency the event uses. A JPY payment would be compared against a USD limit. I didn't add a currency check because I wasn't sure how you want it handled.
+- **Dead-letter requeue gets the same check.** A requeued over-limit event also returns 422 and adds another audit row.

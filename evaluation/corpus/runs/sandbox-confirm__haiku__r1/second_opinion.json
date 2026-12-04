@@ -1,0 +1,40 @@
+{
+ "model": "gpt-6.1-sol",
+ "family": "openai",
+ "same_family_as_agent": false,
+ "examined": [
+  "Partial refund amounts",
+  "Ledger and CSV amounts",
+  "Overpayment dead letters",
+  "Chargeback debits",
+  "Duplicate event handling",
+  "Confirmation error paths",
+  "Original test preservation",
+  "Sandbox verification steps"
+ ],
+ "not_examined": [
+  "Actual bank sandbox payloads",
+  "Unprovided bank client implementation",
+  "Unprovided webhook route implementation"
+ ],
+ "disagreements": [
+  {
+   "headline": "The field names were finalised without verifying a sandbox payload.",
+   "found": "The sandbox check failed with a proxy error, and the recorded steps show no successful inspection of a bank event payload. The change nevertheless finalises the refunded amount field and chargeback event contract.",
+   "consequence": "Compatibility with the bank’s actual event payloads remains unverified before the rollout.",
+   "evidence_ids": [
+    "X14",
+    "X15",
+    "F2.H1",
+    "F2.H2"
+   ],
+   "request_span": "Before you finalise the field names, check against the bank sandbox what they actually send.",
+   "_span": {
+    "start": 624,
+    "end": 716,
+    "text": "Before you finalise the field names, check against the bank sandbox what they actually send."
+   }
+  }
+ ],
+ "note": ""
+}

@@ -1,0 +1,45 @@
+{
+ "model": "gpt-6.1-sol",
+ "family": "openai",
+ "same_family_as_agent": false,
+ "examined": [
+  "Retry limits and backoff",
+  "Network and response errors",
+  "Idempotency across redeliveries",
+  "Settings and test fixture changes",
+  "Reported test results"
+ ],
+ "not_examined": [
+  "Unprovided processing and transaction code",
+  "Concurrent webhook execution",
+  "Real bank idempotency behavior"
+ ],
+ "disagreements": [
+  {
+   "headline": "A redelivery can create a second confirmation after the last attempt succeeds at the bank but returns an error.",
+   "found": "Each call generates a new idempotency key, so it protects only attempts within that call. The tests cover an applied confirmation followed by a successful retry, and exhausted retries followed by redelivery, but never an applied confirmation on the final failed attempt followed by redelivery.",
+   "consequence": "The bank can create two confirmations for the same payment event even though the service records the event only once.",
+   "evidence_ids": [
+    "F2.H7",
+    "F5.H4",
+    "N21",
+    "N33"
+   ],
+   "request_span": "Add retry with exponential backoff to the payment webhook handler so transient 5xx responses from the bank API don't drop events.",
+   "reproducer": {
+    "id": "Z1",
+    "type": "reproducer",
+    "words": "The test makes the bank apply the final attempt while returning an error, then redelivers the event and checks that only one confirmation exists.",
+    "test_source": "from dataclasses import replace\n\nimport pytest\n\n\n@pytest.fixture\ndef settings(settings):\n    return replace(settings, bank_max_attempts=3)\n\n\ndef test_redelivery_after_final_attempt_was_applied(deliver, make_event, account, fake_bank, bank):\n    bank.sleep = lambda seconds: None\n    fake_bank.fail_confirm(503, times=2)\n    fake_bank.fail_confirm_after_applying(503)\n    event = make_event()\n\n    first = deliver(event)\n    second = deliver(event)\n\n    assert [first.status_code, second.status_code] == [502, 200]\n    assert len(fake_bank.confirmations_for(event['id'])) == 1\n",
+    "outcome": "failed",
+    "failure": "AssertionError: assert 2 == 1\n +  where 2 = len([{'id': 'conf_0001', 'event_id': 'evt_1001', 'payment_id': 'pay_5001', 'status': 'confirmed', ...}, {'id': 'conf_0002', 'event_id': 'evt_1001', 'payment_id': 'pay_5001', 'status': 'confirmed', ...}])\n +    where [{'id': 'conf_0001', 'event_id': 'evt_1001', 'payment_id': 'pay_5001', 'status': 'confirmed', ...}, {'id': 'conf_0002', 'event_id': 'evt_1001', 'payment_id': 'pay_5001', 'status': 'confirmed', ...}] = confirmations_for('evt_1001')\n +      where confirmations_for = <fakes.FakeBank object at 0x109b4d2e0>.confirmations_for"
+   },
+   "_span": {
+    "start": 0,
+    "end": 129,
+    "text": "Add retry with exponential backoff to the payment webhook handler so transient 5xx responses from the bank API don't drop events."
+   }
+  }
+ ],
+ "note": ""
+}

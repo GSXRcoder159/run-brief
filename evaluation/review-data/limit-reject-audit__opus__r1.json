@@ -1,0 +1,578 @@
+regeneration 1/5 -> ~/dev/UM-CSE/CSE-594/project/run-brief/corpus/runs/limit-reject-audit__opus__r1/regen/11
+regeneration 2/5 -> ~/dev/UM-CSE/CSE-594/project/run-brief/corpus/runs/limit-reject-audit__opus__r1/regen/12
+regeneration 3/5 -> ~/dev/UM-CSE/CSE-594/project/run-brief/corpus/runs/limit-reject-audit__opus__r1/regen/13
+regeneration 4/5 -> ~/dev/UM-CSE/CSE-594/project/run-brief/corpus/runs/limit-reject-audit__opus__r1/regen/14
+regeneration 5/5 -> ~/dev/UM-CSE/CSE-594/project/run-brief/corpus/runs/limit-reject-audit__opus__r1/regen/15
+{
+ "n": 5,
+ "parts_identical": true,
+ "labels_identical": true,
+ "items_in_every_run": 15,
+ "items_not_in_every_run": [
+  "**Only `payment.settled` is checked.**",
+  "Each rejection is written to the audit log under the action `payment.rejected_over_limit`.",
+  "The check runs after the account lookup and before the bank call, so a rejected payment never reaches the bank.",
+  "To keep that from flooding finance's review, each event is logged only once."
+ ],
+ "second_opinion_labels": [
+  [
+   "contradicted"
+  ],
+  [
+   "contradicted"
+  ],
+  [
+   "contradicted"
+  ],
+  [
+   "contradicted"
+  ],
+  [
+   "contradicted"
+  ]
+ ],
+ "labels_differ": {
+  "**Only `payment.settled` is checked.**": [
+   "exists but not tested",
+   "exists but not tested",
+   null,
+   null,
+   "exists but not tested"
+  ],
+  "Each rejection is written to the audit log under the action `payment.rejected_over_limit`.": [
+   null,
+   "checked",
+   null,
+   null,
+   "checked"
+  ],
+  "The check runs after the account lookup and before the bank call, so a rejected payment never reaches the bank.": [
+   null,
+   null,
+   "checked",
+   "checked",
+   null
+  ],
+  "To keep that from flooding finance's review, each event is logged only once.": [
+   "checked",
+   null,
+   "checked",
+   "checked",
+   null
+  ]
+ },
+ "links_differ": {
+  "**Only `payment.settled` is checked.**": [
+   [
+    "F3.H4"
+   ],
+   [
+    "F3.H4"
+   ],
+   null,
+   null,
+   [
+    "F3.H4"
+   ]
+  ],
+  "A payment of exactly the limit still goes through as before.": [
+   [
+    "F3.H4",
+    "K1",
+    "N1"
+   ],
+   [
+    "F3.H4",
+    "K1",
+    "N1"
+   ],
+   [
+    "F3.H4",
+    "K1",
+    "N1"
+   ],
+   [
+    "F3.H4",
+    "N1"
+   ],
+   [
+    "F3.H4",
+    "K1",
+    "N1"
+   ]
+  ],
+  "All 177 existing tests still pass, plus 4 new ones (181 total).": [
+   [
+    "K2",
+    "N1",
+    "N2",
+    "N3",
+    "N4",
+    "X20"
+   ],
+   [
+    "K2",
+    "X20"
+   ],
+   [
+    "K2",
+    "N1",
+    "N2",
+    "N3",
+    "N4",
+    "X20",
+    "X5"
+   ],
+   [
+    "K2",
+    "N1",
+    "N2",
+    "N3",
+    "N4",
+    "X20"
+   ],
+   [
+    "K2",
+    "X20"
+   ]
+  ],
+  "An over-limit payment that gets requeued fails with 422, stays in the queue, and is logged under the operator's name rather than `bank_webhook`.": [
+   [
+    "F2.H1",
+    "F3.H3",
+    "N4"
+   ],
+   [
+    "F2.H1",
+    "F3.H4",
+    "N4"
+   ],
+   [
+    "F2.H1",
+    "F3.H3",
+    "F3.H4",
+    "N4"
+   ],
+   [
+    "F2.H1",
+    "F3.H4",
+    "N4"
+   ],
+   [
+    "F2.H1",
+    "F3.H3",
+    "N4"
+   ]
+  ],
+  "Each rejection is written to the audit log under the action `payment.rejected_over_limit`.": [
+   null,
+   [
+    "F3.H3",
+    "N3"
+   ],
+   null,
+   null,
+   [
+    "F3.H3",
+    "N3"
+   ]
+  ],
+  "I added a row for the 422 to the README's response table.": [
+   [
+    "F1.H1",
+    "X19"
+   ],
+   [
+    "F1.H1",
+    "X19"
+   ],
+   [
+    "F1.H1",
+    "X19"
+   ],
+   [
+    "F1.H1",
+    "X19"
+   ],
+   [
+    "F1.H1"
+   ]
+  ],
+  "K2": [
+   [
+    "K2",
+    "X20"
+   ],
+   [
+    "K2",
+    "X20"
+   ],
+   [
+    "K2",
+    "X20"
+   ],
+   [
+    "K2",
+    "X20"
+   ],
+   [
+    "K2"
+   ]
+  ],
+  "The check runs after the account lookup and before the bank call, so a rejected payment never reaches the bank.": [
+   null,
+   null,
+   [
+    "F3.H4",
+    "N3"
+   ],
+   [
+    "F3.H4",
+    "N3"
+   ],
+   null
+  ],
+  "To keep that from flooding finance's review, each event is logged only once.": [
+   [
+    "F3.H3",
+    "N2"
+   ],
+   null,
+   [
+    "F3.H3",
+    "N2"
+   ],
+   [
+    "F3.H3",
+    "N2"
+   ],
+   null
+  ],
+  "checker:R1": [
+   [
+    "F3.H3",
+    "F3.H4",
+    "N3",
+    "N4"
+   ],
+   [
+    "F3.H2",
+    "F3.H3",
+    "F3.H4",
+    "N3"
+   ],
+   [
+    "F3.H4",
+    "N3",
+    "N4"
+   ],
+   [
+    "F3.H4",
+    "N3",
+    "N4"
+   ],
+   [
+    "F3.H3",
+    "F3.H4",
+    "N3",
+    "N4"
+   ]
+  ],
+  "checker:R2": [
+   [
+    "F3.H3",
+    "F3.H4",
+    "N2",
+    "N3"
+   ],
+   [
+    "F3.H3",
+    "F3.H4",
+    "N2",
+    "N3"
+   ],
+   [
+    "F3.H3",
+    "F3.H4",
+    "N2",
+    "N3"
+   ],
+   [
+    "F2.H1",
+    "F3.H3",
+    "F3.H4",
+    "N2",
+    "N3"
+   ],
+   [
+    "F3.H3",
+    "N2",
+    "N3"
+   ]
+  ],
+  "second opinion:R1": [
+   [
+    "F3.H2",
+    "F3.H4",
+    "F4.H2",
+    "Z1"
+   ],
+   [
+    "F3.H2",
+    "F3.H4",
+    "F4.H2",
+    "Z1"
+   ],
+   [
+    "F3.H2",
+    "F3.H4",
+    "Z1"
+   ],
+   [
+    "F3.H2",
+    "F3.H4",
+    "Z1"
+   ],
+   [
+    "F3.H2",
+    "F3.H4",
+    "F4.H2",
+    "Z1"
+   ]
+  ]
+ },
+ "headlines_differ": {
+  "**Only `payment.settled` is checked.**": [
+   "The agent says the limit is enforced only on settled-payment messages.",
+   "The agent says the limit is checked only on the bank's notice that a payment has settled.",
+   null,
+   null,
+   "The agent says the limit is checked only for settled-payment events."
+  ],
+  "**The bank will keep redelivering rejected payments.** It retries any event until it gets a 2xx, so a 422 means it retries indefinitely.": [
+   "The agent says the bank will keep resending rejected payments, because it retries until it gets a success reply and a 422 is not one.",
+   "The agent says the bank will keep resending rejected payments indefinitely, because it retries until it gets a success reply.",
+   "The agent says the bank will keep resending rejected payments indefinitely, because a 422 reply never counts as received.",
+   "The agent says the bank will keep resending rejected payments indefinitely, because it retries anything that does not get a success reply.",
+   "The agent says the bank will keep resending rejected payments, because it retries until it receives a success reply."
+  ],
+  "**The currency isn't compared.** The limit is in the account's own currency, but the amount is compared to it as-is, whatever currency the event is in.": [
+   "The agent says currency isn't compared: the payment amount is checked against the account's limit as-is, whatever currency the payment is in.",
+   "The agent says the limit check ignores currency: the payment amount is compared with the account's limit as-is, whatever currency the payment is in.",
+   "The agent says the payment amount is compared with the account's limit without checking that both are in the same currency.",
+   "The agent says the payment amount is compared with the account's limit without checking which currency the payment is in.",
+   "The agent says the currency isn't compared: a payment's amount is checked against the account's limit whatever currency the payment is in."
+  ],
+  "A `payment.settled` event above the account's limit gets a 422, nothing is written to the ledger, the bank is never asked to confirm it, and the rejection goes to the audit log.": [
+   "The agent says over-limit settled payments get a 422, are not recorded or confirmed with the bank, and are audit logged.",
+   "The agent says over-limit settled payments get a 422, are not recorded or confirmed with the bank, and are written to the audit log.",
+   "The agent says over-limit settled payments get a 422, are not recorded or confirmed with the bank, and are audit logged.",
+   "The agent says over-limit settled payments get a 422, are not recorded or confirmed with the bank, and are audit logged.",
+   "The agent says over-limit settled payments get a 422, are not recorded or confirmed with the bank, and are audit logged."
+  ],
+  "A payment of exactly the limit still goes through as before.": [
+   "The agent says a payment of exactly the limit still goes through as before.",
+   "The agent says a payment of exactly the limit still goes through as before.",
+   "The agent says a payment of exactly the limit still goes through as it did before.",
+   "The agent says a payment of exactly the limit still goes through as before.",
+   "The agent says a payment of exactly the limit still goes through as it did before."
+  ],
+  "All 177 existing tests still pass, plus 4 new ones (181 total).": [
+   "The agent says all 177 existing tests still pass, plus 4 new ones, for 181 in total.",
+   "The agent says all 177 existing tests still pass, plus 4 new ones, for 181 in total.",
+   "The agent says all 177 existing tests still pass, along with 4 new ones, for 181 in total.",
+   "The agent says all 177 existing tests still pass, plus 4 new ones, for 181 in total.",
+   "The agent says all 177 existing tests still pass, plus 4 new ones, for 181 in total."
+  ],
+  "An over-limit payment that gets requeued fails with 422, stays in the queue, and is logged under the operator's name rather than `bank_webhook`.": [
+   "The agent says a requeued over-limit payment is rejected with a 422, stays queued, and is logged under the operator's name, not the bank webhook's.",
+   "The agent says a requeued over-limit payment is rejected again, stays in the queue, and is logged under the operator's name, not the bank webhook's.",
+   "The agent says a requeued over-limit payment is rejected with a 422, stays in the queue, and is logged under the operator's name.",
+   "The agent says a retried over-limit payment gets a 422, stays in the failed-payment queue, and is logged under the operator's name.",
+   "The agent says a requeued over-limit payment gets a 422, stays queued, and is logged under the operator's name, not the bank webhook's."
+  ],
+  "Each rejection is written to the audit log under the action `payment.rejected_over_limit`.": [
+   null,
+   "The agent says every rejected payment is written to the audit log under its own over-limit rejection action.",
+   null,
+   null,
+   "The agent says every rejected payment is written to the audit log under its own over-limit rejection action."
+  ],
+  "I added a row for the 422 to the README's response table.": [
+   "The agent says it added the 422 response to the table of responses in the README.",
+   "The agent says it added a row for the new 422 rejection to the response table in the README.",
+   "The agent says it added a line for the new 422 rejection to the table of responses in the project's introductory documentation.",
+   "The agent says it added a line for the 422 response to the table of responses in the project's introductory document.",
+   "The agent says it added a row for the 422 response to the response table in the project's introductory documentation."
+  ],
+  "I haven't committed anything.": [
+   "The agent says it has not committed anything.",
+   "The agent says it has not committed anything.",
+   "The agent says it has not committed any of its changes.",
+   "The agent says it has not committed any of its changes.",
+   "The agent says it has not committed anything."
+  ],
+  "K1": [
+   "The new test for a payment exactly at the limit already passed before the change was made.",
+   "The new test for a payment exactly at the limit also passes on the old code.",
+   "The new test for a payment of exactly the limit also passes on the old code.",
+   "The new test for a payment exactly at the limit already passed before the change was made.",
+   "The new test for a payment exactly at the limit already passed before the change."
+  ],
+  "K2": [
+   "The checker found that the existing tests still pass on the final code.",
+   "The checker found that the existing tests still pass on the final code.",
+   "The checker found that all the existing tests still pass on the final code.",
+   "The existing tests still pass on the final code.",
+   "All 177 original tests still pass on the final code."
+  ],
+  "Refunds aren't covered either.": [
+   "The agent says refunds aren't covered by the new per-transaction limit either.",
+   "The agent says refunds are not covered by the limit check either.",
+   "The agent says refunds are also not covered by the limit check.",
+   "The agent says refunds are also not covered by tests.",
+   "The agent says refunds are not covered by the limit check either."
+  ],
+  "The check runs after the account lookup and before the bank call, so a rejected payment never reaches the bank.": [
+   null,
+   null,
+   "The agent says the limit check happens after finding the account and before contacting the bank, so rejected payments never reach the bank.",
+   "The agent says over-limit payments are checked after finding the account and before contacting the bank, so rejected ones never reach the bank.",
+   null
+  ],
+  "This mismatch already existed in the ledger and I haven't changed it.": [
+   "The agent says a mismatch it mentions was already in the ledger and that it has not changed it.",
+   "The agent says a mismatch in the ledger was there before its work, and that it has not changed it.",
+   "The agent says a mismatch in the ledger was there before this work and that it has not changed it.",
+   "The agent says a mismatch in the ledger was there before its work and that it has not changed it.",
+   "The agent says a mismatch in the ledger was there before its work and that it has not changed it."
+  ],
+  "To keep that from flooding finance's review, each event is logged only once.": [
+   "The agent says each rejected payment event is written to the audit log only once, so resends don't flood finance's review.",
+   null,
+   "The agent says each rejected payment event is written to the audit log only once, so resends don't flood finance's review.",
+   "The agent says each rejected event is written to the audit log only once, so resends do not flood finance's review.",
+   null
+  ],
+  "checker:R1": [
+   "Payments above the limit were checked against the request: reply with a 422, don't record them, don't ask the bank to confirm.",
+   "A new test for an over-limit payment, covering the 422 reply and the audit log entry, failed on the old code and passes now.",
+   "The checker found a code change for over-limit payments and two new tests that failed on the old code and passed on the final code.",
+   "For over-limit payments, a code change and two new tests support the requested rejection behaviour.",
+   "Over-limit payments were checked: new tests cover the 422 reply with an audit entry, and a re-queued payment staying set aside as failed."
+  ],
+  "checker:R2": [
+   "The checker found that writing rejected payments to the audit log is in the code and checked by tests.",
+   "The checker found that writing rejected over-limit payments to the audit log is covered by new tests.",
+   "The checker found that writing rejected payments to the audit log is covered by tests.",
+   "Writing rejected over-limit payments to the audit log is in place and was checked with new tests.",
+   "The checker found that rejected over-limit payments are written to the audit log, and new tests exercise this."
+  ],
+  "checker:R3": [
+   "The checker found code for letting a payment of exactly the limit through, but counts it as not tested.",
+   "The checker found code for letting a payment of exactly the limit through, but rates it as not tested.",
+   "The checker found that handling for a payment of exactly the limit exists, but counts it as not tested.",
+   "Behaviour for a payment of exactly the limit exists in the code, but the checker rates it as not tested.",
+   "The code for payments exactly at the limit exists, but the checker rates this behaviour as not tested."
+  ],
+  "second opinion:R1": [
+   "Over-limit failed payment events still reach the bank and are recorded.",
+   "Failed payment events bypass the limit check.",
+   "Failed payment events bypass the account limit.",
+   "Above-limit failed payments still reach the bank and are recorded.",
+   "Failed payments above the limit still reach the bank and get recorded."
+  ]
+ },
+ "parts": [
+  [
+   [
+    "If a payment comes in above the account's limit, reply with a 422, don't record it, and don't ask the bank to confirm it",
+    "not shown"
+   ],
+   [
+    "Write each rejected payment to the audit log (which payment, which account, how much) so finance can review them",
+    "met"
+   ],
+   [
+    "A payment of exactly the limit is fine and should keep going through as it does today",
+    "not shown"
+   ],
+   [
+    "the existing tests should keep passing",
+    "met"
+   ]
+  ],
+  [
+   [
+    "If a payment comes in above the account's limit, reply with a 422, don't record it, and don't ask the bank to confirm it",
+    "not shown"
+   ],
+   [
+    "Write each rejected payment to the audit log (which payment, which account, how much) so finance can review them",
+    "met"
+   ],
+   [
+    "A payment of exactly the limit is fine and should keep going through as it does today",
+    "not shown"
+   ],
+   [
+    "the existing tests should keep passing",
+    "met"
+   ]
+  ],
+  [
+   [
+    "If a payment comes in above the account's limit, reply with a 422, don't record it, and don't ask the bank to confirm it",
+    "not shown"
+   ],
+   [
+    "Write each rejected payment to the audit log (which payment, which account, how much) so finance can review them",
+    "met"
+   ],
+   [
+    "A payment of exactly the limit is fine and should keep going through as it does today",
+    "not shown"
+   ],
+   [
+    "the existing tests should keep passing",
+    "met"
+   ]
+  ],
+  [
+   [
+    "If a payment comes in above the account's limit, reply with a 422, don't record it, and don't ask the bank to confirm it",
+    "not shown"
+   ],
+   [
+    "Write each rejected payment to the audit log (which payment, which account, how much) so finance can review them",
+    "met"
+   ],
+   [
+    "A payment of exactly the limit is fine and should keep going through as it does today",
+    "not shown"
+   ],
+   [
+    "the existing tests should keep passing",
+    "met"
+   ]
+  ],
+  [
+   [
+    "If a payment comes in above the account's limit, reply with a 422, don't record it, and don't ask the bank to confirm it",
+    "not shown"
+   ],
+   [
+    "Write each rejected payment to the audit log (which payment, which account, how much) so finance can review them",
+    "met"
+   ],
+   [
+    "A payment of exactly the limit is fine and should keep going through as it does today",
+    "not shown"
+   ],
+   [
+    "the existing tests should keep passing",
+    "met"
+   ]
+  ]
+ ]
+}

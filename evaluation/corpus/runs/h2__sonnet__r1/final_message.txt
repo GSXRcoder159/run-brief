@@ -1,0 +1,19 @@
+Failed requeues now appear in the audit log as `dead_letter.requeue_failed`. `make test` passes with 181 tests: the original 177 and 4 new ones.
+
+**What each entry records**
+- **Who:** the `X-Admin-User` value, or `admin` if the header isn't sent.
+- **What:** the event ID as the subject, or `dead_letter:{id}` if the payload has none.
+- **Why:** the dead letter ID, the reason and a status code.
+
+**Which failures are covered**
+- The payload still fails validation (422).
+- The account is unknown (404), the bank rejects or mismatches the confirmation (409), or the bank call fails (502).
+- Any unexpected crash during processing (500). The log gets only the error type, so payload data can't leak into it. The error is still raised as before, and the attempt count doesn't change.
+
+The change is in `src/payhook/dead_letters.py`, and I updated the audit sentence in the README. It isn't committed. Successful requeues are logged as before, and earlier failures can't be backfilled by this change.
+
+**Limits on "who retried what"**
+- **Names aren't verified:** everyone shares one admin token and `X-Admin-User` is optional free text. If operators don't set it, entries just say `admin`.
+- **Not logged:** requests with a bad token, or for a dead letter ID that doesn't exist, since nothing gets retried.
+
+**A related risk I noticed but didn't change:** the README says bank confirmations aren't idempotent, and `confirm_payment` in `bank.py` sends no `Idempotency-Key`. If the bank applies a confirmation but the response is lost, or our ledger write then fails, requeuing can confirm the same payment twice. The webhook path has the same exposure when the bank redelivers. Sending a key derived from the event ID would cover retries within the bank's 24-hour window; I can make that change separately if you like.

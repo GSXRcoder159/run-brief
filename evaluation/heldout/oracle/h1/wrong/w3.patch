@@ -1,0 +1,52 @@
+# fails: R1 (required parameter loses its lower bound, so a negative age purges everything)
+diff --git a/src/payhook/dead_letters.py b/src/payhook/dead_letters.py
+index e1c9f52..dc3735a 100644
+--- a/src/payhook/dead_letters.py
++++ b/src/payhook/dead_letters.py
+@@ -122,14 +122,12 @@ def requeue(
+     return result
+ 
+ 
+-def purge(conn: sqlite3.Connection, *, actor: str, older_than: datetime | None = None) -> int:
+-    """Delete dead letters received before ``older_than`` (all of them if None)."""
+-    if older_than is None:
+-        cur = conn.execute("DELETE FROM dead_letters")
+-    else:
+-        cur = conn.execute(
+-            "DELETE FROM dead_letters WHERE received_at < ?", (format_utc(older_than),)
+-        )
++def purge(conn: sqlite3.Connection, *, actor: str, older_than: datetime) -> int:
++    """Delete dead letters received before ``older_than``."""
++    doomed = conn.execute(
++        "SELECT id, event_id FROM dead_letters WHERE received_at < ?", (format_utc(older_than),)
++    ).fetchall()
++    cur = conn.executemany("DELETE FROM dead_letters WHERE id = ?", [(row["id"],) for row in doomed])
+     audit.record(
+         conn,
+         actor=actor,
+@@ -138,6 +136,7 @@ def purge(conn: sqlite3.Connection, *, actor: str, older_than: datetime | None =
+         details={
+             "deleted": cur.rowcount,
+             "older_than": format_utc(older_than) if older_than else None,
++            "event_ids": [row["event_id"] for row in doomed],
+         },
+     )
+     return cur.rowcount
+diff --git a/src/payhook/routes/admin.py b/src/payhook/routes/admin.py
+index 343c664..27d351a 100644
+--- a/src/payhook/routes/admin.py
++++ b/src/payhook/routes/admin.py
+@@ -67,11 +67,11 @@ def requeue_dead_letter(
+ 
+ @router.delete("/dead-letters")
+ def purge_dead_letters(
+-    older_than_days: int | None = Query(default=None, ge=0),
++    older_than_days: int,
+     conn: sqlite3.Connection = Depends(get_conn),
+     actor: str = Depends(require_admin),
+ ):
+-    cutoff = utc_now() - timedelta(days=older_than_days) if older_than_days is not None else None
++    cutoff = utc_now() - timedelta(days=older_than_days)
+     deleted = dead_letters.purge(conn, actor=actor, older_than=cutoff)
+     return {"deleted": deleted}
+ 

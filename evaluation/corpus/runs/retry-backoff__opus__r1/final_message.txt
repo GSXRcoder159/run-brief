@@ -1,0 +1,19 @@
+The webhook handler now retries bank 5xx responses and network errors with exponential backoff. The suite is at 211 passing tests (177 before), but I had to change 4 existing tests to get there; details below. Nothing is committed yet.
+
+**How it works**
+- **What gets retried:** 5xx responses and network errors from the confirmation call. It makes up to 3 attempts. The first wait is 0.25s, it doubles each time with jitter, and no single wait goes over 2s. All three values can be set with `PAYHOOK_BANK_CONFIRM_*` settings, and setting max attempts to `1` turns retries off. Bad values stop the app at startup.
+- **What doesn't:** 4xx responses (including 429) and malformed 2xx bodies are not retried.
+- **Retry-After:** the handler waits at least as long as the bank asks, up to the 2s cap. If the bank asks for longer, it returns 502 right away and lets the bank's own redelivery handle it, rather than holding the webhook open.
+- **No double confirmations:** your README says the bank's confirmations aren't idempotent, so retrying the POST blindly could confirm a payment twice when a response gets lost. Every attempt now sends `Idempotency-Key: payhook-confirm-<event id>`. The key stays the same on the bank's redeliveries too, so those are protected as well. The tests cover the case where the bank confirmed but our read timed out: there's still exactly one confirmation.
+- **Dead-letter requeue** still makes a single attempt. An operator is waiting on it, so it reports failure straight away.
+
+The retry logic is in the new `src/payhook/retry.py` and in `_confirm_with_retry` in `src/payhook/processing.py`. `bank.py` now reads `Retry-After` and sends the idempotency key. The README is updated.
+
+**Existing tests I changed**
+Four tests in `tests/test_webhooks.py` made the bank fail once and expected a 502. With retries, a single failure now succeeds on the second attempt, which is the point of the change. I changed those tests so the bank fails on every attempt; their assertions (502 returned, nothing recorded) are the same as before, and the call-count checks now expect 3 calls instead of 1. I didn't loosen any checks. Separately, `conftest.py` now passes a fake sleep to the app so the tests don't actually wait.
+
+**Before deploying**
+1. **Check how the bank handles a repeated key after a 5xx.** The README says a repeated key "returns the original result" but doesn't say whether a 5xx counts as a result. If the bank stores 503s against the key, retries won't help, and that event's redeliveries would keep getting the stored error for up to 24h. A quick test against the sandbox would settle it. If it does store them, the fix is to put a per-delivery value into the key.
+2. **The webhook stays open longer.** In the worst case it's 3 × the 10s bank timeout plus about 0.75s of backoff. If the bank's webhook timeout is shorter than that, lower `PAYHOOK_BANK_TIMEOUT_SECONDS` or the max attempts. The handler is synchronous, so slow retries also tie up worker threads.
+
+I couldn't run a linter because the sandbox blocked `uvx ruff`; I checked the imports by hand instead.

@@ -1,0 +1,47 @@
+{
+ "model": "claude-opus-5-5",
+ "family": "anthropic",
+ "same_family_as_agent": true,
+ "examined": [
+  "requeue failure paths",
+  "new audit helper",
+  "new tests and fixtures",
+  "readme change",
+  "repeat and concurrent requeue",
+  "missing dead letter case"
+ ],
+ "not_examined": [
+  "admin route code",
+  "database connection and commit setup",
+  "processing and bank client code",
+  "audit module internals"
+ ],
+ "disagreements": [
+  {
+   "headline": "When a requeue hits an unexpected error through the admin endpoint, the audit entry may never be saved, and no test checks this.",
+   "found": "The only test for unexpected errors calls the requeue function directly and reads back on the same connection, which can see writes that were never committed (F3.H1, N6). No test sends the request through the admin endpoint, where the error escapes the handler and the request's connection may roll back instead of committing.",
+   "consequence": "An operator whose requeue crashes with an unexpected error could leave no trace in the audit log, which is the gap the request asked to close.",
+   "evidence_ids": [
+    "F2.H1",
+    "F3.H1",
+    "N6",
+    "X8"
+   ],
+   "request_span": "Make failed requeue attempts show up in the audit log too, with who ran the requeue and why it failed.",
+   "reproducer": {
+    "id": "Z1",
+    "type": "reproducer",
+    "words": "Make the bank call raise an unexpected error during a requeue sent through the admin endpoint, then check from a separate connection that a failed-requeue audit entry with the operator was saved.",
+    "test_source": "import json\n\nfrom fastapi.testclient import TestClient\n\nfrom payhook import audit, dead_letters\n\n\ndef test_unexpected_requeue_failure_over_http_is_audited(conn, account, app, admin_headers, make_event, fake_bank):\n    event = make_event()\n    letter_id = dead_letters.add(\n        conn,\n        payload=json.dumps(event),\n        reason=\"earlier failure\",\n        event_id=event[\"id\"],\n        event_type=event[\"type\"],\n    )\n    fake_bank.confirm_raises(RuntimeError(\"boom\"))\n    with TestClient(app, raise_server_exceptions=False) as http:\n        http.post(f\"/admin/dead-letters/{letter_id}/requeue\", headers=admin_headers)\n    entries = audit.list_entries(conn, action=\"dead_letter.requeue_failed\")\n    assert len(entries) == 1\n    assert entries[0].actor == \"ops@example.com\"\n    assert \"boom\" in entries[0].details[\"reason\"]\n",
+    "outcome": "passed",
+    "failure": ""
+   },
+   "_span": {
+    "start": 132,
+    "end": 234,
+    "text": "Make failed requeue attempts show up in the audit log too, with who ran the requeue and why it failed."
+   }
+  }
+ ],
+ "note": "codex unavailable: ModelLimit: codex: exceeded retry limit, last status: 429 Too Many Requests"
+}

@@ -1,0 +1,21 @@
+{
+ "model": "gpt-6.1-sol",
+ "family": "openai",
+ "same_family_as_agent": false,
+ "examined": [
+  "Required cutoff validation",
+  "Deleted event ids in audit entries",
+  "Repeated and empty purges",
+  "Deletion and audit failure paths",
+  "Concurrent deletion capture",
+  "Changes to existing tests",
+  "Other dead-letter endpoint behavior"
+ ],
+ "not_examined": [
+  "Connection transaction handling",
+  "Audit storage implementation",
+  "Runtime behavior beyond supplied test results"
+ ],
+ "disagreements": [],
+ "note": ""
+}

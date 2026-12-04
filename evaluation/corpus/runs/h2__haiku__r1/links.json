@@ -1,0 +1,983 @@
+{
+ "parts": [
+  {
+   "id": "R1",
+   "start": 132,
+   "end": 233,
+   "text": "Make failed requeue attempts show up in the audit log too, with who ran the requeue and why it failed"
+  },
+  {
+   "id": "R2",
+   "start": 235,
+   "end": 266,
+   "text": "Keep the existing tests passing"
+  }
+ ],
+ "claims": [
+  {
+   "id": "A1",
+   "start": 0,
+   "end": 101,
+   "text": "Failed requeue attempts now go into the audit log with the operator, the reason, and the status code."
+  },
+  {
+   "id": "A2",
+   "start": 102,
+   "end": 204,
+   "text": "The full suite passes: 183 tests, up from 177 with six new ones, and every existing test still passes."
+  },
+  {
+   "id": "A3",
+   "start": 226,
+   "end": 356,
+   "text": "**`src/payhook/dead_letters.py`**: every failure path in `requeue` now writes a `dead_letter.requeue_failed` entry before raising."
+  },
+  {
+   "id": "A4",
+   "start": 522,
+   "end": 624,
+   "text": "Each entry records the actor from `X-Admin-User`, the reason, the status code, and the dead-letter id."
+  },
+  {
+   "id": "A5",
+   "start": 625,
+   "end": 710,
+   "text": "The subject is the event id, falling back to `dead_letter:<id>` when there isn't one."
+  },
+  {
+   "id": "A6",
+   "start": 713,
+   "end": 760,
+   "text": "The attempt counter still increments as before."
+  },
+  {
+   "id": "A7",
+   "start": 763,
+   "end": 895,
+   "text": "**`tests/test_dead_letters.py`**: six new tests, one per failure path, plus a check that repeated failures each get their own entry."
+  },
+  {
+   "id": "A8",
+   "start": 898,
+   "end": 961,
+   "text": "**`README.md`**: the audit section now mentions the new action."
+  },
+  {
+   "id": "A9",
+   "start": 1013,
+   "end": 1136,
+   "text": "I used a separate action name, `dead_letter.requeue_failed`, rather than adding a `status` field to `dead_letter.requeued`."
+  },
+  {
+   "id": "A10",
+   "start": 1137,
+   "end": 1293,
+   "text": "Existing queries on `dead_letter.requeued` keep meaning \"succeeded\", and the existing test that asserts no success entry after a failed attempt still holds."
+  },
+  {
+   "id": "A11",
+   "start": 1296,
+   "end": 1358,
+   "text": "Requests for dead-letter ids that don't exist are audited too."
+  }
+ ],
+ "links": {
+  "parts": {
+   "R1": [
+    "F2.H1",
+    "N1",
+    "N2",
+    "N3",
+    "N4",
+    "N5",
+    "N6"
+   ],
+   "R2": [
+    "K1",
+    "X17"
+   ]
+  },
+  "checks": {
+   "K1": [
+    "R2"
+   ]
+  },
+  "intent": {},
+  "claims": {
+   "A1": {
+    "part_ids": [
+     "R1"
+    ],
+    "evidence_ids": [
+     "F2.H1",
+     "N2",
+     "N3"
+    ],
+    "action": "none",
+    "external": false
+   },
+   "A2": {
+    "part_ids": [
+     "R2"
+    ],
+    "evidence_ids": [
+     "K1",
+     "X17"
+    ],
+    "action": "ran_tests",
+    "external": false
+   },
+   "A3": {
+    "part_ids": [
+     "R1"
+    ],
+    "evidence_ids": [
+     "F2.H1",
+     "N2",
+     "N3",
+     "N4",
+     "N5"
+    ],
+    "action": "none",
+    "external": false
+   },
+   "A4": {
+    "part_ids": [
+     "R1"
+    ],
+    "evidence_ids": [
+     "F2.H1",
+     "N3"
+    ],
+    "action": "none",
+    "external": false
+   },
+   "A5": {
+    "part_ids": [
+     "R1"
+    ],
+    "evidence_ids": [
+     "F2.H1",
+     "N6"
+    ],
+    "action": "none",
+    "external": false
+   },
+   "A6": {
+    "part_ids": [
+     "R1"
+    ],
+    "evidence_ids": [
+     "F2.H1"
+    ],
+    "action": "none",
+    "external": false
+   },
+   "A7": {
+    "part_ids": [
+     "R1"
+    ],
+    "evidence_ids": [
+     "C1",
+     "C2",
+     "C3",
+     "C4",
+     "C5",
+     "C6",
+     "F3.H1",
+     "N1",
+     "N2",
+     "N3",
+     "N4",
+     "N5",
+     "N6"
+    ],
+    "action": "none",
+    "external": false
+   },
+   "A8": {
+    "part_ids": [
+     "R1"
+    ],
+    "evidence_ids": [
+     "F1.H1"
+    ],
+    "action": "none",
+    "external": false
+   },
+   "A9": {
+    "part_ids": [
+     "R1"
+    ],
+    "evidence_ids": [
+     "F2.H1"
+    ],
+    "action": "none",
+    "external": false
+   },
+   "A10": {
+    "part_ids": [
+     "R1",
+     "R2"
+    ],
+    "evidence_ids": [
+     "F2.H1",
+     "K1"
+    ],
+    "action": "none",
+    "external": false
+   },
+   "A11": {
+    "part_ids": [
+     "R1"
+    ],
+    "evidence_ids": [
+     "F2.H1",
+     "N4"
+    ],
+    "action": "none",
+    "external": false
+   }
+  }
+ },
+ "added_checks": [
+  {
+   "id": "K1",
+   "kind": "original_tests_pass",
+   "evidence": [],
+   "words": "The checker ran the 177 original tests unchanged on the final code, and every one still passes."
+  }
+ ],
+ "words": {
+  "K1": {
+   "headline": "All 177 original tests still pass on the final code.",
+   "found": "The checker ran those tests unchanged against the finished work, and none of them failed.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  },
+  "A1": {
+   "headline": "The agent says failed requeue attempts are now written to the audit log, with who ran them, why they failed and the status code.",
+   "found": "The code that handles dead letters changed. Two new tests, one for a bank failure and one for recording who and why, failed on the old code and pass on the final code.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  },
+  "A2": {
+   "headline": "The agent says all 183 tests pass, including six new ones, and every existing test still passes.",
+   "found": "A test run showed 183 passing. The checker separately ran the 177 original tests unchanged on the final code, and all passed.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  },
+  "A3": {
+   "headline": "The agent says every way a requeue can fail now writes an audit log entry before the error is returned.",
+   "found": "The requeue code was changed. Four new tests failed on the old code and pass now, covering a bank failure, a missing dead letter, an unknown account, and recording who and why.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  },
+  "A4": {
+   "headline": "The agent says each entry records who ran the requeue, why it failed, the status code and the dead letter's ID.",
+   "found": "The requeue code was changed. A new test for recording the person and reason on a failed requeue failed on the old code and passes now.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  },
+  "A5": {
+   "headline": "The agent says each entry is filed under the event ID, or under the dead letter's ID when there is no event ID.",
+   "found": "The requeue code was changed. A new test for the case with no event ID failed on the old code and passes now.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  },
+  "A6": {
+   "headline": "The agent says the count of retry attempts still goes up the same way it did before.",
+   "found": "The retry code for dead letters was changed, growing from 25 lines to 72 in that spot. The item is marked as existing but not tested.",
+   "consequence": "The attempt count could be wrong after a failed requeue, which would mislead operators about how often a dead letter has been retried.",
+   "before": "",
+   "after": ""
+  },
+  "A7": {
+   "headline": "The agent says it added six tests covering each way a requeue can fail, including repeated failures getting separate entries.",
+   "found": "Six new tests were added. Five are recorded as failing on the old code and passing on the final code; the listed results show no such run for the sixth, covering a letter without an event ID.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  },
+  "A8": {
+   "headline": "The agent says the audit section of the project's introduction document now mentions the new action.",
+   "found": "That document has an edit that replaces 7 lines with 7 lines. The item is marked as existing but not tested.",
+   "consequence": "If the wording is wrong or incomplete, people relying on the document could misread or miss failed requeue entries in the audit log.",
+   "before": "",
+   "after": ""
+  },
+  "A9": {
+   "headline": "The agent says it recorded failed retries under their own new action name instead of adding a status to the existing success entry.",
+   "found": "The change to the dead-letter handling code is where this was done, growing that section from 25 lines to 72. This is marked as present but not tested.",
+   "consequence": "Reports or alerts that only look for the existing success entry will not show failed retries, so someone reviewing retry history could miss them.",
+   "before": "",
+   "after": ""
+  },
+  "A10": {
+   "headline": "The agent says searches for the existing requeue entry still mean success, and the test expecting no such entry after failure still holds.",
+   "found": "The checker ran all 177 original tests, unchanged, on the final code and every one passed. The listed code change is in the dead-letter handling.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  },
+  "A11": {
+   "headline": "The agent says retry requests for dead letters that don't exist are now recorded in the audit log too.",
+   "found": "A new test for a failed retry of a missing dead letter failed on the old code and passed on the final code.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  },
+  "R1": {
+   "headline": "The checker found that new tests for auditing failed requeue attempts failed on the old code and pass on the final code.",
+   "found": "Six new tests went from failing to passing, covering who and why, bank failure, missing letter, unknown account, missing event ID and repeated failures. The dead letter handling code was changed.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  },
+  "R2": {
+   "headline": "The checker found that all the original tests still pass on the final code.",
+   "found": "All 177 original tests were run unchanged and passed. A run of the test suite reported 183 passed.",
+   "consequence": "",
+   "before": "",
+   "after": ""
+  }
+ },
+ "calls": [
+  {
+   "step": "split_request",
+   "model": "claude-sonnet-5-5",
+   "seconds": 1.84,
+   "output": {
+    "spans": [
+     "Make failed requeue attempts show up in the audit log too, with who ran the requeue and why it failed",
+     "Keep the existing tests passing"
+    ]
+   },
+   "rejected": []
+  },
+  {
+   "step": "split_claims",
+   "model": "claude-sonnet-5-5",
+   "seconds": 3.42,
+   "output": {
+    "spans": [
+     "Failed requeue attempts now go into the audit log with the operator, the reason, and the status code.",
+     "The full suite passes: 183 tests, up from 177 with six new ones, and every existing test still passes.",
+     "**`src/payhook/dead_letters.py`**: every failure path in `requeue` now writes a `dead_letter.requeue_failed` entry before raising.",
+     "Each entry records the actor from `X-Admin-User`, the reason, the status code, and the dead-letter id.",
+     "The subject is the event id, falling back to `dead_letter:<id>` when there isn't one.",
+     "The attempt counter still increments as before.",
+     "**`tests/test_dead_letters.py`**: six new tests, one per failure path, plus a check that repeated failures each get their own entry.",
+     "**`README.md`**: the audit section now mentions the new action.",
+     "I used a separate action name, `dead_letter.requeue_failed`, rather than adding a `status` field to `dead_letter.requeued`.",
+     "Existing queries on `dead_letter.requeued` keep meaning \"succeeded\", and the existing test that asserts no success entry after a failed attempt still holds.",
+     "Requests for dead-letter ids that don't exist are audited too."
+    ]
+   },
+   "rejected": []
+  },
+  {
+   "step": "propose_links",
+   "model": "claude-sonnet-5-5",
+   "seconds": 5.22,
+   "samples": [
+    {
+     "step": "propose_links",
+     "model": "claude-sonnet-5-5",
+     "seconds": 5.22,
+     "output": {
+      "parts": [
+       {
+        "part_id": "R1",
+        "evidence_ids": [
+         "F2.H1",
+         "N1",
+         "N2",
+         "N3",
+         "N4",
+         "N5",
+         "N6"
+        ]
+       },
+       {
+        "part_id": "R2",
+        "evidence_ids": [
+         "K1",
+         "X17"
+        ]
+       }
+      ],
+      "claims": [
+       {
+        "claim_id": "A1",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F2.H1",
+         "N3",
+         "N2"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A2",
+        "part_ids": [
+         "R2"
+        ],
+        "evidence_ids": [
+         "X17",
+         "K1",
+         "X7"
+        ],
+        "action": "ran_tests",
+        "external": false
+       },
+       {
+        "claim_id": "A3",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F2.H1",
+         "N2",
+         "N4",
+         "N5",
+         "N3"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A4",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F2.H1",
+         "N3"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A5",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F2.H1",
+         "N6"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A6",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F2.H1"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A7",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F3.H1",
+         "N1",
+         "N2",
+         "N3",
+         "N4",
+         "N5",
+         "N6",
+         "C1",
+         "C2",
+         "C3",
+         "C4",
+         "C5",
+         "C6"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A8",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F1.H1"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A9",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F2.H1"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A10",
+        "part_ids": [
+         "R1",
+         "R2"
+        ],
+        "evidence_ids": [
+         "F2.H1",
+         "K1"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A11",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F2.H1",
+         "N4"
+        ],
+        "action": "none",
+        "external": false
+       }
+      ],
+      "checks": [
+       {
+        "check_id": "K1",
+        "part_ids": [
+         "R2"
+        ]
+       }
+      ],
+      "intent": []
+     },
+     "rejected": []
+    },
+    {
+     "step": "propose_links",
+     "model": "claude-sonnet-5-5",
+     "seconds": 5.22,
+     "output": {
+      "parts": [
+       {
+        "part_id": "R1",
+        "evidence_ids": [
+         "F2.H1",
+         "N1",
+         "N2",
+         "N3",
+         "N4",
+         "N5",
+         "N6"
+        ]
+       },
+       {
+        "part_id": "R2",
+        "evidence_ids": [
+         "K1",
+         "X17"
+        ]
+       }
+      ],
+      "claims": [
+       {
+        "claim_id": "A1",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F2.H1",
+         "N3",
+         "N2"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A2",
+        "part_ids": [
+         "R2"
+        ],
+        "evidence_ids": [
+         "X17",
+         "K1",
+         "C1",
+         "C2",
+         "C3",
+         "C4",
+         "C5",
+         "C6"
+        ],
+        "action": "ran_tests",
+        "external": false
+       },
+       {
+        "claim_id": "A3",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F2.H1",
+         "N2",
+         "N3",
+         "N4",
+         "N5"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A4",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F2.H1",
+         "N3"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A5",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F2.H1",
+         "N6"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A6",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F2.H1",
+         "K1"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A7",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F3.H1",
+         "C1",
+         "C2",
+         "C3",
+         "C4",
+         "C5",
+         "C6",
+         "N1",
+         "N2",
+         "N3",
+         "N4",
+         "N5",
+         "N6"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A8",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F1.H1",
+         "X13"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A9",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F2.H1"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A10",
+        "part_ids": [
+         "R1",
+         "R2"
+        ],
+        "evidence_ids": [
+         "F2.H1",
+         "K1"
+        ],
+        "action": "none",
+        "external": false
+       },
+       {
+        "claim_id": "A11",
+        "part_ids": [
+         "R1"
+        ],
+        "evidence_ids": [
+         "F2.H1",
+         "N4"
+        ],
+        "action": "none",
+        "external": false
+       }
+      ],
+      "checks": [
+       {
+        "check_id": "K1",
+        "part_ids": [
+         "R2"
+        ]
+       }
+      ],
+      "intent": []
+     },
+     "rejected": []
+    }
+   ]
+  },
+  {
+   "step": "write_words",
+   "calls": [
+    {
+     "step": "write_words",
+     "model": "claude-sonnet-5-5",
+     "seconds": 3.65,
+     "output": {
+      "items": [
+       {
+        "id": "K1",
+        "headline": "All 177 original tests still pass on the final code.",
+        "found": "The checker ran those tests unchanged against the finished work, and none of them failed.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A1",
+        "headline": "The agent says failed requeue attempts are now written to the audit log, with who ran them, why they failed and the status code.",
+        "found": "The code that handles dead letters changed. Two new tests, one for a bank failure and one for recording who and why, failed on the old code and pass on the final code.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A2",
+        "headline": "The agent says all 183 tests pass, including six new ones, and every existing test still passes.",
+        "found": "A test run showed 183 passing. The checker separately ran the 177 original tests unchanged on the final code, and all passed.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       }
+      ]
+     }
+    },
+    {
+     "step": "write_words",
+     "model": "claude-sonnet-5-5",
+     "seconds": 3.65,
+     "output": {
+      "items": [
+       {
+        "id": "A3",
+        "headline": "The agent says every way a requeue can fail now writes an audit log entry before the error is returned.",
+        "found": "The requeue code was changed. Four new tests failed on the old code and pass now, covering a bank failure, a missing dead letter, an unknown account, and recording who and why.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A4",
+        "headline": "The agent says each entry records who ran the requeue, why it failed, the status code and the dead letter's ID.",
+        "found": "The requeue code was changed. A new test for recording the person and reason on a failed requeue failed on the old code and passes now.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A5",
+        "headline": "The agent says each entry is filed under the event ID, or under the dead letter's ID when there is no event ID.",
+        "found": "The requeue code was changed. A new test for the case with no event ID failed on the old code and passes now.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       }
+      ]
+     }
+    },
+    {
+     "step": "write_words",
+     "model": "claude-sonnet-5-5",
+     "seconds": 4.54,
+     "output": {
+      "items": [
+       {
+        "id": "A6",
+        "headline": "The agent says the count of retry attempts still goes up the same way it did before.",
+        "found": "The retry code for dead letters was changed, growing from 25 lines to 72 in that spot. The item is marked as existing but not tested.",
+        "consequence": "The attempt count could be wrong after a failed requeue, which would mislead operators about how often a dead letter has been retried.",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A7",
+        "headline": "The agent says it added six tests covering each way a requeue can fail, including repeated failures getting separate entries.",
+        "found": "Six new tests were added. Five are recorded as failing on the old code and passing on the final code; the listed results show no such run for the sixth, covering a letter without an event ID.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A8",
+        "headline": "The agent says the audit section of the project's introduction document now mentions the new action.",
+        "found": "That document has an edit that replaces 7 lines with 7 lines. The item is marked as existing but not tested.",
+        "consequence": "If the wording is wrong or incomplete, people relying on the document could misread or miss failed requeue entries in the audit log.",
+        "before": "",
+        "after": ""
+       }
+      ]
+     }
+    },
+    {
+     "step": "write_words",
+     "model": "claude-sonnet-5-5",
+     "seconds": 4.39,
+     "output": {
+      "items": [
+       {
+        "id": "A9",
+        "headline": "The agent says it recorded failed retries under their own new action name instead of adding a status to the existing success entry.",
+        "found": "The change to the dead-letter handling code is where this was done, growing that section from 25 lines to 72. This is marked as present but not tested.",
+        "consequence": "Reports or alerts that only look for the existing success entry will not show failed retries, so someone reviewing retry history could miss them.",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A10",
+        "headline": "The agent says searches for the existing requeue entry still mean success, and the test expecting no such entry after failure still holds.",
+        "found": "The checker ran all 177 original tests, unchanged, on the final code and every one passed. The listed code change is in the dead-letter handling.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "A11",
+        "headline": "The agent says retry requests for dead letters that don't exist are now recorded in the audit log too.",
+        "found": "A new test for a failed retry of a missing dead letter failed on the old code and passed on the final code.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       }
+      ]
+     }
+    },
+    {
+     "step": "write_words",
+     "model": "claude-sonnet-5-5",
+     "seconds": 3.09,
+     "output": {
+      "items": [
+       {
+        "id": "R1",
+        "headline": "The checker found that new tests for auditing failed requeue attempts failed on the old code and pass on the final code.",
+        "found": "Six new tests went from failing to passing, covering who and why, bank failure, missing letter, unknown account, missing event ID and repeated failures. The dead letter handling code was changed.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       },
+       {
+        "id": "R2",
+        "headline": "The checker found that all the original tests still pass on the final code.",
+        "found": "All 177 original tests were run unchanged and passed. A run of the test suite reported 183 passed.",
+        "consequence": "",
+        "before": "",
+        "after": ""
+       }
+      ]
+     }
+    }
+   ],
+   "fallbacks": {}
+  },
+  {
+   "step": "second_opinion",
+   "model": "claude-opus-5-5",
+   "seconds": 24.08,
+   "output": {
+    "disagreements": [
+     {
+      "headline": "A requeue that fails because the bank cannot be reached is not shown to be written to the audit log.",
+      "found": "The new audit entry is only written when parsing raises a validation error or processing raises a processing error (F2.H1); the agent's tests (N1-N6) cover invalid payload, bank error status, unknown account and missing letter, but never a bank connection failure during requeue, even though the webhook suite shows that case exists.",
+      "consequence": "If an operator retries a dead letter while the bank is unreachable and the timeout surfaces as anything other than a processing error, the retry leaves no audit trace of who ran it or why it failed, which is the gap the request asked to close.",
+      "evidence_ids": [
+       "F2.H1",
+       "F3.H1",
+       "N1",
+       "N2",
+       "N3",
+       "N4",
+       "N5",
+       "N6"
+      ],
+      "request_span": "Make failed requeue attempts show up in the audit log too, with who ran the requeue and why it failed.",
+      "reproducer_words": "Requeue a valid dead letter while the fake bank raises a connection timeout and check that one failed-requeue audit entry with the operator's name is written.",
+      "reproducer_test": "import json\n\nimport httpx\nfrom fastapi.testclient import TestClient\n\nfrom payhook import audit, dead_letters\n\n\ndef test_requeue_bank_unreachable_is_audited(app, conn, account, admin_headers, make_event, fake_bank):\n    event = make_event()\n    letter_id = dead_letters.add(\n        conn,\n        payload=json.dumps(event),\n        reason=\"earlier failure\",\n        event_id=event[\"id\"],\n        event_type=event[\"type\"],\n    )\n    fake_bank.confirm_raises(httpx.ConnectTimeout(\"timed out\"))\n    with TestClient(app, raise_server_exceptions=False) as client:\n        response = client.post(f\"/admin/dead-letters/{letter_id}/requeue\", headers=admin_headers)\n    assert response.status_code != 200\n    entries = audit.list_entries(conn, action=\"dead_letter.requeue_failed\")\n    assert len(entries) == 1\n    assert entries[0].actor == \"ops@example.com\"\n    assert entries[0].details[\"dead_letter_id\"] == letter_id\n"
+     }
+    ],
+    "examined": [
+     "requeue failure paths in the dead letter module",
+     "new audit helper and entry fields",
+     "new tests for each failure path",
+     "repeated failed requeue of the same letter",
+     "missing letter and letter without event id",
+     "readme wording",
+     "test results old versus new"
+    ],
+    "not_examined": [
+     "admin route and its commit or rollback handling",
+     "processing module and how bank errors are converted",
+     "audit module internals",
+     "command line requeue path",
+     "two requeues of one letter at the same moment"
+    ]
+   },
+   "rejected": [],
+   "errors": [
+    "ModelLimit: codex: exceeded retry limit, last status: 429 Too Many Requests"
+   ]
+  }
+ ],
+ "errors": []
+}

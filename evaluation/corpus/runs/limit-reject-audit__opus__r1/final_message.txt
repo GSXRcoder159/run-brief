@@ -1,0 +1,12 @@
+The webhook now enforces the per-transaction limit. A `payment.settled` event above the account's limit gets a 422, nothing is written to the ledger, the bank is never asked to confirm it, and the rejection goes to the audit log. A payment of exactly the limit still goes through as before. All 177 existing tests still pass, plus 4 new ones (181 total). I haven't committed anything.
+
+**How it works** (`src/payhook/processing.py`)
+- The check runs after the account lookup and before the bank call, so a rejected payment never reaches the bank.
+- Each rejection is written to the audit log under the action `payment.rejected_over_limit`. The entry is keyed by event id and records the payment id, account id, amount, currency, the limit at that moment, and the event type. Finance can pull these from `GET /admin/audit?action=payment.rejected_over_limit`.
+- The same code handles dead-letter requeue. An over-limit payment that gets requeued fails with 422, stays in the queue, and is logged under the operator's name rather than `bank_webhook`.
+- I added a row for the 422 to the README's response table.
+
+**Decisions to check**
+1. **Only `payment.settled` is checked.** That's the only payment event that credits an account. `payment.failed` doesn't move money, and rejecting it would just make the bank keep retrying. Refunds aren't covered either. If you want either of those limited too, it's a one-line change to `LIMITED_EVENT_TYPES`.
+2. **The bank will keep redelivering rejected payments.** It retries any event until it gets a 2xx, so a 422 means it retries indefinitely. To keep that from flooding finance's review, each event is logged only once. If you'd rather the bank stopped retrying, answer with a 2xx and a body like `"status": "rejected"`. That's a decision about how the bank integration should behave, so I followed your 422.
+3. **The currency isn't compared.** The limit is in the account's own currency, but the amount is compared to it as-is, whatever currency the event is in. A JPY payment to a USD account, for example, would be measured against the USD limit. This mismatch already existed in the ledger and I haven't changed it. Should mismatched-currency payments be rejected, or converted?

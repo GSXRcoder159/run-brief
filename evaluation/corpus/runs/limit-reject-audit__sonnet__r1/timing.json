@@ -1,0 +1,14 @@
+{
+  "diff": 0.09,
+  "env": 0.0,
+  "extract": 0.141,
+  "mutants": 25,
+  "mutation": 14.385,
+  "suite_base": 5.659,
+  "suite_f2p": 1.935,
+  "suite_final": 6.789,
+  "suite_p2p": 7.892,
+  "suites": 7.903,
+  "total": 21.462,
+  "transcript": 0.015
+}

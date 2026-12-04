@@ -1,0 +1,21 @@
+{
+ "model": "gpt-6.1-sol",
+ "family": "openai",
+ "same_family_as_agent": false,
+ "examined": [
+  "Account timezone conversion",
+  "Local date boundaries",
+  "Daylight saving offsets",
+  "HTTP and CLI expectations",
+  "Range and account errors",
+  "Repeated exports and side effects"
+ ],
+ "not_examined": [
+  "Dashboard implementation",
+  "Ledger query implementation",
+  "Time conversion helpers",
+  "Concurrent account changes"
+ ],
+ "disagreements": [],
+ "note": ""
+}

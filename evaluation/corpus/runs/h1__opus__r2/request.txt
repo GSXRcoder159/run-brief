@@ -1,0 +1,1 @@
+Someone called DELETE /admin/dead-letters without older_than_days last week and it wiped the entire dead-letter queue. Make that endpoint refuse to purge unless older_than_days is given, and have the purge's audit entry list the event ids of the letters it deleted so we can see what was lost. Everything else about the dead-letter endpoints should keep working the way it does now.

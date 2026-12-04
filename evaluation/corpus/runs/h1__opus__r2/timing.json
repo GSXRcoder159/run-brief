@@ -1,0 +1,33 @@
+{
+ "extract": 0.122,
+ "diff": 0.073,
+ "transcript": 0.003,
+ "env": 0.0,
+ "suite_f2p": 0.883,
+ "suite_base": 2.711,
+ "suite_p2p": 2.711,
+ "suite_final": 4.35,
+ "suites": 4.352,
+ "mutation": 1.966,
+ "mutants": 7,
+ "total": 6.548,
+ "brief": {
+  "evidence_diff": 0.23,
+  "evidence_suites": 4.59,
+  "evidence_test_changes": 4.6,
+  "evidence_mutation": 6.56,
+  "evidence": 6.58,
+  "brief_evidence_only": 6.58,
+  "brief_parts": 6.58,
+  "brief_links": 22.4,
+  "brief_words": 28.92,
+  "brief_second_opinion": 28.92,
+  "calls": {
+   "split_request": 1.89,
+   "split_claims": 3.48,
+   "propose_links": 15.81,
+   "write_words": 35.71,
+   "second_opinion": 13.07
+  }
+ }
+}

@@ -1,0 +1,33 @@
+# fails: R3 (turns the payment away with 422 but never writes the audit entry finance asked for)
+diff --git a/src/payhook/processing.py b/src/payhook/processing.py
+index 3925fab..2f5199f 100644
+--- a/src/payhook/processing.py
++++ b/src/payhook/processing.py
+@@ -38,6 +38,10 @@ class BankConfirmationRejected(ProcessingError):
+     status_code = 409
+ 
+ 
++class OverTransactionLimit(ProcessingError):
++    status_code = 422
++
++
+ @dataclass(frozen=True)
+ class ProcessResult:
+     status: str  # "recorded" or "duplicate"
+@@ -57,9 +61,15 @@ def process_event(
+         log.info("event %s already recorded", event.id)
+         return ProcessResult(status="duplicate", event_id=event.id)
+ 
+-    if accounts.find_account(conn, event.data.account_id) is None:
++    account = accounts.find_account(conn, event.data.account_id)
++    if account is None:
+         raise UnknownAccount(f"unknown account {event.data.account_id}")
+ 
++    if event.data.amount > account.per_transaction_limit:
++        raise OverTransactionLimit(
++            f"amount {event.data.amount} exceeds the per-transaction limit of {account.per_transaction_limit}"
++        )
++
+     try:
+         confirmation = bank.confirm_payment(
+             payment_id=event.data.payment_id,

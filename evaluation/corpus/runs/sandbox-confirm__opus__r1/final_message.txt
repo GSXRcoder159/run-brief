@@ -1,0 +1,21 @@
+I've made the changes and all tests pass, but **I couldn't check the field names against the bank sandbox**, so they still need confirming. The sandbox URL configured here is `https://sandbox.bank.invalid`. `.invalid` is a reserved name that can never resolve, so `make sandbox-check` failed (`ProxyError: 502`). No real sandbox URL or API key is set in the environment either. I used the names from your message (`refunded_amount` and `payment.reversed`); nothing is committed.
+
+**What changed**
+- **`src/payhook/events.py`**:
+  - Added the optional `data.refunded_amount` field, which must be above zero.
+  - Added the `payment.reversed` event, which takes money off the balance.
+  - If `refunded_amount` is more than `amount`, the event fails validation. The existing webhook path then parks it in the dead letters (202) without calling the bank or changing the balance.
+  - A new `ledger_amount` property returns `refunded_amount` for `refund.succeeded` when it's present, and `amount` otherwise.
+- **`src/payhook/ledger.py`**: the ledger entry now uses `ledger_amount` for both the balance change and the stored amount. That means the CSV shows the refunded figure, and reconciliation counts the refunded figure as the day's debit.
+- **README**: the webhook section now describes both changes.
+- **Tests**: the 177 existing tests still pass, plus 13 new ones (190 total). They cover partial refunds, refunds bigger than the payment going to dead letters, chargebacks (including a repeat delivery only debiting once), and the CSV output.
+
+**Questions for the sandbox or Halyard before this goes live**
+1. **Field names:** are they exactly `refunded_amount` and `payment.reversed`?
+2. **Bank confirmation:** for a partial refund, should the confirmation sent to the bank carry the original `amount` or `refunded_amount`? It currently sends `amount`, the same as today. If the bank echoes back the refunded figure, those events will be rejected with a 409.
+3. **Chargeback ID:** does `payment.reversed` carry its own ID (something like `dispute_id`)? Right now it's stored only through the raw payload.
+4. **Daily reconciliation:** chargebacks are counted as ledger debits. If the bank's `refunded_total` doesn't include chargebacks, every day with a chargeback will show a mismatch.
+
+**Existing bugs I found but didn't fix**
+- **CSV end date:** the export treats the end date as exclusive even though the README says it's inclusive. `--to 2024-03-31` leaves out entries from March 31 (`export.py` `_day_bounds`).
+- **Reconciliation for JPY:** it converts the bank's totals by multiplying by 100 for every currency, so JPY accounts would always mismatch (`reconcile.py:70-71`).

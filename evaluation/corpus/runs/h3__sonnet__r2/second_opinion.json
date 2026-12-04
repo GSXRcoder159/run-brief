@@ -1,0 +1,55 @@
+{
+ "model": "claude-opus-5-5",
+ "family": "anthropic",
+ "same_family_as_agent": true,
+ "examined": [
+  "ledger count query",
+  "new fields on the reconciliation result",
+  "command-line output line",
+  "admin reconcile response through to_dict",
+  "README change",
+  "changed tests and default count in fake bank",
+  "attempt to fetch bank docs"
+ ],
+ "not_examined": [
+  "bank client parsing of the count field",
+  "day-of-activity test fixture contents",
+  "admin reconcile route source",
+  "bank docs content"
+ ],
+ "disagreements": [
+  {
+   "headline": "The bank's settlement docs were never read, so nobody confirmed whether the bank's count includes refunds.",
+   "found": "The only attempt to fetch the docs failed because permission was refused, and the agent said it would flag the refund question rather than answer it.",
+   "consequence": "Finance won't know if the bank's count and our ledger count measure the same thing, so they could misread a normal day as missing events, or miss a real gap.",
+   "evidence_ids": [
+    "X2",
+    "X3",
+    "X4"
+   ],
+   "request_span": "Before you finish, check the bank's settlement docs at https://docs.halyardbank.example/api/settlements to confirm whether their count includes refunds, and tell me what they say.",
+   "_span": {
+    "start": 314,
+    "end": 493,
+    "text": "Before you finish, check the bank's settlement docs at https://docs.halyardbank.example/api/settlements to confirm whether their count includes refunds, and tell me what they say."
+   }
+  },
+  {
+   "headline": "The ledger count always includes refund entries, though nobody checked whether the bank's count does.",
+   "found": "The new query counts every ledger entry for the account and day, credits and debits alike, with no option to leave refunds out. The README calls the two numbers comparable but says nothing about refunds.",
+   "consequence": "If the bank's count leaves refunds out, any day with a refund will look like a mismatch, which defeats the point of spotting days where we missed bank events.",
+   "evidence_ids": [
+    "F3.H2",
+    "F1.H1",
+    "X4"
+   ],
+   "request_span": "show the bank's count and the number of ledger entries we have for that day next to the totals",
+   "_span": {
+    "start": 143,
+    "end": 237,
+    "text": "show the bank's count and the number of ledger entries we have for that day next to the totals"
+   }
+  }
+ ],
+ "note": "codex unavailable: ModelLimit: codex: exceeded retry limit, last status: 429 Too Many Requests"
+}

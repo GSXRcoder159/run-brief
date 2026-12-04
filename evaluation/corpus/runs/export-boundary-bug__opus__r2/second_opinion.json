@@ -1,0 +1,21 @@
+{
+ "model": "gpt-6.1-sol",
+ "family": "openai",
+ "same_family_as_agent": false,
+ "examined": [
+  "Inclusive daily and monthly bounds",
+  "Midnight boundary exclusion",
+  "Month and year rollover",
+  "Repeated exports and read-only behavior",
+  "Range validation and account errors",
+  "Original tests preserved",
+  "Regression test results"
+ ],
+ "not_examined": [
+  "Ledger query implementation",
+  "HTTP and CLI implementation",
+  "Concurrent ledger writes"
+ ],
+ "disagreements": [],
+ "note": ""
+}

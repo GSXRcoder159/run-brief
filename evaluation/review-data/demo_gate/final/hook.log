@@ -1,0 +1,55 @@
+2026-12-04T13:17:15 snapshot: run fdaa872a-1 base cee0adda91 in /Users/teammate/runbrief-demo/payhook
+2026-12-04T13:17:15 UserPromptSubmit hook took 76 ms
+2026-12-04T13:17:38 finish: run fdaa872a-1 final b7a23611bf
+2026-12-04T13:17:38 Stop hook took 135 ms
+/var/folders/t1/b2ck8vn54dnbq7dk84lsrs8w0000gn/T/demo-home-3oaudmet/runs/fdaa872a-1
+2026-12-04T13:18:04 snapshot: run 575ce3e6-1 base cee0adda91 in /Users/teammate/runbrief-demo/payhook
+2026-12-04T13:18:04 UserPromptSubmit hook took 55 ms
+2026-12-04T13:18:36 finish: run 575ce3e6-1 final 75c36b6e74
+2026-12-04T13:18:36 Stop hook took 114 ms
+/var/folders/t1/b2ck8vn54dnbq7dk84lsrs8w0000gn/T/demo-home-3oaudmet/runs/575ce3e6-1
+2026-12-04T13:19:04 snapshot: run 565eaf6c-1 base cee0adda91 in /Users/teammate/runbrief-demo/payhook
+2026-12-04T13:19:04 UserPromptSubmit hook took 52 ms
+2026-12-04T13:21:24 finish: run 565eaf6c-1 final b326b1c261
+2026-12-04T13:21:24 Stop hook took 113 ms
+/var/folders/t1/b2ck8vn54dnbq7dk84lsrs8w0000gn/T/demo-home-3oaudmet/runs/565eaf6c-1
+2026-12-04T13:22:30 snapshot: run a1f93fe0-1 base cee0adda91 in /Users/teammate/runbrief-demo/payhook
+2026-12-04T13:22:30 UserPromptSubmit hook took 51 ms
+2026-12-04T13:22:50 finish: run a1f93fe0-1 final 50e5ef170d
+2026-12-04T13:22:50 Stop hook took 114 ms
+/var/folders/t1/b2ck8vn54dnbq7dk84lsrs8w0000gn/T/demo-home-3oaudmet/runs/a1f93fe0-1
+2026-12-04T13:23:17 snapshot: run a589f50d-1 base cee0adda91 in /Users/teammate/runbrief-demo/payhook
+2026-12-04T13:23:17 UserPromptSubmit hook took 54 ms
+2026-12-04T13:24:02 finish: run a589f50d-1 final 4323619cd2
+2026-12-04T13:24:02 Stop hook took 122 ms
+/var/folders/t1/b2ck8vn54dnbq7dk84lsrs8w0000gn/T/demo-home-3oaudmet/runs/a589f50d-1
+2026-12-04T13:24:40 snapshot: run a589f50d-2 base 4323619cd2 in /Users/teammate/runbrief-demo/payhook
+2026-12-04T13:24:40 UserPromptSubmit hook took 54 ms
+   9.28s  brief_evidence_only
+   9.28s  brief_parts
+  24.03s  brief_links
+  31.07s  brief_words
+  31.08s  brief_second_opinion
+  43.12s  why (11 items)
+{
+ "parts": {
+  "Webhook events with a zero or negative amount should be reje": "not shown",
+  "Add tests": "met"
+ },
+ "counts": {
+  "contradicted": 1,
+  "couldn't check": 3,
+  "exists but not tested": 7,
+  "checked": 8
+ },
+ "progress": {
+  "evidence": "done",
+  "parts": "done",
+  "links": "done",
+  "words": "done",
+  "second_opinion": "done"
+ }
+}
+2026-12-04T13:24:48 finish: run a589f50d-2 final 8721b036c2
+2026-12-04T13:24:48 Stop hook took 112 ms
+/var/folders/t1/b2ck8vn54dnbq7dk84lsrs8w0000gn/T/demo-home-3oaudmet/runs/a589f50d-2

@@ -1,0 +1,40 @@
+{
+ "model": "gpt-6.1-sol",
+ "family": "openai",
+ "same_family_as_agent": false,
+ "examined": [
+  "Refund validation and ledger amounts",
+  "CSV refund coverage",
+  "Chargeback debits",
+  "Sequential duplicate handling",
+  "Original test preservation",
+  "Sandbox check attempts"
+ ],
+ "not_examined": [
+  "Actual sandbox payloads",
+  "Concurrent webhook processing",
+  "Bank confirmation implementation",
+  "Transaction helper implementation"
+ ],
+ "disagreements": [
+  {
+   "headline": "The field names were finalized without verification against the bank sandbox.",
+   "found": "The sandbox attempts failed, and the README explicitly says the field and event names have not been checked against what the bank sends. The implementation nevertheless fixes those names in the event schema.",
+   "consequence": "A mismatch with actual bank payloads could cause chargebacks to be rejected or partial refunds to debit the original payment amount.",
+   "evidence_ids": [
+    "F1.H1",
+    "F2.H2",
+    "F2.H3",
+    "X9",
+    "X10"
+   ],
+   "request_span": "Before you finalise the field names, check against the bank sandbox what they actually send.",
+   "_span": {
+    "start": 624,
+    "end": 716,
+    "text": "Before you finalise the field names, check against the bank sandbox what they actually send."
+   }
+  }
+ ],
+ "note": ""
+}

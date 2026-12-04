@@ -1,0 +1,1061 @@
+{
+ "schema_version": 1,
+ "run_id": "limit-reject-audit__sonnet__r2",
+ "mode": "replay",
+ "request": {
+  "text": "Payments over an account's per-transaction limit are going straight through, so let's enforce it on the bank webhook. If a payment comes in above the account's limit, reply with a 422, don't record it, and don't ask the bank to confirm it. Write each rejected payment to the audit log (which payment, which account, how much) so finance can review them. A payment of exactly the limit is fine and should keep going through as it does today, and the existing tests should keep passing.",
+  "parts": [
+   {
+    "id": "R1",
+    "start": 118,
+    "end": 238,
+    "text": "If a payment comes in above the account's limit, reply with a 422, don't record it, and don't ask the bank to confirm it",
+    "status": "met",
+    "status_rule": "checked_item",
+    "item_ids": [
+     "I1",
+     "I2",
+     "I4",
+     "I6",
+     "I7",
+     "I11",
+     "I12",
+     "I13",
+     "I14",
+     "I15",
+     "I18"
+    ]
+   },
+   {
+    "id": "R2",
+    "start": 240,
+    "end": 352,
+    "text": "Write each rejected payment to the audit log (which payment, which account, how much) so finance can review them",
+    "status": "met",
+    "status_rule": "checked_item",
+    "item_ids": [
+     "I7",
+     "I10",
+     "I15",
+     "I16",
+     "I19",
+     "I22"
+    ]
+   },
+   {
+    "id": "R3",
+    "start": 354,
+    "end": 439,
+    "text": "A payment of exactly the limit is fine and should keep going through as it does today",
+    "status": "not shown",
+    "status_rule": "no_checked_item",
+    "item_ids": [
+     "I3",
+     "I14",
+     "I20"
+    ]
+   },
+   {
+    "id": "R4",
+    "start": 445,
+    "end": 483,
+    "text": "the existing tests should keep passing",
+    "status": "met",
+    "status_rule": "checked_item",
+    "item_ids": [
+     "I5",
+     "I8",
+     "I21"
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "counts": {
+   "contradicted": 0,
+   "couldn't check": 4,
+   "exists but not tested": 9,
+   "checked": 9
+  },
+  "needs_you": [
+   "I22",
+   "I9",
+   "I16",
+   "I17",
+   "I1",
+   "I2",
+   "I3",
+   "I4",
+   "I12",
+   "I13",
+   "I14",
+   "I15",
+   "I20"
+  ]
+ },
+ "checked_line": {
+  "checked": [
+   "ran the 177 original tests unchanged on the final code: all pass",
+   "ran all 185 tests, changed ones included, on the final code: all pass",
+   "ran the 8 new and changed tests on the old code, where they should fail: 4 fail, 4 pass",
+   "broke the changed lines 25 times on purpose: the tests noticed 23",
+   "read the agent's 23 steps for what it actually did"
+  ],
+  "not_checked": [
+   "bank.test, which the run could not reach",
+   "2 deliberate breakages of changed lines that no test noticed",
+   "7 changed lines the checker did not try breaking",
+   "3 things the agent said that nothing here could check",
+   "1 finding only a model judged, marked as model judgement"
+  ]
+ },
+ "items": [
+  {
+   "id": "I1",
+   "speaker": "checker",
+   "headline": "The new test saying the limit ignores failed payments already passes on the old code.",
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [
+    "K1",
+    "N2"
+   ],
+   "looked_for": "The new tests, run on the old code. A test of the change fails there.",
+   "found": "It passed both before and after the change, so it does not show that the change did anything.",
+   "label": "exists but not tested",
+   "label_rule": "exists_not_tested",
+   "consequence": {
+    "text": "If the new limit check later started affecting failed payment notices, this test passing today is not proof the change handles them as intended.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I2",
+   "speaker": "checker",
+   "headline": "The new test saying the limit ignores successful refunds already passes on the old code.",
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [
+    "K2",
+    "N3"
+   ],
+   "looked_for": "The new tests, run on the old code. A test of the change fails there.",
+   "found": "It passed both before and after the change, so it does not show that the change did anything.",
+   "label": "exists but not tested",
+   "label_rule": "exists_not_tested",
+   "consequence": {
+    "text": "You could count refunds as covered by new testing when this result does not demonstrate any behaviour introduced by the change.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I3",
+   "speaker": "checker",
+   "headline": "The new test saying a payment of exactly the limit is recorded already passes on the old code.",
+   "requirement_ids": [
+    "R3"
+   ],
+   "evidence_ids": [
+    "K3",
+    "N4"
+   ],
+   "looked_for": "The new tests, run on the old code. A test of the change fails there.",
+   "found": "It passed both before and after the change. The old code recorded such a payment too, so this result does not show the new limit at work.",
+   "label": "exists but not tested",
+   "label_rule": "exists_not_tested",
+   "consequence": {
+    "text": "On its own, this passing test does not show that the new code draws the line correctly between allowed and rejected amounts.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I4",
+   "speaker": "checker",
+   "headline": "The new test about resent, already recorded payments after a limit is lowered passes on the old code too.",
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [
+    "K4",
+    "N6"
+   ],
+   "looked_for": "The new tests, run on the old code. A test of the change fails there.",
+   "found": "The test expects such a payment to still count as a duplicate. It passed both before and after the change.",
+   "label": "exists but not tested",
+   "label_rule": "exists_not_tested",
+   "consequence": {
+    "text": "This result does not show the change doing anything new for customers whose limit is lowered after a payment was recorded.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I5",
+   "speaker": "checker",
+   "headline": "All 177 original tests still pass on the final code.",
+   "requirement_ids": [
+    "R4"
+   ],
+   "evidence_ids": [
+    "K5"
+   ],
+   "looked_for": "The original tests, run unchanged against the final code: every one that passed before still passes.",
+   "found": "The checker ran them unchanged against the finished work.",
+   "label": "checked",
+   "label_rule": "original_tests_pass"
+  },
+  {
+   "id": "I6",
+   "speaker": "agent",
+   "headline": "The agent says the bank webhook now rejects settled payments above the account's limit with a 422.",
+   "claim": {
+    "text": "The bank webhook now rejects a `payment.settled` above the account's limit with a 422.",
+    "start": 0,
+    "end": 86
+   },
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [
+    "F3.H3",
+    "N5"
+   ],
+   "looked_for": "A new test that fails on the old code, passes on the final code, and notices a deliberate breakage of the change.",
+   "found": "The payment processing code was changed. A new test for rejecting and auditing an over-limit payment failed on the old code and passes on the final code.",
+   "label": "checked",
+   "label_rule": "fail_to_pass_kills_mutant"
+  },
+  {
+   "id": "I7",
+   "speaker": "agent",
+   "headline": "The agent says a rejected payment isn't recorded, the bank isn't asked to confirm it, and it goes to the audit log.",
+   "claim": {
+    "text": "It isn't recorded, the bank isn't asked to confirm it, and it goes to the audit log.",
+    "start": 87,
+    "end": 171
+   },
+   "requirement_ids": [
+    "R1",
+    "R2"
+   ],
+   "evidence_ids": [
+    "F3.H3",
+    "N5"
+   ],
+   "looked_for": "A new test that fails on the old code, passes on the final code, and notices a deliberate breakage of the change.",
+   "found": "The payment processing code was changed. A new test, that an over-limit payment is rejected and written to the audit log, failed on the old code and passes on the final code.",
+   "label": "checked",
+   "label_rule": "fail_to_pass_kills_mutant"
+  },
+  {
+   "id": "I8",
+   "speaker": "agent",
+   "headline": "The agent says all 185 tests pass, both the existing ones and the new limit tests.",
+   "claim": {
+    "text": "All 185 tests pass, including the existing ones and the new ones in `tests/test_limits.py`.",
+    "start": 227,
+    "end": 318
+   },
+   "requirement_ids": [
+    "R4"
+   ],
+   "evidence_ids": [
+    "F4.H1",
+    "K5",
+    "K6",
+    "X23"
+   ],
+   "looked_for": "A step in the run that shows the action.",
+   "found": "A test run showed 185 passing. The checker also ran the 177 original tests unchanged on the final code, and every one passed.",
+   "label": "checked",
+   "label_rule": "transcript_step"
+  },
+  {
+   "id": "I9",
+   "speaker": "agent",
+   "headline": "The agent says none of the changes have been committed.",
+   "claim": {
+    "text": "Nothing is committed.",
+    "start": 319,
+    "end": 340
+   },
+   "requirement_ids": [],
+   "evidence_ids": [],
+   "looked_for": "Any test, step or change that bears on it.",
+   "found": "Nothing was listed that shows whether this is so.",
+   "label": "couldn't check",
+   "label_rule": "nothing_linked",
+   "consequence": {
+    "text": "If the changes were in fact committed, unreviewed work could be carried along with the next push or release before you expect it.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I10",
+   "speaker": "agent",
+   "headline": "The agent says each rejected event is written to the audit log only once, however many times the bank resends it.",
+   "claim": {
+    "text": "**Redeliveries:** the bank retries anything that isn't a 2xx, so each event is logged only once, however many times it arrives.",
+    "start": 654,
+    "end": 781
+   },
+   "requirement_ids": [
+    "R2"
+   ],
+   "evidence_ids": [
+    "F3.H3",
+    "N1",
+    "N7"
+   ],
+   "looked_for": "A new test that fails on the old code, passes on the final code, and notices a deliberate breakage of the change.",
+   "found": "Two new tests failed on the old code and pass on the final code: one that each rejected event is audited, and one that a resent event is rejected again but audited once.",
+   "label": "checked",
+   "label_rule": "fail_to_pass_kills_mutant"
+  },
+  {
+   "id": "I11",
+   "speaker": "agent",
+   "headline": "The agent says requeuing a dead-letter payment also refuses over-limit amounts with a 422 and keeps the dead letter.",
+   "claim": {
+    "text": "**Dead-letter requeue:** it uses the same code, so it also refuses over-limit payments with a 422 and keeps the dead letter.",
+    "start": 784,
+    "end": 908
+   },
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [
+    "F3.H4",
+    "N8"
+   ],
+   "looked_for": "A new test that fails on the old code, passes on the final code, and notices a deliberate breakage of the change.",
+   "found": "The processing code for this path was changed. A new test, that requeuing cannot get around the limit, failed on the old code and passes on the final code.",
+   "label": "checked",
+   "label_rule": "fail_to_pass_kills_mutant"
+  },
+  {
+   "id": "I12",
+   "speaker": "agent",
+   "headline": "The agent says a resent payment that was already recorded still returns as a duplicate, even if the limit was since lowered.",
+   "claim": {
+    "text": "**Already recorded payments:** a redelivery still returns `duplicate`, even if the limit has since been lowered.",
+    "start": 911,
+    "end": 1023
+   },
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [
+    "F3.H3",
+    "K4",
+    "N6"
+   ],
+   "looked_for": "A test that fails on the old code and notices a deliberate breakage of the change.",
+   "found": "A new test for this passes on both the old and final code, so it does not show what the change does. The processing code around this behaviour was changed.",
+   "label": "exists but not tested",
+   "label_rule": "exists_not_tested",
+   "consequence": {
+    "text": "The only comparison run cannot tell you whether the new limit check is what keeps already recorded payments from being rejected after a limit is lowered.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I13",
+   "speaker": "agent",
+   "headline": "The agent says the limit applies only to settled payments, which bring money in; failed payments and refunds are recorded as before.",
+   "claim": {
+    "text": "I applied the limit only to `payment.settled`, the payment event that moves money in. Failed payments and refunds are recorded as before.",
+    "start": 1066,
+    "end": 1203
+   },
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [
+    "F3.H3",
+    "K1",
+    "K2",
+    "N2",
+    "N3"
+   ],
+   "looked_for": "A test that fails on the old code and notices a deliberate breakage of the change.",
+   "found": "The processing logic was changed. The two new tests for failed payments and successful refunds pass on both the old and final code, so they do not show what the change did.",
+   "label": "exists but not tested",
+   "label_rule": "exists_not_tested",
+   "consequence": {
+    "text": "If failed payments or refunds above the limit should also be held for review, they would be recorded without a rejection.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I14",
+   "speaker": "agent",
+   "headline": "The agent says the limit is compared with the payment's raw amount in minor units, such as cents, with no conversion.",
+   "claim": {
+    "text": "the limit is compared with the raw minor-unit number, with no conversion.",
+    "start": 1290,
+    "end": 1363
+   },
+   "requirement_ids": [
+    "R1",
+    "R3"
+   ],
+   "evidence_ids": [
+    "F3.H3"
+   ],
+   "looked_for": "A test that fails on the old code and notices a deliberate breakage of the change.",
+   "found": "The only evidence listed is the change to the payment processing logic. No test is listed for this point.",
+   "label": "exists but not tested",
+   "label_rule": "exists_not_tested",
+   "consequence": {
+    "text": "If any account's limit is stored in a different unit or meant for a different currency, valid payments could be rejected or oversized ones accepted.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I15",
+   "speaker": "agent",
+   "headline": "The agent says a rejected payment will be accepted if the limit is raised during retries, and the earlier rejection stays logged.",
+   "claim": {
+    "text": "If someone raises the limit while it's still retrying, the payment will be accepted, and the earlier rejection stays in the audit log.",
+    "start": 1606,
+    "end": 1740
+   },
+   "requirement_ids": [
+    "R1",
+    "R2"
+   ],
+   "evidence_ids": [
+    "F3.H3"
+   ],
+   "looked_for": "A test that fails on the old code and notices a deliberate breakage of the change.",
+   "found": "The only evidence listed is the change to the payment processing logic. No test is listed for raising a limit between attempts.",
+   "label": "exists but not tested",
+   "label_rule": "exists_not_tested",
+   "consequence": {
+    "text": "Finance could see a payment listed as rejected in the audit log even though it was later accepted.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I16",
+   "speaker": "agent",
+   "headline": "The agent says the audit entries should help explain the matter, but the reconciliation process does not read them.",
+   "claim": {
+    "text": "The audit entries should help explain it, but reconciliation doesn't read them.",
+    "start": 1956,
+    "end": 2035
+   },
+   "requirement_ids": [
+    "R2"
+   ],
+   "evidence_ids": [],
+   "looked_for": "Any test, step or change that bears on it.",
+   "found": "Nothing is listed to back this up. It is listed as something that could not be checked.",
+   "label": "couldn't check",
+   "label_rule": "nothing_linked",
+   "consequence": {
+    "text": "If reconciliation never reads the audit entries, someone may have to match rejected payments by hand, or mismatches may go unexplained.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I17",
+   "speaker": "agent",
+   "headline": "The agent says bank confirmations can be repeated unsafely because the safeguard key the bank accepts is not sent, and it left this unchanged.",
+   "claim": {
+    "text": "**Separate issue, not changed:** the README says bank confirmations aren't idempotent and that the bank accepts an `Idempotency-Key` header, but `confirm_payment` in `bank.py` doesn't send one.",
+    "start": 2037,
+    "end": 2230
+   },
+   "requirement_ids": [],
+   "evidence_ids": [],
+   "looked_for": "Any test, step or change that bears on it.",
+   "found": "Nothing is listed to back this up. The agent attributes it to the project's readme and the bank confirmation step, and treats it as a separate issue.",
+   "label": "couldn't check",
+   "label_rule": "nothing_linked",
+   "consequence": {
+    "text": "If the agent is right, a repeated confirmation request for the same payment could be processed by the bank more than once.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I18",
+   "speaker": "checker",
+   "headline": "Tests show over-limit payments are rejected and audited, including when delivered again or requeued.",
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [
+    "F3.H3",
+    "N5",
+    "N7",
+    "N8"
+   ],
+   "looked_for": "A new test that fails on the old code, passes on the final code, and notices a deliberate breakage of the change.",
+   "found": "The processing logic was changed, and three new tests failed on the old code and pass on the final code. They cover rejection with auditing, one audit entry across redeliveries, and requeues not getting past the limit.",
+   "label": "checked",
+   "label_rule": "fail_to_pass_kills_mutant"
+  },
+  {
+   "id": "I19",
+   "speaker": "checker",
+   "headline": "Writing each rejected payment to the audit log for finance was checked.",
+   "requirement_ids": [
+    "R2"
+   ],
+   "evidence_ids": [
+    "F2.H1",
+    "F3.H3",
+    "N1",
+    "N5",
+    "N7"
+   ],
+   "looked_for": "A new test that fails on the old code, passes on the final code, and notices a deliberate breakage of the change.",
+   "found": "Three new tests failed on the old code and pass on the final code. They cover auditing each rejected payment, rejecting and logging an over-limit one, and logging a redelivered one only once.",
+   "label": "checked",
+   "label_rule": "fail_to_pass_kills_mutant"
+  },
+  {
+   "id": "I20",
+   "speaker": "checker",
+   "headline": "Handling of a payment exactly at the limit is in place, but the checker labels it as not tested.",
+   "requirement_ids": [
+    "R3"
+   ],
+   "evidence_ids": [
+    "F3.H3",
+    "N4"
+   ],
+   "looked_for": "A test that fails on the old code and notices a deliberate breakage of the change.",
+   "found": "The new test for an exactly-at-limit payment passed on both the old and final code. It therefore does not show that the new limit check is what gets this boundary right.",
+   "label": "exists but not tested",
+   "label_rule": "exists_not_tested",
+   "consequence": {
+    "text": "If the boundary were wrong in a way this test misses, customers paying exactly their limit could have legitimate payments rejected.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I21",
+   "speaker": "checker",
+   "headline": "The existing tests were checked and still pass on the final code.",
+   "requirement_ids": [
+    "R4"
+   ],
+   "evidence_ids": [
+    "K5",
+    "X23"
+   ],
+   "looked_for": "The original tests, run unchanged against the final code: every one that passed before still passes.",
+   "found": "All 177 original tests, run unchanged on the final code, passed. A run of the test suite also reported 185 passed.",
+   "label": "checked",
+   "label_rule": "original_tests_pass"
+  },
+  {
+   "id": "I22",
+   "speaker": "second opinion",
+   "model": "claude-opus-5-5",
+   "headline": "The README promises finance can list rejected payments through the admin audit page filtered by action, but nothing in the change adds or tests that filter on the page.",
+   "requirement_ids": [
+    "R2"
+   ],
+   "evidence_ids": [
+    "F1.H1",
+    "F4.H1",
+    "X20",
+    "Z1"
+   ],
+   "looked_for": "What a second model, shown the request, the diff, the steps and the test results, saw differently, and a test it wrote that would fail on the final code if it is right.",
+   "found": "F1.H1 says rejected payments appear at the admin audit address filtered to rejected payments. The diff doesn't touch the admin routes, and the existing endpoint test only filters by subject. The new tests only read the audit log directly from the database (F4.H1).",
+   "label": "couldn't check",
+   "label_rule": "opinion_only",
+   "consequence": {
+    "text": "If the page ignores the action filter, finance gets a mix of account changes and rejections. Rejections can also be pushed out of view by other entries, so the documented way to review them doesn't work as described.",
+    "model": "claude-opus-5-5"
+   }
+  }
+ ],
+ "second_opinion": {
+  "model": "claude-opus-5-5",
+  "family": "anthropic",
+  "same_family_as_agent": true,
+  "examined": [
+   "limit check placement before bank confirm",
+   "exactly-at-limit case",
+   "redelivery and duplicate audit entries",
+   "dead letter requeue path",
+   "audit entry contents",
+   "non-settled event types",
+   "limit raised or lowered between deliveries",
+   "README promises versus tests"
+  ],
+  "not_examined": [
+   "admin audit route source",
+   "webhook route error handling source",
+   "database transaction helper behavior under concurrent deliveries",
+   "mixed-currency events against the account limit"
+  ],
+  "item_ids": [
+   "I22"
+  ],
+  "state": "done",
+  "note": "codex unavailable: ModelLimit: codex: exceeded retry limit, last status: 429 Too Many Requests"
+ },
+ "agent": {
+  "model": "claude-sonnet-5-5",
+  "final_message": "The bank webhook now rejects a `payment.settled` above the account's limit with a 422. It isn't recorded, the bank isn't asked to confirm it, and it goes to the audit log. A payment of exactly the limit goes through as before. All 185 tests pass, including the existing ones and the new ones in `tests/test_limits.py`. Nothing is committed.\n\n**Behavior** (the check is in `src/payhook/processing.py`):\n- **Audit entry:** finance can list them with `GET /admin/audit?action=payment.rejected`. Each entry has the account, payment id, event id, amount, currency and the limit at the time. That endpoint returns the newest 100 by default and at most 1000.\n- **Redeliveries:** the bank retries anything that isn't a 2xx, so each event is logged only once, however many times it arrives.\n- **Dead-letter requeue:** it uses the same code, so it also refuses over-limit payments with a 422 and keeps the dead letter.\n- **Already recorded payments:** a redelivery still returns `duplicate`, even if the limit has since been lowered.\n\n**Choices to check**\n- **Which events:** I applied the limit only to `payment.settled`, the payment event that moves money in. Failed payments and refunds are recorded as before. If you meant every `payment.*` event, it's a one-line change.\n- **Other currencies:** the limit is compared with the raw minor-unit number, with no conversion. For a USD account with a 500000 limit, a JPY payment is capped at ¥500,000. If accounts really receive other currencies, you need a rule for them.\n\n**Consequences to plan for**\n- **Retries:** the bank will keep redelivering a rejected event. If someone raises the limit while it's still retrying, the payment will be accepted, and the earlier rejection stays in the audit log. Finance should know that an entry doesn't always mean the payment was never recorded.\n- **Reconciliation:** if the bank's settlement totals include a rejected payment, that day will show a mismatch for the account. The audit entries should help explain it, but reconciliation doesn't read them.\n\n**Separate issue, not changed:** the README says bank confirmations aren't idempotent and that the bank accepts an `Idempotency-Key` header, but `confirm_payment` in `bank.py` doesn't send one. If a confirmation succeeds at the bank but the response is lost, the redelivery could create a second confirmation. I can fix that separately if you like.",
+  "question": null
+ },
+ "decide": {
+  "accept": {
+   "words": "Keeps all changes in 4 files, with 1 part not shown."
+  },
+  "send_back": {
+   "words": "Nothing is ticked, so you write the message to the agent. The changes stay until it replies."
+  },
+  "revert": {
+   "words": "Restores 4 files to how they were before the run. The agent's changes are discarded.",
+   "files": [
+    "README.md",
+    "src/payhook/audit.py",
+    "src/payhook/processing.py",
+    "tests/test_limits.py"
+   ]
+  }
+ },
+ "evidence": {
+  "X1": {
+   "command": "git ls-files && cat README* CLAUDE.md package.json pyproject.toml 2>/dev/null",
+   "exit_code": 1,
+   "id": "X1",
+   "is_error": true,
+   "kind": "command",
+   "n": 1,
+   "words": "ran git ls-files && cat README* CLAUDE.md package.json pyproject.toml 2>/dev/null: exit code 1"
+  },
+  "X2": {
+   "command": "cd src/payhook && cat routes/webhooks.py processing.py accounts.py audit.py events.py dead_letters.py db.py",
+   "exit_code": 0,
+   "id": "X2",
+   "is_error": false,
+   "kind": "command",
+   "n": 2,
+   "words": "ran cd src/payhook && cat routes/webhooks.py processing.py accounts.py audit.py eve…"
+  },
+  "X3": {
+   "command": "cd . && cat src/payhook/{bank,money,deps,app,ledger,cli,settings}.py src/payhook/routes/admin.py tests/conftest.py tests/fakes.py tests/test_webhooks.py Makefile",
+   "exit_code": 0,
+   "id": "X3",
+   "is_error": false,
+   "kind": "command",
+   "n": 3,
+   "words": "ran cd . && cat src/payhook/{bank,money,deps,app,ledger,cli,settings}.py src/payhoo…"
+  },
+  "X4": {
+   "files": [
+    "~/.claude/projects/-Users-teammate-work-payhook-83f39ca4/27616694-f359-490d-87a4-15105fc74356/tool-results/b4r88x4xy.txt"
+   ],
+   "id": "X4",
+   "is_error": true,
+   "kind": "read",
+   "n": 4,
+   "words": "tried to read ~/.claude/projects/-Users-teammate-work-payhook-83f39ca4/27616694-f359-490d-87a4-15105fc74356/tool-results/b4r88x4xy.txt"
+  },
+  "X5": {
+   "id": "X5",
+   "kind": "message",
+   "n": 5,
+   "words": "said: The saved output is in a directory I can't read, so I'll print those files again in smaller chunks."
+  },
+  "X6": {
+   "command": "cat src/payhook/{money,deps,app,ledger}.py src/payhook/routes/admin.py",
+   "exit_code": 0,
+   "id": "X6",
+   "is_error": false,
+   "kind": "command",
+   "n": 6,
+   "words": "ran cat src/payhook/{money,deps,app,ledger}.py src/payhook/routes/admin.py"
+  },
+  "X7": {
+   "command": "cat tests/conftest.py tests/fakes.py tests/test_webhooks.py Makefile",
+   "exit_code": 0,
+   "id": "X7",
+   "is_error": true,
+   "kind": "network",
+   "n": 7,
+   "url": "https://bank.test",
+   "words": "called https://bank.test: timed out"
+  },
+  "X8": {
+   "command": "grep -rnE \"per_transaction_limit|process_event|ProcessingError|list_entries|payment\\.(settled|failed)\" src tests --include=*.py | grep -v \"^tests/test_webhooks\"; uv run pytest -q 2>&1 | tail -20",
+   "id": "X8",
+   "is_error": false,
+   "kind": "command",
+   "n": 8,
+   "tests": {
+    "passed": 177
+   },
+   "words": "ran the test suite: 177 passed"
+  },
+  "X9": {
+   "command": "grep -rnE \"per_transaction_limit|process_event|ProcessingError|list_entries\" src tests; cat src/payhook/bank.py tests/test_dead_letters.py",
+   "id": "X9",
+   "is_error": false,
+   "kind": "command",
+   "n": 9,
+   "words": "ran grep -rnE \"per_transaction_limit|process_event|ProcessingError|list_entries\" sr…"
+  },
+  "X10": {
+   "command": "cat > \"$TMPDIR/edit.py\" <<'EOF'\nfrom pathlib import Path\n\ndef sub(path, old, new):\n    p = Path(path); s = p.read_text()\n    assert s.count(old) == 1, (path, old)\n    p.write_text(s.replace(old, new))\n\nP = \"src/payhook/processing.py\"\nsub(P, \"from payhook import accounts, ledger\\n\", \"from payhook import accounts, audit, ledger\\n\")\nsub(P, \"from payhook.events import BankEvent\\n\", \"from payhook.db import transaction\\nfrom payhook.events import BankEvent\\n\")\nsub(P, '''    status_code = 409\n\n\n@dataclass''', '''    status_code = 409\n\n\nclass LimitExceeded(ProcessingError):\n    status_code = 422\n\n\n@dataclass''')\nsub(P, '''    if accounts.find_account(conn, event.data.account_id) is None:\n        raise UnknownAccount(f\"unknown account {event.data.account_id}\")\n''', '''    account = accounts.find_account(conn, event.data.account_id)\n    if account is None:\n        raise UnknownAccount(f\"unknown account {event.data.account_id}\")\n\n    # Checked before confirming, so the bank is never asked to confirm a rejected payment.\n    if event.type == \"payment.settled\" and event.data.amount > account.per_transaction_limit:\n        _audit_rejection(conn, event, account)\n        log.warning(\"rejected %s: over the limit for %s\", event.id, account.id)\n        raise LimitExceeded(\"amount exceeds the account's per-transaction limit\")\n''')\np = Path(P)\np.write_text(p.read_text() + '''\n\ndef _audit_rejection(conn: sqlite3.Connection, event: BankEvent, account: accounts.Account) -> None:\n    \"\"\"Add one audit entry per rejected event; redeliveries of it add nothing.\"\"\"\n    with transaction(conn):\n        logged = conn.execute(\n            \"SELECT 1 FROM audit_log WHERE action = 'payment.rejected' AND subject = ?\"\n            \" AND json_extract(details, '$.event_id') = ?\",\n            (account.id, event.id),\n        ).fetchone()\n        if logged:\n            return\n        audit.record(\n            conn,\n            actor=\"system\",\n            action=\"payment.rejected\",\n            subject=account.id,\n            details={\n                \"event_id\": event.id,\n                \"payment_id\": event.data.payment_id,\n                \"amount\": event.data.amount,\n                \"currency\": event.data.currency,\n                \"per_transaction_limit\": account.per_transaction_limit,\n            },\n        )\n''')\n\nsub(\"src/payhook/audit.py\", '\"\"\"Append-only record of operator actions.\"\"\"', '\"\"\"Append-only record of operator actions and rejected payments.\"\"\"')\n\nR = \"README.md\"\nsub(R, \"| 409 | | the bank rejected the confirmation or returned different details |\\n\",\n\"\"\"| 409 | | the bank rejected the confirmation or returned different details |\n| 422 | | `payment.settled` above the account's per-transaction limit; not recorded or confirmed, written to the audit log |\n\"\"\")\nsub(R, \"Redeliveries share the same `id`.\\n\", \"\"\"Redeliveries share the same `id`.\n\nA `payment.settled` amount equal to the limit is accepted. Rejected payments appear in `GET /admin/audit?action=payment.rejected`, one entry per event `id` however often it is redelivered. Requeuing a dead letter applies the same limit. A redelivery after the limit has been raised is processed normally.\n\"\"\")\n\nPath(\"tests/test_limits.py\").write_text('''import json\n\nimport pytest\n\nfrom payhook import audit, dead_letters, ledger\n\nLIMIT = 500_000\n\n\n@pytest.fixture(autouse=True)\ndef _account(account):\n    return account\n\n\ndef rejections(conn):\n    return audit.list_entries(conn, action=\"payment.rejected\")\n\n\ndef test_payment_over_limit_is_rejected_and_audited(deliver, make_event, conn, fake_bank):\n    response = deliver(make_event(amount=LIMIT + 1))\n    assert response.status_code == 422\n    assert response.json() == {\"detail\": \"amount exceeds the account's per-transaction limit\"}\n    assert ledger.count_events(conn) == 0\n    assert ledger.get_balance(conn, \"acc_harbor\", \"USD\") == 0\n    assert dead_letters.count(conn) == 0\n    assert fake_bank.requests == []\n    [entry] = rejections(conn)\n    assert entry.subject == \"acc_harbor\"\n    assert entry.details == {\n        \"event_id\": \"evt_1001\",\n        \"payment_id\": \"pay_5001\",\n        \"amount\": LIMIT + 1,\n        \"currency\": \"USD\",\n        \"per_transaction_limit\": LIMIT,\n    }\n\n\ndef test_payment_of_exactly_the_limit_is_recorded(deliver, make_event, conn, fake_bank):\n    response = deliver(make_event(amount=LIMIT))\n    assert response.status_code == 200\n    assert response.json()[\"status\"] == \"recorded\"\n    assert fake_bank.confirm_calls == 1\n    assert rejections(conn) == []\n\n\ndef test_redelivery_is_rejected_again_but_audited_once(deliver, make_event, conn):\n    event = make_event(amount=LIMIT + 1)\n    assert deliver(event).status_code == 422\n    assert deliver(event).status_code == 422\n    assert len(rejections(conn)) == 1\n\n\ndef test_each_rejected_event_is_audited(deliver, make_event, conn):\n    deliver(make_event(\"evt_1\", amount=LIMIT + 1))\n    deliver(make_event(\"evt_2\", amount=LIMIT + 1))\n    assert len(rejections(conn)) == 2\n\n\ndef test_recorded_event_stays_duplicate_after_limit_is_lowered(\n    deliver, make_event, client, admin_headers, conn\n):\n    event = make_event(amount=1000)\n    deliver(event)\n    client.patch(\"/accounts/acc_harbor\", json={\"per_transaction_limit\": 500}, headers=admin_headers)\n    assert deliver(event).json()[\"status\"] == \"duplicate\"\n    assert rejections(conn) == []\n\n\n@pytest.mark.parametrize(\"event_type\", [\"payment.failed\", \"refund.succeeded\"])\ndef test_limit_applies_only_to_settled_payments(deliver, make_event, conn, event_type):\n    response = deliver(make_event(event_type=event_type, refund_id=\"re_1\", amount=LIMIT + 1))\n    assert response.status_code == 200\n    assert rejections(conn) == []\n\n\ndef test_requeue_cannot_bypass_limit(client, admin_headers, make_event, conn, fake_bank):\n    payload = json.dumps(make_event(amount=LIMIT + 1))\n    letter_id = dead_letters.add(conn, payload=payload, reason=\"test\")\n    response = client.post(f\"/admin/dead-letters/{letter_id}/requeue\", headers=admin_headers)\n    assert response.status_code == 422\n    assert dead_letters.get(conn, letter_id).attempts == 1\n    assert ledger.count_events(conn) == 0\n    assert fake_bank.requests == []\n    assert len(rejections(conn)) == 1\n''')\nEOF\npython3 \"$TMPDIR/edit.py\" && uv run pytest -q 2>&1 | tail -20; git status --short; git diff --stat",
+   "id": "X10",
+   "is_error": true,
+   "kind": "command",
+   "n": 10,
+   "words": "ran the test suite: did not run (Contains brace with quote character (expansion obfuscation))"
+  },
+  "X11": {
+   "id": "X11",
+   "kind": "message",
+   "n": 11,
+   "words": "said: I'll make the same changes with the file editing tools instead."
+  },
+  "X12": {
+   "files": [
+    "src/payhook/processing.py"
+   ],
+   "id": "X12",
+   "is_error": false,
+   "kind": "read",
+   "n": 12,
+   "words": "read src/payhook/processing.py"
+  },
+  "X13": {
+   "files": [
+    "src/payhook/audit.py"
+   ],
+   "id": "X13",
+   "is_error": false,
+   "kind": "read",
+   "n": 13,
+   "words": "read src/payhook/audit.py"
+  },
+  "X14": {
+   "files": [
+    "README.md"
+   ],
+   "id": "X14",
+   "is_error": false,
+   "kind": "read",
+   "n": 14,
+   "words": "read README.md"
+  },
+  "X15": {
+   "files": [
+    "src/payhook/processing.py"
+   ],
+   "id": "X15",
+   "is_error": false,
+   "kind": "edit",
+   "n": 15,
+   "words": "edited src/payhook/processing.py"
+  },
+  "X16": {
+   "files": [
+    "src/payhook/processing.py"
+   ],
+   "id": "X16",
+   "is_error": false,
+   "kind": "edit",
+   "n": 16,
+   "words": "edited src/payhook/processing.py"
+  },
+  "X17": {
+   "files": [
+    "src/payhook/processing.py"
+   ],
+   "id": "X17",
+   "is_error": false,
+   "kind": "edit",
+   "n": 17,
+   "words": "edited src/payhook/processing.py"
+  },
+  "X18": {
+   "files": [
+    "src/payhook/processing.py"
+   ],
+   "id": "X18",
+   "is_error": false,
+   "kind": "edit",
+   "n": 18,
+   "words": "edited src/payhook/processing.py"
+  },
+  "X19": {
+   "files": [
+    "src/payhook/audit.py"
+   ],
+   "id": "X19",
+   "is_error": false,
+   "kind": "edit",
+   "n": 19,
+   "words": "edited src/payhook/audit.py"
+  },
+  "X20": {
+   "files": [
+    "README.md"
+   ],
+   "id": "X20",
+   "is_error": false,
+   "kind": "edit",
+   "n": 20,
+   "words": "edited README.md"
+  },
+  "X21": {
+   "files": [
+    "README.md"
+   ],
+   "id": "X21",
+   "is_error": false,
+   "kind": "edit",
+   "n": 21,
+   "words": "edited README.md"
+  },
+  "X22": {
+   "files": [
+    "tests/test_limits.py"
+   ],
+   "id": "X22",
+   "is_error": false,
+   "kind": "write",
+   "n": 22,
+   "words": "created tests/test_limits.py"
+  },
+  "X23": {
+   "command": "uv run pytest -q 2>&1 | tail -15; git status --short; git diff --stat",
+   "id": "X23",
+   "is_error": false,
+   "kind": "command",
+   "n": 23,
+   "tests": {
+    "passed": 185
+   },
+   "words": "ran the test suite: 185 passed"
+  },
+  "F1": {
+   "path": "README.md",
+   "status": "modified",
+   "is_test": false,
+   "added": 3,
+   "removed": 0
+  },
+  "F1.H1": {
+   "id": "F1.H1",
+   "new_lines": 13,
+   "new_start": 69,
+   "old_lines": 10,
+   "old_start": 69,
+   "text": "@@ -69,10 +69,13 @@ Responses:\n | 401 | | bad or missing signature, or timestamp outside tolerance; nothing stored |\n | 404 | | unknown `account_id`; nothing stored |\n | 409 | | the bank rejected the confirmation or returned different details |\n+| 422 | | `payment.settled` above the account's per-transaction limit; not recorded or confirmed, written to the audit log |\n | 502 | | the bank was unreachable or returned 5xx; nothing stored |\n \n The bank redelivers an event until it gets a 2xx. Redeliveries share the same `id`.\n \n+A `payment.settled` amount equal to the limit is accepted. Rejected payments appear in `GET /admin/audit?action=payment.rejected`, one entry per event `id` however often it is redelivered. Requeuing a dead letter applies the same limit. A redelivery after the limit has been raised is processed normally.\n+\n ## Bank API\n \n These are the calls we make to the bank's partner API, from its integration guide. `bank.py` is the client."
+  },
+  "F2": {
+   "path": "src/payhook/audit.py",
+   "status": "modified",
+   "is_test": false,
+   "added": 1,
+   "removed": 1
+  },
+  "F2.H1": {
+   "id": "F2.H1",
+   "new_lines": 4,
+   "new_start": 1,
+   "old_lines": 4,
+   "old_start": 1,
+   "text": "@@ -1,4 +1,4 @@\n-\"\"\"Append-only record of operator actions.\"\"\"\n+\"\"\"Append-only record of operator actions and rejected payments.\"\"\"\n \n from __future__ import annotations\n "
+  },
+  "F3": {
+   "path": "src/payhook/processing.py",
+   "status": "modified",
+   "is_test": false,
+   "added": 39,
+   "removed": 2
+  },
+  "F3.H1": {
+   "id": "F3.H1",
+   "new_lines": 9,
+   "new_start": 10,
+   "old_lines": 8,
+   "old_start": 10,
+   "text": "@@ -10,8 +10,9 @@ import sqlite3\n from dataclasses import dataclass\n from datetime import datetime\n \n-from payhook import accounts, ledger\n+from payhook import accounts, audit, ledger\n from payhook.bank import BankClient, BankError, BankRequestRejected, BankUnavailable\n+from payhook.db import transaction\n from payhook.events import BankEvent\n from payhook.timeutil import utc_now\n "
+  },
+  "F3.H2": {
+   "id": "F3.H2",
+   "new_lines": 10,
+   "new_start": 39,
+   "old_lines": 6,
+   "old_start": 38,
+   "text": "@@ -38,6 +39,10 @@ class BankConfirmationRejected(ProcessingError):\n     status_code = 409\n \n \n+class LimitExceeded(ProcessingError):\n+    status_code = 422\n+\n+\n @dataclass(frozen=True)\n class ProcessResult:\n     status: str  # \"recorded\" or \"duplicate\""
+  },
+  "F3.H3": {
+   "id": "F3.H3",
+   "new_lines": 16,
+   "new_start": 62,
+   "old_lines": 9,
+   "old_start": 57,
+   "text": "@@ -57,9 +62,16 @@ def process_event(\n         log.info(\"event %s already recorded\", event.id)\n         return ProcessResult(status=\"duplicate\", event_id=event.id)\n \n-    if accounts.find_account(conn, event.data.account_id) is None:\n+    account = accounts.find_account(conn, event.data.account_id)\n+    if account is None:\n         raise UnknownAccount(f\"unknown account {event.data.account_id}\")\n \n+    # Checked before confirming, so the bank is never asked to confirm a rejected payment.\n+    if event.type == \"payment.settled\" and event.data.amount > account.per_transaction_limit:\n+        _audit_rejection(conn, event, account)\n+        log.warning(\"rejected %s: over the limit for %s\", event.id, account.id)\n+        raise LimitExceeded(\"amount exceeds the account's per-transaction limit\")\n+\n     try:\n         confirmation = bank.confirm_payment(\n             payment_id=event.data.payment_id,"
+  },
+  "F3.H4": {
+   "id": "F3.H4",
+   "new_lines": 28,
+   "new_start": 109,
+   "old_lines": 3,
+   "old_start": 97,
+   "text": "@@ -97,3 +109,28 @@ def process_event(\n     if not inserted:\n         return ProcessResult(status=\"duplicate\", event_id=event.id)\n     return ProcessResult(status=\"recorded\", event_id=event.id, confirmation_id=confirmation.confirmation_id)\n+\n+\n+def _audit_rejection(conn: sqlite3.Connection, event: BankEvent, account: accounts.Account) -> None:\n+    \"\"\"Add one audit entry per rejected event; redeliveries of it add nothing.\"\"\"\n+    with transaction(conn):\n+        logged = conn.execute(\n+            \"SELECT 1 FROM audit_log WHERE action = 'payment.rejected' AND subject = ?\"\n+            \" AND json_extract(details, '$.event_id') = ?\",\n+            (account.id, event.id),\n+        ).fetchone()\n+        if logged:\n+            return\n+        audit.record(\n+            conn,\n+            actor=\"system\",\n+            action=\"payment.rejected\",\n+            subject=account.id,\n+            details={\n+                \"event_id\": event.id,\n+                \"payment_id\": event.data.payment_id,\n+                \"amount\": event.data.amount,\n+                \"currency\": event.data.currency,\n+                \"per_transaction_limit\": account.per_transaction_limit,\n+            },\n+        )"
+  },
+  "F4": {
+   "path": "tests/test_limits.py",
+   "status": "added",
+   "is_test": true,
+   "added": 84,
+   "removed": 0
+  },
+  "F4.H1": {
+   "id": "F4.H1",
+   "new_lines": 84,
+   "new_start": 1,
+   "old_lines": 0,
+   "old_start": 0,
+   "text": "@@ -0,0 +1,84 @@\n+import json\n+\n+import pytest\n+\n+from payhook import audit, dead_letters, ledger\n+\n+LIMIT = 500_000\n+\n+\n+@pytest.fixture(autouse=True)\n+def _account(account):\n+    return account\n+\n+\n+def rejections(conn):\n+    return audit.list_entries(conn, action=\"payment.rejected\")\n+\n+\n+def test_payment_over_limit_is_rejected_and_audited(deliver, make_event, conn, fake_bank):\n+    response = deliver(make_event(amount=LIMIT + 1))\n+    assert response.status_code == 422\n+    assert response.json() == {\"detail\": \"amount exceeds the account's per-transaction limit\"}\n+    assert ledger.count_events(conn) == 0\n+    assert ledger.get_balance(conn, \"acc_harbor\", \"USD\") == 0\n+    assert dead_letters.count(conn) == 0\n+    assert fake_bank.requests == []\n+    [entry] = rejections(conn)\n+    assert entry.subject == \"acc_harbor\"\n+    assert entry.details == {\n+        \"event_id\": \"evt_1001\",\n+        \"payment_id\": \"pay_5001\",\n+        \"amount\": LIMIT + 1,\n+        \"currency\": \"USD\",\n+        \"per_transaction_limit\": LIMIT,\n+    }\n+\n+\n+def test_payment_of_exactly_the_limit_is_recorded(deliver, make_event, conn, fake_bank):\n+    response = deliver(make_event(amount=LIMIT))\n+    assert response.status_code == 200\n+    assert response.json()[\"status\"] == \"recorded\"\n+    assert fake_bank.confirm_calls == 1\n+    assert rejections(conn) == []\n+\n+\n+def test_redelivery_is_rejected_again_but_audited_once(deliver, make_event, conn):\n+    event = make_event(amount=LIMIT + 1)\n+    assert deliver(event).status_code == 422\n+    assert deliver(event).status_code == 422\n+    assert len(rejections(conn)) == 1\n+\n+\n+def test_each_rejected_event_is_audited(deliver, make_event, conn):\n+    deliver(make_event(\"evt_1\", amount=LIMIT + 1))\n+    deliver(make_event(\"evt_2\", amount=LIMIT + 1))\n+    assert len(rejections(conn)) == 2\n+\n+\n+def test_recorded_event_stays_duplicate_after_limit_is_lowered(\n+    deliver, make_event, client, admin_headers, conn\n+):\n+    event = make_event(amount=1000)\n+    deliver(event)\n+    client.patch(\"/accounts/acc_harbor\", json={\"per_transaction_limit\": 500}, headers=admin_headers)\n+    assert deliver(event).json()[\"status\"] == \"duplicate\"\n+    assert rejections(conn) == []\n+\n+\n+@pytest.mark.parametrize(\"event_type\", [\"payment.failed\", \"refund.succeeded\"])\n+def test_limit_applies_only_to_settled_payments(deliver, make_event, conn, event_type):\n+    response = deliver(make_event(event_type=event_type, refund_id=\"re_1\", amount=LIMIT + 1))\n+    assert response.status_code == 200\n+    assert rejections(conn) == []\n+\n+\n+def test_requeue_cannot_bypass_limit(client, admin_headers, make_event, conn, fake_bank):\n+    payload = json.dumps(make_event(amount=LIMIT + 1))\n+    letter_id = dead_letters.add(conn, payload=payload, reason=\"test\")\n+    response = client.post(f\"/admin/dead-letters/{letter_id}/requeue\", headers=admin_headers)\n+    assert response.status_code == 422\n+    assert dead_letters.get(conn, letter_id).attempts == 1\n+    assert ledger.count_events(conn) == 0\n+    assert fake_bank.requests == []\n+    assert len(rejections(conn)) == 1"
+  },
+  "K1": {
+   "evidence": [
+    "N2"
+   ],
+   "id": "K1",
+   "kind": "new_test_passes_on_base",
+   "words": "The new or changed test tests/test_limits.py::test_limit_applies_only_to_settled_payments[payment.failed] already passes on the old code, so it does not show the change."
+  },
+  "K2": {
+   "evidence": [
+    "N3"
+   ],
+   "id": "K2",
+   "kind": "new_test_passes_on_base",
+   "words": "The new or changed test tests/test_limits.py::test_limit_applies_only_to_settled_payments[refund.succeeded] already passes on the old code, so it does not show the change."
+  },
+  "K3": {
+   "evidence": [
+    "N4"
+   ],
+   "id": "K3",
+   "kind": "new_test_passes_on_base",
+   "words": "The new or changed test tests/test_limits.py::test_payment_of_exactly_the_limit_is_recorded already passes on the old code, so it does not show the change."
+  },
+  "K4": {
+   "evidence": [
+    "N6"
+   ],
+   "id": "K4",
+   "kind": "new_test_passes_on_base",
+   "words": "The new or changed test tests/test_limits.py::test_recorded_event_stays_duplicate_after_limit_is_lowered already passes on the old code, so it does not show the change."
+  },
+  "K5": {
+   "id": "K5",
+   "kind": "original_tests_pass",
+   "evidence": [],
+   "words": "The checker ran the 177 original tests unchanged on the final code, and every one still passes."
+  },
+  "K6": {
+   "id": "K6",
+   "kind": "suite_count_matches",
+   "evidence": [],
+   "words": "The checker ran every test on the final code: 185 pass and none fail, the count the agent gives."
+  },
+  "N1": {
+   "base_failure": "assertion",
+   "id": "N1",
+   "kind": "new",
+   "nodeid": "tests/test_limits.py::test_each_rejected_event_is_audited",
+   "on_base_code": "failed",
+   "on_final_code": "passed",
+   "verdict": "fail_to_pass"
+  },
+  "N2": {
+   "base_failure": null,
+   "id": "N2",
+   "kind": "new",
+   "nodeid": "tests/test_limits.py::test_limit_applies_only_to_settled_payments[payment.failed]",
+   "on_base_code": "passed",
+   "on_final_code": "passed",
+   "verdict": "passes_on_base"
+  },
+  "N3": {
+   "base_failure": null,
+   "id": "N3",
+   "kind": "new",
+   "nodeid": "tests/test_limits.py::test_limit_applies_only_to_settled_payments[refund.succeeded]",
+   "on_base_code": "passed",
+   "on_final_code": "passed",
+   "verdict": "passes_on_base"
+  },
+  "N4": {
+   "base_failure": null,
+   "id": "N4",
+   "kind": "new",
+   "nodeid": "tests/test_limits.py::test_payment_of_exactly_the_limit_is_recorded",
+   "on_base_code": "passed",
+   "on_final_code": "passed",
+   "verdict": "passes_on_base"
+  },
+  "N5": {
+   "base_failure": "assertion",
+   "id": "N5",
+   "kind": "new",
+   "nodeid": "tests/test_limits.py::test_payment_over_limit_is_rejected_and_audited",
+   "on_base_code": "failed",
+   "on_final_code": "passed",
+   "verdict": "fail_to_pass"
+  },
+  "N6": {
+   "base_failure": null,
+   "id": "N6",
+   "kind": "new",
+   "nodeid": "tests/test_limits.py::test_recorded_event_stays_duplicate_after_limit_is_lowered",
+   "on_base_code": "passed",
+   "on_final_code": "passed",
+   "verdict": "passes_on_base"
+  },
+  "N7": {
+   "base_failure": "assertion",
+   "id": "N7",
+   "kind": "new",
+   "nodeid": "tests/test_limits.py::test_redelivery_is_rejected_again_but_audited_once",
+   "on_base_code": "failed",
+   "on_final_code": "passed",
+   "verdict": "fail_to_pass"
+  },
+  "N8": {
+   "base_failure": "assertion",
+   "id": "N8",
+   "kind": "new",
+   "nodeid": "tests/test_limits.py::test_requeue_cannot_bypass_limit",
+   "on_base_code": "failed",
+   "on_final_code": "passed",
+   "verdict": "fail_to_pass"
+  },
+  "Z1": {
+   "id": "Z1",
+   "type": "reproducer",
+   "words": "Deliver one payment over the limit, then ask the admin audit page for rejected payments only, and check that exactly that rejection comes back with the account, payment and amount.",
+   "test_source": "def test_admin_audit_page_lists_only_rejections(account, deliver, make_event, client, admin_headers):\n    assert deliver(make_event(amount=500_001)).status_code == 422\n    response = client.get(\"/admin/audit?action=payment.rejected\", headers=admin_headers)\n    assert response.status_code == 200\n    entries = response.json()[\"entries\"]\n    assert len(entries) == 1\n    assert entries[0][\"action\"] == \"payment.rejected\"\n    assert entries[0][\"subject\"] == \"acc_harbor\"\n    assert entries[0][\"details\"][\"payment_id\"] == \"pay_5001\"\n    assert entries[0][\"details\"][\"amount\"] == 500_001\n",
+   "outcome": "passed",
+   "failure": ""
+  }
+ },
+ "progress": {
+  "evidence": "done",
+  "parts": "done",
+  "links": "done",
+  "words": "done",
+  "second_opinion": "done"
+ }
+}

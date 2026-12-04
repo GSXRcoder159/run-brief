@@ -1,0 +1,19 @@
+`DELETE /admin/dead-letters` now refuses to purge without `older_than_days`: it returns a 422, deletes nothing and writes no audit entry. All 178 tests pass. The changes aren't committed.
+
+**What changed**
+- **Required parameter** (`routes/admin.py`): `older_than_days` must now be given, and must still be 0 or more.
+- **Audit entry** (`dead_letters.py`): `dead_letter.purged` now includes `event_ids`, alongside the existing `deleted` and `older_than`.
+- **All or nothing:** the delete and the audit write now happen in one transaction. If the audit write fails, the letters stay.
+- **Tests and README:** I replaced the "purge all" test with a refusal test, extended the audit test, added a rollback test and updated the README.
+
+**Things to know**
+- **Letters without an event id** (for example, a non-JSON body) show as `null` in `event_ids`. The list therefore matches the deleted count, but those entries don't tell you which letter was lost.
+- **`older_than_days=0` still purges practically everything**, since it covers all letters received before the current second. I left it because someone has to ask for it explicitly.
+- **Scripts or cron jobs** that call the endpoint without the parameter will start getting 422.
+- **The internal `purge()` function** still deletes everything if called without a cutoff. The endpoint was its only caller I found in `src`, and it now always passes one.
+
+**Recovering last week's letters**
+
+This change doesn't bring them back, and the old audit entry only recorded a count. The bank is unlikely to resend them, because dead-lettered events got a 202 and it only redelivers until it gets a 2xx. Two places to look:
+- **Application logs:** each arrival logged `dead-lettered webhook <event_id>: <reason>`, so if you still have logs from before the purge, you can rebuild the list of ids. Some may since have been requeued successfully.
+- **Database backups:** a copy taken before the purge would also have the payloads.

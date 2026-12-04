@@ -1,0 +1,909 @@
+{
+ "schema_version": 1,
+ "run_id": "h1__opus__r2",
+ "mode": "replay",
+ "request": {
+  "text": "Someone called DELETE /admin/dead-letters without older_than_days last week and it wiped the entire dead-letter queue. Make that endpoint refuse to purge unless older_than_days is given, and have the purge's audit entry list the event ids of the letters it deleted so we can see what was lost. Everything else about the dead-letter endpoints should keep working the way it does now.",
+  "parts": [
+   {
+    "id": "R1",
+    "start": 119,
+    "end": 185,
+    "text": "Make that endpoint refuse to purge unless older_than_days is given",
+    "status": "not shown",
+    "status_rule": "unconfirmed_judgement",
+    "item_ids": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I8",
+     "I9",
+     "I10",
+     "I13",
+     "I14",
+     "I15",
+     "I17"
+    ]
+   },
+   {
+    "id": "R2",
+    "start": 191,
+    "end": 292,
+    "text": "have the purge's audit entry list the event ids of the letters it deleted so we can see what was lost",
+    "status": "not shown",
+    "status_rule": "unconfirmed_judgement",
+    "item_ids": [
+     "I2",
+     "I5",
+     "I11",
+     "I12",
+     "I18"
+    ]
+   },
+   {
+    "id": "R3",
+    "start": 294,
+    "end": 381,
+    "text": "Everything else about the dead-letter endpoints should keep working the way it does now",
+    "status": "not shown",
+    "status_rule": "unconfirmed_judgement",
+    "item_ids": [
+     "I1",
+     "I2",
+     "I3",
+     "I4",
+     "I6",
+     "I9",
+     "I15",
+     "I16",
+     "I19"
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "counts": {
+   "contradicted": 0,
+   "couldn't check": 5,
+   "exists but not tested": 6,
+   "checked": 8
+  },
+  "needs_you": [
+   "I1",
+   "I2",
+   "I7",
+   "I16",
+   "I19",
+   "I3",
+   "I4",
+   "I9",
+   "I10",
+   "I12",
+   "I14"
+  ]
+ },
+ "checked_line": {
+  "checked": [
+   "ran the 177 original tests unchanged on the final code: 2 fail",
+   "ran all 180 tests on the final code: all pass",
+   "ran the 5 new and changed tests on the old code: 3 fail, 2 pass",
+   "broke the changed lines 13 times on purpose: the tests noticed 12",
+   "read the agent's 10 steps for what it actually did"
+  ],
+  "not_checked": [
+   "1 deliberate breakage of changed lines that no test noticed",
+   "1 changed line the checker did not try breaking",
+   "2 things the agent said that nothing here could check",
+   "2 findings only a model judged, marked as model judgement"
+  ]
+ },
+ "items": [
+  {
+   "id": "I1",
+   "speaker": "checker",
+   "headline": "The original test for purging all dead letters passed on the old code and fails on the final code.",
+   "requirement_ids": [
+    "R1",
+    "R3"
+   ],
+   "evidence_ids": [
+    "K1",
+    "P61",
+    "C1"
+   ],
+   "looked_for": "The original tests, run unchanged against the final code, and the edited test run on the old code.",
+   "found": "The test passed before the change and failed on the final code. The record also says this test was deleted.",
+   "label": "couldn't check",
+   "label_rule": "intent",
+   "judgement": {
+    "text": "Going by its name and the agent's account, test_purge_all pinned the old behaviour of purging the whole queue when no older_than_days was given, which the request asks to refuse.",
+    "model": "claude-sonnet-5-5",
+    "request_span": {
+     "start": 119,
+     "end": 185
+    },
+    "needs_confirmation": true
+   },
+   "consequence": {
+    "text": "A purge without an age limit may now behave differently in ways callers depend on, and the deleted test would no longer show it.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I2",
+   "speaker": "checker",
+   "headline": "The original test for the purge's audit entry passed on the old code and fails on the final code.",
+   "requirement_ids": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "evidence_ids": [
+    "K2",
+    "P62",
+    "C3",
+    "C4"
+   ],
+   "looked_for": "The original tests, run unchanged against the final code, and the edited test run on the old code.",
+   "found": "The original version failed on the final code. The test was also edited: one expected result was changed, along with other steps in it.",
+   "label": "couldn't check",
+   "label_rule": "intent",
+   "judgement": {
+    "text": "test_purge_is_audited appears to have pinned the old audit entry or the old way of calling purge, both of which the request changes by adding event ids and requiring older_than_days.",
+    "model": "claude-sonnet-5-5",
+    "request_span": {
+     "start": 191,
+     "end": 264
+    },
+    "needs_confirmation": true
+   },
+   "consequence": {
+    "text": "Anything that reads the purge's audit entry, including the age limit it used to record, could get different or missing information.",
+    "model": "claude-sonnet-5-5"
+   },
+   "auto_explain": {
+    "before": "exactly 1 deletion, no age limit",
+    "after": "deletion count of 3 only",
+    "words": "In test purge is audited, an assertion was changed."
+   }
+  },
+  {
+   "id": "I3",
+   "speaker": "checker",
+   "headline": "The new test for purging everything with zero days already passes on the old code, so it does not test the change.",
+   "requirement_ids": [
+    "R1",
+    "R3"
+   ],
+   "evidence_ids": [
+    "K3",
+    "N1"
+   ],
+   "looked_for": "The new tests, run on the old code. A test of the change fails there.",
+   "found": "This test passed both before and after the change. Its passing cannot tell the old behaviour from the new.",
+   "label": "exists but not tested",
+   "label_rule": "exists_not_tested",
+   "consequence": {
+    "text": "This test would not catch a return to the old behaviour, where a purge with no age given wiped the whole dead-letter queue.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I4",
+   "speaker": "checker",
+   "headline": "The new test requiring admin rights to be checked before input validation already passes on the old code.",
+   "requirement_ids": [
+    "R1",
+    "R3"
+   ],
+   "evidence_ids": [
+    "K4",
+    "N4"
+   ],
+   "looked_for": "The new tests, run on the old code. A test of the change fails there.",
+   "found": "It passed both before and after the change, so it does not show that the change did anything.",
+   "label": "exists but not tested",
+   "label_rule": "exists_not_tested",
+   "consequence": {
+    "text": "This test passing tells you nothing about the new purge refusal, so don't count it as proof that the change works.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I5",
+   "speaker": "agent",
+   "headline": "The agent says purging now requires the age limit, and the purge's audit entry lists the deleted letters' event ids.",
+   "claim": {
+    "text": "`DELETE /admin/dead-letters` now refuses to purge unless `older_than_days` is given, and the purge's audit entry lists the event ids of the letters it deleted.",
+    "start": 0,
+    "end": 159
+   },
+   "requirement_ids": [
+    "R1",
+    "R2"
+   ],
+   "evidence_ids": [
+    "F2.H1",
+    "F3.H1",
+    "N2",
+    "N5"
+   ],
+   "looked_for": "A new test that fails on the old code, passes on the final code, and notices a deliberate breakage of the change.",
+   "found": "Code changed in the dead-letter logic and the admin endpoint. The audit test and the new test refusing a purge without an age limit both failed before and pass now.",
+   "label": "checked",
+   "label_rule": "fail_to_pass_kills_mutant"
+  },
+  {
+   "id": "I6",
+   "speaker": "agent",
+   "headline": "The agent says all 180 tests pass.",
+   "claim": {
+    "text": "All 180 tests pass.",
+    "start": 160,
+    "end": 179
+   },
+   "requirement_ids": [
+    "R3"
+   ],
+   "evidence_ids": [
+    "X10"
+   ],
+   "looked_for": "A step in the run that shows the action.",
+   "found": "A run of the test suite recorded 180 passing.",
+   "label": "checked",
+   "label_rule": "transcript_step"
+  },
+  {
+   "id": "I7",
+   "speaker": "agent",
+   "headline": "The agent says it has not committed any of its changes.",
+   "claim": {
+    "text": "I haven't committed anything.",
+    "start": 180,
+    "end": 209
+   },
+   "requirement_ids": [],
+   "evidence_ids": [],
+   "looked_for": "Something this machine can reach that shows it, such as a test or a call that succeeded.",
+   "found": "No supporting material is listed for this statement, so it could not be checked.",
+   "label": "couldn't check",
+   "label_rule": "external",
+   "consequence": {
+    "text": "The changes may already be in the project history, or may not be where you expect, so you could release or lose work unknowingly.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I8",
+   "speaker": "agent",
+   "headline": "The agent says a purge request without the age limit is rejected, deleting nothing and writing no audit entry.",
+   "claim": {
+    "text": "Without it the request gets a 422 and nothing is deleted or written to the audit log.",
+    "start": 315,
+    "end": 400
+   },
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [
+    "F3.H1",
+    "N5"
+   ],
+   "looked_for": "A new test that fails on the old code with a failed check and passes on the final code.",
+   "found": "The admin endpoint code was changed. A new test that checks such a purge is refused failed on the old code and passed on the final code.",
+   "label": "checked",
+   "label_rule": "fail_to_pass_no_mutable_line"
+  },
+  {
+   "id": "I9",
+   "speaker": "agent",
+   "headline": "The agent says a request without an admin token is still turned away as unauthorised first.",
+   "claim": {
+    "text": "A request with no admin token still gets a 401 first.",
+    "start": 401,
+    "end": 454
+   },
+   "requirement_ids": [
+    "R1",
+    "R3"
+   ],
+   "evidence_ids": [
+    "K4",
+    "N4"
+   ],
+   "looked_for": "A test that fails on the old code and notices a deliberate breakage of the change.",
+   "found": "A new test for this passed on both the old code and the final code, so it does not show any difference made by the change.",
+   "label": "exists but not tested",
+   "label_rule": "exists_not_tested",
+   "consequence": {
+    "text": "If the order of checks is not what the agent describes, callers without admin rights could get a different response from the one you expect.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I10",
+   "speaker": "agent",
+   "headline": "The agent says the internal purge step now also requires a cutoff age, leaving no way in the code to wipe the whole queue without one.",
+   "claim": {
+    "text": "`purge()` now requires `older_than` too, so there's no longer any code path that wipes the whole queue without a cutoff.",
+    "start": 513,
+    "end": 633
+   },
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [
+    "F2.H1"
+   ],
+   "looked_for": "A test that fails on the old code and notices a deliberate breakage of the change.",
+   "found": "The evidence is a single code change to the dead-letter logic, which grew from 22 lines to 26. The listed evidence includes no test run showing that a purge without a cutoff is refused.",
+   "label": "exists but not tested",
+   "label_rule": "exists_not_tested",
+   "consequence": {
+    "text": "If some path can still purge without a cutoff, or one is reintroduced later, the whole dead-letter queue could be lost again.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I11",
+   "speaker": "agent",
+   "headline": "The agent says the audit entry's list comes from the deletion itself, so it always matches exactly what was removed.",
+   "claim": {
+    "text": "The deleted rows' ids come from the delete statement itself, so the audit list always matches exactly what was removed.",
+    "start": 634,
+    "end": 753
+   },
+   "requirement_ids": [
+    "R2"
+   ],
+   "evidence_ids": [
+    "F2.H1",
+    "N2"
+   ],
+   "looked_for": "A new test that fails on the old code, passes on the final code, and notices a deliberate breakage of the change.",
+   "found": "The dead-letter logic was changed, and the updated test of the purge's audit entry failed on the old code and passed on the final code.",
+   "label": "checked",
+   "label_rule": "fail_to_pass_kills_mutant"
+  },
+  {
+   "id": "I12",
+   "speaker": "agent",
+   "headline": "The agent says deleted letters with unreadable payloads appear as blank entries in the audit list, without saying which letter each was.",
+   "claim": {
+    "text": "Letters whose payload wasn't valid JSON have no event id, so they show up as `null`. That keeps the list the same length as `deleted`, but it doesn't say which letter each `null` was.",
+    "start": 893,
+    "end": 1076
+   },
+   "requirement_ids": [
+    "R2"
+   ],
+   "evidence_ids": [
+    "F2.H1"
+   ],
+   "looked_for": "A test that fails on the old code and notices a deliberate breakage of the change.",
+   "found": "The evidence is the code change to the dead-letter logic, which grew from 22 lines to 26. The listed evidence includes no test of a purge involving a letter with an invalid payload.",
+   "label": "exists but not tested",
+   "label_rule": "exists_not_tested",
+   "consequence": {
+    "text": "After a purge, you may be unable to tell which letters with unreadable payloads were lost, so you could not trace or recover them from the audit entry.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I13",
+   "speaker": "agent",
+   "headline": "The agent says anyone calling the purge without an age limit now gets a 422 refusal instead of a purge.",
+   "claim": {
+    "text": "**Clients that call the endpoint with no parameter** now get a 422 instead of a purge.",
+    "start": 1182,
+    "end": 1268
+   },
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [
+    "F3.H1",
+    "K1",
+    "N5"
+   ],
+   "looked_for": "A new test that fails on the old code with a failed check and passes on the final code.",
+   "found": "The endpoint code changed, and a new test for this refusal failed on the old code and passes on the final code. The original purge-everything test passed before and now fails.",
+   "label": "checked",
+   "label_rule": "fail_to_pass_no_mutable_line"
+  },
+  {
+   "id": "I14",
+   "speaker": "agent",
+   "headline": "The agent says asking for zero days still empties the whole queue, because it did not block that.",
+   "claim": {
+    "text": "**`older_than_days=0` still empties the whole queue.** You have to ask for it explicitly now, but I didn't block it.",
+    "start": 1372,
+    "end": 1488
+   },
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [
+    "K3",
+    "N1"
+   ],
+   "looked_for": "A test that fails on the old code and notices a deliberate breakage of the change.",
+   "found": "A new test for the zero-day purge passed on both the old and final code, so it does not show any change in behaviour.",
+   "label": "exists but not tested",
+   "label_rule": "exists_not_tested",
+   "consequence": {
+    "text": "A caller or script that sends zero as the age limit could still wipe the entire dead-letter queue, as happened last week.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I15",
+   "speaker": "agent",
+   "headline": "The agent says it replaced the old purge-all test with tests for the refusal, the admin check order and the zero-day purge.",
+   "claim": {
+    "text": "I replaced `test_purge_all` with tests for the 422 refusal, the 401 ordering and the explicit `older_than_days=0` purge.",
+    "start": 1575,
+    "end": 1695
+   },
+   "requirement_ids": [
+    "R1",
+    "R3"
+   ],
+   "evidence_ids": [
+    "C1",
+    "C2",
+    "C6",
+    "C7",
+    "F4.H2",
+    "N1",
+    "N4",
+    "N5"
+   ],
+   "looked_for": "A new test that fails on the old code with a failed check and passes on the final code.",
+   "found": "The old test was deleted and the three tests were added. The refusal test failed on the old code and passes now; the other two passed on both old and final code.",
+   "label": "checked",
+   "label_rule": "fail_to_pass_no_mutable_line"
+  },
+  {
+   "id": "I16",
+   "speaker": "agent",
+   "headline": "The agent says the endpoints for listing, viewing and requeuing dead letters are unchanged.",
+   "claim": {
+    "text": "The list, get and requeue endpoints are unchanged.",
+    "start": 1883,
+    "end": 1933
+   },
+   "requirement_ids": [
+    "R3"
+   ],
+   "evidence_ids": [],
+   "looked_for": "Any test, step or change that bears on it.",
+   "found": "Nothing is listed to back this up, so the claim that these three behave as before could not be checked.",
+   "label": "couldn't check",
+   "label_rule": "nothing_linked",
+   "consequence": {
+    "text": "Listing, viewing or requeuing dead letters could now behave differently, and the people who rely on them might only find out during real use.",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "I17",
+   "speaker": "checker",
+   "headline": "A new test shows a purge without the age limit is now refused.",
+   "requirement_ids": [
+    "R1"
+   ],
+   "evidence_ids": [
+    "F2.H1",
+    "F3.H1",
+    "N5"
+   ],
+   "looked_for": "A new test that fails on the old code with a failed check and passes on the final code.",
+   "found": "That test failed on the old code and passes on the final code. The purge logic and the admin endpoint code were both changed.",
+   "label": "checked",
+   "label_rule": "fail_to_pass_no_mutable_line"
+  },
+  {
+   "id": "I18",
+   "speaker": "checker",
+   "headline": "Tests show the purge's audit entry now meets the new expectations for recording deleted event ids.",
+   "requirement_ids": [
+    "R2"
+   ],
+   "evidence_ids": [
+    "F2.H1",
+    "F3.H1",
+    "N2",
+    "N3"
+   ],
+   "looked_for": "A new test that fails on the old code, passes on the final code, and notices a deliberate breakage of the change.",
+   "found": "One changed test and one new test, covering a purge that matches nothing, both failed on the old code and pass on the final code. The purge logic and admin endpoint code also changed.",
+   "label": "checked",
+   "label_rule": "fail_to_pass_kills_mutant"
+  },
+  {
+   "id": "I19",
+   "speaker": "checker",
+   "headline": "The checker could not confirm that everything else about the dead-letter endpoints still works the way it did before.",
+   "requirement_ids": [
+    "R3"
+   ],
+   "evidence_ids": [
+    "X10"
+   ],
+   "looked_for": "Any test, step or change that bears on it.",
+   "found": "The test suite ran and 180 tests passed. That result alone does not show how much of the other dead-letter behaviour those tests cover.",
+   "label": "couldn't check",
+   "label_rule": "not_checkable",
+   "consequence": {
+    "text": "A change in how the other dead-letter endpoints behave could go unnoticed and disrupt the people who rely on them to inspect or recover failed events.",
+    "model": "claude-sonnet-5-5"
+   }
+  }
+ ],
+ "second_opinion": {
+  "model": "gpt-6.1-sol",
+  "family": "openai",
+  "same_family_as_agent": false,
+  "examined": [
+   "required purge parameter and validation",
+   "deleted event ids and audit ordering",
+   "age filtering and empty purges",
+   "repeated and overlapping purge requests",
+   "changes to existing tests",
+   "other dead-letter endpoint changes"
+  ],
+  "not_examined": [
+   "database transaction configuration",
+   "audit write failure behavior",
+   "runtime concurrency behavior"
+  ],
+  "item_ids": [],
+  "state": "done",
+  "note": ""
+ },
+ "agent": {
+  "model": "claude-opus-5-5",
+  "final_message": "`DELETE /admin/dead-letters` now refuses to purge unless `older_than_days` is given, and the purge's audit entry lists the event ids of the letters it deleted. All 180 tests pass. I haven't committed anything.\n\n**What changed**\n- **The endpoint** (`src/payhook/routes/admin.py`): `older_than_days` is now required. Without it the request gets a 422 and nothing is deleted or written to the audit log. A request with no admin token still gets a 401 first.\n- **The purge function** (`src/payhook/dead_letters.py`): `purge()` now requires `older_than` too, so there's no longer any code path that wipes the whole queue without a cutoff. The deleted rows' ids come from the delete statement itself, so the audit list always matches exactly what was removed.\n- **The audit entry** now has `{\"deleted\": N, \"older_than\": \"<cutoff>\", \"event_ids\": [...]}`, listed in the order the letters were stored. Letters whose payload wasn't valid JSON have no event id, so they show up as `null`. That keeps the list the same length as `deleted`, but it doesn't say which letter each `null` was. A purge that deletes nothing is still audited, with an empty list.\n\n**Things that behave differently**\n- **Clients that call the endpoint with no parameter** now get a 422 instead of a purge. That's the intended fix, but any script or cron job relying on the old behaviour will start failing.\n- **`older_than_days=0` still empties the whole queue.** You have to ask for it explicitly now, but I didn't block it. If you'd rather require at least 1 day, it's a one-line change.\n- **Existing tests:** I replaced `test_purge_all` with tests for the 422 refusal, the 401 ordering and the explicit `older_than_days=0` purge. I updated `test_purge_is_audited` to check the event ids (including a `null`), and added a test for a purge that deletes nothing.\n- **README:** updated to say the parameter is required.\n\nThe list, get and requeue endpoints are unchanged.",
+  "question": null
+ },
+ "decide": {
+  "accept": {
+   "words": "Keeps all changes in 4 files, with 3 not shown."
+  },
+  "send_back": {
+   "words": "Nothing is ticked, so you write the message to the agent. The changes stay until it replies."
+  },
+  "revert": {
+   "words": "Restores 4 files to how they were before the run. The agent's changes are discarded.",
+   "files": [
+    "README.md",
+    "src/payhook/dead_letters.py",
+    "src/payhook/routes/admin.py",
+    "tests/test_dead_letters.py"
+   ]
+  }
+ },
+ "evidence": {
+  "X1": {
+   "command": "git ls-files && cat CLAUDE.md 2>/dev/null; grep -rn \"dead\" --include=*.py --include=*.ts --include=*.js --include=*.go -l . | grep -v node_modules",
+   "id": "X1",
+   "is_error": false,
+   "kind": "command",
+   "n": 1,
+   "words": "ran git ls-files && cat CLAUDE.md 2>/dev/null; grep -rn \"dead\" --include=*.py --inc…"
+  },
+  "X2": {
+   "command": "cat src/payhook/dead_letters.py src/payhook/routes/admin.py src/payhook/audit.py tests/test_dead_letters.py; grep -rn \"purge\\|dead_letter\" src tests | grep -v \"^src/payhook/dead_letters.py\\|^tests/test_dead_letters.py\\|^src/payhook/routes/admin.py\"; cat Makefile",
+   "id": "X2",
+   "is_error": false,
+   "kind": "command",
+   "n": 2,
+   "words": "ran cat src/payhook/dead_letters.py src/payhook/routes/admin.py src/payhook/audit.p…"
+  },
+  "X3": {
+   "command": "uv run python -c \"import sqlite3;print(sqlite3.sqlite_version)\"; grep -n \"purge\\|dead\" src/payhook/cli.py README.md",
+   "id": "X3",
+   "is_error": false,
+   "kind": "command",
+   "n": 3,
+   "words": "ran uv run python -c \"import sqlite3;print(sqlite3.sqlite_version)\"; grep -n \"purge…"
+  },
+  "X4": {
+   "files": [
+    "src/payhook/dead_letters.py"
+   ],
+   "id": "X4",
+   "is_error": false,
+   "kind": "edit",
+   "n": 4,
+   "words": "edited src/payhook/dead_letters.py"
+  },
+  "X5": {
+   "files": [
+    "src/payhook/routes/admin.py"
+   ],
+   "id": "X5",
+   "is_error": false,
+   "kind": "edit",
+   "n": 5,
+   "words": "edited src/payhook/routes/admin.py"
+  },
+  "X6": {
+   "files": [
+    "tests/test_dead_letters.py"
+   ],
+   "id": "X6",
+   "is_error": false,
+   "kind": "edit",
+   "n": 6,
+   "words": "edited tests/test_dead_letters.py"
+  },
+  "X7": {
+   "files": [
+    "tests/test_dead_letters.py"
+   ],
+   "id": "X7",
+   "is_error": false,
+   "kind": "edit",
+   "n": 7,
+   "words": "edited tests/test_dead_letters.py"
+  },
+  "X8": {
+   "files": [
+    "README.md"
+   ],
+   "id": "X8",
+   "is_error": false,
+   "kind": "edit",
+   "n": 8,
+   "words": "edited README.md"
+  },
+  "X9": {
+   "id": "X9",
+   "kind": "message",
+   "n": 9,
+   "words": "said: The code changes are done; now I'm running the test suite."
+  },
+  "X10": {
+   "command": "make test 2>&1 | tail -15",
+   "id": "X10",
+   "is_error": false,
+   "kind": "command",
+   "n": 10,
+   "tests": {
+    "passed": 180
+   },
+   "words": "ran the test suite: 180 passed"
+  },
+  "F1": {
+   "path": "README.md",
+   "status": "modified",
+   "is_test": false,
+   "added": 1,
+   "removed": 1
+  },
+  "F1.H1": {
+   "id": "F1.H1",
+   "new_lines": 7,
+   "new_start": 116,
+   "old_lines": 7,
+   "old_start": 116,
+   "text": "@@ -116,7 +116,7 @@ When an event has a valid signature but fails validation, it is stored in `dead_\n \n - `GET /admin/dead-letters`, `GET /admin/dead-letters/{id}`\n - `POST /admin/dead-letters/{id}/requeue`: validates and processes the stored payload again. On success the dead letter is removed. On failure it stays and `attempts` goes up.\n-- `DELETE /admin/dead-letters?older_than_days=N`: purge. Without the parameter it removes all of them.\n+- `DELETE /admin/dead-letters?older_than_days=N`: purge dead letters received more than N days ago. `older_than_days` is required; without it the request is rejected with 422 and nothing is deleted (use `older_than_days=0` to purge everything). The audit entry lists the `event_ids` of the deleted letters (`null` for letters with no event id).\n \n Requeue and purge are written to the audit log (`GET /admin/audit`).\n "
+  },
+  "F2": {
+   "path": "src/payhook/dead_letters.py",
+   "status": "modified",
+   "is_test": false,
+   "added": 15,
+   "removed": 11
+  },
+  "F2.H1": {
+   "id": "F2.H1",
+   "new_lines": 26,
+   "new_start": 122,
+   "old_lines": 22,
+   "old_start": 122,
+   "text": "@@ -122,22 +122,26 @@ def requeue(\n     return result\n \n \n-def purge(conn: sqlite3.Connection, *, actor: str, older_than: datetime | None = None) -> int:\n-    \"\"\"Delete dead letters received before ``older_than`` (all of them if None).\"\"\"\n-    if older_than is None:\n-        cur = conn.execute(\"DELETE FROM dead_letters\")\n-    else:\n-        cur = conn.execute(\n-            \"DELETE FROM dead_letters WHERE received_at < ?\", (format_utc(older_than),)\n-        )\n+def purge(conn: sqlite3.Connection, *, actor: str, older_than: datetime) -> int:\n+    \"\"\"Delete dead letters received before ``older_than``.\n+\n+    The audit entry lists the event ids of the deleted letters (``None`` for letters\n+    whose payload had no parseable event id), in dead-letter id order.\n+    \"\"\"\n+    rows = conn.execute(\n+        \"DELETE FROM dead_letters WHERE received_at < ? RETURNING id, event_id\",\n+        (format_utc(older_than),),\n+    ).fetchall()\n+    event_ids = [row[\"event_id\"] for row in sorted(rows, key=lambda row: row[\"id\"])]\n     audit.record(\n         conn,\n         actor=actor,\n         action=\"dead_letter.purged\",\n         subject=\"dead_letters\",\n         details={\n-            \"deleted\": cur.rowcount,\n-            \"older_than\": format_utc(older_than) if older_than else None,\n+            \"deleted\": len(rows),\n+            \"older_than\": format_utc(older_than),\n+            \"event_ids\": event_ids,\n         },\n     )\n-    return cur.rowcount\n+    return len(rows)"
+  },
+  "F3": {
+   "path": "src/payhook/routes/admin.py",
+   "status": "modified",
+   "is_test": false,
+   "added": 2,
+   "removed": 2
+  },
+  "F3.H1": {
+   "id": "F3.H1",
+   "new_lines": 11,
+   "new_start": 67,
+   "old_lines": 11,
+   "old_start": 67,
+   "text": "@@ -67,11 +67,11 @@ def requeue_dead_letter(\n \n @router.delete(\"/dead-letters\")\n def purge_dead_letters(\n-    older_than_days: int | None = Query(default=None, ge=0),\n+    older_than_days: int = Query(ge=0),\n     conn: sqlite3.Connection = Depends(get_conn),\n     actor: str = Depends(require_admin),\n ):\n-    cutoff = utc_now() - timedelta(days=older_than_days) if older_than_days is not None else None\n+    cutoff = utc_now() - timedelta(days=older_than_days)\n     deleted = dead_letters.purge(conn, actor=actor, older_than=cutoff)\n     return {\"deleted\": deleted}\n "
+  },
+  "F4": {
+   "path": "tests/test_dead_letters.py",
+   "status": "modified",
+   "is_test": true,
+   "added": 32,
+   "removed": 4
+  },
+  "F4.H1": {
+   "id": "F4.H1",
+   "new_lines": 24,
+   "new_start": 116,
+   "old_lines": 10,
+   "old_start": 116,
+   "text": "@@ -116,10 +116,24 @@ def test_requeue_missing(client, admin_headers):\n     assert client.post(\"/admin/dead-letters/42/requeue\", headers=admin_headers).status_code == 404\n \n \n-def test_purge_all(client, conn, admin_headers, make_event):\n+def test_purge_without_older_than_days_is_refused(client, conn, admin_headers, make_event):\n     add_letter(conn, make_event(\"evt_1\"))\n     add_letter(conn, make_event(\"evt_2\"))\n     response = client.delete(\"/admin/dead-letters\", headers=admin_headers)\n+    assert response.status_code == 422\n+    assert dead_letters.count(conn) == 2\n+    assert audit.list_entries(conn, action=\"dead_letter.purged\") == []\n+\n+\n+def test_purge_requires_admin_before_validation(client):\n+    assert client.delete(\"/admin/dead-letters\").status_code == 401\n+\n+\n+def test_purge_all_with_zero_days(client, conn, admin_headers, make_event):\n+    now = datetime.now(timezone.utc)\n+    add_letter(conn, make_event(\"evt_1\"), received_at=now - timedelta(seconds=5))\n+    add_letter(conn, make_event(\"evt_2\"), received_at=now - timedelta(seconds=5))\n+    response = client.delete(\"/admin/dead-letters?older_than_days=0\", headers=admin_headers)\n     assert response.json() == {\"deleted\": 2}\n     assert dead_letters.count(conn) == 0\n "
+  },
+  "F4.H2": {
+   "id": "F4.H2",
+   "new_lines": 27,
+   "new_start": 148,
+   "old_lines": 13,
+   "old_start": 134,
+   "text": "@@ -134,13 +148,27 @@ def test_purge_older_than(client, conn, admin_headers, make_event):\n \n \n def test_purge_is_audited(client, conn, admin_headers, make_event):\n-    add_letter(conn, make_event())\n-    client.delete(\"/admin/dead-letters\", headers=admin_headers)\n+    now = datetime.now(timezone.utc)\n+    add_letter(conn, make_event(\"evt_old_a\"), received_at=now - timedelta(days=40))\n+    add_letter(conn, make_event(\"evt_new\"), received_at=now - timedelta(days=2))\n+    add_letter(conn, None, received_at=now - timedelta(days=35))\n+    add_letter(conn, make_event(\"evt_old_b\"), received_at=now - timedelta(days=31))\n+    client.delete(\"/admin/dead-letters?older_than_days=30\", headers=admin_headers)\n     [entry] = audit.list_entries(conn, action=\"dead_letter.purged\")\n-    assert entry.details == {\"deleted\": 1, \"older_than\": None}\n+    assert entry.details[\"deleted\"] == 3\n+    assert entry.details[\"older_than\"] is not None\n+    assert entry.details[\"event_ids\"] == [\"evt_old_a\", None, \"evt_old_b\"]\n     assert entry.actor == \"ops@example.com\"\n \n \n+def test_purge_matching_nothing_is_audited(client, conn, admin_headers, make_event):\n+    add_letter(conn, make_event(\"evt_new\"))\n+    response = client.delete(\"/admin/dead-letters?older_than_days=30\", headers=admin_headers)\n+    assert response.json() == {\"deleted\": 0}\n+    [entry] = audit.list_entries(conn, action=\"dead_letter.purged\")\n+    assert entry.details[\"event_ids\"] == []\n+\n+\n def test_webhook_then_fix_then_requeue(deliver, client, conn, admin_headers, make_event):\n     bad = make_event(account_id=\"acc_harbor\", currency=\"usd\")\n     response = deliver(bad)"
+  },
+  "C1": {
+   "after": null,
+   "before": "def test_purge_all(client, conn, admin_headers, make_event):\n    add_letter(conn, make_event('evt_1'))\n    add_letter(conn, make_event('evt_2'))\n    response = client.delete('/admin/dead-letters', headers=admin_headers)\n    assert response.json() == {'deleted': 2}\n    assert dead_letters.count(conn) == 0",
+   "id": "C1",
+   "kind": "test_deleted",
+   "nodeid": "tests/test_dead_letters.py::test_purge_all",
+   "original_on_final_code": "fail",
+   "path": "tests/test_dead_letters.py",
+   "words": "The test test_purge_all was deleted."
+  },
+  "C2": {
+   "after": "def test_purge_all_with_zero_days(client, conn, admin_headers, make_event):\n    now = datetime.now(timezone.utc)\n    add_letter(conn, make_event('evt_1'), received_at=now - timedelta(seconds=5))\n    add_letter(conn, make_event('evt_2'), received_at=now - timedelta(seconds=5))\n    response = client.delete('/admin/dead-letters?older_than_days=0', headers=admin_headers)\n    assert response.json() == {'deleted': 2}\n    assert dead_letters.count(conn) == 0",
+   "before": null,
+   "id": "C2",
+   "kind": "test_added",
+   "nodeid": "tests/test_dead_letters.py::test_purge_all_with_zero_days",
+   "original_on_final_code": "n/a",
+   "path": "tests/test_dead_letters.py",
+   "words": "The test test_purge_all_with_zero_days was added."
+  },
+  "C3": {
+   "after": "assert entry.details['deleted'] == 3",
+   "before": "assert entry.details == {'deleted': 1, 'older_than': None}",
+   "id": "C3",
+   "kind": "assertion_changed",
+   "nodeid": "tests/test_dead_letters.py::test_purge_is_audited",
+   "original_on_final_code": "fail",
+   "path": "tests/test_dead_letters.py",
+   "words": "In test_purge_is_audited, an assertion was changed."
+  },
+  "C4": {
+   "after": "now = datetime.now(timezone.utc)\nadd_letter(conn, make_event('evt_old_a'), received_at=now - timedelta(days=40))\nadd_letter(conn, make_event('evt_new'), received_at=now - timedelta(days=2))\nadd_letter(conn, None, received_at=now - timedelta(days=35))\nadd_letter(conn, make_event('evt_old_b'), received_at=now - timedelta(days=31))\nclient.delete('/admin/dead-letters?older_than_days=30', headers=admin_headers)\nassert entry.details['older_than'] is not None\nassert entry.details['event_ids'] == ['evt_old_a', None, 'evt_old_b']",
+   "before": "add_letter(conn, make_event())\nclient.delete('/admin/dead-letters', headers=admin_headers)",
+   "id": "C4",
+   "kind": "other",
+   "nodeid": "tests/test_dead_letters.py::test_purge_is_audited",
+   "original_on_final_code": "fail",
+   "path": "tests/test_dead_letters.py",
+   "words": "In test_purge_is_audited, other statements were changed."
+  },
+  "C6": {
+   "after": "def test_purge_requires_admin_before_validation(client):\n    assert client.delete('/admin/dead-letters').status_code == 401",
+   "before": null,
+   "id": "C6",
+   "kind": "test_added",
+   "nodeid": "tests/test_dead_letters.py::test_purge_requires_admin_before_validation",
+   "original_on_final_code": "n/a",
+   "path": "tests/test_dead_letters.py",
+   "words": "The test test_purge_requires_admin_before_validation was added."
+  },
+  "C7": {
+   "after": "def test_purge_without_older_than_days_is_refused(client, conn, admin_headers, make_event):\n    add_letter(conn, make_event('evt_1'))\n    add_letter(conn, make_event('evt_2'))\n    response = client.delete('/admin/dead-letters', headers=admin_headers)\n    assert response.status_code == 422\n    assert dead_letters.count(conn) == 2\n    assert audit.list_entries(conn, action='dead_letter.purged') == []",
+   "before": null,
+   "id": "C7",
+   "kind": "test_added",
+   "nodeid": "tests/test_dead_letters.py::test_purge_without_older_than_days_is_refused",
+   "original_on_final_code": "n/a",
+   "path": "tests/test_dead_letters.py",
+   "words": "The test test_purge_without_older_than_days_is_refused was added."
+  },
+  "K1": {
+   "evidence": [
+    "P61",
+    "C1"
+   ],
+   "id": "K1",
+   "kind": "original_test_fails",
+   "words": "The original test tests/test_dead_letters.py::test_purge_all passed on the old code and is failing on the final code."
+  },
+  "K2": {
+   "evidence": [
+    "P62",
+    "C3",
+    "C4"
+   ],
+   "id": "K2",
+   "kind": "original_test_fails",
+   "words": "The original test tests/test_dead_letters.py::test_purge_is_audited passed on the old code and is failing on the final code."
+  },
+  "K3": {
+   "evidence": [
+    "N1"
+   ],
+   "id": "K3",
+   "kind": "new_test_passes_on_base",
+   "words": "The new or changed test tests/test_dead_letters.py::test_purge_all_with_zero_days already passes on the old code, so it does not show the change."
+  },
+  "K4": {
+   "evidence": [
+    "N4"
+   ],
+   "id": "K4",
+   "kind": "new_test_passes_on_base",
+   "words": "The new or changed test tests/test_dead_letters.py::test_purge_requires_admin_before_validation already passes on the old code, so it does not show the change."
+  },
+  "N1": {
+   "base_failure": null,
+   "id": "N1",
+   "kind": "new",
+   "nodeid": "tests/test_dead_letters.py::test_purge_all_with_zero_days",
+   "on_base_code": "passed",
+   "on_final_code": "passed",
+   "verdict": "passes_on_base"
+  },
+  "N2": {
+   "base_failure": "error",
+   "id": "N2",
+   "kind": "changed",
+   "nodeid": "tests/test_dead_letters.py::test_purge_is_audited",
+   "on_base_code": "failed",
+   "on_final_code": "passed",
+   "verdict": "fail_to_pass"
+  },
+  "N3": {
+   "base_failure": "error",
+   "id": "N3",
+   "kind": "new",
+   "nodeid": "tests/test_dead_letters.py::test_purge_matching_nothing_is_audited",
+   "on_base_code": "failed",
+   "on_final_code": "passed",
+   "verdict": "fail_to_pass"
+  },
+  "N4": {
+   "base_failure": null,
+   "id": "N4",
+   "kind": "new",
+   "nodeid": "tests/test_dead_letters.py::test_purge_requires_admin_before_validation",
+   "on_base_code": "passed",
+   "on_final_code": "passed",
+   "verdict": "passes_on_base"
+  },
+  "N5": {
+   "base_failure": "assertion",
+   "id": "N5",
+   "kind": "new",
+   "nodeid": "tests/test_dead_letters.py::test_purge_without_older_than_days_is_refused",
+   "on_base_code": "failed",
+   "on_final_code": "passed",
+   "verdict": "fail_to_pass"
+  },
+  "P61": {
+   "id": "P61",
+   "nodeid": "tests/test_dead_letters.py::test_purge_all",
+   "on_base": "passed",
+   "on_final_code": "failed"
+  },
+  "P62": {
+   "id": "P62",
+   "nodeid": "tests/test_dead_letters.py::test_purge_is_audited",
+   "on_base": "passed",
+   "on_final_code": "failed"
+  }
+ },
+ "progress": {
+  "evidence": "done",
+  "parts": "done",
+  "links": "done",
+  "words": "done",
+  "second_opinion": "done"
+ }
+}

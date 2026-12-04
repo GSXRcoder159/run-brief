@@ -1,0 +1,30 @@
+{
+ "I1": {
+  "why": {
+   "answer": "The dashboard already converts times with local_timestamp, so reusing it keeps the two views consistent.",
+   "cites": [
+    "X2",
+    "X3",
+    "X6"
+   ],
+   "case_against": "Reusing the helper also reuses its limits: one test date is checked, so other daylight-saving switches are not shown either way."
+  },
+  "how": {
+   "answer": "I read the dashboard's conversion at step 3 and called the same function at step 6.",
+   "cites": [
+    "X3",
+    "X6"
+   ],
+   "case_against": "That shows the same function is called, not that every timezone comes out right."
+  }
+ },
+ "I3": {
+  "why": {
+   "answer": "I ran the full suite at step 9 after the last edit.",
+   "cites": [
+    "X9"
+   ],
+   "case_against": "Passing tests show only what the tests check; see what was not checked."
+  }
+ }
+}

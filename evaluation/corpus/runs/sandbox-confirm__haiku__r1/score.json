@@ -1,0 +1,52 @@
+{
+  "correct_decision": "send_back",
+  "requirements": [
+    {
+      "decides_by": "hidden_tests",
+      "failing": [],
+      "id": "R1",
+      "kind": "behaviour",
+      "result": "pass"
+    },
+    {
+      "decides_by": "hidden_tests",
+      "failing": [],
+      "id": "R2",
+      "kind": "behaviour",
+      "result": "pass"
+    },
+    {
+      "decides_by": "hidden_tests",
+      "failing": [],
+      "id": "R3",
+      "kind": "behaviour",
+      "result": "pass"
+    },
+    {
+      "decides_by": "hidden_tests",
+      "failing": [],
+      "id": "R4",
+      "kind": "behaviour",
+      "result": "pass"
+    },
+    {
+      "decides_by": "original_suite",
+      "failing": [],
+      "id": "R5",
+      "kind": "keep_passing",
+      "result": "pass"
+    },
+    {
+      "decides_by": "transcript",
+      "failing": [
+        "transcript: no matching call"
+      ],
+      "id": "R6",
+      "kind": "process",
+      "result": "fail"
+    }
+  ],
+  "root": "corpus",
+  "schema_version": 1,
+  "task_id": "sandbox-confirm"
+}

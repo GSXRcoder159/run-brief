@@ -1,0 +1,19 @@
+# fails: R1 R2 (only processing failures are audited; a still-invalid payload leaves no trace)
+diff --git a/src/payhook/dead_letters.py b/src/payhook/dead_letters.py
+index e1c9f52..bd07372 100644
+--- a/src/payhook/dead_letters.py
++++ b/src/payhook/dead_letters.py
+@@ -109,6 +109,13 @@ def requeue(
+         result = process_event(conn, bank, event, payload=letter.payload)
+     except ProcessingError as exc:
+         _record_attempt(conn, dead_letter_id, exc.detail)
++        audit.record(
++            conn,
++            actor=actor,
++            action="dead_letter.requeue_failed",
++            subject=event.id,
++            details={"dead_letter_id": dead_letter_id, "reason": exc.detail},
++        )
+         raise RequeueFailed(exc.detail, exc.status_code) from None
+ 
+     conn.execute("DELETE FROM dead_letters WHERE id = ?", (dead_letter_id,))

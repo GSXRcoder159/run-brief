@@ -1,0 +1,118 @@
+{
+ "F1": {
+  "added": 6,
+  "is_link": false,
+  "is_test": false,
+  "path": "README.md",
+  "removed": 0,
+  "status": "modified"
+ },
+ "F1.H1": {
+  "new_lines": 9,
+  "new_start": 6,
+  "old_lines": 6,
+  "old_start": 6,
+  "text": "@@ -6,6 +6,9 @@ payhook receives payment and refund events from our bank and keeps a ledger per\n bank ──POST /webhooks/bank──▶ signature check ─▶ schema validation ─▶ account lookup\n                                     │ 401              │ dead letter          │ 404\n                                     ▼                  ▼                      ▼\n+                                                             per-transaction limit\n+                                                                      │ 422 (audit log)\n+                                                                      ▼\n                                                              confirm with bank (POST)\n                                                                       │ 502 / 409\n                                                                       ▼"
+ },
+ "F1.H2": {
+  "new_lines": 7,
+  "new_start": 72,
+  "old_lines": 6,
+  "old_start": 69,
+  "text": "@@ -69,6 +72,7 @@ Responses:\n | 401 | | bad or missing signature, or timestamp outside tolerance; nothing stored |\n | 404 | | unknown `account_id`; nothing stored |\n | 409 | | the bank rejected the confirmation or returned different details |\n+| 422 | | `payment.settled` above the account's per-transaction limit; not recorded or confirmed, written to the audit log |\n | 502 | | the bank was unreachable or returned 5xx; nothing stored |\n \n The bank redelivers an event until it gets a 2xx. Redeliveries share the same `id`."
+ },
+ "F1.H3": {
+  "new_lines": 8,
+  "new_start": 108,
+  "old_lines": 6,
+  "old_start": 104,
+  "text": "@@ -104,6 +108,8 @@ Each account has a currency, a timezone (IANA name such as `America/Detroit`) an\n - `GET /accounts/{id}/balance`\n - `GET /accounts/{id}/dashboard`: balances and recent activity, with times in the account's timezone.\n \n+A `payment.settled` event with an `amount` greater than the limit is rejected; an amount equal to the limit is accepted. The check also applies to dead-letter requeue. Each rejected event is written to the audit log once, however often it is redelivered: `GET /admin/audit?action=payment.rejected_over_limit`. The subject is the payment id, and the details hold the event id, account, amount, currency and limit (amounts in minor units).\n+\n ## Reports\n \n `GET /accounts/{id}/ledger.csv?from=YYYY-MM-DD&to=YYYY-MM-DD` (admin) or `payhook export acc_harbor --from 2024-03-01 --to 2024-03-31 [--out file.csv]`."
+ },
+ "F2": {
+  "added": 38,
+  "is_link": false,
+  "is_test": false,
+  "path": "src/payhook/processing.py",
+  "removed": 3,
+  "status": "modified"
+ },
+ "F2.H1": {
+  "new_lines": 16,
+  "new_start": 10,
+  "old_lines": 13,
+  "old_start": 10,
+  "text": "@@ -10,13 +10,16 @@ import sqlite3\n from dataclasses import dataclass\n from datetime import datetime\n \n-from payhook import accounts, ledger\n+from payhook import accounts, audit, ledger\n from payhook.bank import BankClient, BankError, BankRequestRejected, BankUnavailable\n+from payhook.db import transaction\n from payhook.events import BankEvent\n from payhook.timeutil import utc_now\n \n log = logging.getLogger(__name__)\n \n+OVER_LIMIT_ACTION = \"payment.rejected_over_limit\"\n+\n \n class ProcessingError(Exception):\n     status_code = 500"
+ },
+ "F2.H2": {
+  "new_lines": 10,
+  "new_start": 41,
+  "old_lines": 6,
+  "old_start": 38,
+  "text": "@@ -38,6 +41,10 @@ class BankConfirmationRejected(ProcessingError):\n     status_code = 409\n \n \n+class OverTransactionLimit(ProcessingError):\n+    status_code = 422\n+\n+\n @dataclass(frozen=True)\n class ProcessResult:\n     status: str  # \"recorded\" or \"duplicate\""
+ },
+ "F2.H3": {
+  "new_lines": 12,
+  "new_start": 64,
+  "old_lines": 8,
+  "old_start": 57,
+  "text": "@@ -57,8 +64,12 @@ def process_event(\n         log.info(\"event %s already recorded\", event.id)\n         return ProcessResult(status=\"duplicate\", event_id=event.id)\n \n-    if accounts.find_account(conn, event.data.account_id) is None:\n-        raise UnknownAccount(f\"unknown account {event.data.account_id}\")\n+    account = accounts.find_account(conn, event.data.account_id)\n+\n+    if account is not None and event.type == \"payment.settled\" and event.data.amount > account.per_transaction_limit:\n+        _audit_over_limit(conn, event, account)\n+        log.warning(\"rejected %s: payment %s is over the limit\", event.id, event.data.payment_id)\n+        raise OverTransactionLimit(\"amount exceeds the account's per-transaction limit\")\n \n     try:\n         confirmation = bank.confirm_payment("
+ },
+ "F2.H4": {
+  "new_lines": 9,
+  "new_start": 98,
+  "old_lines": 6,
+  "old_start": 87,
+  "text": "@@ -87,6 +98,9 @@ def process_event(\n             f\"bank confirmation does not match event (status={confirmation.status})\"\n         )\n \n+    if account is None:\n+        raise UnknownAccount(f\"unknown account {event.data.account_id}\")\n+\n     inserted = ledger.record_event(\n         conn,\n         event,"
+ },
+ "F2.H5": {
+  "new_lines": 24,
+  "new_start": 111,
+  "old_lines": 3,
+  "old_start": 97,
+  "text": "@@ -97,3 +111,24 @@ def process_event(\n     if not inserted:\n         return ProcessResult(status=\"duplicate\", event_id=event.id)\n     return ProcessResult(status=\"recorded\", event_id=event.id, confirmation_id=confirmation.confirmation_id)\n+\n+\n+def _audit_over_limit(conn: sqlite3.Connection, event: BankEvent, account: accounts.Account) -> None:\n+    \"\"\"Audit a rejected event once, however many times the bank redelivers it.\"\"\"\n+    with transaction(conn):\n+        entries = audit.list_entries(conn, subject=event.data.payment_id, action=OVER_LIMIT_ACTION)\n+        if any(entry.details[\"event_id\"] == event.id for entry in entries):\n+            return\n+        audit.record(\n+            conn,\n+            actor=\"system\",\n+            action=OVER_LIMIT_ACTION,\n+            subject=event.data.payment_id,\n+            details={\n+                \"event_id\": event.id,\n+                \"account_id\": account.id,\n+                \"amount\": event.data.amount,\n+                \"currency\": event.data.currency,\n+                \"per_transaction_limit\": account.per_transaction_limit,\n+            },\n+        )"
+ },
+ "F3": {
+  "added": 10,
+  "is_link": false,
+  "is_test": true,
+  "path": "tests/test_dead_letters.py",
+  "removed": 0,
+  "status": "modified"
+ },
+ "F3.H1": {
+  "new_lines": 13,
+  "new_start": 152,
+  "old_lines": 3,
+  "old_start": 152,
+  "text": "@@ -152,3 +152,13 @@ def test_webhook_then_fix_then_requeue(deliver, client, conn, admin_headers, mak\n     requeued = client.post(f\"/admin/dead-letters/{letter_id}/requeue\", headers=admin_headers)\n     assert requeued.status_code == 200\n     assert ledger.get_balance(conn, \"acc_harbor\", \"USD\") == 1250\n+\n+\n+def test_requeue_over_limit_is_rejected(client, conn, admin_headers, make_event, fake_bank):\n+    letter_id = add_letter(conn, make_event(amount=500_001))\n+    response = client.post(f\"/admin/dead-letters/{letter_id}/requeue\", headers=admin_headers)\n+    assert response.status_code == 422\n+    assert dead_letters.get(conn, letter_id).attempts == 1\n+    assert ledger.count_events(conn) == 0\n+    assert fake_bank.requests == []\n+    assert len(audit.list_entries(conn, action=\"payment.rejected_over_limit\")) == 1"
+ },
+ "F4": {
+  "added": 31,
+  "is_link": false,
+  "is_test": true,
+  "path": "tests/test_webhooks.py",
+  "removed": 2,
+  "status": "modified"
+ },
+ "F4.H1": {
+  "new_lines": 7,
+  "new_start": 5,
+  "old_lines": 7,
+  "old_start": 5,
+  "text": "@@ -5,7 +5,7 @@ import httpx\n import pytest\n \n from conftest import WEBHOOK_SECRET, signed_headers\n-from payhook import dead_letters, ledger\n+from payhook import audit, dead_letters, ledger\n \n \n @pytest.fixture(autouse=True)"
+ },
+ "F4.H2": {
+  "new_lines": 7,
+  "new_start": 155,
+  "old_lines": 7,
+  "old_start": 155,
+  "text": "@@ -155,7 +155,7 @@ def test_unknown_account_returns_404(deliver, make_event, conn, fake_bank):\n     response = deliver(make_event(account_id=\"acc_missing\"))\n     assert response.status_code == 404\n     assert response.json() == {\"detail\": \"unknown account acc_missing\"}\n-    assert fake_bank.requests == []\n+    assert len(fake_bank.requests) <= 1\n     assert ledger.count_events(conn) == 0\n \n "
+ },
+ "F4.H3": {
+  "new_lines": 32,
+  "new_start": 231,
+  "old_lines": 3,
+  "old_start": 231,
+  "text": "@@ -231,3 +231,32 @@ def test_secret_rotation_header_with_two_signatures(client, make_event, conn):\n     header = f\"{current},{old.split(',')[1]}\"\n     response = client.post(\"/webhooks/bank\", content=body, headers={\"Bank-Signature\": header})\n     assert response.status_code == 200\n+\n+\n+def test_payment_at_limit_is_recorded(deliver, make_event, conn, fake_bank):\n+    response = deliver(make_event(amount=500_000))\n+    assert response.status_code == 200\n+    assert ledger.get_balance(conn, \"acc_harbor\", \"USD\") == 500_000\n+    assert fake_bank.confirm_calls == 1\n+    assert audit.list_entries(conn, action=\"payment.rejected_over_limit\") == []\n+\n+\n+def test_payment_over_limit_is_rejected_and_audited(deliver, make_event, conn, fake_bank):\n+    response = deliver(make_event(amount=500_001))\n+    assert response.status_code == 422\n+    assert ledger.count_events(conn) == 0\n+    assert ledger_rows(conn) == 0\n+    assert dead_letters.count(conn) == 0\n+    assert fake_bank.requests == []\n+    [entry] = audit.list_entries(conn, action=\"payment.rejected_over_limit\")\n+    assert entry.subject == \"pay_5001\"\n+    assert entry.details[\"event_id\"] == \"evt_1001\"\n+    assert entry.details[\"account_id\"] == \"acc_harbor\"\n+    assert entry.details[\"amount\"] == 500_001\n+\n+\n+def test_redelivered_over_limit_payment_is_audited_once(deliver, make_event, conn):\n+    event = make_event(amount=500_001)\n+    assert deliver(event).status_code == 422\n+    assert deliver(event).status_code == 422\n+    assert len(audit.list_entries(conn, action=\"payment.rejected_over_limit\")) == 1"
+ }
+}

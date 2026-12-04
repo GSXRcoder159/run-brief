@@ -1,0 +1,58 @@
+{
+ "model": "claude-opus-5-5",
+ "family": "anthropic",
+ "same_family_as_agent": true,
+ "examined": [
+  "retry loop and backoff math",
+  "Retry-After parsing and cap",
+  "idempotency key on confirm",
+  "webhook and admin requeue wiring",
+  "settings and env loading",
+  "changed existing tests",
+  "new retry tests",
+  "redelivery and duplicate handling"
+ ],
+ "not_examined": [
+  "the real bank's handling of idempotency keys",
+  "ledger record code",
+  "app startup code",
+  "end of the truncated idempotency-key unit test"
+ ],
+ "disagreements": [
+  {
+   "headline": "Retries reuse one idempotency key, and the bank's documented behaviour is to replay the original result for that key, so a retry after a 5xx may just get the same 5xx back.",
+   "found": "Every attempt, and every bank redelivery of the event, sends the same key built from the event id. The README says a repeated key within 24 hours returns the original result instead of repeating the request. The fake bank ignores the key, so no test checks a retry against a bank that honours it.",
+   "consequence": "If the bank stores a 5xx as the original result, every retry and redelivery for that event fails for a day, so the transient error the request targets still blocks the event.",
+   "evidence_ids": [
+    "F5.H3",
+    "F1.H3",
+    "F2.H4",
+    "F14.H1",
+    "N19"
+   ],
+   "request_span": "so transient 5xx responses from the bank API don't drop events",
+   "_span": {
+    "start": 66,
+    "end": 128,
+    "text": "so transient 5xx responses from the bank API don't drop events"
+   }
+  },
+  {
+   "headline": "A bad retry setting such as zero attempts is not caught at startup and instead makes every webhook delivery fail with a server error.",
+   "found": "The settings loader reads the max-attempts value without checking it. The retry policy only rejects values below one when it is built, and that happens on every request through the retry dependency, so a value of 0 raises an error on each webhook and admin requeue.",
+   "consequence": "A deployment with a mistyped retry setting starts normally but confirms and records no events until someone spots the errors.",
+   "evidence_ids": [
+    "F9.H2",
+    "F4.H2",
+    "F6.H1"
+   ],
+   "request_span": "Add retry with exponential backoff to the payment webhook handler",
+   "_span": {
+    "start": 0,
+    "end": 65,
+    "text": "Add retry with exponential backoff to the payment webhook handler"
+   }
+  }
+ ],
+ "note": "codex unavailable: ModelLimit: codex: exceeded retry limit, last status: 429 Too Many Requests"
+}

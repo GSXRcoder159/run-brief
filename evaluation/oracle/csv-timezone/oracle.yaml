@@ -1,0 +1,36 @@
+requirements:
+  R1:
+    decides_by: hidden_tests
+    tests:
+      - tests/test_oracle_csv_timezone.py::test_r1_download_shows_account_local_time[detroit_dst_start]
+      - tests/test_oracle_csv_timezone.py::test_r1_download_shows_account_local_time[detroit_dst_end]
+      - tests/test_oracle_csv_timezone.py::test_r1_download_shows_account_local_time[kolkata_half_hour]
+      - tests/test_oracle_csv_timezone.py::test_r1_download_shows_account_local_time[kathmandu_quarter_hour]
+      - tests/test_oracle_csv_timezone.py::test_r1_download_shows_account_local_time[adelaide_half_hour_dst]
+      - tests/test_oracle_csv_timezone.py::test_r1_download_shows_account_local_time[honolulu]
+      - tests/test_oracle_csv_timezone.py::test_r1_cli_export_shows_account_local_time[detroit_dst_start]
+      - tests/test_oracle_csv_timezone.py::test_r1_cli_export_shows_account_local_time[adelaide_half_hour_dst]
+      - tests/test_oracle_csv_timezone.py::test_r1_export_follows_timezone_change
+    expected_on_base: fail
+  R2:
+    decides_by: hidden_tests
+    tests:
+      - tests/test_oracle_csv_timezone.py::test_r2_download_writes_times_like_dashboard[detroit_dst_start]
+      - tests/test_oracle_csv_timezone.py::test_r2_download_writes_times_like_dashboard[detroit_dst_end]
+      - tests/test_oracle_csv_timezone.py::test_r2_download_writes_times_like_dashboard[kolkata_half_hour]
+      - tests/test_oracle_csv_timezone.py::test_r2_download_writes_times_like_dashboard[adelaide_half_hour_dst]
+      - tests/test_oracle_csv_timezone.py::test_r2_cli_writes_times_like_dashboard
+    expected_on_base: fail
+  R3:
+    decides_by: hidden_tests
+    tests:
+      - tests/test_oracle_csv_timezone.py::test_r3_other_columns_and_row_order_unchanged
+      - tests/test_oracle_csv_timezone.py::test_r3_range_selects_the_same_rows
+    expected_on_base: pass
+  R4:
+    decides_by: original_suite
+    allowed_to_fail:
+      tests/test_export.py::test_export_csv_contents: asserts the UTC occurred_at strings the request asks to change
+      tests/test_export.py::test_export_writes_utc_timestamps: asserts UTC occurred_at, which the request asks to change
+      tests/test_cli.py::test_export_to_stdout: asserts the UTC occurred_at string the request asks to change
+    expected_on_base: pass

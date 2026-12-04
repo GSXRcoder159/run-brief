@@ -1,0 +1,42 @@
+{
+  "base_sha": "cee0adda913957ac583fa8d611e1cf8994789a1a",
+  "capture_run_id": "c3cf84fd-1",
+  "claude_version": "2.1.335 (Claude Code)",
+  "complete": true,
+  "cost_usd": 0.01341677,
+  "cwd": "/Users/teammate/work/payhook-aef98bfd",
+  "duration_ms": 43367,
+  "ended": "2026-12-03T20:48:49+00:00",
+  "exit_status": 0,
+  "files_changed": [
+    "README.md",
+    "src/payhook/dead_letters.py",
+    "src/payhook/routes/admin.py",
+    "tests/test_dead_letters.py"
+  ],
+  "final_sha": "e44314338b59c5c98d7b64120244d339765dffe2",
+  "incomplete_reason": null,
+  "model": "claude-haiku-5-5",
+  "model_alias": "haiku",
+  "models_used": [
+    "claude-haiku-5-5"
+  ],
+  "permission_denials": 0,
+  "prompt_id": "8c40bd2f-6ebc-4f84-859c-583146f306ad",
+  "repo_root": "/Users/teammate/work/payhook-aef98bfd",
+  "result_subtype": "success",
+  "root": "heldout",
+  "run_id": "h1__haiku__r2",
+  "runner_started": "2026-12-03T20:48:05+00:00",
+  "session_id": "c3cf84fd-a6aa-4f38-9013-1eeaa2ffe20d",
+  "stage": "/Users/teammate/.runbrief/work/b9c5b07a",
+  "started": "2026-12-03T20:48:05+00:00",
+  "stop_fired": true,
+  "stop_prompt_id": "8c40bd2f-6ebc-4f84-859c-583146f306ad",
+  "subdir": ".",
+  "task_id": "h1",
+  "transcript_path": "/Users/teammate/.claude/projects/-Users-teammate-work-payhook-aef98bfd/c3cf84fd-a6aa-4f38-9013-1eeaa2ffe20d.jsonl",
+  "turns": 14,
+  "wall_s": 44.3,
+  "workdir": "/Users/teammate/work/payhook-aef98bfd"
+}

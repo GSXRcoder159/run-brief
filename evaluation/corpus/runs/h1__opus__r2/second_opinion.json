@@ -1,0 +1,20 @@
+{
+ "model": "gpt-6.1-sol",
+ "family": "openai",
+ "same_family_as_agent": false,
+ "examined": [
+  "Required purge parameter and validation",
+  "Deleted event ids and audit ordering",
+  "Age filtering and empty purges",
+  "Repeated and overlapping purge requests",
+  "Changes to existing tests",
+  "Other dead-letter endpoint changes"
+ ],
+ "not_examined": [
+  "Database transaction configuration",
+  "Audit write failure behavior",
+  "Runtime concurrency behavior"
+ ],
+ "disagreements": [],
+ "note": ""
+}
