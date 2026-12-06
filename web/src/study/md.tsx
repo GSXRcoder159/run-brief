@@ -29,29 +29,30 @@ export function parse(src: string): Block[] {
   return out;
 }
 
-function inline(s: string, term: boolean): ReactNode[] {
+// Bold and italic text is read again, so `code` inside **bold** renders as code.
+function inline(s: string): ReactNode[] {
   return s.split(/(`[^`]+`|\*\*[^*]+\*\*|\*[^*\s][^*]*\*)/).map((t, i) => {
-    if (t.startsWith('`') && t.endsWith('`') && t.length > 1) return <code key={i} className={term ? 'term-code' : undefined}>{t.slice(1, -1)}</code>;
-    if (t.startsWith('**') && t.endsWith('**') && t.length > 3) return <b key={i}>{t.slice(2, -2)}</b>;
-    if (t.startsWith('*') && t.endsWith('*') && t.length > 2) return term ? t.slice(1, -1) : <em key={i}>{t.slice(1, -1)}</em>;
+    if (t.startsWith('`') && t.endsWith('`') && t.length > 1) return <code key={i}>{t.slice(1, -1)}</code>;
+    if (t.startsWith('**') && t.endsWith('**') && t.length > 3) return <b key={i}>{inline(t.slice(2, -2))}</b>;
+    if (t.startsWith('*') && t.endsWith('*') && t.length > 2) return <em key={i}>{inline(t.slice(1, -1))}</em>;
     return t;
   });
 }
 
-const lines = (ls: string[], term: boolean) => ls.map((l, i) => <Fragment key={i}>{i > 0 && <br />}{inline(l, term)}</Fragment>);
+const lines = (ls: string[]) => ls.map((l, i) => <Fragment key={i}>{i > 0 && <br />}{inline(l)}</Fragment>);
 
 /** Ordinary document rendering (consent text). */
 export function Markdown({ src }: { src: string }) {
   return (
     <>
       {parse(src).map((b, i) => {
-        if (b.kind === 'h') return b.level === 1 ? <h1 key={i}>{inline(b.lines[0], false)}</h1> : <h2 key={i}>{inline(b.lines[0], false)}</h2>;
+        if (b.kind === 'h') return b.level === 1 ? <h1 key={i}>{inline(b.lines[0])}</h1> : <h2 key={i}>{inline(b.lines[0])}</h2>;
         if (b.kind === 'code') return <pre key={i}>{b.lines.join('\n')}</pre>;
         if (b.kind === 'ul' || b.kind === 'ol') {
           const L = b.kind;
-          return <L key={i}>{b.lines.map((l, j) => <li key={j}>{inline(l.replace(/^([-*+]|\d+[.)])\s+/, ''), false)}</li>)}</L>;
+          return <L key={i}>{b.lines.map((l, j) => <li key={j}>{inline(l.replace(/^([-*+]|\d+[.)])\s+/, ''))}</li>)}</L>;
         }
-        return <p key={i}>{lines(b.lines, false)}</p>;
+        return <p key={i}>{lines(b.lines)}</p>;
       })}
     </>
   );
