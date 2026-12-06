@@ -61,6 +61,7 @@ export const T = {
   survey_lead: 'About the brief you just used. There are no right answers.',
   survey_missing: 'Please answer every rating ({n} left). The three boxes at the end are optional.',
   survey_submit: 'Finish',
+  survey_seven: 'These two use seven points, as in the published questionnaire they come from.',
 
   end_heading: 'Thank you',
   end_saved: 'Your answers were saved. Your code is {p}.',
@@ -78,9 +79,9 @@ export const T = {
 export interface Item { id: string; text: string; kind: 'verbatim' | 'adapted' | 'custom' }
 export interface Group { id: string; title: string; scale: 5 | 7; items: Item[] }
 
-// Hoffman, Mueller, Klein & Litman 2018 use five points from "I disagree strongly" to "I agree strongly".
-export const SCALE5 = { low: 'Disagree strongly', high: 'Agree strongly', points: ['I disagree strongly', 'I disagree somewhat', 'I’m neutral about it', 'I agree somewhat', 'I agree strongly'] };
-// UMUX-LITE (Lewis, Utesch & Maher 2013): seven points, only the ends labelled.
+// Hoffman, Mueller, Klein & Litman 2018 use five points from "I disagree strongly" to "I agree strongly"; their words, kept.
+export const SCALE5 = { low: 'I disagree strongly', high: 'I agree strongly', points: ['I disagree strongly', 'I disagree somewhat', 'I’m neutral about it', 'I agree somewhat', 'I agree strongly'] };
+// UMUX-LITE (Lewis, Utesch & Maher 2013): "seven scale steps from 1 (strongly disagree) to 7 (strongly agree)", kept.
 export const SCALE7 = { low: 'Strongly disagree', high: 'Strongly agree' };
 
 export const GROUPS: Group[] = [

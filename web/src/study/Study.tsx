@@ -239,6 +239,7 @@ function Survey({ s, next }: { s: Session; next: () => void }) {
         {GROUPS.map((g) => (
           <section key={g.id} className="s-group" aria-labelledby={`g-${g.id}`}>
             <h2 id={`g-${g.id}`} className="s-gh">{g.title}</h2>
+            {g.scale === 7 && <p className="s-sub">{T.survey_seven}</p>}
             {g.items.map((it) => {
               const vals = Array.from({ length: g.scale }, (_, k) => k + 1);
               const ends = g.scale === 5 ? SCALE5 : SCALE7;
