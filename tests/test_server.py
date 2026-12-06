@@ -307,7 +307,7 @@ def test_end_to_end_real_run(tmp_path):
 
 def test_study_export_is_kept_per_participant(home):
     c = TestClient(server.create_app([], capture.store()))
-    session = {"participant": "P07", "cells": [1, 2], "events": [{"t": 1, "type": "viewed"}]}
+    session = {"schema": "runbrief-study/1", "participant": "P07", "cells": [1, 2], "events": [{"t": 1, "type": "viewed"}]}
     r = c.post("/api/study/export", json=session)
     assert r.status_code == 200 and r.json()["saved"].startswith("P07-")
     [saved] = (home / "study").iterdir()
@@ -382,3 +382,106 @@ def test_index_links_a_send_back_follow_up_to_its_parent(tmp_path, home):
     assert runs["sess-aaa-2"]["follow_up_of"] == "sess-aaa-1"
     assert "follow_up_of" not in runs["sess-aaa-3"] and "follow_up_of" not in runs["sess-bbb-2"]
     assert "follow_up_of" not in runs["sess-ccc-2"] and runs["sess-ccc-3"]["follow_up_of"] == "sess-ccc-1"
+
+
+# ---------------------------------------------------------------- hosted mode (docs/HOSTING.md)
+
+EXAMPLES = REPO / "examples"
+SIM_EXPORT = REPO / "study" / "simulated" / "runbrief-study-P01-simulated.json"
+
+
+@pytest.fixture
+def hosted(tmp_path, home, monkeypatch):
+    monkeypatch.setenv("RUNBRIEF_DATA", str(tmp_path / "data"))
+    monkeypatch.delenv("RUNBRIEF_ADMIN_TOKEN", raising=False)
+    return TestClient(server.create_app([EXAMPLES], capture.store(), hosted=True))
+
+
+def test_hosted_every_route_is_allowlisted_or_refused(hosted):
+    from fastapi.routing import APIRoute
+    run_id = next(p.name for p in sorted(EXAMPLES.iterdir()) if (p / "brief.json").is_file())
+    seen, refused = set(), []
+    for route in hosted.app.routes:
+        if not isinstance(route, APIRoute):
+            assert type(route).__name__ == "Mount" and route.path == "", route   # the static page, nothing else
+            continue
+        for method in route.methods:
+            seen.add((method, route.path))
+            r = hosted.request(method, route.path.replace("{run_id}", run_id), json={})
+            if (method, route.path) in server.HOSTED_ALLOW:
+                assert r.status_code != 403, (method, route.path, r.text)
+            else:
+                assert r.status_code == 403, (method, route.path, r.status_code)
+                refused.append((method, route.path))
+    assert server.HOSTED_ALLOW <= seen   # no stale entries
+    assert ("POST", "/api/runs/{run_id}/why") in refused   # the live ask-why forks the agent's session
+
+
+def test_hosted_serves_the_page_examples_and_study_only(hosted, home):
+    before = git(REPO, "status", "--porcelain", "--", "examples")
+    r = hosted.get("/", headers={"Host": "run-brief.fly.dev"})   # any host name: nothing live to rebind to
+    assert r.status_code == 200 and "<div id=\"root\">" in r.text
+    assert r.headers["cache-control"] == "no-store" and r.headers["x-content-type-options"] == "nosniff"
+    assert hosted.get("/api/health").json() == {"app": "runbrief", "hosted": True}
+    ids = [x["id"] for x in hosted.get("/runs/index.json").json()["runs"]]
+    assert sorted(ids) == sorted(p.name for p in EXAMPLES.iterdir() if p.is_dir())
+    b = hosted.get(f"/runs/{ids[0]}/brief.json").json()
+    assert b["mode"] in ("replay", "study") and hosted.get(f"/runs/{ids[0]}/why.json").status_code == 200
+    assert hosted.get("/study/stimuli.json").status_code == 200
+    assert hosted.get("/study/stimuli/X1/brief.json").status_code == 200
+    for hidden in ("/study/key/key.json", "/study/key/README.md", "/evaluation/README.md",
+                   "/evaluation/oracle/", "/runs/../study/key/key.json", "/docs", "/openapi.json"):
+        assert hosted.get(hidden).status_code == 404, hidden
+    r = hosted.post(f"/api/runs/{ids[0]}/decision", json={"action": "revert", "reason": "r"})
+    assert r.status_code == 200 and "done" not in r.json()   # accepted, never acted on or kept
+    assert not (home / "decisions").exists() and not any(EXAMPLES.glob("*/decision.json"))
+    assert git(REPO, "status", "--porcelain", "--", "examples") == before
+
+
+def test_hosted_decisions_and_why_never_reach_an_agent_a_subprocess_or_a_file(hosted, home, monkeypatch):
+    def boom(*a, **k):
+        raise AssertionError("hosted mode called out")
+    for name in ("send_back", "revert", "ask_fork", "git"):
+        monkeypatch.setattr(server, name, boom)
+    monkeypatch.setattr(server.subprocess, "Popen", boom)
+    monkeypatch.setattr(server.subprocess, "run", boom)
+    run_id = next(p.name for p in sorted(EXAMPLES.iterdir()) if (p / "why.json").is_file())
+    for action in ("accept", "send_back", "revert"):
+        r = hosted.post(f"/api/runs/{run_id}/decision", json={"action": action, "message": "m", "reason": "r"})
+        assert r.status_code == 200 and "done" not in r.json(), r.text
+    assert hosted.post(f"/api/runs/{run_id}/why", json={"item_id": "", "question": "why?"}).status_code == 403
+    assert not home.exists()   # nothing under RUNBRIEF_HOME, so no decisions log either
+
+
+def test_hosted_study_export_and_admin_download(hosted, tmp_path, monkeypatch):
+    data = tmp_path / "data"
+    raw = SIM_EXPORT.read_bytes()
+    first = hosted.post("/api/study/export", content=raw, headers={"Content-Type": "application/json"})
+    assert first.status_code == 200, first.text
+    assert json.loads((data / first.json()["saved"]).read_text()) == json.loads(raw)
+    second = hosted.post("/api/study/export", content=raw, headers={"Content-Type": "application/json"})
+    assert second.json()["saved"] != first.json()["saved"]
+    assert sorted(f.name for f in data.iterdir()) == sorted([first.json()["saved"], second.json()["saved"]])
+
+    session = json.loads(raw)
+    for bad, code in (({**session, "participant": "../P01"}, 400), ({**session, "participant": "bob"}, 400),
+                      ({**session, "schema": "other/1"}, 400), ([session], 400),
+                      ({**session, "pad": "x" * server.EXPORT_MAX}, 413)):
+        assert hosted.post("/api/study/export", json=bad).status_code == code, bad.keys() if isinstance(bad, dict) else bad
+    assert hosted.post("/api/study/export", content=b"{nope", headers={"Content-Type": "application/json"}).status_code == 400
+    assert hosted.post("/api/study/export", content=raw, headers={"Content-Type": "text/plain"}).status_code == 415
+    assert len(list(data.iterdir())) == 2   # nothing refused left a file, no temp file left behind
+
+    assert hosted.get("/api/study/exports").status_code == 404   # no token configured: the routes do not exist
+    monkeypatch.setenv("RUNBRIEF_ADMIN_TOKEN", "s3cret-token")
+    for headers in ({}, {"Authorization": "Bearer wrong"}, {"Authorization": "s3cret-token"}):
+        assert hosted.get("/api/study/exports", headers=headers).status_code == 401
+        assert hosted.get("/api/study/exports.zip", headers=headers).status_code == 401
+    ok = {"Authorization": "Bearer s3cret-token"}
+    listed = hosted.get("/api/study/exports", headers=ok).json()["exports"]
+    assert sorted(x["name"] for x in listed) == sorted(f.name for f in data.iterdir())
+    import io
+    import zipfile
+    z = zipfile.ZipFile(io.BytesIO(hosted.get("/api/study/exports.zip", headers=ok).content))
+    assert sorted(z.namelist()) == sorted(x["name"] for x in listed)
+    assert all(json.loads(z.read(n)) == session for n in z.namelist())

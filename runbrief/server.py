@@ -2,6 +2,7 @@
 
     runbrief serve [--store DIR ...] [--port 8377]     live runs from capture.store(), plus any stored runs
     runbrief replay <run_dir or store>                  one store, nothing live, opens the browser
+    runbrief serve --hosted [--port 8080]               public: examples/ and the study, nothing live (docs/HOSTING.md)
 
 A run in the live store is served in live mode: ask-why forks the agent's own session, send back resumes it,
 revert restores files. Everything else is replay (or study, if its brief says so) and decisions are only recorded.
@@ -9,18 +10,23 @@ Never opens evaluation/oracle/, evaluation/heldout/, score.json or a held-out ru
 """
 from __future__ import annotations
 
+import hmac
+import io
 import json
 import os
 import re
+import secrets
+import shutil
 import socket
 import subprocess
 import time
 import webbrowser
+import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, Request, Response
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from pydantic import BaseModel
@@ -42,6 +48,15 @@ SEND_BACK_SETTINGS = {"sandbox": {"enabled": True, "autoAllowBashIfSandboxed": T
                                   "allowUnsandboxedCommands": False, "network": {"allowedDomains": ["*"]},
                                   "filesystem": {"allowWrite": [os.environ.get("UV_CACHE_DIR")
                                                                 or str(Path.home() / ".cache" / "uv")]}}}
+# Hosted mode (docs/HOSTING.md): only these routes answer; every other route (live ask-why, and any route added
+# later) is refused with 403 by hosted_guard. The static page is a mount, not a route, and serves only web/dist.
+HOSTED_ALLOW = {("GET", "/api/health"), ("GET", "/runs/index.json"), ("GET", "/runs/{run_id}/brief.json"),
+                ("GET", "/runs/{run_id}/why.json"), ("POST", "/api/runs/{run_id}/decision"),  # accepted, discarded
+                ("POST", "/api/study/export"), ("GET", "/api/study/exports"), ("GET", "/api/study/exports.zip")}
+PARTICIPANT = re.compile(r"P\d{2,3}|PILOT\d{1,3}")  # docs/STUDY.md: P01, P02, ... and PILOT1
+STUDY_SCHEMA = "runbrief-study/1"
+EXPORT_MAX = 2 * 1024 * 1024
+DISK_MIN_FREE = 50 * 1024 * 1024
 
 
 class WhyBody(BaseModel):
@@ -237,10 +252,43 @@ def revert(run_dir, meta, files):
 
 # ---------------------------------------------------------------- app
 
-def create_app(stores, live_store=None, dist=DIST):
-    app = FastAPI(title="runbrief")
-    # Live actions start an agent and rewrite files: answer only to this machine's names (no DNS rebinding).
-    app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"])
+def data_dir():
+    """Where study exports go: RUNBRIEF_DATA (the volume when hosted), else <home>/study."""
+    return Path(os.environ.get("RUNBRIEF_DATA") or capture.home() / "study")
+
+
+def admin(request: Request):
+    """Bearer RUNBRIEF_ADMIN_TOKEN; the admin routes do not exist (404) while it is unset."""
+    token = os.environ.get("RUNBRIEF_ADMIN_TOKEN", "")
+    if not token:
+        raise HTTPException(404, "Not Found")
+    scheme, _, given = request.headers.get("authorization", "").partition(" ")
+    if scheme != "Bearer" or not hmac.compare_digest(given.encode(), token.encode()):
+        raise HTTPException(401, "a valid admin token is needed", headers={"WWW-Authenticate": "Bearer"})
+
+
+def create_app(stores, live_store=None, dist=DIST, hosted=False):
+    def hosted_guard(request: Request):
+        route = request.scope.get("route")
+        if hosted and (request.method, getattr(route, "path", "")) not in HOSTED_ALLOW:
+            raise HTTPException(403, "not available on the hosted page")
+
+    off = {"docs_url": None, "redoc_url": None, "openapi_url": None} if hosted else {}
+    app = FastAPI(title="runbrief", dependencies=[Depends(hosted_guard)], **off)
+    if hosted:
+        live_store = None   # nothing live: no agent, no subprocess, no file outside the data dir is written
+    else:
+        # Live actions start an agent and rewrite files: answer only to this machine's names (no DNS rebinding).
+        app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"])
+
+    @app.middleware("http")
+    async def headers(request, call_next):
+        r = await call_next(request)
+        r.headers["X-Content-Type-Options"] = "nosniff"
+        if request.url.path in ("/", "/index.html"):
+            r.headers["Cache-Control"] = "no-store"   # a redeploy is seen at once; the hashed assets may cache
+        return r
+
     stores = list(dict.fromkeys(Path(s).resolve() for s in ([live_store] if live_store else []) + list(stores)))
 
     def run(run_id):
@@ -260,6 +308,8 @@ def create_app(stores, live_store=None, dist=DIST):
 
     @app.get("/api/health")
     def health():
+        if hosted:
+            return {"app": "runbrief", "hosted": True}
         return {"app": "runbrief", "stores": [str(s) for s in stores], "live_store": str(live_store or ""),
                 "pid": os.getpid()}
 
@@ -304,6 +354,8 @@ def create_app(stores, live_store=None, dist=DIST):
         d = find_runs(stores).get(run_id)
         b = brief_of(d) if d else {"mode": "study"}   # only a study page posts for a run no store has
         record = {**body.model_dump(), "at": now(), "mode": b["mode"]}
+        if hosted:
+            return record   # a public page: one visitor's decision must not change what the next one sees
         if b["mode"] != "live":
             log = capture.home() / "decisions" / f"{run_id}.json"
             log.parent.mkdir(parents=True, exist_ok=True)
@@ -326,22 +378,65 @@ def create_app(stores, live_store=None, dist=DIST):
         return record
 
     @app.post("/api/study/export")
-    def study_export(body: dict):
-        """A participant's session export, kept as <home>/study/<participant>-<UTC time>.json."""
-        who = str(body.get("participant") or "")
-        if not RUN_ID.fullmatch(who) or len(who) > 64:
-            raise HTTPException(400, "the export needs a participant id of letters, digits, '.', '_' or '-'")
-        out = capture.home() / "study" / f"{who}-{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')}.json"
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(json.dumps(body, indent=1, ensure_ascii=False) + "\n")
+    async def study_export(request: Request):
+        """A participant's session export (docs/STUDY_DATA.md), kept as <data dir>/<participant>-<UTC time>-<rand>.json.
+        Every export is a new file; none is ever overwritten."""
+        if request.headers.get("content-type", "").split(";")[0].strip() != "application/json":
+            raise HTTPException(415, "the export must be sent as application/json")
+        if int(request.headers.get("content-length") or 0) > EXPORT_MAX:
+            raise HTTPException(413, "the export is too large")
+        raw = b""
+        async for chunk in request.stream():
+            raw += chunk
+            if len(raw) > EXPORT_MAX:
+                raise HTTPException(413, "the export is too large")
+        try:
+            body = json.loads(raw)
+        except ValueError:
+            raise HTTPException(400, "the export is not JSON")
+        who = str(body.get("participant") or "") if isinstance(body, dict) else ""
+        if not PARTICIPANT.fullmatch(who):
+            raise HTTPException(400, "the export needs a participant id like P01 or PILOT1")
+        if body.get("schema") != STUDY_SCHEMA:
+            raise HTTPException(400, f"the export needs schema {STUDY_SCHEMA}")
+        d = data_dir()
+        d.mkdir(parents=True, exist_ok=True)
+        # ponytail: a free-space floor, not a rate limit; add per-IP limits if the volume is ever filled on purpose
+        if shutil.disk_usage(d).free < DISK_MIN_FREE:
+            raise HTTPException(507, "the study server is out of space")
+        stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+        out = d / f"{who}-{stamp}-{secrets.token_hex(3)}.json"
+        tmp = d / f".{out.name}.tmp"
+        tmp.write_text(json.dumps(body, indent=1, ensure_ascii=False) + "\n")
+        try:
+            os.link(tmp, out)   # atomic, and fails rather than replace a file of that name
+        finally:
+            tmp.unlink()
         return {"saved": out.name}
+
+    def exports():
+        d = data_dir()
+        return sorted(d.glob("*.json")) if d.is_dir() else []
+
+    @app.get("/api/study/exports", dependencies=[Depends(admin)])
+    def study_exports():
+        return {"exports": [{"name": f.name, "bytes": f.stat().st_size} for f in exports()]}
+
+    @app.get("/api/study/exports.zip", dependencies=[Depends(admin)])
+    def study_exports_zip():
+        buf = io.BytesIO()   # ponytail: built in memory; fine for a study's worth of exports (a few MB)
+        with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+            for f in exports():
+                z.write(f, f.name)
+        return Response(buf.getvalue(), media_type="application/zip",
+                        headers={"Content-Disposition": f'attachment; filename="runbrief-study-{now()[:10]}.zip"'})
 
     if (dist / "index.html").exists():
         app.mount("/", StaticFiles(directory=dist, html=True), name="page")
     return app
 
 
-def serve(stores, live_store, port, open_path=None):
+def serve(stores, live_store, port, open_path=None, hosted=False):
     import uvicorn
     if not (DIST / "index.html").exists():
         print(f"runbrief: {DIST} is missing. Build the page first: cd web && npm ci && npm run build")
@@ -355,7 +450,8 @@ def serve(stores, live_store, port, open_path=None):
     print(f"runbrief: {url}")
     if open_path is not None:
         webbrowser.open(url)
-    uvicorn.run(create_app(stores, live_store), host="127.0.0.1", port=port, log_level="warning")
+    uvicorn.run(create_app(stores, live_store, hosted=hosted), host="0.0.0.0" if hosted else "127.0.0.1", port=port,
+                log_level="warning")
     return 0
 
 

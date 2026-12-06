@@ -57,6 +57,8 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("serve", help="serve the page, live runs and any --store of stored runs (runbrief.server)")
     p.add_argument("--store", type=Path, action="append", default=[], help="another run store, e.g. evaluation/corpus/runs")
     p.add_argument("--port", type=int, default=8377)
+    p.add_argument("--hosted", action="store_true",
+                   help="public mode: examples/ (or --store) and the study only, nothing live (docs/HOSTING.md)")
     p = sub.add_parser("replay", help="open a stored run or store in the browser, nothing live")
     p.add_argument("path", type=Path, help="a run directory or a store of runs")
     p = sub.add_parser("demo-reset", help="fresh demo copy of evaluation/corpus/service at ~/runbrief-demo/payhook")
@@ -75,6 +77,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.command in ("serve", "replay", "demo-reset"):
         from runbrief import capture, server
 
+        if args.command == "serve" and args.hosted:
+            return server.serve(args.store or [server.REPO / "examples"], None, args.port, hosted=True)
         if args.command == "serve":
             return server.serve(args.store, capture.store(), args.port)
         return server.replay(args.path) if args.command == "replay" else server.demo_reset()
