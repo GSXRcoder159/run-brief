@@ -9,3 +9,5 @@ node_modules/
 .ruff_cache/
 study/analysis/out/
 .hosted-data/
+# participant exports: never commit (docs/STUDY.md)
+study/data/
