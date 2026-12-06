@@ -110,7 +110,7 @@ You need two people: a **facilitator**, who talks, and a **note-taker**, who sta
 - [ ] Send the link only when the call starts: `[HOSTED URL]/#/study?p=P01` (`#/study?p=` followed by their ID).
 - [ ] Ask them to use a desktop browser (Chrome, Firefox, Safari, Edge), not private mode, with the window maximised, and to share that window.
 - [ ] Record the Zoom call to your own computer (local recording) only after they agree to recording.
-- [ ] **Their data is on their computer.** The session is stored in their browser, and the file downloads into their Downloads folder. The page sends it to no server. Before you hang up, get the file (debrief, step 7).
+- [ ] **Their data is on their computer.** The session is stored in their browser, and the file downloads into their Downloads folder. A static host keeps nothing; our Fly host ([HOSTING.md](HOSTING.md)) also saves a copy of each export. Before you hang up, get the file (debrief, step 7).
 
 ## 5. The session, minute by minute (45 min)
 

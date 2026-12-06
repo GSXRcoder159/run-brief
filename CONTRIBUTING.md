@@ -8,6 +8,8 @@ make test      # before you commit: tsc, vitest, fast pytest (under a minute)
 
 `make run` serves the built page at http://127.0.0.1:8377/. `make test-all` adds the slow engine tests and Playwright (about 7 minutes). Run it before a PR that changes the page.
 
+The public copy (examples and study only, nothing live) is `make hosted` locally and `make deploy` on Fly.io: [docs/HOSTING.md](docs/HOSTING.md).
+
 ## Where things are
 
 | folder | what | do you need it? |
