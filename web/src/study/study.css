@@ -1,82 +1,99 @@
-/* Study harness. Uses the page's tokens (styles.css :root); adds no colours of its own except the
-   terminal, which stands in for the participant's terminal and is dark in both themes. */
-.s-progress { display: inline-flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; }
-.s-progress progress { width: 120px; height: 6px; accent-color: var(--fg); }
-.s-banner { margin: 0; padding: 8px var(--edge); background: var(--amber-soft); color: var(--amber); border-bottom: 1px dashed var(--amber); font-weight: 600; }
+/* The study. Same column, type, tokens and buttons as the brief (styles.css); this file only adds the study's
+   own pieces: the stage dots, choice buttons, the hint row and the coach marks. */
+.s-stage { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); white-space: nowrap; }
+.s-dots { display: inline-flex; gap: 5px; }
+.s-dots > span { width: 7px; height: 7px; border-radius: 50%; background: var(--line); }
+.s-dots > .done { background: var(--control); }
+.s-dots > .now { background: var(--fg); }
 
-/* Participant pages: one thing per screen, large calm text. */
-.s-page { max-width: calc(680px + 2 * var(--edge)); padding: 40px var(--edge) 48px; font-size: 17px; line-height: 26px; display: grid; gap: 16px; align-content: start; }
-.s-page h1 { font-size: 24px; line-height: 32px; font-weight: 600; }
-.s-page h1:focus { outline: none; }
-.s-page .btn { font-size: 16px; min-height: 44px; padding: 0 18px; }
-.s-big { font-size: 20px; line-height: 30px; }
-.s-actions { margin-top: 8px; }
-.s-list { list-style: decimal; padding-left: 24px; display: grid; gap: 6px; }
-.s-label { font-weight: 600; }
-.s-check { display: flex; gap: 10px; align-items: center; cursor: pointer; font-weight: 600; }
-.s-consent { display: grid; gap: 12px; padding: 16px 20px; background: var(--bg); border: 1px solid var(--line); }
-.s-consent h1, .s-consent h2 { font-size: 18px; line-height: 26px; font-weight: 600; }
-.s-consent ul, .s-consent ol { list-style: disc; padding-left: 22px; display: grid; gap: 4px; }
+/* One column, the brief's: 1080 wide, 24 px in, text at most 640 wide on the same left edge. */
+.s-main { max-width: 1080px; margin: 0 auto; padding: 32px 24px 56px; }
+.s-main-top { padding-bottom: 0; }
+.study main.brief.in-study { padding-top: 8px; }
+.s-text { max-width: 640px; display: grid; gap: 16px; font-size: 15.5px; line-height: 1.6; }
+.s-h { font-size: 22px; line-height: 1.3; font-weight: 600; margin-bottom: 4px; }
+.s-h:focus { outline: none; }
+.s-lead { color: var(--muted); max-width: 640px; }
+.s-main-top .s-lead { margin-top: 6px; }
+.s-q { font-weight: 600; font-size: 15px; display: block; margin-bottom: 8px; }
+.s-item { font-size: 15px; margin-bottom: 8px; padding: 0; }
+.s-q { padding: 0; }
+.s-field { display: grid; gap: 0; }
+.s-actions { display: flex; justify-content: flex-end; align-items: center; gap: 16px; margin-top: 8px; }
+.btn.s-go { font-size: 15px; padding: 9px 18px; }
 .s-missing { color: var(--red); font-weight: 600; }
-.s-start { display: grid; gap: 6px; }
-.s-start input { max-width: 240px; }
+.s-check { display: flex; gap: 10px; align-items: center; cursor: pointer; font-weight: 600; }
+.s-consent { display: grid; gap: 10px; }
+.s-consent h2 { font-size: 15px; font-weight: 600; }
+.s-consent ul { list-style: disc; padding-left: 20px; display: grid; gap: 4px; }
+.s-gloss { display: grid; gap: 4px; }
+.s-gloss div { display: block; } .s-gloss dt { display: inline; font-weight: 600; } .s-gloss dd { display: inline; }
 
-/* Tutorial note above the practice run: same left edge as the brief. */
-.s-tutorial { max-width: calc(860px + 2 * var(--edge)); padding-bottom: 8px; }
-.s-tutorial ol { font-size: 16px; }
+/* Choices: radio buttons that look like the page's buttons. The input stays in the page for the keyboard. */
+.s-seg { display: flex; flex-wrap: wrap; gap: 8px; }
+.s-opt { position: relative; cursor: pointer; }
+.s-opt input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.s-opt > span { display: flex; flex-direction: column; justify-content: center; min-height: 40px; padding: 7px 14px; border: 1px solid var(--control); border-radius: 8px; background: var(--bg); font-size: 14px; }
+.s-opt:hover > span { background: var(--hover); }
+.s-opt input:checked + span { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.s-opt input:checked + span .s-sub { color: inherit; opacity: .8; }
+.s-opt input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.s-opt-big { flex: 1 1 200px; }
+.s-opt-big > span { padding: 10px 14px; }
+.s-sub { font-size: 13px; color: var(--muted); }
+.s-seg-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.s-seg-5 .s-opt, .s-scale .s-opt { min-width: 0; }
+.s-seg-5 .s-opt > span, .s-scale .s-opt > span { align-items: center; text-align: center; padding: 7px 6px; }
+.s-scale { display: grid; gap: 6px; }
+.s-scale-5 { grid-template-columns: repeat(5, 1fr); max-width: 420px; }
+.s-scale-7 { grid-template-columns: repeat(7, 1fr); max-width: 420px; }
+.s-ends { display: flex; justify-content: space-between; max-width: 420px; font-size: 12.5px; color: var(--muted); margin-top: 4px; }
 
-/* The run frame: identical in both conditions. */
-.s-frame { max-width: calc(860px + 2 * var(--edge)); padding: 20px var(--edge) 0; display: grid; gap: 8px; }
-.s-asked-h { font-size: 13px; line-height: 18px; font-weight: 600; color: var(--muted); }
-.s-asked { font-size: 16px; line-height: 24px; overflow-wrap: anywhere; }
-.s-viewer { --pad: 12px; max-height: 60vh; overflow: auto; border: 1px solid var(--control); padding: 12px; background: var(--bg); margin-top: 4px; }
-.s-baseline { padding: 16px var(--edge) 0; max-width: calc(860px + 2 * var(--edge)); }
-.s-soft { max-width: 860px; margin: 16px var(--edge) 0; padding: 8px 12px; border-left: 3px solid var(--control); background: var(--soft); }
-.s-decide { margin-top: 24px; padding-bottom: 48px; }
-.s-decide h2 { font-size: 20px; line-height: 28px; font-weight: 600; border-top: 1px solid var(--fg); padding-top: 20px; }
-.s-decide legend { padding: 0; }
-.s-decide h2:focus { outline: none; }
-.s-decide h2:focus-visible { outline: 2px solid var(--accent); }
-.s-decide .option { font-size: 16px; }
-.s-decide .s-label { font-size: 15px; }
-.s-note { padding: 6px 10px; background: var(--amber-soft); }
-.s-next { padding-bottom: 48px; }
-.s-conf-v { font-size: 15px; }
-.s-scale { display: flex; justify-content: space-between; }
-.s-range { width: 100%; height: 28px; margin: 0; appearance: none; -webkit-appearance: none; background: transparent; cursor: pointer; }
-/* One even track (no filled part, so an unset slider shows no position), and a thumb only once set. */
-.s-range::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--line); border: 1px solid var(--control); }
-.s-range::-moz-range-track { height: 6px; border-radius: 3px; background: var(--line); border: 1px solid var(--control); }
-.s-range::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -9px; border-radius: 50%; background: var(--fg); border: 2px solid var(--bg); }
-.s-range::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--fg); border: 2px solid var(--bg); }
-.s-range.is-unset::-webkit-slider-thumb { opacity: 0; }
-.s-range.is-unset::-moz-range-thumb { opacity: 0; }
+/* Before: the end of a Claude Code session, then one question. */
+.s-session { margin: 20px 0 24px; max-width: 860px; }
+.s-session .steps:empty { display: none; }
+.s-session .final { margin: 0; }
+.s-card { max-width: 640px; display: grid; gap: 20px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+.s-card .s-actions { margin-top: 0; }
 
+/* After: the study's fields in the brief's bar. */
+.decide .s-q { font-size: 14px; margin-bottom: 6px; }
+.decide .field label.s-q { font-size: 14px; }
+.decide .s-field { margin-top: 4px; }
 
-/* Questionnaire */
-.s-qpage form { gap: 28px; }
-.s-q { display: grid; gap: 2px; }
-.s-q legend { font-size: 17px; line-height: 26px; margin-bottom: 10px; }
-.s-q-title { display: block; font-weight: 600; }
-.s-scale-row { display: grid; align-items: center; }
-.s-q-7 .s-scale-row { grid-template-columns: repeat(7, 1fr); }
-.s-q-tlx .s-scale-row { grid-template-columns: repeat(21, 1fr); background: linear-gradient(var(--control), var(--control)) center / 100% 1px no-repeat; }
-.s-opt { display: grid; justify-items: center; gap: 4px; cursor: pointer; padding: 6px 0; font-size: 15px; }
-.s-q-7 .s-opt input { width: 22px; height: 22px; }
-.s-q-tlx .s-opt input { width: 16px; height: 16px; background: var(--bg); }
+/* First brief only: a one-line hint and three small numbered marks that take no space of their own. */
+.s-hint { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-top: 14px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); font-size: 14px; max-width: 860px; }
+.s-hint > span { display: flex; flex-wrap: wrap; gap: 6px 18px; flex: 1; }
+.s-hint-i { display: inline-flex; align-items: center; gap: 6px; }
+.s-mark, .s-coach .verdict h1::before, .s-coach main.brief:has(#h-needs) #h-needs::before, .s-coach main.brief:not(:has(#h-needs)) #h-asked::before, .s-coach .bar-row .st::before {
+  display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: var(--bg); font-size: 12px; font-weight: 700; line-height: 1; flex: none; vertical-align: 3px; letter-spacing: 0;
+}
+.s-coach .verdict h1::before { content: "1"; margin-right: 10px; }
+.s-coach main.brief:has(#h-needs) #h-needs::before, .s-coach main.brief:not(:has(#h-needs)) #h-asked::before { content: "2"; margin-right: 8px; vertical-align: 0; }
+.s-coach .bar-row .st::before { content: "3"; margin-right: 8px; vertical-align: 0; }
 
-/* Debrief */
-.s-debrief { display: grid; gap: 16px; }
-.s-debrief li { border: 1px solid var(--line); padding: 14px 18px; background: var(--bg); display: grid; gap: 8px; }
-.s-debrief h2 { font-size: 18px; line-height: 26px; font-weight: 600; }
-.s-debrief dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 16px; font-size: 16px; line-height: 24px; }
-.s-debrief dt { color: var(--muted); }
+/* End */
+.s-debrief { display: grid; gap: 12px; }
+.s-debrief li { border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; display: grid; gap: 4px; }
 
-/* Facilitator */
-.s-admin { max-width: none; font-size: 15px; line-height: 22px; }
-.s-table { border-collapse: collapse; width: 100%; }
+/* The team's admin list */
+.s-admin { font-size: 14px; }
+.s-table { border-collapse: collapse; width: 100%; margin-top: 16px; }
 .s-table th, .s-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
 .s-table thead th { font-size: 13px; color: var(--muted); font-weight: 600; }
-.s-reset { display: grid; gap: 6px; max-width: 560px; padding: 12px 16px; border: 1px solid var(--red); }
-.s-reset input { max-width: 200px; }
-.s-asked-h:focus { outline: none; }
+
+@media (max-width: 640px) {
+  .s-main { padding: 20px 16px 40px; }
+  .s-stage > span:first-child { display: none; }
+  .s-seg-5 { gap: 4px; }
+  .s-seg-5 .s-opt > span { white-space: normal; font-size: 12.5px; line-height: 1.25; padding: 6px 2px; min-height: 44px; }
+  .s-card { padding: 14px; }
+  .s-actions .s-go { flex: 1; }
+}
+
+/* Survey groups: headed like the brief's sections. */
+.s-survey { gap: 22px; }
+.s-group { display: grid; gap: 18px; padding-top: 4px; }
+.s-gh { font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+.s-seg-5 .s-opt > span { white-space: nowrap; }
+@media (max-width: 640px) { .s-seg-5 .s-opt > span { white-space: normal; } }

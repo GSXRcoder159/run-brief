@@ -54,7 +54,7 @@ HOSTED_ALLOW = {("GET", "/api/health"), ("GET", "/runs/index.json"), ("GET", "/r
                 ("GET", "/runs/{run_id}/why.json"), ("POST", "/api/runs/{run_id}/decision"),  # accepted, discarded
                 ("POST", "/api/study/export"), ("GET", "/api/study/exports"), ("GET", "/api/study/exports.zip")}
 PARTICIPANT = re.compile(r"P\d{2,3}|PILOT\d{1,3}")  # docs/STUDY.md: P01, P02, ... and PILOT1
-STUDY_SCHEMA = "runbrief-study/1"
+STUDY_SCHEMAS = {"runbrief-study/1", "runbrief-study/2"}  # /1 the 45-minute design, /2 the short self-serve one
 EXPORT_MAX = 2 * 1024 * 1024
 DISK_MIN_FREE = 50 * 1024 * 1024
 
@@ -397,8 +397,8 @@ def create_app(stores, live_store=None, dist=DIST, hosted=False):
         who = str(body.get("participant") or "") if isinstance(body, dict) else ""
         if not PARTICIPANT.fullmatch(who):
             raise HTTPException(400, "the export needs a participant id like P01 or PILOT1")
-        if body.get("schema") != STUDY_SCHEMA:
-            raise HTTPException(400, f"the export needs schema {STUDY_SCHEMA}")
+        if body.get("schema") not in STUDY_SCHEMAS:
+            raise HTTPException(400, f"the export needs schema {' or '.join(sorted(STUDY_SCHEMAS))}")
         d = data_dir()
         d.mkdir(parents=True, exist_ok=True)
         # ponytail: a free-space floor, not a rate limit; add per-IP limits if the volume is ever filled on purpose

@@ -413,7 +413,6 @@ dialog.sheet[open] { display: flex; flex-direction: column; }
 
 /* legend */
 dialog.legend { border-radius: 14px; width: min(560px, calc(100vw - 24px)); box-shadow: var(--shadow); padding: 18px 20px; }
-.legend.is-inline { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 20px; }
 .legend-head { display: flex; justify-content: space-between; align-items: center; }
 .legend h2 { font-size: 15px; }
 .legend dl { display: grid; gap: 8px; font-size: 13.5px; }
@@ -498,21 +497,8 @@ svg .spin { transform-origin: 8px 8px; animation: spin 1s linear infinite; }
 /* study harness pieces that share the page's controls */
 form { display: grid; gap: 12px; }
 .options { display: grid; gap: 8px; }
-.option { display: grid; grid-template-columns: 18px 1fr; gap: 12px; align-items: start; padding: 10px 12px; border: 1px solid var(--control); border-radius: 8px; cursor: pointer; transition: background-color .12s; }
-.option:hover { background: var(--hover); }
-.option.is-chosen { border-color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); }
 .field { display: grid; gap: 6px; }
 .field label { font-weight: 600; font-size: 13px; }
-.topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px var(--edge); border-bottom: 1px solid var(--line); font-size: 13px; background: var(--bg); }
-.topbar > span:first-child { font-weight: 600; }
-/* The terminal, as Claude Code renders a final message (study baseline; see md.tsx for the capture). */
-.term { background: #1e1e1e; color: #e5e5e5; padding: 18px 20px; border-radius: 8px; font: 14px/22px var(--mono); overflow-x: auto; }
-.term-msg { display: grid; gap: 22px; }
-.term-block { position: relative; padding-left: 2ch; white-space: pre-wrap; overflow-wrap: anywhere; }
-.term-dot { position: absolute; left: 0; }
-.term-pre { white-space: pre; }
-.term b { font-weight: 700; color: #ffffff; }
-.term code, .term-code { font: inherit; color: #afd7ff; }
 
 @media (max-width: 640px) {
   .top-in { padding: 0 12px; gap: 6px; }

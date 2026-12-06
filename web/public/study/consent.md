@@ -1,15 +1,19 @@
-We are a student team in CSE 594 (Human-AI Interaction) at the University of Michigan. We are testing a tool that helps people review work done by a coding agent. This is a class project, not published research.
+We are a student team in a University of Michigan course on human-AI interaction. We built a tool that sums up what a coding agent did, so you can decide whether to keep its work. We want to see if it helps. We are testing the tool, not you.
 
-**What you will do.** You will look at five pieces of work a coding agent did: one practice and four real ones. For each, you decide whether to keep the work, send it back, or undo it, and say in one line why. After every two, you answer five short questions. At the end we show you what was really going on and ask you a few questions. Please think out loud while you work.
+## What you will do
 
-**How long.** About 45 minutes.
+You will look at two pieces of work a coding agent did. For each one, you first see only the agent's own message and say what you would do. Then you see our summary and decide again. At the end you answer a few short questions. It takes about 15 minutes.
 
-**What we record.** On this page: your decisions, your reasons, how sure you were, how long you took, and what you clicked. If you agree, we also record the screen and your voice. We will ask you about the recording separately, out loud. You can say no and still take part.
+## What we record
 
-**How we use it.** Your answers are stored under a participant number, never under your name. Only our team and the course staff see the data. We report results in a class report and presentation without names or anything that could identify you, and quotes are anonymous. Recordings stay in a private team folder and are deleted when the course ends ([DELETION DATE]).
+Your answers, what you click, and how long each step takes. We do not ask for your name or email. Your answers are kept under a code like P07.
 
-**Your choice.** Taking part is voluntary and has nothing to do with any grade. You can skip any question, take a break, or stop at any time without giving a reason. If you stop, tell us whether you want what you did so far deleted.
+## Where it goes and who sees it
 
-**We are testing the tool, not you.** There is no wrong way to look at the work.
+Your answers are saved on our study server in the United States. The company that hosts it can see your IP address, as with any website. Only our team and the course staff see the answers. We report results in a class report and presentation, with no names. We delete the answers by [DELETION DATE].
 
-**Questions.** Ask the person running this session, or contact [TEAM CONTACT NAME] at [TEAM EMAIL]. The course instructor is Vera Liao at veraliao@umich.edu.
+## It is your choice
+
+Taking part is voluntary and has nothing to do with any grade. You can skip a question or stop at any time by closing this tab. If you want your answers deleted after you finish, email us your code.
+
+Questions: [TEAM CONTACT NAME], [TEAM EMAIL].

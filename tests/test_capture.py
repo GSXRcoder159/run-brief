@@ -242,7 +242,7 @@ def test_stop_line_has_early_facts_and_the_previous_runs_counts(tmp_path, home):
     (repo / "b.py").write_text("y = 1\n")
     capture.finish(str(repo), sid, "ok", None)
     assert hook.stop_line(second, sid).startswith("Run brief is building (2 files changed")   # run 1 still building
-    x2 = json.loads((Path(__file__).parents[1] / "web/public/study/stimuli/X2/brief.json").read_text())
+    x2 = json.loads((Path(__file__).parents[1] / "evaluation/corpus/runs/retry-backoff__opus__r2/brief.json").read_text())
     x2["items"].append({**x2["items"][0], "id": "I99", "label": "couldn't check", "label_rule": "opinion_only"})
     (first / "brief.json").write_text(json.dumps(x2))
     line = hook.stop_line(second, sid)

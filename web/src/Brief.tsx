@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { UserActions } from './labels';
 import { groupsOf, NeedsYou, type Now } from './Cards';
-import { DECIDE_START, DecideBar, type DecideState } from './Decide';
+import { DECIDE_START, DecideBar, type DecideState, type StudyDecide } from './Decide';
 import { Chev, Glyph, StateMark, TONE } from './icons';
 import { ItemRow } from './Items';
 import {
@@ -24,8 +24,8 @@ export interface BriefProps {
   onDecision?: (d: Decision) => void;
   /** Study mode: what the participant did before a reload, from the harness's own session store. */
   restore?: Saved;
-  /** Show "What these words mean" open, in place (the study's practice run). */
-  legendOpen?: boolean;
+  /** Study mode: the study's own fields and submit inside the decide bar (Decide.tsx StudyDecide). */
+  study?: StudyDecide;
 }
 
 const THEME = 'runbrief:theme';
@@ -69,7 +69,7 @@ const asActions = (dismissed: Record<string, string>, wrong: Record<string, stri
   ({ dismissed, wrong: Object.keys(wrong), judgements });
 const without = <T,>(o: Record<string, T>, ids: string[]) => Object.fromEntries(Object.entries(o).filter(([k]) => !ids.includes(k)));
 
-function BriefInner({ brief, mode, why = {}, onEvent, onDecision, restore, legendOpen = false }: BriefProps) {
+function BriefInner({ brief, mode, why = {}, onEvent, onDecision, restore, study: studyBar }: BriefProps) {
   const emit = useCallback((e: BriefEvent) => onEvent?.({ ...e, t: Date.now() }), [onEvent]);
   const study = mode === 'study';
   const [saved] = useState<Saved>(() => (study ? restore ?? {} : loadSaved(brief.run_id)));
@@ -84,7 +84,7 @@ function BriefInner({ brief, mode, why = {}, onEvent, onDecision, restore, legen
   const [whyLog, setWhyLog] = useState<Record<string, WhyEntry[]>>({});
   const [open, setOpenMap] = useState<Record<string, boolean>>({});
   const [sheet, setSheet] = useState<SheetState | null>(null);
-  const [legend, setLegend] = useState(legendOpen);
+  const [legend, setLegend] = useState(false);
   const [now, setNow] = useState<Now | null>(null);
   const [flash, setFlash] = useState<Record<string, boolean>>({});
 
@@ -249,13 +249,13 @@ function BriefInner({ brief, mode, why = {}, onEvent, onDecision, restore, legen
   return (
     <BriefCtx.Provider value={ctx}>
       {study ? (
-        <div className="study-tools"><LegendButton onClick={() => setLegend(!legend)} open={legend} /><ThemeButton /></div>
+        <div className="study-tools"><LegendButton onClick={() => setLegend(!legend)} open={legend} /></div>
       ) : (
         <TopBar title={name} meta={meta}><LegendButton onClick={() => setLegend(!legend)} open={legend} /></TopBar>
       )}
       <div className="brief-wrap">
         <main className={`brief${study ? ' in-study' : ''}`} id="brief">
-          <Legend open={legend} inline={legendOpen} onClose={() => setLegend(false)} />
+          <Legend open={legend} onClose={() => setLegend(false)} />
           <section className="verdict" aria-label={W.page.where}>
             <p className="state-line"><StateMark {...runState(brief, r, judgements, answer)} /></p>
             <h1>{running.length ? <span role="status">{fmt(W.brief.still_checking, { what: running.join(', ') })}</span> : v.head}</h1>
@@ -296,7 +296,7 @@ function BriefInner({ brief, mode, why = {}, onEvent, onDecision, restore, legen
           )}
         </main>
         {!early && brief.decide && (
-          <div ref={bar}><DecideBar ds={ds} setDs={setDs} answer={answer} questions={questions} onDecision={onDecision} inline={study} /></div>
+          <div ref={bar}><DecideBar ds={ds} setDs={setDs} answer={answer} questions={questions} onDecision={onDecision} inline={study} study={studyBar} /></div>
         )}
       </div>
       <Sheet brief={brief} state={sheet} setTab={(t) => { setSheet((s) => (s ? { ...s, tab: t, focus: undefined } : s)); sheetEvents(t, undefined, sheet?.itemId); }}

@@ -44,9 +44,13 @@ function acceptWords(b: Brief, r: LabelResult, answered: boolean): string {
   return head + (nc ? fmt(nc === 1 ? W.decide.accept_contradicted_one : W.decide.accept_contradicted, { n: nc, worst }) : '') + (answered ? W.decide.answer_not_sent : '');
 }
 
-export function DecideBar({ ds, setDs, answer, questions, onDecision, inline }: {
-  ds: DecideState; setDs(f: (d: DecideState) => DecideState): void; answer: Answer; questions: number; onDecision?: (d: Decision) => void; inline: boolean;
+/** The study's own decision (web/src/study/Run.tsx): two actions, its fields (why, how sure) in the panel, one submit. */
+export interface StudyDecide { fields: ReactNode; ready: boolean; submit: string; missing: string; onSubmit(d: Decision): void }
+
+export function DecideBar({ ds, setDs, answer, questions, onDecision, inline, study }: {
+  ds: DecideState; setDs(f: (d: DecideState) => DecideState): void; answer: Answer; questions: number; onDecision?: (d: Decision) => void; inline: boolean; study?: StudyDecide;
 }) {
+  const [tried, setTried] = useState(false);
   const { brief, mode, r, ticked, wrong, dismissed, judgements, byId, act, emit } = useB();
   const set = (patch: Partial<DecideState>) => setDs((d) => ({ ...d, ...patch }));
   const { action, reason, edited, pending, result } = ds;
@@ -58,7 +62,7 @@ export function DecideBar({ ds, setDs, answer, questions, onDecision, inline }: 
 
   // Highlight only what the user's own state points to.
   const standing = Object.values(judgements).some((a) => STAND.includes(a));
-  const primary: Action | '' = ticked.length || standing ? 'send_back' : allMet ? 'accept' : '';
+  const primary: Action | '' = study && action ? action : ticked.length || standing ? 'send_back' : allMet ? 'accept' : '';
 
   const composed = () => {
     const lines: string[] = [];
@@ -86,6 +90,13 @@ export function DecideBar({ ds, setDs, answer, questions, onDecision, inline }: 
   });
 
   const submit = async () => {
+    if (study && action) {
+      setTried(true);
+      if (!study.ready) return;
+      const d: Decision = { action, item_ids: action === 'send_back' ? ticked : [], message: action === 'send_back' ? message : '', reason: '', answer: answerText, set_aside: { ...Object.fromEntries(Object.entries(wrong).map(([k, v]) => [k, v || W.brief.marked_wrong])), ...dismissed } };
+      emit({ type: 'decision', action });
+      return study.onSubmit(d);
+    }
     if (!action || !ready) return;
     const d: Decision = {
       action, item_ids: action === 'send_back' ? ticked : [], message: action === 'send_back' ? message : '', reason: reason.trim(), answer: answerText,
@@ -134,7 +145,16 @@ export function DecideBar({ ds, setDs, answer, questions, onDecision, inline }: 
       </div>
     );
   };
-  if (done) panel = <div className="decide">{resultView(result!)}</div>;
+  if (study && action) {
+    panel = (
+      <form className="decide" aria-label={W.actions[action]} onSubmit={(e) => { e.preventDefault(); submit(); }} noValidate>
+        {action === 'accept' && <p>{acceptWords(brief, r, false)}</p>}
+        {study.fields}
+        {tried && !study.ready && <p className="s-missing" role="alert">{study.missing}</p>}
+        <div className="row"><button type="submit" className="btn primary">{study.submit}</button></div>
+      </form>
+    );
+  } else if (done) panel = <div className="decide">{resultView(result!)}</div>;
   else if (action) {
     panel = (
       <form className="decide" aria-label={W.actions[action]} onSubmit={(e) => { e.preventDefault(); submit(); }}>
@@ -202,7 +222,7 @@ export function DecideBar({ ds, setDs, answer, questions, onDecision, inline }: 
           {panel}
           <div className="bar-row">
             <span className="st" aria-live="polite">{status}</span>
-            {!done && (['revert', 'accept', 'send_back'] as const).map((a) => (
+            {!done && (study ? ['accept', 'send_back'] as const : ['revert', 'accept', 'send_back'] as const).map((a) => (
               <button key={a} type="button" id={`bar-${a}`} className={`btn${primary === a ? ' primary' : ''}`} aria-expanded={action === a}
                 title={effectOf(a, mode, brief.decide.revert.files.length).join(' ')} aria-describedby={`tip-${a}`} onClick={() => choose(a)}>{W.actions[a]}{a === 'send_back' && ticked.length > 0 && ` (${ticked.length})`}</button>
             ))}

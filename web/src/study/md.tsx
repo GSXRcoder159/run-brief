@@ -1,10 +1,5 @@
-// A small Markdown reader for two uses: the team-editable consent text, and the baseline condition's
-// final message rendered the way the Claude Code CLI renders it. No HTML is ever injected.
-//
-// CLI rendering, captured from Claude Code 2.1.335 in tmux (capture-pane -e), 2026-12-03:
-//   "⏺ " before the first line, every later line indented two spaces; a blank line between blocks;
-//   **bold** -> bold; `code` -> no backticks, colour 153 (light blue); *italic* -> plain text;
-//   "## Heading" -> bold, no hashes; "- item" and "1. item" keep their markers; fenced code -> no fences.
+// A small Markdown reader: the team-editable consent text, the agent's final message and its questions.
+// No HTML is ever injected.
 import { Fragment, type ReactNode } from 'react';
 
 type Block = { kind: 'p' | 'h' | 'ul' | 'ol' | 'code'; lines: string[]; level?: number };
@@ -59,20 +54,5 @@ export function Markdown({ src }: { src: string }) {
         return <p key={i}>{lines(b.lines, false)}</p>;
       })}
     </>
-  );
-}
-
-/** The agent's final message as the Claude Code CLI shows it. */
-export function TerminalMessage({ src }: { src: string }) {
-  const blocks = parse(src);
-  return (
-    <div className="term-msg">
-      {blocks.map((b, i) => (
-        <div key={i} className={`term-block${b.kind === 'code' ? ' term-pre' : ''}`}>
-          {i === 0 && <span className="term-dot" aria-hidden="true">⏺</span>}
-          {b.kind === 'h' ? <b>{inline(b.lines[0], true)}</b> : b.kind === 'code' ? b.lines.join('\n') : lines(b.lines, true)}
-        </div>
-      ))}
-    </div>
   );
 }

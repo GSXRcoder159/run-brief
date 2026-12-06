@@ -87,9 +87,8 @@ function LegendBody({ onClose }: { onClose(): void }) {
   );
 }
 
-/** What the words mean: a dialog from "?", or in place on the page when inline (the study's practice run). */
-export function Legend({ open, inline, onClose }: { open: boolean; inline: boolean; onClose(): void }) {
-  const ref = useModal(open && !inline, onClose);
-  if (inline) return open ? <section className="legend is-inline" aria-labelledby="legend-h"><LegendBody onClose={onClose} /></section> : null;
+/** What the words mean: a dialog from "?". */
+export function Legend({ open, onClose }: { open: boolean; onClose(): void }) {
+  const ref = useModal(open, onClose);
   return <dialog ref={ref} className="legend" aria-labelledby="legend-h">{open && <LegendBody onClose={onClose} />}</dialog>;
 }

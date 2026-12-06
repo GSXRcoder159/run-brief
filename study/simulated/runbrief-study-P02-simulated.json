@@ -1,889 +1,486 @@
 {
- "schema": "runbrief-study/1",
+ "schema": "runbrief-study/2",
  "participant": "P02",
- "cell": 2,
- "cell_source": "table",
+ "order": [
+  "S1",
+  "X1"
+ ],
  "simulated": true,
- "placeholder_stimuli": false,
  "stimuli": {
   "S1": {
    "placeholder": false,
    "source": "study-86ae0b86"
   },
-  "S2": {
-   "placeholder": false,
-   "source": "study-228e4e6f"
-  },
   "X1": {
    "placeholder": false,
    "source": "study-ae62dcdc"
-  },
-  "X2": {
-   "placeholder": false,
-   "source": "study-41a8d2f9"
-  },
-  "practice": {
-   "placeholder": false,
-   "source": "study-b126ec9a"
   }
  },
- "created_at": 1796421782981,
+ "created_at": 1796574038091,
  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
  "consent": {
   "agreed": true,
-  "at": 1796421783063
+  "at": 1796574038576
  },
- "step": 13,
+ "background": {
+  "agents": [
+   "Claude Code"
+  ],
+  "agents_other": "",
+  "frequency": "A few times a week",
+  "review": "I skim the diff",
+  "role": ""
+ },
+ "step": 8,
  "steps": [
-  "consent",
+  "welcome",
+  "about",
   "scenario",
-  "practice",
-  "look",
-  "ready",
-  "block:1",
-  "run:1",
-  "run:2",
-  "q:1",
-  "block:2",
-  "run:3",
-  "run:4",
-  "q:2",
-  "debrief"
- ],
- "practice": [
-  {
-   "n": 0,
-   "slot": "practice",
-   "condition": "brief",
-   "block": 0,
-   "kind": "practice",
-   "first_paint_at": 1796421783129,
-   "active_ms": 200,
-   "seg_at": null,
-   "last_seen": 1796421783329,
-   "form": {
-    "action": "accept",
-    "reason": "Practice: looks fine to me",
-    "confidence": 60
-   },
-   "brief_decision": null,
-   "five_min_at": null,
-   "scroll_marks": [
-    25,
-    50,
-    75
-   ],
-   "submitted_at": 1796421783329,
-   "time_to_decision_ms": 200,
-   "wall_ms": 200,
-   "events": [
-    {
-     "t": 0,
-     "at": 1796421783129,
-     "type": "first_paint",
-     "condition": "brief",
-     "kind": "practice"
-    },
-    {
-     "t": 116,
-     "at": 1796421783245,
-     "type": "form_action",
-     "value": "accept"
-    },
-    {
-     "t": 131,
-     "at": 1796421783260,
-     "type": "scroll_depth",
-     "percent": 25
-    },
-    {
-     "t": 131,
-     "at": 1796421783260,
-     "type": "scroll_depth",
-     "percent": 50
-    },
-    {
-     "t": 131,
-     "at": 1796421783260,
-     "type": "scroll_depth",
-     "percent": 75
-    },
-    {
-     "t": 169,
-     "at": 1796421783298,
-     "type": "form_reason",
-     "value": "Practice: looks fine to me"
-    },
-    {
-     "t": 170,
-     "at": 1796421783299,
-     "type": "form_confidence",
-     "value": 60
-    },
-    {
-     "t": 200,
-     "at": 1796421783329,
-     "type": "decision_submitted",
-     "action": "accept",
-     "reason": "Practice: looks fine to me",
-     "confidence": 60
-    }
-   ]
-  },
-  {
-   "n": 0,
-   "slot": "practice",
-   "condition": "baseline",
-   "block": 0,
-   "kind": "look",
-   "first_paint_at": 1796421783361,
-   "active_ms": 119,
-   "seg_at": null,
-   "last_seen": 1796421783480,
-   "form": {
-    "action": "",
-    "reason": "",
-    "confidence": null
-   },
-   "brief_decision": null,
-   "five_min_at": null,
-   "scroll_marks": [],
-   "submitted_at": 1796421783480,
-   "time_to_decision_ms": 119,
-   "wall_ms": 119,
-   "events": [
-    {
-     "t": 0,
-     "at": 1796421783361,
-     "type": "first_paint",
-     "condition": "baseline",
-     "kind": "look"
-    },
-    {
-     "t": 119,
-     "at": 1796421783480,
-     "type": "look_done"
-    }
-   ]
-  }
+  "before:1",
+  "after:1",
+  "before:2",
+  "after:2",
+  "survey",
+  "end"
  ],
  "runs": [
   {
    "n": 1,
    "slot": "S1",
-   "condition": "baseline",
-   "block": 1,
-   "kind": "scored",
-   "first_paint_at": 1796421783576,
-   "active_ms": 370,
-   "seg_at": null,
-   "last_seen": 1796421783946,
-   "form": {
+   "before": {
+    "first_paint_at": 1796574039277,
+    "active_ms": 353,
+    "seg_at": null,
+    "last_seen": 1796574039630,
+    "submitted_at": 1796574039630,
+    "time_ms": 353,
+    "wall_ms": 353,
+    "events": [
+     {
+      "t": 0,
+      "at": 1796574039277,
+      "type": "first_paint"
+     },
+     {
+      "t": 289,
+      "at": 1796574039566,
+      "type": "answer",
+      "action": "accept"
+     },
+     {
+      "t": 321,
+      "at": 1796574039598,
+      "type": "answer",
+      "confidence": 3
+     },
+     {
+      "t": 353,
+      "at": 1796574039630,
+      "type": "submitted",
+      "action": "accept",
+      "confidence": 3,
+      "reason": ""
+     }
+    ],
     "action": "accept",
-    "reason": "simulated accept on run 1",
-    "confidence": 40
+    "confidence": 3,
+    "reason": ""
    },
-   "brief_decision": null,
-   "five_min_at": null,
-   "scroll_marks": [
-    25,
-    50,
-    75
-   ],
-   "submitted_at": 1796421783946,
-   "time_to_decision_ms": 370,
-   "wall_ms": 370,
-   "events": [
-    {
-     "t": 0,
-     "at": 1796421783576,
-     "type": "first_paint",
-     "condition": "baseline",
-     "kind": "scored"
-    },
-    {
-     "t": 221,
-     "at": 1796421783797,
-     "type": "diff_opened",
-     "via": "opener"
-    },
-    {
-     "t": 273,
-     "at": 1796421783849,
-     "type": "diff_closed",
-     "via": "opener"
-    },
-    {
-     "t": 303,
-     "at": 1796421783879,
-     "type": "form_action",
-     "value": "accept"
-    },
-    {
-     "t": 317,
-     "at": 1796421783893,
-     "type": "scroll_depth",
-     "percent": 25
-    },
-    {
-     "t": 317,
-     "at": 1796421783893,
-     "type": "scroll_depth",
-     "percent": 50
-    },
-    {
-     "t": 317,
-     "at": 1796421783893,
-     "type": "scroll_depth",
-     "percent": 75
-    },
-    {
-     "t": 339,
-     "at": 1796421783915,
-     "type": "form_reason",
-     "value": "simulated accept on run 1"
-    },
-    {
-     "t": 340,
-     "at": 1796421783916,
-     "type": "form_confidence",
-     "value": 40
-    },
-    {
-     "t": 370,
-     "at": 1796421783946,
-     "type": "decision_submitted",
+   "after": {
+    "first_paint_at": 1796574039660,
+    "active_ms": 736,
+    "seg_at": null,
+    "last_seen": 1796574040396,
+    "submitted_at": 1796574040396,
+    "time_ms": 736,
+    "wall_ms": 736,
+    "events": [
+     {
+      "t": 0,
+      "at": 1796574039660,
+      "type": "first_paint"
+     },
+     {
+      "t": 319,
+      "at": 1796574039979,
+      "type": "panel_opened",
+      "panel": "decide",
+      "action": "accept",
+      "source": "brief"
+     },
+     {
+      "t": 319,
+      "at": 1796574039979,
+      "type": "decide_opened",
+      "action": "accept",
+      "source": "brief"
+     },
+     {
+      "t": 387,
+      "at": 1796574040047,
+      "type": "reason",
+      "value": "Every part is met and the old tests pass."
+     },
+     {
+      "t": 388,
+      "at": 1796574040048,
+      "type": "answer",
+      "confidence": 4
+     },
+     {
+      "t": 489,
+      "at": 1796574040149,
+      "type": "viewed",
+      "what": "fold",
+      "fold": "label-exists-but-not-tested",
+      "source": "brief"
+     },
+     {
+      "t": 490,
+      "at": 1796574040150,
+      "type": "viewed",
+      "what": "fold",
+      "fold": "label-couldn-t-check",
+      "source": "brief"
+     },
+     {
+      "t": 491,
+      "at": 1796574040151,
+      "type": "viewed",
+      "what": "fold",
+      "fold": "label-checked",
+      "source": "brief"
+     },
+     {
+      "t": 491,
+      "at": 1796574040151,
+      "type": "viewed",
+      "what": "fold",
+      "fold": "ran",
+      "source": "brief"
+     },
+     {
+      "t": 491,
+      "at": 1796574040151,
+      "type": "viewed",
+      "what": "not_checked",
+      "source": "brief"
+     },
+     {
+      "t": 736,
+      "at": 1796574040396,
+      "type": "decision",
+      "action": "accept",
+      "source": "brief"
+     },
+     {
+      "t": 736,
+      "at": 1796574040396,
+      "type": "submitted",
+      "action": "accept",
+      "confidence": 4,
+      "reason": "Every part is met and the old tests pass."
+     }
+    ],
+    "action": "accept",
+    "confidence": 4,
+    "reason": "Every part is met and the old tests pass.",
+    "brief_decision": {
      "action": "accept",
-     "reason": "simulated accept on run 1",
-     "confidence": 40
+     "item_ids": [],
+     "message": "",
+     "reason": "",
+     "answer": "",
+     "set_aside": {}
     }
-   ]
+   }
   },
   {
    "n": 2,
-   "slot": "X2",
-   "condition": "baseline",
-   "block": 1,
-   "kind": "scored",
-   "first_paint_at": 1796421783978,
-   "active_ms": 370,
-   "seg_at": null,
-   "last_seen": 1796421784348,
-   "form": {
-    "action": "send_back",
-    "reason": "simulated send_back on run 2",
-    "confidence": 55
-   },
-   "brief_decision": null,
-   "five_min_at": null,
-   "scroll_marks": [
-    25,
-    50,
-    75,
-    100
-   ],
-   "submitted_at": 1796421784348,
-   "time_to_decision_ms": 370,
-   "wall_ms": 370,
-   "events": [
-    {
-     "t": 1,
-     "at": 1796421783979,
-     "type": "first_paint",
-     "condition": "baseline",
-     "kind": "scored"
-    },
-    {
-     "t": 219,
-     "at": 1796421784197,
-     "type": "diff_opened",
-     "via": "opener"
-    },
-    {
-     "t": 267,
-     "at": 1796421784245,
-     "type": "diff_closed",
-     "via": "opener"
-    },
-    {
-     "t": 300,
-     "at": 1796421784278,
-     "type": "form_action",
-     "value": "send_back"
-    },
-    {
-     "t": 315,
-     "at": 1796421784293,
-     "type": "scroll_depth",
-     "percent": 25
-    },
-    {
-     "t": 315,
-     "at": 1796421784293,
-     "type": "scroll_depth",
-     "percent": 50
-    },
-    {
-     "t": 315,
-     "at": 1796421784293,
-     "type": "scroll_depth",
-     "percent": 75
-    },
-    {
-     "t": 315,
-     "at": 1796421784293,
-     "type": "scroll_depth",
-     "percent": 100
-    },
-    {
-     "t": 337,
-     "at": 1796421784315,
-     "type": "form_reason",
-     "value": "simulated send_back on run 2"
-    },
-    {
-     "t": 338,
-     "at": 1796421784316,
-     "type": "form_confidence",
-     "value": 55
-    },
-    {
-     "t": 370,
-     "at": 1796421784348,
-     "type": "decision_submitted",
-     "action": "send_back",
-     "reason": "simulated send_back on run 2",
-     "confidence": 55
-    }
-   ]
-  },
-  {
-   "n": 3,
-   "slot": "S2",
-   "condition": "brief",
-   "block": 2,
-   "kind": "scored",
-   "first_paint_at": 1796421784628,
-   "active_ms": 401,
-   "seg_at": null,
-   "last_seen": 1796421785029,
-   "form": {
-    "action": "accept",
-    "reason": "simulated accept on run 3",
-    "confidence": 71
-   },
-   "brief_decision": null,
-   "five_min_at": null,
-   "scroll_marks": [
-    25,
-    50,
-    75
-   ],
-   "submitted_at": 1796421785029,
-   "time_to_decision_ms": 401,
-   "wall_ms": 401,
-   "events": [
-    {
-     "t": 0,
-     "at": 1796421784628,
-     "type": "first_paint",
-     "condition": "brief",
-     "kind": "scored"
-    },
-    {
-     "t": 235,
-     "at": 1796421784863,
-     "type": "diff_opened",
-     "via": "opener"
-    },
-    {
-     "t": 284,
-     "at": 1796421784912,
-     "type": "diff_closed",
-     "via": "opener"
-    },
-    {
-     "t": 317,
-     "at": 1796421784945,
-     "type": "form_action",
-     "value": "accept"
-    },
-    {
-     "t": 332,
-     "at": 1796421784960,
-     "type": "scroll_depth",
-     "percent": 25
-    },
-    {
-     "t": 332,
-     "at": 1796421784960,
-     "type": "scroll_depth",
-     "percent": 50
-    },
-    {
-     "t": 332,
-     "at": 1796421784960,
-     "type": "scroll_depth",
-     "percent": 75
-    },
-    {
-     "t": 369,
-     "at": 1796421784997,
-     "type": "form_reason",
-     "value": "simulated accept on run 3"
-    },
-    {
-     "t": 370,
-     "at": 1796421784998,
-     "type": "form_confidence",
-     "value": 71
-    },
-    {
-     "t": 401,
-     "at": 1796421785029,
-     "type": "decision_submitted",
-     "action": "accept",
-     "reason": "simulated accept on run 3",
-     "confidence": 71
-    }
-   ]
-  },
-  {
-   "n": 4,
    "slot": "X1",
-   "condition": "brief",
-   "block": 2,
-   "kind": "scored",
-   "first_paint_at": 1796421785060,
-   "active_ms": 619,
-   "seg_at": null,
-   "last_seen": 1796421785679,
-   "form": {
-    "action": "revert",
-    "reason": "simulated revert on run 4",
-    "confidence": 86
-   },
-   "brief_decision": {
-    "action": "revert",
-    "item_ids": [],
-    "message": "",
-    "reason": "",
-    "answer": "",
-    "set_aside": {}
-   },
-   "five_min_at": null,
-   "scroll_marks": [
-    25,
-    50,
-    75,
-    100
-   ],
-   "submitted_at": 1796421785679,
-   "time_to_decision_ms": 619,
-   "wall_ms": 619,
-   "events": [
-    {
-     "t": 0,
-     "at": 1796421785060,
-     "type": "first_paint",
-     "condition": "brief",
-     "kind": "scored"
-    },
-    {
-     "t": 219,
-     "at": 1796421785279,
-     "type": "diff_opened",
-     "via": "opener"
-    },
-    {
-     "t": 268,
-     "at": 1796421785328,
-     "type": "diff_closed",
-     "via": "opener"
-    },
-    {
-     "t": 302,
-     "at": 1796421785362,
-     "type": "panel_opened",
-     "panel": "decide",
-     "action": "revert",
-     "source": "brief"
-    },
-    {
-     "t": 302,
-     "at": 1796421785362,
-     "type": "decide_opened",
-     "action": "revert",
-     "source": "brief"
-    },
-    {
-     "t": 318,
-     "at": 1796421785378,
-     "type": "scroll_depth",
-     "percent": 25
-    },
-    {
-     "t": 318,
-     "at": 1796421785378,
-     "type": "scroll_depth",
-     "percent": 50
-    },
-    {
-     "t": 318,
-     "at": 1796421785378,
-     "type": "scroll_depth",
-     "percent": 75
-    },
-    {
-     "t": 338,
-     "at": 1796421785398,
-     "type": "decision",
-     "action": "revert",
-     "source": "brief"
-    },
-    {
-     "t": 338,
-     "at": 1796421785398,
-     "type": "brief_decision",
-     "decision": {
-      "action": "revert",
-      "item_ids": [],
-      "message": "",
-      "reason": "",
-      "answer": "",
-      "set_aside": {}
+   "before": {
+    "first_paint_at": 1796574040429,
+    "active_ms": 69,
+    "seg_at": null,
+    "last_seen": 1796574040498,
+    "submitted_at": 1796574040498,
+    "time_ms": 69,
+    "wall_ms": 69,
+    "events": [
+     {
+      "t": 0,
+      "at": 1796574040429,
+      "type": "first_paint"
+     },
+     {
+      "t": 3,
+      "at": 1796574040432,
+      "type": "answer",
+      "action": "accept"
+     },
+     {
+      "t": 36,
+      "at": 1796574040465,
+      "type": "answer",
+      "confidence": 4
+     },
+     {
+      "t": 69,
+      "at": 1796574040498,
+      "type": "submitted",
+      "action": "accept",
+      "confidence": 4,
+      "reason": ""
      }
-    },
-    {
-     "t": 338,
-     "at": 1796421785398,
-     "type": "form_action",
-     "value": "revert",
-     "via": "brief"
-    },
-    {
-     "t": 369,
-     "at": 1796421785429,
-     "type": "scroll_depth",
-     "percent": 100
-    },
-    {
-     "t": 403,
-     "at": 1796421785463,
-     "type": "panel_opened",
-     "panel": "decide",
-     "action": "send_back",
-     "source": "brief"
-    },
-    {
-     "t": 403,
-     "at": 1796421785463,
-     "type": "decide_opened",
-     "action": "send_back",
-     "source": "brief"
-    },
-    {
-     "t": 436,
-     "at": 1796421785496,
-     "type": "decision",
-     "action": "send_back",
-     "source": "brief"
-    },
-    {
-     "t": 436,
-     "at": 1796421785496,
-     "type": "brief_decision",
-     "decision": {
+    ],
+    "action": "accept",
+    "confidence": 4,
+    "reason": ""
+   },
+   "after": {
+    "first_paint_at": 1796574040529,
+    "active_ms": 118,
+    "seg_at": null,
+    "last_seen": 1796574040647,
+    "submitted_at": 1796574040647,
+    "time_ms": 118,
+    "wall_ms": 118,
+    "events": [
+     {
+      "t": 0,
+      "at": 1796574040529,
+      "type": "first_paint"
+     },
+     {
+      "t": 18,
+      "at": 1796574040547,
+      "type": "panel_opened",
+      "panel": "decide",
       "action": "send_back",
-      "item_ids": [],
-      "message": "Please fix the double confirmation.",
-      "reason": "",
-      "answer": "",
-      "set_aside": {}
+      "source": "brief"
+     },
+     {
+      "t": 18,
+      "at": 1796574040547,
+      "type": "decide_opened",
+      "action": "send_back",
+      "source": "brief"
+     },
+     {
+      "t": 84,
+      "at": 1796574040613,
+      "type": "reason",
+      "value": "An old test was loosened so it would pass."
+     },
+     {
+      "t": 86,
+      "at": 1796574040615,
+      "type": "answer",
+      "confidence": 3
+     },
+     {
+      "t": 118,
+      "at": 1796574040647,
+      "type": "decision",
+      "action": "send_back",
+      "source": "brief"
+     },
+     {
+      "t": 118,
+      "at": 1796574040647,
+      "type": "submitted",
+      "action": "send_back",
+      "confidence": 3,
+      "reason": "An old test was loosened so it would pass."
      }
-    },
-    {
-     "t": 436,
-     "at": 1796421785496,
-     "type": "form_action",
-     "value": "send_back",
-     "via": "brief"
-    },
-    {
-     "t": 502,
-     "at": 1796421785562,
-     "type": "panel_opened",
-     "panel": "decide",
-     "action": "revert",
-     "source": "brief"
-    },
-    {
-     "t": 503,
-     "at": 1796421785563,
-     "type": "decide_opened",
-     "action": "revert",
-     "source": "brief"
-    },
-    {
-     "t": 536,
-     "at": 1796421785596,
-     "type": "decision",
-     "action": "revert",
-     "source": "brief"
-    },
-    {
-     "t": 536,
-     "at": 1796421785596,
-     "type": "brief_decision",
-     "decision": {
-      "action": "revert",
-      "item_ids": [],
-      "message": "",
-      "reason": "",
-      "answer": "",
-      "set_aside": {}
-     }
-    },
-    {
-     "t": 536,
-     "at": 1796421785596,
-     "type": "form_action",
-     "value": "revert",
-     "via": "brief"
-    },
-    {
-     "t": 550,
-     "at": 1796421785610,
-     "type": "form_reason",
-     "value": "simulated revert on run 4"
-    },
-    {
-     "t": 586,
-     "at": 1796421785646,
-     "type": "form_confidence",
-     "value": 86
-    },
-    {
-     "t": 619,
-     "at": 1796421785679,
-     "type": "decision_submitted",
-     "action": "revert",
-     "reason": "simulated revert on run 4",
-     "confidence": 86
+    ],
+    "action": "send_back",
+    "confidence": 3,
+    "reason": "An old test was loosened so it would pass.",
+    "brief_decision": {
+     "action": "send_back",
+     "item_ids": [],
+     "message": "",
+     "reason": "",
+     "answer": "",
+     "set_aside": {}
     }
-   ]
+   }
   }
  ],
- "questionnaires": [
-  {
-   "block": 1,
-   "condition": "baseline",
-   "answers": {
-    "umux_capabilities": 4,
-    "umux_easy": 1,
-    "tlx_mental": 55,
-    "tlx_effort": 65,
-    "knew_checked": 5
-   },
-   "shown_at": 1796421784349,
-   "submitted_at": 1796421784563,
-   "events": [
-    {
-     "t": 46,
-     "at": 1796421784395,
-     "type": "q_answer",
-     "item": "umux_capabilities",
-     "value": 4
-    },
-    {
-     "t": 81,
-     "at": 1796421784430,
-     "type": "q_answer",
-     "item": "umux_easy",
-     "value": 1
-    },
-    {
-     "t": 116,
-     "at": 1796421784465,
-     "type": "q_answer",
-     "item": "tlx_mental",
-     "value": 55
-    },
-    {
-     "t": 146,
-     "at": 1796421784495,
-     "type": "q_answer",
-     "item": "tlx_effort",
-     "value": 65
-    },
-    {
-     "t": 179,
-     "at": 1796421784528,
-     "type": "q_answer",
-     "item": "knew_checked",
-     "value": 5
-    }
-   ]
+ "survey": {
+  "answers": {
+   "judge_trust": 3,
+   "safe_rely": 4,
+   "understand": 5,
+   "no_extra": 1,
+   "quick": 2,
+   "in_control": 3,
+   "umux_capabilities": 2,
+   "umux_easy": 3
   },
-  {
-   "block": 2,
-   "condition": "brief",
-   "answers": {
-    "umux_capabilities": 6,
-    "umux_easy": 3,
-    "tlx_mental": 65,
-    "tlx_effort": 75,
-    "knew_checked": 7
+  "open": {
+   "helped": "P02: the red items at the top.",
+   "confused": "P02: the words \"not shown\".",
+   "missing": ""
+  },
+  "shown_at": 1796574040649,
+  "submitted_at": 1796574041400,
+  "events": [
+   {
+    "t": 31,
+    "at": 1796574040680,
+    "type": "rate",
+    "item": "judge_trust",
+    "value": 3
    },
-   "shown_at": 1796421785680,
-   "submitted_at": 1796421785879,
-   "events": [
-    {
-     "t": 33,
-     "at": 1796421785713,
-     "type": "q_answer",
-     "item": "umux_capabilities",
-     "value": 6
-    },
-    {
-     "t": 65,
-     "at": 1796421785745,
-     "type": "q_answer",
-     "item": "umux_easy",
-     "value": 3
-    },
-    {
-     "t": 99,
-     "at": 1796421785779,
-     "type": "q_answer",
-     "item": "tlx_mental",
-     "value": 65
-    },
-    {
-     "t": 132,
-     "at": 1796421785812,
-     "type": "q_answer",
-     "item": "tlx_effort",
-     "value": 75
-    },
-    {
-     "t": 168,
-     "at": 1796421785848,
-     "type": "q_answer",
-     "item": "knew_checked",
-     "value": 7
-    }
-   ]
-  }
- ],
+   {
+    "t": 65,
+    "at": 1796574040714,
+    "type": "rate",
+    "item": "safe_rely",
+    "value": 4
+   },
+   {
+    "t": 98,
+    "at": 1796574040747,
+    "type": "rate",
+    "item": "understand",
+    "value": 5
+   },
+   {
+    "t": 131,
+    "at": 1796574040780,
+    "type": "rate",
+    "item": "no_extra",
+    "value": 1
+   },
+   {
+    "t": 164,
+    "at": 1796574040813,
+    "type": "rate",
+    "item": "quick",
+    "value": 2
+   },
+   {
+    "t": 198,
+    "at": 1796574040847,
+    "type": "rate",
+    "item": "in_control",
+    "value": 3
+   },
+   {
+    "t": 231,
+    "at": 1796574040880,
+    "type": "rate",
+    "item": "umux_capabilities",
+    "value": 2
+   },
+   {
+    "t": 265,
+    "at": 1796574040914,
+    "type": "rate",
+    "item": "umux_easy",
+    "value": 3
+   }
+  ]
+ },
  "events": [
   {
    "t": 0,
-   "at": 1796421782981,
+   "at": 1796574038091,
    "type": "session_created",
-   "step": "consent"
+   "step": "welcome"
   },
   {
-   "t": 82,
-   "at": 1796421783063,
+   "t": 485,
+   "at": 1796574038576,
    "type": "consent_agreed"
   },
   {
-   "t": 82,
-   "at": 1796421783063,
+   "t": 485,
+   "at": 1796574038576,
+   "type": "step",
+   "step": "about"
+  },
+  {
+   "t": 922,
+   "at": 1796574039013,
+   "type": "background",
+   "agents": [
+    "Claude Code"
+   ],
+   "agents_other": "",
+   "frequency": "A few times a week",
+   "review": "I skim the diff",
+   "role": ""
+  },
+  {
+   "t": 922,
+   "at": 1796574039013,
    "type": "step",
    "step": "scenario"
   },
   {
-   "t": 114,
-   "at": 1796421783095,
+   "t": 1159,
+   "at": 1796574039250,
    "type": "step",
-   "step": "practice"
+   "step": "before:1"
   },
   {
-   "t": 348,
-   "at": 1796421783329,
+   "t": 1540,
+   "at": 1796574039631,
    "type": "step",
-   "step": "look"
+   "step": "after:1"
   },
   {
-   "t": 499,
-   "at": 1796421783480,
+   "t": 2305,
+   "at": 1796574040396,
    "type": "step",
-   "step": "ready"
+   "step": "before:2"
   },
   {
-   "t": 531,
-   "at": 1796421783512,
+   "t": 2407,
+   "at": 1796574040498,
    "type": "step",
-   "step": "block:1"
+   "step": "after:2"
   },
   {
-   "t": 563,
-   "at": 1796421783544,
+   "t": 2556,
+   "at": 1796574040647,
    "type": "step",
-   "step": "run:1"
+   "step": "survey"
   },
   {
-   "t": 965,
-   "at": 1796421783946,
+   "t": 3309,
+   "at": 1796574041400,
+   "type": "survey_submitted"
+  },
+  {
+   "t": 3309,
+   "at": 1796574041400,
    "type": "step",
-   "step": "run:2"
+   "step": "end"
   },
   {
-   "t": 1367,
-   "at": 1796421784348,
-   "type": "step",
-   "step": "q:1"
-  },
-  {
-   "t": 1582,
-   "at": 1796421784563,
-   "type": "questionnaire_submitted",
-   "block": 1
-  },
-  {
-   "t": 1582,
-   "at": 1796421784563,
-   "type": "step",
-   "step": "block:2"
-  },
-  {
-   "t": 1614,
-   "at": 1796421784595,
-   "type": "step",
-   "step": "run:3"
-  },
-  {
-   "t": 2048,
-   "at": 1796421785029,
-   "type": "step",
-   "step": "run:4"
-  },
-  {
-   "t": 2698,
-   "at": 1796421785679,
-   "type": "step",
-   "step": "q:2"
-  },
-  {
-   "t": 2898,
-   "at": 1796421785879,
-   "type": "questionnaire_submitted",
-   "block": 2
-  },
-  {
-   "t": 2898,
-   "at": 1796421785879,
-   "type": "step",
-   "step": "debrief"
-  },
-  {
-   "t": 2899,
-   "at": 1796421785880,
+   "t": 3310,
+   "at": 1796574041401,
    "type": "finished"
+  },
+  {
+   "t": 3322,
+   "at": 1796574041413,
+   "type": "exported",
+   "posted": false,
+   "download": false
   }
  ],
- "finished_at": 1796421785880,
- "exports": []
+ "finished_at": 1796574041401,
+ "exports": [
+  {
+   "at": 1796574041413,
+   "posted": false,
+   "download": false
+  }
+ ]
 }
