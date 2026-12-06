@@ -45,7 +45,7 @@ test-all:
 	cd web/e2e && npx playwright test
 
 study: build
-	@echo "Study harness: http://127.0.0.1:$(PORT)/#/study  (facilitator guide: docs/STUDY.md)"
+	@echo "Study harness: http://127.0.0.1:$(PORT)/#/study?p=PILOT1  (how to run it: docs/STUDY.md)"
 	@(sleep 2; $(OPEN) "http://127.0.0.1:$(PORT)/#/study") & \
 	uv run runbrief serve --port $(PORT)
 

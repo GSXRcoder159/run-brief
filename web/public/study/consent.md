@@ -2,7 +2,7 @@ We are a student team in a University of Michigan course on human-AI interaction
 
 ## What you will do
 
-You will look at two pieces of work a coding agent did. For each one, you first see only the agent's own message and say what you would do. Then you see our summary and decide again. At the end you answer a few short questions. It takes about 15 minutes.
+You will look at two pieces of work a coding agent did. For each one, you first see only the agent's own message and say what you would do. Then you see our summary, the brief, and decide again. At the end you answer a few short questions. It takes about 15 minutes.
 
 ## What we record
 
@@ -14,6 +14,6 @@ Your answers are saved on our study server in the United States. The company tha
 
 ## It is your choice
 
-Taking part is voluntary and has nothing to do with any grade. You can skip a question or stop at any time by closing this tab. If you want your answers deleted after you finish, email us your code.
+Taking part is voluntary and has nothing to do with any grade. You can stop at any time by closing this tab. Nothing is sent to us until you reach the last page. If you want your answers deleted after you finish, email us your code.
 
 Questions: [TEAM CONTACT NAME], [TEAM EMAIL].

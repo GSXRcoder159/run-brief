@@ -43,7 +43,7 @@ run-brief/
     runs/<run_id>/          one real agent run (see 2)
   evaluation/oracle/<task_id>/         hidden tests per requirement + reference solution patch. Engine never reads this.
   evaluation/heldout/                  sealed: tasks + oracles written by a separate agent. Not read during engine work.
-  study/                    stimuli/ (frozen brief JSON + baseline material), counterbalance.csv, key/ (sealed scoring key)
+  study/                    freeze.py, key/ (sealed scoring key), frozen.sha256; stimuli live in web/public/study/
   study/analysis/                 analyse.py -> tables, figures, fills docs/report-template.md
   tests/                    pytest for runbrief (incl. determinism, oracle-isolation, label properties)
   web/e2e/                      Playwright: I1..I7, axe, keyboard, harness cells, offline
@@ -216,7 +216,7 @@ From the raw material in `docs/reference/context/`. Each line names its source.
 9. **Accepting asks for a reason whenever a requirement is `not met` or `not shown`**, not only when something is contradicted (`requirements-trace.md`: Stage 2 promised "a serious open problem"; Stage 1 "any red flags require someone to sign off").
 10. **The second opinion does not see the agent's final message.** This departs from Stage 1 FR4's wording and follows the build brief; the brief page says so in its "Examined / Not examined" line.
 11. **Run list** (wireframe W1, the screen evaluators liked): one plain list of finished runs sorted by what needs the user. It is also the replay entry point.
-12. **Counterbalance**: the table has 8 cells; 6 people cannot balance it (`sources.md` §4). The harness assigns cells 1..8 in order; STUDY.md recommends 8 participants and says which two cells are empty at 6.
+12. **Counterbalance** (45-minute design, replaced 2026-12-06 by two runs ordered by odd/even code; docs/PREREG.md): the table has 8 cells; 6 people cannot balance it (`sources.md` §4). The harness assigns cells 1..8 in order; STUDY.md recommends 8 participants and says which two cells are empty at 6.
 13. **Questionnaire wording** comes from `sources.md` §1 only. The two NASA-TLX items are reported as subscale ratings, not Raw TLX. UMUX-LITE is reported raw.
 14. **Reliance**: Lu, Wang & Yin's definitions only (accept a faulty run; reject a sound run). No RAIR/RSR, no d′ (`sources.md` §3).
 15. **Visual tokens** from `wireframes.md` §tokens: no green; status by word first, then border style, then colour; `checked` is the least decorated. Amended 2026-12-04: the tokens are now the verdict-first prototype's (`docs/reference/design/verdict-first/`); statuses are ink / amber / red with a distinct icon shape plus the word; green and red tints appear only on diff lines and diff counts (section 8 exemption).

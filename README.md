@@ -29,7 +29,7 @@ Start a new `claude` session in any git repository. When Claude stops, it prints
 ## For the team
 
 - [CONTRIBUTING.md](CONTRIBUTING.md): the files you will most likely change, and the two rules the tests enforce.
-- [docs/STUDY.md](docs/STUDY.md): how to run a study session.
+- [docs/STUDY.md](docs/STUDY.md): how to run the 15-minute self-serve study.
 - [docs/HOSTING.md](docs/HOSTING.md): the public page and study on Fly.io (deploy, download the data, take it down).
 - [docs/DEMO.md](docs/DEMO.md): the 5-minute talk and the live demo.
 - [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md): what the course asks for, and "Only the team can do", the team's to-do list.

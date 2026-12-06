@@ -25,7 +25,7 @@ curl -fsS -H "Authorization: Bearer $TOKEN" https://run-brief-<yours>.fly.dev/ap
 curl -fsS -H "Authorization: Bearer $TOKEN" -o exports.zip https://run-brief-<yours>.fly.dev/api/study/exports.zip
 ```
 
-Each export is `<ID>-<UTC time>-<random>.json`, never overwritten, so a participant who exported twice has two files. Put only the latest file per ID into `study/data/` ([STUDY.md](STUDY.md) §11): `analyse.py` refuses an ID that appears twice. Without `RUNBRIEF_ADMIN_TOKEN` set, both routes answer 404.
+Each export is `<ID>-<UTC time>-<random>.json`, never overwritten, so a participant who exported twice has two files. Put only the latest file per ID into `study/data/` ([STUDY.md](STUDY.md), "After"): `analyse.py` refuses an ID that appears twice. Without `RUNBRIEF_ADMIN_TOKEN` set, both routes answer 404.
 
 ## Take it down
 
@@ -37,7 +37,7 @@ See Fly's pricing page: https://fly.io/docs/about/pricing/ (one always-on shared
 
 ## Privacy
 
-- **Anyone with the link sees everything that is served**: the example runs, the study stimuli and `study/debrief.json` (the answers shown at the debrief). Share the link only with participants, when the session starts.
+- **Anyone with the link sees everything that is served**: the example runs, the study stimuli and `study/debrief.json` (the answers shown on the end page). Send each participant only their own link.
 - **The data is participant codes only**: no names or emails (the export format is in [STUDY_DATA.md](STUDY_DATA.md)), plus the browser's user-agent string. The server writes no access log; Fly's proxy does see visitors' IP addresses.
 - **US region**: the machine and the volume are in Chicago (`ord`).
 - No rate limit: the server refuses an export when the volume has under 50 MB free. Take the app down when the study ends.

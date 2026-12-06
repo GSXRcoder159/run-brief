@@ -16,7 +16,7 @@ The public copy (examples and study only, nothing live) is `make hosted` locally
 |---|---|---|
 | `web/` | the page: `web/src` (React + TypeScript), `web/public/study` (study screens and frozen stimuli), `web/e2e` (Playwright) | yes: most edits happen here |
 | `docs/` | install, demo, study protocol, requirements, the report template | yes: read them |
-| `study/` | study tooling: sealed key, counterbalance, freeze script, the report analysis | when you run the study or fill the report |
+| `study/` | study tooling: sealed key, freeze script, the report analysis | when you run the study or fill the report |
 | `examples/` | 8 recorded runs that `make run` and `make dev` show | no: read only |
 | `runbrief/`, `plugin/`, `tests/` | the engine that builds a brief, the Claude Code plugin, their tests | rarely |
 | `evaluation/` | how well the checker works: recorded runs, hidden tests, held-out set, results | no |
@@ -63,7 +63,7 @@ Every label, action name and fixed sentence is in `runbrief/words.json`. Python 
 - Edit the string, then rebuild the page.
 - A label's own word (`contradicted`, `met`, …) is also a key in `tests/fixtures/labels/cases.json` and in `labels.py`. Renaming one of those is a label-rule change (below), not a wording change.
 - Surface fields (headline, consequence, the checked line, Decide words) must not contain `/`, backticks, `_`-joined names, `()` or `.py`. `brief.py` enforces this.
-- Study screens (consent, scenario, questionnaire) have their own text in `web/src/study/text.ts` and `web/public/study/consent.md`. The questionnaire items are copied from `docs/reference/context/sources.md` §1; keep them verbatim.
+- Study screens have their own text in `web/src/study/text.ts` and `web/public/study/consent.md`. Each rating item names its source in a comment (`docs/reference/study-sources.md`); keep those items as they are, since `analyse.py` reads them from that file.
 - Run: `make test`, then `make test-all`.
 
 ## Change a label rule
@@ -102,7 +102,7 @@ The engine and builder must never read `evaluation/oracle/` or `evaluation/heldo
 ## Add or replace a study stimulus
 
 1. Build the run's brief and its "Why?" answers: `uv run runbrief brief evaluation/corpus/runs/<run>`, then `uv run runbrief why evaluation/corpus/runs/<run>`.
-2. Freeze it into a slot: `uv run python study/freeze.py evaluation/corpus/runs/<run> <slot>`, where the slot is `practice`, `X1`, `X2`, `S1` or `S2`.
+2. Freeze it into a slot: `uv run python study/freeze.py evaluation/corpus/runs/<run> <slot>`, where the slot is `X1` (faulty) or `S1` (sound).
 3. Update the sealed key `study/key/key.json` (that slot's `run`, `correct`, problem items) and the answers in `web/public/study/debrief.json`.
 4. Record the key's new sha256 in `docs/PREREG.md` before the first session. Changing the key after that point is a deviation, and it must be written down.
 5. Refresh the manifest the tests check: `git ls-files web/public/study/stimuli web/public/study/stimuli.json web/public/study/debrief.json study/key/key.json | sort | xargs shasum -a 256 > study/frozen.sha256`.

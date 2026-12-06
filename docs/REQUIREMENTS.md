@@ -1,5 +1,7 @@
 # Requirements: what the course and our own reports ask for, and where the build meets it
 
+> **2026-12-06:** the study is now the 15-minute self-serve design (`docs/STUDY.md`, `docs/PREREG.md` Deviations). Study rows below that cite STUDY.md sections, X2/S2, practice, cells or RQ3 describe the 45-minute design, kept in `docs/reference/old-protocol/`.
+
 Audit of 2026-12-04 (task "requirements"). It has one row per course or Stage 3 requirement, per promise from the Stage 1 and Stage 2 reports, per HAX guideline the Stage 2 evaluation used, and per deliverable in the build brief. Each row gives the requirement, its source, where the repo meets it, how to see it, and a status.
 
 - **Quotes.** Quotes come from the raw sources:
