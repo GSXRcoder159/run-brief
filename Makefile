@@ -12,7 +12,7 @@ help:
 	@echo "make dev       edit web/src or runbrief/words.json and see it at once: http://localhost:5173/"
 	@echo "make test      fast checks (about 40 s): tsc, vitest, pytest without the slow engine tests"
 	@echo "make test-all  everything: build, all pytest, Playwright (about 7 min)"
-	@echo "make study     the study harness, facilitator start screen"
+	@echo "make study     the study as participants see it, saving to study/data/"
 	@echo "make doctor    check what the Claude Code plugin needs"
 	@echo "make hosted    the public hosted mode locally, examples and study only (docs/HOSTING.md)"
 	@echo "make deploy    fly deploy --ha=false (read docs/HOSTING.md first)"
@@ -44,10 +44,11 @@ test-all:
 	uv run pytest -q
 	cd web/e2e && npx playwright test
 
+# The study as participants get it (hosted mode); exports land in study/data/ (git-ignored).
 study: build
-	@echo "Study harness: http://127.0.0.1:$(PORT)/#/study?p=PILOT1  (how to run it: docs/STUDY.md)"
-	@(sleep 2; $(OPEN) "http://127.0.0.1:$(PORT)/#/study") & \
-	uv run runbrief serve --port $(PORT)
+	@echo "Study: http://127.0.0.1:$(PORT)/#/study?p=PILOT1  (answers saved to study/data/; docs/STUDY.md)"
+	@(sleep 2; $(OPEN) "http://127.0.0.1:$(PORT)/#/study?p=PILOT1") & \
+	RUNBRIEF_DATA=study/data uv run runbrief serve --hosted --port $(PORT)
 
 doctor:
 	uv run runbrief doctor

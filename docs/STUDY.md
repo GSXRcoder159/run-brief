@@ -7,7 +7,7 @@ About 15 minutes per person, on their own, in a browser. Nobody from the team ne
 1. Fill the three placeholders in `web/public/study/consent.md`: `[DELETION DATE]`, `[TEAM CONTACT NAME]`, `[TEAM EMAIL]`. The page shows them as typed, so check it.
 2. Everyone who recruits: PEERRS done. Ask the course staff whether anything more is needed.
 3. Fill the team's predictions in `docs/PREREG.md`, check the key hash line, and commit. Do not change the file after the first participant.
-4. Deploy (`docs/HOSTING.md`) and do one pilot yourself: `https://<app>.fly.dev/#/study?p=PILOT1`. Check that the end page says "Your answers were saved", then that the file is on the server (below). Pilots are never analysed.
+4. Try it yourself first: `make study` opens `http://127.0.0.1:8377/#/study?p=PILOT1` in the same hosted mode participants get. At the end the page should say "Your answers were saved", and the file lands in `study/data/PILOT1-<UTC time>-<random>.json` (git-ignored). Then deploy (`docs/HOSTING.md`) and do one pilot there with `https://<app>.fly.dev/#/study?p=PILOT2`, checking the file is on the server (below). Pilots are never analysed: move the PILOT files out of `study/data/` before running the analysis.
 
 ## Who to ask
 
