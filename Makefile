@@ -4,7 +4,7 @@ API_PORT ?= 8378
 STORE ?= examples
 OPEN = uv run --quiet python -m webbrowser -t
 
-.PHONY: help setup build run dev test test-all study doctor
+.PHONY: help setup build run dev test test-all study doctor hosted deploy
 
 help:
 	@echo "make setup     install everything (Python, page, Playwright browser) and build the page"
@@ -14,6 +14,8 @@ help:
 	@echo "make test-all  everything: build, all pytest, Playwright (about 7 min)"
 	@echo "make study     the study harness, facilitator start screen"
 	@echo "make doctor    check what the Claude Code plugin needs"
+	@echo "make hosted    the public hosted mode locally, examples and study only (docs/HOSTING.md)"
+	@echo "make deploy    fly deploy --ha=false (read docs/HOSTING.md first)"
 
 setup:
 	uv sync
@@ -49,3 +51,13 @@ study: build
 
 doctor:
 	uv run runbrief doctor
+
+# What the Fly machine runs (docs/HOSTING.md). Study exports go to RUNBRIEF_DATA, here .hosted-data/ by default.
+HOSTED_DATA ?= .hosted-data
+hosted: build
+	@echo "Hosted mode: http://127.0.0.1:$(PORT)/  (study exports in $(HOSTED_DATA)/)"
+	RUNBRIEF_DATA=$(HOSTED_DATA) uv run runbrief serve --hosted --port $(PORT)
+
+# --ha=false: one machine on one volume (by default fly makes a spare, and exports would split across two volumes)
+deploy:
+	fly deploy --ha=false

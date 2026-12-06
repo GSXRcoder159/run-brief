@@ -1,0 +1,17 @@
+# Only runbrief/, examples/, pyproject.toml, uv.lock and the web sources (built in the first stage) go in.
+*
+!pyproject.toml
+!uv.lock
+!runbrief/
+!examples/
+!web/package.json
+!web/package-lock.json
+!web/index.html
+!web/tsconfig.json
+!web/vite.config.ts
+!web/src/
+!web/public/
+!tests/fixtures/labels/cases.json
+**/__pycache__
+**/*.pyc
+**/.DS_Store
