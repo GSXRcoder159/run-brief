@@ -30,12 +30,12 @@ One JSON file per participant, posted to the server at the end (`POST api/study/
 | `action` | `accept` or `send_back` |
 | `confidence` | 1-5: Not sure, A little, Fairly, Very, Certain |
 | `reason` | after only: the one-line why |
-| `brief_decision` | after only: the decision object the brief's own bar built (items ticked, words) |
+| `brief_decision` | after only: the decision object the brief's own bar built (the items answering "It matters" put in the send-back list, the words) |
 | `time_ms` | active time on the screen: visible and loaded, summed across reloads |
 | `wall_ms` | first paint to submit, by the clock |
 | `first_paint_at`, `submitted_at` | |
 | `events` | below |
 
-Events in a run have `t` (epoch ms). Timing: `first_paint`, `tab_hidden`, `tab_visible`, `page_unloaded`, `page_restored`, `reload` (with `away_ms`), `submitted`, `submit_blocked`. Answers: `answer`, `reason`, `coach_dismissed`. Events the brief itself emits carry `"source": "brief"`: `panel_opened`/`panel_closed` (`panel`), `item_opened`, `item_ticked` (`ticked`), `judgement_confirmed`, `question_answered`, `diff_opened`, `transcript_opened`, `final_message_opened`, `ask_why`, `decide_opened`, `decision`, `undo`, `viewed`, `marked_useful`, `marked_wrong`, `rate`.
+Events in a run have `t` (epoch ms). Timing: `first_paint`, `tab_hidden`, `tab_visible`, `page_unloaded`, `page_restored`, `reload` (with `away_ms`), `submitted`, `submit_blocked`. Answers: `answer`, `reason`, `coach_dismissed`. Events the brief itself emits carry `"source": "brief"`: `panel_opened`/`panel_closed` (`panel`), `item_opened`, `item_ticked` (only as a side effect of answering "It matters": the study shows no tick boxes), `judgement_confirmed`, `question_answered`, `diff_opened`, `transcript_opened`, `final_message_opened`, `ask_why`, `decide_opened`, `decision`, `undo`, `viewed`. The study hides the brief's per-item send-back toggles, Mark as useful, Dismiss and Mark wrong, so their events do not occur.
 
 Nothing in an export names the participant. The run's real name is only in the sealed key.

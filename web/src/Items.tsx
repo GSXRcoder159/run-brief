@@ -26,8 +26,9 @@ export const choicesFor = (it: Item): [Judged, string][] => (isIntent(it)
 
 /** Choose items for send back: one toggle, for one item or a whole card. */
 export function SendBack({ ids, id, tool }: { ids: string[]; id?: string; tool?: boolean }) {
-  const { ticked, act } = useB();
+  const { ticked, act, mode } = useB();
   const on = ids.length > 0 && ids.every((x) => ticked.includes(x));
+  if (mode === 'study') return null;   // the study decides with Accept or Send back only; ticks would go nowhere
   return (
     <button type="button" id={id} className={tool ? 'tbtn' : 'lnk'} title={W.page.item.send_back_tip} aria-pressed={on} onClick={() => act.tick(ids, !on)}>
       <Glyph k={on ? 'boxed' : 'box'} cls="s" />{on ? R.in_send_back : R.send_back}{ids.length > 1 && ` (${ids.length})`}
@@ -197,9 +198,10 @@ function Toolbar({ it, where, setForm }: { it: Item; where: string; setForm(f: '
   const needsReason = label === 'contradicted';
   const ask = usePop(`ask-${sfx}`), more = usePop(`more-${sfx}`);
   const whyEffect = effectOf('why', c.mode, 0).join(' ');
-  const canUseful = !(it.id in c.wrong);
-  const canDismiss = !resolved && !(it.id in c.wrong) && label !== 'checked';
-  const canWrong = !resolved && !(it.id in c.wrong);
+  const live = c.mode !== 'study';   // in the study these would change nothing the participant decides
+  const canUseful = live && !(it.id in c.wrong);
+  const canDismiss = live && !resolved && !(it.id in c.wrong) && label !== 'checked';
+  const canWrong = live && !resolved && !(it.id in c.wrong);
   const markWrong = () => { more.setOpen(false); if (needsReason) setForm('wrong'); else { c.act.wrong(it.id, ''); focusSoon(`undo-${sfx}`); } };
   return (
     <div className="tb">

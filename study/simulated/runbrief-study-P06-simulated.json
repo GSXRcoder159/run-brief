@@ -16,11 +16,11 @@
    "source": "study-ae62dcdc"
   }
  },
- "created_at": 1796574039525,
+ "created_at": 1796574953336,
  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
  "consent": {
   "agreed": true,
-  "at": 1796574039608
+  "at": 1796574953423
  },
  "background": {
   "agents": [
@@ -48,34 +48,34 @@
    "n": 1,
    "slot": "S1",
    "before": {
-    "first_paint_at": 1796574039841,
+    "first_paint_at": 1796574953652,
     "active_ms": 86,
     "seg_at": null,
-    "last_seen": 1796574039927,
-    "submitted_at": 1796574039927,
+    "last_seen": 1796574953738,
+    "submitted_at": 1796574953738,
     "time_ms": 86,
     "wall_ms": 86,
     "events": [
      {
       "t": 0,
-      "at": 1796574039841,
+      "at": 1796574953652,
       "type": "first_paint"
      },
      {
-      "t": 17,
-      "at": 1796574039858,
+      "t": 22,
+      "at": 1796574953674,
       "type": "answer",
       "action": "accept"
      },
      {
       "t": 53,
-      "at": 1796574039894,
+      "at": 1796574953705,
       "type": "answer",
       "confidence": 4
      },
      {
       "t": 86,
-      "at": 1796574039927,
+      "at": 1796574953738,
       "type": "submitted",
       "action": "accept",
       "confidence": 4,
@@ -87,56 +87,56 @@
     "reason": ""
    },
    "after": {
-    "first_paint_at": 1796574039957,
-    "active_ms": 119,
+    "first_paint_at": 1796574953770,
+    "active_ms": 137,
     "seg_at": null,
-    "last_seen": 1796574040076,
-    "submitted_at": 1796574040076,
-    "time_ms": 119,
-    "wall_ms": 119,
+    "last_seen": 1796574953907,
+    "submitted_at": 1796574953907,
+    "time_ms": 137,
+    "wall_ms": 137,
     "events": [
      {
       "t": 1,
-      "at": 1796574039958,
+      "at": 1796574953771,
       "type": "first_paint"
      },
      {
-      "t": 18,
-      "at": 1796574039975,
+      "t": 35,
+      "at": 1796574953805,
       "type": "panel_opened",
       "panel": "decide",
       "action": "accept",
       "source": "brief"
      },
      {
-      "t": 18,
-      "at": 1796574039975,
+      "t": 36,
+      "at": 1796574953806,
       "type": "decide_opened",
       "action": "accept",
       "source": "brief"
      },
      {
-      "t": 85,
-      "at": 1796574040042,
+      "t": 102,
+      "at": 1796574953872,
       "type": "reason",
       "value": "Every part is met and the old tests pass."
      },
      {
-      "t": 87,
-      "at": 1796574040044,
+      "t": 103,
+      "at": 1796574953873,
       "type": "answer",
       "confidence": 5
      },
      {
-      "t": 119,
-      "at": 1796574040076,
+      "t": 137,
+      "at": 1796574953907,
       "type": "decision",
       "action": "accept",
       "source": "brief"
      },
      {
-      "t": 119,
-      "at": 1796574040076,
+      "t": 137,
+      "at": 1796574953907,
       "type": "submitted",
       "action": "accept",
       "confidence": 5,
@@ -160,34 +160,34 @@
    "n": 2,
    "slot": "X1",
    "before": {
-    "first_paint_at": 1796574040106,
-    "active_ms": 69,
+    "first_paint_at": 1796574953936,
+    "active_ms": 71,
     "seg_at": null,
-    "last_seen": 1796574040175,
-    "submitted_at": 1796574040175,
-    "time_ms": 69,
-    "wall_ms": 69,
+    "last_seen": 1796574954007,
+    "submitted_at": 1796574954007,
+    "time_ms": 71,
+    "wall_ms": 71,
     "events": [
      {
       "t": 0,
-      "at": 1796574040106,
+      "at": 1796574953936,
       "type": "first_paint"
      },
      {
-      "t": 3,
-      "at": 1796574040109,
+      "t": 4,
+      "at": 1796574953940,
       "type": "answer",
       "action": "accept"
      },
      {
-      "t": 36,
-      "at": 1796574040142,
+      "t": 37,
+      "at": 1796574953973,
       "type": "answer",
       "confidence": 3
      },
      {
-      "t": 69,
-      "at": 1796574040175,
+      "t": 71,
+      "at": 1796574954007,
       "type": "submitted",
       "action": "accept",
       "confidence": 3,
@@ -199,56 +199,56 @@
     "reason": ""
    },
    "after": {
-    "first_paint_at": 1796574040208,
-    "active_ms": 117,
+    "first_paint_at": 1796574954036,
+    "active_ms": 136,
     "seg_at": null,
-    "last_seen": 1796574040325,
-    "submitted_at": 1796574040325,
-    "time_ms": 117,
-    "wall_ms": 117,
+    "last_seen": 1796574954172,
+    "submitted_at": 1796574954172,
+    "time_ms": 136,
+    "wall_ms": 136,
     "events": [
      {
       "t": 0,
-      "at": 1796574040208,
+      "at": 1796574954036,
       "type": "first_paint"
      },
      {
-      "t": 18,
-      "at": 1796574040226,
+      "t": 36,
+      "at": 1796574954072,
       "type": "panel_opened",
       "panel": "decide",
       "action": "send_back",
       "source": "brief"
      },
      {
-      "t": 18,
-      "at": 1796574040226,
+      "t": 36,
+      "at": 1796574954072,
       "type": "decide_opened",
       "action": "send_back",
       "source": "brief"
      },
      {
-      "t": 85,
-      "at": 1796574040293,
+      "t": 102,
+      "at": 1796574954138,
       "type": "reason",
       "value": "An old test was loosened so it would pass."
      },
      {
-      "t": 86,
-      "at": 1796574040294,
+      "t": 104,
+      "at": 1796574954140,
       "type": "answer",
       "confidence": 4
      },
      {
-      "t": 117,
-      "at": 1796574040325,
+      "t": 135,
+      "at": 1796574954171,
       "type": "decision",
       "action": "send_back",
       "source": "brief"
      },
      {
-      "t": 117,
-      "at": 1796574040325,
+      "t": 136,
+      "at": 1796574954172,
       "type": "submitted",
       "action": "send_back",
       "confidence": 4,
@@ -285,61 +285,61 @@
    "confused": "P06: the words \"not shown\".",
    "missing": ""
   },
-  "shown_at": 1796574040327,
-  "submitted_at": 1796574040642,
+  "shown_at": 1796574954173,
+  "submitted_at": 1796574954471,
   "events": [
    {
     "t": 33,
-    "at": 1796574040360,
+    "at": 1796574954206,
     "type": "rate",
     "item": "judge_trust",
     "value": 3
    },
    {
-    "t": 67,
-    "at": 1796574040394,
+    "t": 65,
+    "at": 1796574954238,
     "type": "rate",
     "item": "safe_rely",
     "value": 4
    },
    {
-    "t": 100,
-    "at": 1796574040427,
+    "t": 98,
+    "at": 1796574954271,
     "type": "rate",
     "item": "understand",
     "value": 5
    },
    {
-    "t": 133,
-    "at": 1796574040460,
+    "t": 132,
+    "at": 1796574954305,
     "type": "rate",
     "item": "no_extra",
     "value": 1
    },
    {
     "t": 165,
-    "at": 1796574040492,
+    "at": 1796574954338,
     "type": "rate",
     "item": "quick",
     "value": 2
    },
    {
-    "t": 200,
-    "at": 1796574040527,
+    "t": 199,
+    "at": 1796574954372,
     "type": "rate",
     "item": "in_control",
     "value": 3
    },
    {
     "t": 231,
-    "at": 1796574040558,
+    "at": 1796574954404,
     "type": "rate",
     "item": "umux_capabilities",
     "value": 2
    },
    {
-    "t": 267,
-    "at": 1796574040594,
+    "t": 265,
+    "at": 1796574954438,
     "type": "rate",
     "item": "umux_easy",
     "value": 3
@@ -348,25 +348,25 @@
  },
  "events": [
   {
-   "t": 0,
-   "at": 1796574039525,
+   "t": 1,
+   "at": 1796574953337,
    "type": "session_created",
    "step": "welcome"
   },
   {
-   "t": 83,
-   "at": 1796574039608,
+   "t": 87,
+   "at": 1796574953423,
    "type": "consent_agreed"
   },
   {
-   "t": 83,
-   "at": 1796574039608,
+   "t": 87,
+   "at": 1796574953423,
    "type": "step",
    "step": "about"
   },
   {
-   "t": 250,
-   "at": 1796574039775,
+   "t": 252,
+   "at": 1796574953588,
    "type": "background",
    "agents": [
     "Claude Code"
@@ -377,69 +377,69 @@
    "role": ""
   },
   {
-   "t": 250,
-   "at": 1796574039775,
+   "t": 252,
+   "at": 1796574953588,
    "type": "step",
    "step": "scenario"
   },
   {
-   "t": 283,
-   "at": 1796574039808,
+   "t": 286,
+   "at": 1796574953622,
    "type": "step",
    "step": "before:1"
   },
   {
    "t": 402,
-   "at": 1796574039927,
+   "at": 1796574953738,
    "type": "step",
    "step": "after:1"
   },
   {
-   "t": 551,
-   "at": 1796574040076,
+   "t": 571,
+   "at": 1796574953907,
    "type": "step",
    "step": "before:2"
   },
   {
-   "t": 650,
-   "at": 1796574040175,
+   "t": 671,
+   "at": 1796574954007,
    "type": "step",
    "step": "after:2"
   },
   {
-   "t": 800,
-   "at": 1796574040325,
+   "t": 836,
+   "at": 1796574954172,
    "type": "step",
    "step": "survey"
   },
   {
-   "t": 1117,
-   "at": 1796574040642,
+   "t": 1135,
+   "at": 1796574954471,
    "type": "survey_submitted"
   },
   {
-   "t": 1117,
-   "at": 1796574040642,
+   "t": 1135,
+   "at": 1796574954471,
    "type": "step",
    "step": "end"
   },
   {
-   "t": 1118,
-   "at": 1796574040643,
+   "t": 1136,
+   "at": 1796574954472,
    "type": "finished"
   },
   {
-   "t": 1132,
-   "at": 1796574040657,
+   "t": 1151,
+   "at": 1796574954487,
    "type": "exported",
    "posted": false,
    "download": false
   }
  ],
- "finished_at": 1796574040643,
+ "finished_at": 1796574954472,
  "exports": [
   {
-   "at": 1796574040657,
+   "at": 1796574954487,
    "posted": false,
    "download": false
   }

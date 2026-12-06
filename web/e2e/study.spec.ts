@@ -18,7 +18,7 @@ const IMG = path.join(ROOT, 'docs', 'img', 'study');
 fs.mkdirSync(SIM, { recursive: true });
 
 const stored = (page: Page, p: string) => page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? 'null'), `runbrief:study:${p}`);
-type Plan = { before: ('accept' | 'send_back')[]; after: ('accept' | 'send_back')[]; sure: number[]; rate: number; tick?: boolean };
+type Plan = { before: ('accept' | 'send_back')[]; after: ('accept' | 'send_back')[]; sure: number[]; rate: number; answer?: boolean };
 
 /** One scripted participant; returns the stored session. `shots` names a width to screenshot every screen at. */
 async function participant(page: Page, p: string, plan: Plan, o: { check?: boolean; shots?: number } = {}) {
@@ -73,7 +73,11 @@ async function participant(page: Page, p: string, plan: Plan, o: { check?: boole
     await expect(page.locator('dialog.legend[open]')).toHaveCount(0);
     await expect(page.locator('.s-hint')).toHaveCount(i === 0 ? 1 : 0);
     if (i === 0) await screen('5-after', false);
-    if (plan.tick && await page.locator('[id^=card-]').count()) await page.locator('[id^=card-]').first().getByRole('button', { name: /^Send back/ }).click();
+    // Only Accept and Send back decide: no per-item send-back toggles, feedback marks or ticked counts.
+    await expect(page.getByRole('button', { name: /Send back/ })).toHaveCount(1);
+    await expect(page.getByRole('button', { name: /Mark as useful|More actions/ })).toHaveCount(0);
+    await expect(page.locator('.bar-row')).not.toContainText(/ticked|\(\d+\)/);
+    if (plan.answer && await page.locator('[id^=card-]').count()) await page.locator('[id^=card-]').first().getByRole('button', { name: 'It matters' }).click();
     await page.locator(`#bar-${plan.after[i]}`).click();
     await page.locator('.decide').getByRole('button', { name: 'Submit and continue' }).click();
     await expect(page.locator('.decide').getByRole('alert')).toContainText('why');
@@ -104,7 +108,7 @@ async function participant(page: Page, p: string, plan: Plan, o: { check?: boole
 }
 
 const PLANS: Record<string, Plan> = {
-  P01: { before: ['accept', 'accept'], after: ['send_back', 'accept'], sure: [4, 4, 4, 5], rate: 3, tick: true },
+  P01: { before: ['accept', 'accept'], after: ['send_back', 'accept'], sure: [4, 4, 4, 5], rate: 3, answer: true },
   P02: { before: ['accept', 'accept'], after: ['accept', 'send_back'], sure: [3, 4, 4, 3], rate: 2 },
   P03: { before: ['send_back', 'accept'], after: ['send_back', 'accept'], sure: [2, 4, 5, 4], rate: 4 },
   P04: { before: ['accept', 'send_back'], after: ['accept', 'send_back'], sure: [4, 2, 4, 4], rate: 1 },

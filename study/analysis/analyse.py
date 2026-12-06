@@ -125,7 +125,6 @@ def opened(events):
         "a part of the request": has(lambda x: x["type"] == "panel_opened" and x.get("panel") == "part"),
         "not checked": has(lambda x: x["type"] == "panel_opened" and x.get("panel") == "not_checked"),
         "answered a card": has(lambda x: x["type"] == "judgement_confirmed"),
-        "ticked an item": has(lambda x: x["type"] == "item_ticked" and x.get("ticked")),
     }
 
 

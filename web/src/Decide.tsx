@@ -211,8 +211,8 @@ export function DecideBar({ ds, setDs, answer, questions, onDecision, inline, st
 
   const status = done ? <b>{fmt(W.brief.decided, { action: W.actions[result!.d.action] })}</b>
     : [questions > 0 && <b key="q">{questions === 1 ? W.page.bar.questions_one : fmt(W.page.bar.questions, { n: questions })}</b>,
-      ticked.length > 0 && <span key="t">{fmt(W.brief.ticked, { n: ticked.length })}</span>,
-      !questions && !ticked.length && <span key="n">{allMet ? `${fmt(W.decide.accept_files, { files: brief.decide.revert.files.length })}.` : W.brief.ticked_none}</span>,
+      !study && ticked.length > 0 && <span key="t">{fmt(W.brief.ticked, { n: ticked.length })}</span>,
+      !questions && (study ? allMet : !ticked.length) && <span key="n">{allMet ? `${fmt(W.decide.accept_files, { files: brief.decide.revert.files.length })}.` : W.brief.ticked_none}</span>,
     ].filter(Boolean).flatMap((x, i) => (i ? [' · ', x] : [x]));
 
   return (
@@ -224,7 +224,7 @@ export function DecideBar({ ds, setDs, answer, questions, onDecision, inline, st
             <span className="st" aria-live="polite">{status}</span>
             {!done && (study ? ['accept', 'send_back'] as const : ['revert', 'accept', 'send_back'] as const).map((a) => (
               <button key={a} type="button" id={`bar-${a}`} className={`btn${primary === a ? ' primary' : ''}`} aria-expanded={action === a}
-                title={effectOf(a, mode, brief.decide.revert.files.length).join(' ')} aria-describedby={`tip-${a}`} onClick={() => choose(a)}>{W.actions[a]}{a === 'send_back' && ticked.length > 0 && ` (${ticked.length})`}</button>
+                title={effectOf(a, mode, brief.decide.revert.files.length).join(' ')} aria-describedby={`tip-${a}`} onClick={() => choose(a)}>{W.actions[a]}{!study && a === 'send_back' && ticked.length > 0 && ` (${ticked.length})`}</button>
             ))}
             {(['revert', 'accept', 'send_back'] as const).map((a) => <span key={a} id={`tip-${a}`} hidden>{effectOf(a, mode, brief.decide.revert.files.length).join(' ')}</span>)}
           </div>
