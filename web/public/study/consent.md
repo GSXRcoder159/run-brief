@@ -10,10 +10,10 @@ Your answers, what you click, and how long each step takes, under a code like P0
 
 ## Where it goes and who sees it
 
-The answers are saved on our study server in the United States. Its host can see your IP address, as with any website. Only our team and the course staff see the answers. Results go into a class report and presentation, with no names. We delete the answers by [DELETION DATE].
+The answers are saved on our study server in the United States. Its host can see your IP address, as with any website. Only our team and the course staff see the answers. Results go into a class report and presentation, with no names. We delete the answers by December 10, 2026.
 
 ## It is your choice
 
 Taking part is voluntary and has nothing to do with any grade. You can stop at any time by closing this tab; nothing is sent to us before the last page. To have your answers deleted later, email us your code.
 
-Questions: [TEAM CONTACT NAME], [TEAM EMAIL].
+Questions: Adam Kuca, adamkuca@umich.edu.
