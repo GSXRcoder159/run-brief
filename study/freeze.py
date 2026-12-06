@@ -24,7 +24,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 STUDY = ROOT / "web" / "public" / "study"
-SLOTS = ("practice", "X1", "X2", "S1", "S2")
+SLOTS = ("X1", "S1")  # 2026-12-06: the short self-serve study shows two runs (docs/PREREG.md, Deviations)
 
 
 def load(p: Path):

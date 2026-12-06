@@ -1,28 +1,10 @@
-"""uv run pytest study/test_study.py: the counterbalance table is balanced and matches the files on disk;
-freeze.py never opens score.json, evaluation/oracle/ or evaluation/heldout/."""
-import csv
+"""uv run pytest study/test_study.py: freeze.py never opens score.json, evaluation/oracle/ or evaluation/heldout/."""
 import json
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 import freeze  # noqa: E402
-import make_counterbalance as mc  # noqa: E402
-
-
-def test_balance_and_files_match():
-    cells = mc.design()
-    mc.check(cells)  # asserts every property at n=8, and order + stimulus x condition at n=6
-    p8, p6 = mc.properties(cells), mc.properties(cells[:6])
-    assert all(p8.values())
-    assert [k for k, v in p6.items() if not v] == [k for k in p6 if "block" in k or "position" in k]
-    rows = list(csv.DictReader(mc.CSV_OUT.open()))
-    table = json.loads(mc.JSON_OUT.read_text())
-    for row, c in zip(rows, cells):
-        want = mc.runs(c)
-        assert [(row[f"run{i}_slot"], row[f"run{i}_condition"]) for i in range(1, 5)] == [(r["slot"], r["condition"]) for r in want]
-        assert table["cells"][row["cell"]] == [{"slot": r["slot"], "condition": r["condition"]} for r in want]
-        assert table["participants"][row["participant"]] == int(row["cell"])
 
 
 def test_freeze_reads_no_answers(tmp_path, monkeypatch):
