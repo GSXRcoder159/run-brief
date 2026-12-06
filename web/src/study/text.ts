@@ -64,7 +64,7 @@ export const T = {
 
   end_heading: 'Thank you',
   end_saved: 'Your answers were saved. Your code is {p}.',
-  end_not_saved: 'We could not reach our server. Please download your answers and email the file to us (the address is on the first page).',
+  end_not_saved: 'We could not reach our server. Please download your answers and email the file to the person who sent you the link.',
   download: 'Download my answers',
   end_runs_lead: 'Here is what was really going on.',
   end_run: 'Run {n}',

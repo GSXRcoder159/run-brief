@@ -34,10 +34,13 @@ curl -fsS -H "Authorization: Bearer $TOKEN" -o exports.zip https://<app>.fly.dev
 
 ## If something breaks
 
-- **They see "Start" instead of the study:** the code in the link is wrong. It must be `P` plus 2-3 digits, or `PILOT` plus a number.
-- **Their answers did not reach us:** ask them to open the same link in the same browser; the end page shows the Download button again. Emailed files go into `study/data/` like the others.
-- **Someone did it twice:** keep the first finished file and note it under "Left out".
-- **They looked at the page source or edited the URL to see the answers:** out of scope. Ask them, and leave them out if they did.
+If they see "Start" instead of the study, the code in the link is wrong. It must be `P` plus 2-3 digits, or `PILOT` plus a number.
+
+If their answers did not reach us, ask them to open the same link in the same browser; the end page shows the Download button again. Emailed files go into `study/data/` like the others.
+
+If someone did it twice, keep the first finished file and note it under "Left out".
+
+Looking at the page source or editing the URL to see the answers is out of scope. If someone says they did, leave them out.
 
 ## After
 

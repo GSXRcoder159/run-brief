@@ -10,10 +10,10 @@ No data have been collected for this design. Simulated sessions (`study/simulate
 
 ## 2. Questions
 
-1. **Right decision.** With the brief, do target users send the faulty run back and accept the sound run? Right and wrong come from hidden tests, through the sealed key.
-2. **Change from the agent's summary.** For each run, how do the decision and the confidence after the brief differ from those given on the agent's final message alone?
-3. **The five UX requirements** (efficient, calibrated trust, transparent, concise, in control): ratings, active time on each screen, and what was opened in the brief.
-4. **What confuses people or is missing:** the three open answers.
+1. With the brief, do target users send the faulty run back and accept the sound run? Right and wrong come from hidden tests, through the sealed key.
+2. For each run, how do the decision and the confidence after the brief differ from those given on the agent's final message alone?
+3. How does the brief do on the five UX requirements (efficient, calibrated trust, transparent, concise, in control)? Measured by ratings, active time on each screen, and what was opened in the brief.
+4. What confuses people, or is missing? From the three open answers.
 
 The brief's own accuracy on recorded runs (`docs/FINDINGS.md`, `evaluation/docs/`) is cited as a technical result already measured, not re-measured here.
 
@@ -69,4 +69,4 @@ At least 5 finished participants who use a coding agent at least weekly and have
 
 ## Deviations
 
-- **2026-12-06: design shortened before any participant data was collected.** The owner found the 45-minute facilitated study too long and its tasks hard to follow. It is replaced by a 12-15 minute self-serve session with two runs, each decided before and after the brief. Revert is not offered in the study, so each run has one right decision. Changed: the questions (above), the stimuli (X1 and S1 kept, byte for byte; X2, S2 and the practice run dropped), the sealed key (two slots, `correct` reduced to one action each; old SHA-256 `eeb9b2f9175ae8b0a6dac8b2440ff3b0eb2afc2b7def3181c50559683f71750f`), the export schema (`runbrief-study/2`), and the instruments (a 5-point confidence item and eight rating items replace the 0-100 slider, UMUX-LITE per condition, the two NASA-TLX subscales and the custom checked item). **No longer tested:** the brief against the agent's message as separate conditions (old RQ1), the five-minute target as a pre-registered test (old RQ2), right-reason send-back on X2 (old RQ3, with its two-rater reason coding), and the condition comparison of old RQ4. The proxy pilot and every earlier deviation are recorded in the old file.
+2026-12-06: design shortened before any participant data was collected. The owner found the 45-minute facilitated study too long and its tasks hard to follow. It is replaced by a 12-15 minute self-serve session with two runs, each decided before and after the brief. Revert is not offered in the study, so each run has one right decision. Changed: the questions (above), the stimuli (X1 and S1 kept, byte for byte; X2, S2 and the practice run dropped), the sealed key (two slots, `correct` reduced to one action each; old SHA-256 `eeb9b2f9175ae8b0a6dac8b2440ff3b0eb2afc2b7def3181c50559683f71750f`), the export schema (`runbrief-study/2`), and the instruments (a 5-point confidence item and eight rating items replace the 0-100 slider, UMUX-LITE per condition, the two NASA-TLX subscales and the custom checked item). No longer tested: the brief against the agent's message as separate conditions (old RQ1), the five-minute target as a pre-registered test (old RQ2), right-reason send-back on X2 (old RQ3, with its two-rater reason coding), and the condition comparison of old RQ4. The proxy pilot and every earlier deviation are recorded in the old file.
