@@ -222,8 +222,9 @@ def build(kept, rows, notes, key, groups, opens, banner):
             trow.append([f"{truth} run, {'agent message' if when == 'before' else 'brief'}", secs(med(vals)), f"{secs(min(vals))}-{secs(max(vals))}" if vals else "-"])
     sv = [x.get("survey") for x in st]
     trow.append(["Survey", secs(med(sv)), f"{secs(min(v for v in sv if v is not None))}-{secs(max(v for v in sv if v is not None))}" if any(sv) else "-"])
-    tot = [e["finished_at"] - e["created_at"] for e in kept]
-    trow.append(["Whole session (wall clock)", secs(med(tot)), f"{secs(min(tot))}-{secs(max(tot))}" if tot else "-"])
+    # Active time on the four run screens. Wall clock for the whole session is useless self-serve: people leave the tab open.
+    tot = [sum(r["t_before"] + r["t_after"] for r in rows if r["p"] == e["participant"]) for e in kept]
+    trow.append(["The four run screens together", secs(med(tot)), f"{secs(min(tot))}-{secs(max(tot))}" if tot else "-"])
     V["time_table"] = table(["Screen", "Median (m:ss)", "Range"], trow)
     V["median_session"] = secs(med(tot))
     V["median_brief_faulty"] = secs(med([r["t_after"] for r in rows if r["truth"] == "faulty"]))

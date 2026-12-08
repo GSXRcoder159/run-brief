@@ -65,7 +65,7 @@ With the brief, {{study.right_after_faulty}} sent the faulty run back and {{stud
 
 ### 4.2 Time and what people opened (RQ3: efficient, transparent)
 
-The median session took {{study.median_session}}. The median time on the brief was {{study.median_brief_faulty}} for the faulty run and {{study.median_brief_sound}} for the sound run (active time, tab visible).
+People spent a median of {{study.median_session}} on the four run screens together. The median time on the brief was {{study.median_brief_faulty}} for the faulty run and {{study.median_brief_sound}} for the sound run (active time, tab visible). Times for the welcome, scenario and survey screens are wall clock, so they include time away from the tab.
 
 {{study.time_table}}
 
@@ -110,13 +110,9 @@ TODO(team): two or three sentences each.
 
 ## 7. Limitations
 
-- Before and after are on the same run, so the second decision depends on the first. Having decided once, people may stick with it, or change it only because they were asked again (Schemmer et al. 2023 note this order effect).
-- Two runs from one small service. Another fault, or a longer run, could give a different result.
-- Few participants, and only descriptive numbers.
-- These are recorded runs, not the participants' own work.
-- The faulty run is seeded: we changed a real run on purpose. The end page told participants so.
-- Self-serve, so no think-aloud: we know what people did and wrote, not what they thought while doing it.
-- Three rating items are our own and not validated, and the published items were reworded to name the brief.
+- Each person decided twice on the same run, so the second decision is not independent of the first (Schemmer et al. 2023).
+- Two recorded runs from one small service, one of them with a fault we seeded, and few participants. The numbers are descriptive.
+- Self-serve, so we have what people did and wrote, not what they said while doing it.
 
 ## 8. Ethics
 
